@@ -14,14 +14,14 @@ add_filter('template_include',static fn($template)=>mrseo_ru_price_route()?get_t
 add_filter('pre_get_document_title',static fn($title)=>mrseo_ru_price_route()?'Цены на SEO, Google Ads и создание сайтов | MrSeo.tech':$title,1000);
 add_action('wp_head',static function(){if(mrseo_ru_price_route())echo '<meta name="description" content="Стартовые цены MrSeo.tech: SEO от 6 000 грн/мес., Google Ads от 5 000 грн/мес., создание сайтов от 8 000 грн. Условия и индивидуальная оценка.">'."\n";},5);
 add_action('wp_enqueue_scripts',static function(){
- if(mrseo_locale()!=='ru'||mrseo_slug()==='')return;
+ if(mrseo_locale()!=='ru'||in_array(mrseo_slug(),array('','seo'),true))return;
  $uri=get_template_directory_uri();
  if(mrseo_ru_price_route())wp_enqueue_style('mrseo-ru-pricing',$uri.'/assets/ua-pricing.css',array('mrseo-style'),'1.0.0');
  if(mrseo_ru_dev_route()||mrseo_ru_price_route()||mrseo_ru_expansion_route()||mrseo_ru_hs_key()||mrseo_ru_hub_route()||(mrseo_locale()==='ru'&&mrseo_slug()!==''&&($entry=mrseo_i18n_current_entry())&&isset($entry['alternates']['uk-UA']))){
   wp_enqueue_style('mrseo-ru-mobile-compact',$uri.'/assets/ru-mobile-compact.css',array('mrseo-style'),'1.0.0','(max-width: 680px)');
   wp_enqueue_script('mrseo-ru-mobile-compact',$uri.'/assets/ru-mobile-compact.js',array(),'1.0.0',true);
  }
-},210);
+},1200);
 function mrseo_ru_parity_approach($slug,$heading,$body){?>
  <section class="ua-v2-approach" data-ua-stage="approach" aria-labelledby="ru-approach-title"><div class="ua-v2-wrap ua-v2-approach-grid"><div><span class="ua-v2-label">03 / НАШ ПОДХОД</span><h2 id="ru-approach-title"><?php echo esc_html($heading);?></h2></div><p><?php echo esc_html($body);?></p></div></section>
 <?php }
@@ -79,6 +79,6 @@ add_action('wp_enqueue_scripts',static function(){
 
 add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),true))return get_template_directory().'/premium-ru-seo-cluster.php';return $template;},220);
 
-add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('local-business-websites','landing-pages','corporate-websites','web-applications','api-integrations','business-dashboards','performance-max','google-shopping','local-google-ads','google-search-ads'),true))return get_template_directory().'/premium-ru-commercial.php';return $template;},221);
+add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('service-websites','local-business-websites','landing-pages','corporate-websites','web-applications','api-integrations','business-dashboards','performance-max','google-shopping','local-google-ads','google-search-ads'),true))return get_template_directory().'/premium-ru-commercial.php';return $template;},221);
 
 add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('seo','google-ads','web-development'),true))return get_template_directory().'/premium-ru-interior.php';return $template;},222);
