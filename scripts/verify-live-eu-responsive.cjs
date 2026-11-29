@@ -110,8 +110,8 @@ async function audit(browser,viewport,lang,slug){
    const uaContactForm=document.querySelector('form#contact-form');
    // A named input 'action' shadows HTMLFormElement.action; inspect the actual attribute instead.
    const uaContactTarget=uaContactForm?new URL(uaContactForm.getAttribute('action')||location.href,location.href):null;
-   const uaContactValid=!!uaContactForm&&uaContactForm.getAttribute('method')?.toLowerCase()==='post'&&uaContactTarget?.origin===location.origin&&uaContactTarget.pathname==='/contact/'&&
-    !!uaContactForm.querySelector('input[name="action"][value="mrseo_contact"]')&&!!uaContactForm.querySelector('input[name="mrseo_lang"][value="uk"]')&&
+   const uaContactValid=!!uaContactForm&&uaContactForm.getAttribute('method')?.toLowerCase()==='post'&&uaContactTarget?.origin===location.origin&&uaContactTarget.pathname===(lang==='ru'?'/ru/contact/':'/contact/')&&
+    !!uaContactForm.querySelector('input[name="action"][value="mrseo_contact"]')&&uaContactForm.querySelector('input[name="mrseo_lang"]')?.value===lang&&
     !!uaContactForm.querySelector('input[name="mrseo_nonce"]')&&!!uaContactForm.querySelector('textarea[name="contact_message"]')&&!!uaContactForm.querySelector('.mrseo-privacy-notice');
    const uaHome=(lang==='uk'||lang==='ru')&&slug==='';
    const node=slug===''?document.querySelector(uaHome?'.pt-ua-home .pt-orbit':'.orbit-lab .lab-visual'):document.querySelector('.eu-orbit-scene');
@@ -189,7 +189,7 @@ async function audit(browser,viewport,lang,slug){
       return {route:marker?.dataset.pueRoute||'',css:!!document.querySelector('link[href*="premium-ua-editorial.css"]'),
         families:scenes.map(el=>el.dataset.pueScene),geometry:scenes.every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-2&&r.right<=innerWidth+2}),
         animations:scenes.every(el=>!!el.querySelector('animate,animateMotion,animateTransform')),pause:document.querySelectorAll('.pue-pause').length,
-        privacy:!!document.querySelector('.mrseo-privacy-page'),contactForm:lang==='uk'?uaContactValid:!!document.querySelector('form[action*="admin-post.php"] input[name="mrseo_nonce"]')&&!!document.querySelector('form textarea[name="contact_message"]')&&!!document.querySelector('form .mrseo-privacy-notice'),
+        privacy:!!document.querySelector('.mrseo-privacy-page'),contactForm:['uk','ru'].includes(lang)?uaContactValid:!!document.querySelector('form[action*="admin-post.php"] input[name="mrseo_nonce"]')&&!!document.querySelector('form textarea[name="contact_message"]')&&!!document.querySelector('form .mrseo-privacy-notice'),
         partner:document.querySelectorAll('.hs-authentic-logo img,.hs-official-badge').length,
         portfolioCards:document.querySelectorAll('.client-directory-card').length,
         experience:document.querySelector('.about-experience-number')?.textContent.trim()||''};
@@ -281,7 +281,7 @@ async function audit(browser,viewport,lang,slug){
         planSteps:services?(compactAudit?sections[0]:sections[1])?.querySelectorAll('.ua4-plan-step').length||0:0,
         ordered:sections.length===1||(sections.length===2&&!!(sections[0].compareDocumentPosition(sections[1])&Node.DOCUMENT_POSITION_FOLLOWING)),
         geometry:boxRects.length>0&&boxRects.every(r=>r.w>250&&r.left>=-2&&r.right<=innerWidth+2),
-        formIntact:slug==='contact'?(lang==='uk'?uaContactValid:!!document.querySelector('form[action*="admin-post.php"] input[name="mrseo_nonce"]')&&
+        formIntact:slug==='contact'?(['uk','ru'].includes(lang)?uaContactValid:!!document.querySelector('form[action*="admin-post.php"] input[name="mrseo_nonce"]')&&
             !!document.querySelector('form[action*="admin-post.php"] textarea[name="contact_message"]')):true,
         noLeak:!target&&!stylesheet&&sections.length===0};
     })(),
