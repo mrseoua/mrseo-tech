@@ -2,7 +2,7 @@
 /** Opt-in Ukrainian contact pilot. Never store the production secret in the theme. */
 if(!defined('ABSPATH'))exit;
 function mrseo_turnstile_active($lang='uk'){
- return in_array($lang,array('uk','ru'),true)&&defined('MRSEO_TURNSTILE_ENABLED')&&MRSEO_TURNSTILE_ENABLED===true;
+ return in_array($lang,array('uk','ru','en'),true)&&defined('MRSEO_TURNSTILE_ENABLED')&&MRSEO_TURNSTILE_ENABLED===true;
 }
 function mrseo_turnstile_verify($lang){
  if(!mrseo_turnstile_active($lang))return true;

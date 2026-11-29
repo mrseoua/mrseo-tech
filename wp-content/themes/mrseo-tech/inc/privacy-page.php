@@ -96,11 +96,11 @@ function mrseo_privacy_copy($locale=null) {
       ],
       [
         "How messages are handled",
-        "Form messages are sent to hello@mrseo.tech and forwarded to a UKR.NET work mailbox for a response. Hosting and email service providers technically process data when delivering these services."
+        "Enquiries are stored privately in the website administration area and passed to the team's designated Gmail and UKR.NET work mailboxes. Hosting and email providers process data to deliver these services. Where enabled, Cloudflare Turnstile checks for automated spam; see Cloudflare's privacy policy."
       ],
       [
         "How long information is kept",
-        "Correspondence is kept while reasonably necessary to respond and handle related communications, or to meet applicable legal obligations."
+        "The website enquiry backup is scheduled for deletion after 90 days. Email correspondence is kept while reasonably necessary to respond or meet applicable legal obligations."
       ],
       [
         "Your rights",

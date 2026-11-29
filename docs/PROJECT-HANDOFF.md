@@ -1302,3 +1302,6 @@ Added UA-derived experience/confidentiality design to /en/portfolio/ without pub
 
 ### British About and Contact editorial design — 2026-11-29
 Ported the approved About and Contact animated editorial SVGs using identical RU/UA-derived geometry and British labels, shared premium CSS, and localised pause controls. The existing shared page copy, routes, SEO metadata and form backend remain unchanged. Added paired UA/en-GB screenshot and SVG geometry assertions at 1440/390/360, noindex, canonical, H1, JS errors and overflow checks. CI not yet verified for this change; contact backend parity, pricing and service-page premium layout parity are still outstanding. No publication approval for EN yet. Do not claim full UK parity or deployment.
+
+### UK protected contact flow — 2026-11-29
+British contact now uses the same direct POST, private backup, dual recipient mail handoff, opt-in Turnstile and localised receipt as UA/RU; privacy disclosure updated. Added intercepted mail and Turnstile functional test. Prior head b9e2186 British homepage/editorial, Russian counterpart, theme and UK safety passed; Ukrainian mobile test failed on old EN telephone-button expectation. Updated it to require compact EN messenger and preserve DE phone action. New exact head checks pending. No merge or live mail delivery claim. GBP prices not agreed; do not invent rates.

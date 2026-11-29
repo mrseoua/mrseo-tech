@@ -94,7 +94,10 @@ const measure=page=>page.evaluate(()=>{
   await b.goto(origin+'/en/',{waitUntil:'load'});
   assert.equal(await b.locator('link[href*="ua-mobile-compact.css"]').count(),0);
   await b.setViewportSize({width:390,height:844});
-  assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),'Foreign locale phone action unexpectedly removed');
+  assert.equal(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),false,'UK compact mobile contact should match UA/RU');
+  assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'UK messenger action missing');
+  await b.goto(origin+'/de/',{waitUntil:'load'});
+  assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),'Other foreign locale phone action unexpectedly removed');
  }finally{await browser.close();}
  const failed=results.filter(r=>r.errors.length);
  fs.writeFileSync(path.join(shotDir,'report.json'),JSON.stringify({routes:results.length,failed:failed.length,results},null,2));
