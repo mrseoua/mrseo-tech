@@ -30,6 +30,7 @@ const assert=require('node:assert/strict');
    const url=origin+(lang==='ru'?'/ru/':'/')+(slug?slug+'/':'');
    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
    assert.equal(response.status(),200,url);
+   await page.waitForLoadState('load');
    await page.evaluate(()=>document.fonts.ready);
    pair[lang]=await page.evaluate(()=>{
     const main=document.querySelector('main'),q=s=>[...main.querySelectorAll(s)];
@@ -56,6 +57,8 @@ const assert=require('node:assert/strict');
   if(missingLinks.length)differences.push('links');
   reports.push({slug,width,differences,missingLinks,uk:pair.uk,ru:pair.ru});
   console.log((differences.length?'DIFF':'MATCH')+' '+width+' '+(slug||'home')+' '+differences.join(', '));
+  if(differences.includes('headingStyles'))console.log('HEADING_DIFF '+slug+' '+width+' '+JSON.stringify(pair.uk.headingStyles.map((v,i)=>({i,uk:v,ru:pair.ru.headingStyles[i]})).filter(x=>JSON.stringify(x.uk)!==JSON.stringify(x.ru))));
+  if(differences.includes('controls'))console.log('CONTROL_DIFF '+slug+' '+width+' '+JSON.stringify({uk:pair.uk.controls,ru:pair.ru.controls}));
   }catch(e){reports.push({slug,width,differences:['runtime'],error:e.message})}
   finally{await page.close()}
  }
