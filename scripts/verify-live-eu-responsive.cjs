@@ -64,7 +64,7 @@ const ruNewSlugs=uaNewSlugs;
 const enGbNewSlugs=['local-business-websites','landing-pages','corporate-websites','website-redesign',
  'local-seo','service-business-seo','international-seo','local-google-ads',
  'store-conversion','store-migration','website-speed-security','woocommerce-shopify-stores',
- 'catalog-automation','api-integrations','web-applications','ga4-conversions'];
+ 'catalog-automation','api-integrations','web-applications','ga4-conversions','wordpress-development','business-automation','crm-development','business-dashboards','client-portals','mobile-app-development'];
 const enGbExisting=['seo','seo-audit','ecommerce-seo','google-ads','performance-max','analytics',
  'service-websites','website-design','online-shop-development','google-ads-audit',
  'merchant-center-help','google-shopping','wordpress-care'];
@@ -631,7 +631,7 @@ async function audit(browser,viewport,lang,slug){
   if(slug!==''&&!coreShard&&slug!=='privacy'&&!c.legacyEuStylesheet)item.errors.push('EU interior page styling missing');
   if(slug===''&&!['uk','ru','en'].includes(lang)&&!c.clientBand)item.errors.push('Homepage public client band missing');
   if(['uk','ru','en'].includes(lang)&&slug===''){
-    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==(lang==='en'?25:31)||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==(lang==='en'?25:31)||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
+    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==(lang==='en'?31:31)||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==(lang==='en'?31:31)||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
       item.errors.push('Approved UA Premium home regression: '+JSON.stringify(c));
   }else if(c.uaPremiumHome||(c.uaPremiumStyles&&!((lang==='uk'||lang==='ru')&&Object.hasOwn(categoryHubs,slug))))item.errors.push('UA premium homepage leaked into '+lang+'/'+slug);
   if(!coreShard&&['seo','google-ads','web-development'].includes(slug)&&c.marketOffers!==3)item.errors.push('Market offer cards '+c.marketOffers);

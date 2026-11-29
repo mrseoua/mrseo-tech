@@ -44,7 +44,13 @@ function mrseo_render_ua_service_scene($kind,$locale='uk'){
   'catalog-automation'=>array('DATA','PRODUCT AUTOMATION','Keep product details aligned','Supplier data','Price and stock','Published feed'),
   'api-integrations'=>array('API','BUSINESS INTEGRATION','One reliable data flow','Website','CRM / service','Verified record'),
   'web-applications'=>array('APP','WEB APPLICATION MVP','One task working well','User role','Working screen','Tested task'),
-  'ga4-conversions'=>array('GA4','EVENT VERIFICATION','A conversion that counts','Real enquiry','Correct event','Verified data')
+  'ga4-conversions'=>array('GA4','EVENT VERIFICATION','A conversion that counts','Real enquiry','Correct event','Verified data'),
+  'wordpress-development'=>array('WP','CONTENT SYSTEM','An editable website','Structure','Design','Handover'),
+  'business-automation'=>array('FLOW','BUSINESS AUTOMATION','Replace repetitive tasks','Trigger','Rules','Verified result'),
+  'crm-development'=>array('CRM','CUSTOMER WORKFLOW','One reliable pipeline','Enquiry','Customer record','Status'),
+  'business-dashboards'=>array('BI','BUSINESS DASHBOARD','Reliable figures','Sources','Metrics','Decisions'),
+  'client-portals'=>array('PORTAL','CLIENT SELF-SERVICE','The right data for each user','Sign in','Documents','Status'),
+  'mobile-app-development'=>array('APP','MOBILE PRODUCT','One useful user journey','User task','App screen','Tested action')
  );
  if(!isset($presets[$kind]))return;
  $v=$presets[$kind];

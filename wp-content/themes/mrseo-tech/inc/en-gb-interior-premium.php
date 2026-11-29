@@ -53,3 +53,12 @@ add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_script('mrseo-gb-category-engine',$uri.'/assets/ru-category-orbit-engine.js',array(),'1.0.0',true);
 },150);
 add_filter('template_include',static fn($tpl)=>mrseo_gb_hub_route()?get_template_directory().'/uk-market-landing.php':$tpl,195);
+
+function mrseo_gb_pricing_route(){return mrseo_locale()==='en'&&trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/')==='en/pricing';}
+add_action('init',static function(){add_rewrite_rule('^en/pricing/?$','index.php?mrseo_lang=en&mrseo_service=pricing','top');},13);
+add_filter('pre_handle_404',static fn($pre)=>mrseo_gb_pricing_route()?true:$pre,130);
+add_filter('redirect_canonical',static fn($url)=>mrseo_gb_pricing_route()?false:$url,130);
+add_filter('template_include',static fn($tpl)=>mrseo_gb_pricing_route()?get_template_directory().'/pricing-en-gb.php':$tpl,200);
+add_filter('pre_get_document_title',static fn($title)=>mrseo_gb_pricing_route()?'SEO, PPC and Web Development Pricing UK | MrSeo.tech':$title,1000);
+add_action('wp_head',static function(){if(mrseo_gb_pricing_route())echo '<meta name="description" content="Clear pricing for UK SEO, Google Ads, ecommerce, web design and development. Request a scoped GBP proposal with separate costs explained.">'."\n";},5);
+add_action('wp_enqueue_scripts',static function(){if(mrseo_gb_pricing_route())wp_enqueue_style('mrseo-gb-pricing',get_template_directory_uri().'/assets/ua-pricing.css',array('mrseo-style'),'1.0.0');},150);

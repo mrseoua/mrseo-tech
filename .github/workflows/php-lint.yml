@@ -751,7 +751,7 @@ jobs:
           assert "require_once get_template_directory() . '/inc/eu-routing.php'" in functions
           assert "Язык заявки: $mail_locale" in functions
           assert "Заявка MrSeo.tech ['.$mail_locale.']" in functions
-          assert "$recipient=in_array($post_lang,array('uk','ru'),true)?array('mrseo.com.ua@gmail.com','chessnok@ukr.net'):'hello@mrseo.tech';" in functions
+          assert "$recipient=in_array($post_lang,array('uk','ru','en'),true)?array('mrseo.com.ua@gmail.com','chessnok@ukr.net'):'hello@mrseo.tech';" in functions
           assert "wp_mail($recipient,$subject,$body" in functions
           assert "'From: MrSeo.tech <hello@mrseo.tech>'" in functions
           assert "'Reply-To: '.$email" in functions

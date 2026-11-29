@@ -5,7 +5,7 @@ const origin=process.env.MRSEO_TEST_ORIGIN;
 assert.equal(origin,'http://127.0.0.1:8080');
 const out='shots/en-gb-premium';
 const theme=path.resolve(__dirname,'../wp-content/themes/mrseo-tech');
-const parents=["seo","google-ads","online-shop-development","website-design","web-development"],sub=["local-seo","ecommerce-seo","service-business-seo","international-seo","seo-audit","google-ads-audit","performance-max","google-shopping","local-google-ads","ga4-conversions","analytics","woocommerce-shopify-stores","store-conversion","store-migration","catalog-automation","merchant-center-help","local-business-websites","service-websites","landing-pages","corporate-websites","website-redesign","wordpress-care","web-applications","api-integrations","website-speed-security"];
+const parents=["seo","google-ads","online-shop-development","website-design","web-development"],sub=["local-seo","ecommerce-seo","service-business-seo","international-seo","seo-audit","google-ads-audit","performance-max","google-shopping","local-google-ads","ga4-conversions","analytics","woocommerce-shopify-stores","store-conversion","store-migration","catalog-automation","merchant-center-help","local-business-websites","service-websites","landing-pages","corporate-websites","website-redesign","wordpress-care","web-applications","api-integrations","website-speed-security","wordpress-development","business-automation","crm-development","business-dashboards","client-portals","mobile-app-development"];
 (async()=>{
  await fs.mkdir(out,{recursive:true});
  const uaJs=await fs.readFile(path.join(theme,'assets/home-uk-premium.js'),'utf8');
@@ -81,6 +81,9 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    assert.deepEqual(metrics.en.scenes,metrics.uk.scenes,slug+' SVG geometry');assert.equal(metrics.en.pauses,metrics.uk.pauses,slug+' motion controls');
   }
  }
- console.log('PASS: UK Earth at four widths, all 30 real service destinations, and editorial SVG parity at three widths');
+ for(const slug of ['portfolio','privacy','pricing'])for(const width of [1440,390,360]){
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});const url=origin+'/en/'+slug+'/';const res=await page.goto(url,{waitUntil:'load'});assert.equal(res.status(),200,url);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),url);assert.ok((await page.locator('head meta[name=robots]').getAttribute('content')).includes('noindex'));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));await page.screenshot({path:path.join(out,slug+'-'+width+'.png'),fullPage:true});await page.close();
+ }
+ console.log('PASS: UK Earth at four widths, all 36 real service destinations, and editorial SVG parity at three widths');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

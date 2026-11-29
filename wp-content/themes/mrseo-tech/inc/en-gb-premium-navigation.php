@@ -120,6 +120,10 @@ function mrseo_en_gb_premium_groups(){return json_decode(<<<'MRSEO_GB_PREMIUM_NA
         [
           "wordpress-care",
           "WordPress maintenance"
+        ],
+        [
+          "wordpress-development",
+          "WordPress development"
         ]
       ]
     ]
@@ -139,6 +143,31 @@ function mrseo_en_gb_premium_groups(){return json_decode(<<<'MRSEO_GB_PREMIUM_NA
         [
           "website-speed-security",
           "Website speed & security"
+        ]
+      ]
+    ],
+    [
+      "Business systems",
+      [
+        [
+          "business-automation",
+          "Business process automation"
+        ],
+        [
+          "crm-development",
+          "CRM development"
+        ],
+        [
+          "business-dashboards",
+          "Business intelligence dashboards"
+        ],
+        [
+          "client-portals",
+          "Client portal development"
+        ],
+        [
+          "mobile-app-development",
+          "Mobile app development"
         ]
       ]
     ]
