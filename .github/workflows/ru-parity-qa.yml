@@ -89,6 +89,10 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Compare Russian homepage against the exact approved Ukrainian Earth
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+        run: node scripts/verify-ru-home-exact.cjs
       - name: Check all 42 Russian counterparts at three viewport widths
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
