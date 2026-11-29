@@ -84,3 +84,26 @@ add_filter('template_include',static function($template){if(mrseo_locale()==='ru
 add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('seo','google-ads','web-development'),true))return get_template_directory().'/premium-ru-interior.php';return $template;},222);
 
 add_filter('template_include',static function($template){if(mrseo_ru_hub_route()&&mrseo_slug()==='horoshop')return get_template_directory().'/horoshop-ru.php';return $template;},222);
+
+add_action('wp_enqueue_scripts',static function(){
+ if(mrseo_locale()!=='ru'||mrseo_slug()==='')return;
+ $entry=mrseo_i18n_current_entry();if(!$entry||!isset($entry['alternates']['uk-UA']))return;
+ $slug=mrseo_slug();$uri=get_template_directory_uri();
+ if($slug==='seo'){
+  wp_enqueue_style('mrseo-ru-seo-native-visuals',$uri.'/assets/ua-seo-visuals.css',array('mrseo-ukseo-pilot'),'1.1.0');
+  wp_enqueue_style('mrseo-ru-seo-native-compact',$uri.'/assets/ua-seo-compact.css',array('mrseo-ru-seo-native-visuals'),'1.0.0');
+ }
+ if(in_array($slug,array('google-ads','web-development'),true)){
+  wp_enqueue_style('mrseo-ru-native-commercial-visuals',$uri.'/assets/ua-commercial-visuals.css',array($slug==='google-ads'?'mrseo-ukseo-pilot':'mrseo-development'),'1.0.0');
+  if($slug==='google-ads')wp_enqueue_style('mrseo-ru-native-ads-pricing',$uri.'/assets/ua-google-ads-pricing.css',array('mrseo-ru-native-commercial-visuals'),'1.0.2');
+ }
+ if($slug==='horoshop'){
+  wp_enqueue_style('mrseo-ru-native-hs-ads-scenes',$uri.'/assets/horoshop-ads-scenes.css',array('mrseo-horoshop-hero'),'1.0.0');
+  wp_enqueue_style('mrseo-ru-native-hs-services',$uri.'/assets/horoshop-services-ua.css',array('mrseo-horoshop-hero'),'1.0.0');
+ }
+ if(in_array($slug,array('service-websites','seo-audit','performance-max'),true)){
+  $dep=$slug==='seo-audit'?'mrseo-ukaudit':'mrseo-uk-rest';
+  wp_enqueue_style('mrseo-ru-native-four-visuals',$uri.'/assets/ua-four-service-visuals.css',array($dep),'1.0.0');
+  if($slug!=='service-websites')wp_enqueue_style('mrseo-ru-native-final-interiors',$uri.'/assets/ua-final-interiors.css',array('mrseo-ru-native-four-visuals'),'1.0.0');
+ }
+},11);
