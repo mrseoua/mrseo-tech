@@ -25,6 +25,6 @@ assert "nodes.map(n=>" in script and "nodes.forEach((n,i)=>" in script
 assert 'prefers-reduced-motion' in css
 assert '.pt-orbit>.pt-node.n4' in css
 assert "uaHome?'.pt-node':'.lab-node'" in browser
-assert "lang==='uk'?c.satellites!==5" in browser
+assert "(lang==='uk'||lang==='ru')?c.satellites!==5" in browser
 assert "document.querySelectorAll('.pt-ua-home .pt-orbit-lines path').length===5" in browser
 print('PASS: UA Earth has exactly 5 linked category satellites, correct orbital step, 5 connectors, and mobile/reduced-motion guards')
