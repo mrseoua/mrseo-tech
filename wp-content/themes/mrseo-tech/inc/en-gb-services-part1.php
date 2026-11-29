@@ -6,7 +6,7 @@ function mrseo_en_gb_part1(){
  $raw=<<<'MRSEO_GB_PART1'
 {
   "local-business-websites": {
-    "title": "Websites for Local Businesses in the UK",
+    "title": "Small Business Web Design UK",
     "kicker": "LOCAL BUSINESS WEBSITE DESIGN",
     "scene": "local",
     "headline": [
@@ -76,7 +76,7 @@ function mrseo_en_gb_part1(){
     "scenelabel": "Illustrative websites for local businesses in the uk workflow, not real client data"
   },
   "landing-pages": {
-    "title": "PPC Landing Pages for UK Campaigns",
+    "title": "Landing Page Design for PPC Campaigns UK",
     "kicker": "PPC LANDING PAGE DESIGN",
     "scene": "landing",
     "headline": [
@@ -146,7 +146,7 @@ function mrseo_en_gb_part1(){
     "scenelabel": "Illustrative ppc landing pages for uk campaigns workflow, not real client data"
   },
   "corporate-websites": {
-    "title": "Corporate Website Design for UK Companies",
+    "title": "Corporate Web Design UK",
     "kicker": "CORPORATE WEBSITE DESIGN",
     "scene": "corporate",
     "headline": [
@@ -216,7 +216,7 @@ function mrseo_en_gb_part1(){
     "scenelabel": "Illustrative corporate website design for uk companies workflow, not real client data"
   },
   "website-redesign": {
-    "title": "Website Redesign and Modernisation",
+    "title": "Website Redesign & Modernisation UK",
     "kicker": "WEBSITE REDESIGN",
     "scene": "redesign",
     "headline": [
@@ -286,7 +286,7 @@ function mrseo_en_gb_part1(){
     "scenelabel": "Illustrative website redesign and modernisation workflow, not real client data"
   },
   "local-seo": {
-    "title": "Local SEO for UK Service Businesses",
+    "title": "Local SEO Services & Local SEO Agency UK",
     "kicker": "LOCAL SEO · UNITED KINGDOM",
     "scene": "local-seo",
     "headline": [

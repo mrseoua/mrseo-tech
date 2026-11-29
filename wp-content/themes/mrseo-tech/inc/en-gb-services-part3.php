@@ -5,7 +5,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
  $raw=<<<'MRSEO_GB_PART3'
 {
   "website-speed-security": {
-    "title": "Website Speed, Security and Accessibility",
+    "title": "Website Speed, Security & Accessibility UK",
     "kicker": "WEBSITE PERFORMANCE AND SECURITY",
     "scene": "speed-security",
     "headline": [
@@ -75,7 +75,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative website speed, security and accessibility workflow, not client performance data"
   },
   "woocommerce-shopify-stores": {
-    "title": "WooCommerce and Shopify Store Development",
+    "title": "Shopify & WooCommerce Development Agency UK",
     "kicker": "WOOCOMMERCE & SHOPIFY DEVELOPMENT",
     "scene": "shop-platforms",
     "headline": [
@@ -145,7 +145,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative woocommerce and shopify store development workflow, not client performance data"
   },
   "catalog-automation": {
-    "title": "E-commerce Catalogue Automation",
+    "title": "Ecommerce Catalogue Automation UK",
     "kicker": "PRODUCT FEEDS & STOCK AUTOMATION",
     "scene": "catalog-automation",
     "headline": [
@@ -215,7 +215,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative e-commerce catalogue automation workflow, not client performance data"
   },
   "api-integrations": {
-    "title": "API Integrations and Business Automation",
+    "title": "API Integration Services UK",
     "kicker": "BUSINESS SYSTEM INTEGRATIONS",
     "scene": "api-integrations",
     "headline": [
@@ -285,7 +285,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative api integrations and business automation workflow, not client performance data"
   },
   "web-applications": {
-    "title": "Bespoke Web Applications and MVP Development",
+    "title": "Bespoke Web Application Development UK",
     "kicker": "WEB APPLICATIONS & MVP",
     "scene": "web-applications",
     "headline": [
@@ -355,7 +355,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative bespoke web applications and mvp development workflow, not client performance data"
   },
   "ga4-conversions": {
-    "title": "GA4 Conversion Tracking and Event Setup",
+    "title": "GA4 Setup & Conversion Tracking UK",
     "kicker": "GA4 · CONVERSION TRACKING",
     "scene": "ga4-conversions",
     "headline": [

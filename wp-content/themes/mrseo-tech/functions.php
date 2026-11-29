@@ -5,6 +5,7 @@ require_once get_template_directory() . '/inc/i18n-routing.php';
 require_once get_template_directory() . '/inc/ua-website-services.php';
 require_once get_template_directory() . '/inc/ru-website-services.php';
 require_once get_template_directory() . '/inc/en-gb-services.php';
+require_once get_template_directory() . '/inc/en-gb-premium-navigation.php';
 require_once get_template_directory() . '/inc/ua-virtual-routes.php';
 require_once get_template_directory() . '/inc/ua-dev-new-routes.php';
 require_once get_template_directory() . '/inc/language-dropdown.php';
@@ -339,7 +340,7 @@ function mrseo_meta_description(){
    ((function_exists('mrseo_uk_market_route') && mrseo_uk_market_route())
     || (function_exists('mrseo_en_gb_route') && mrseo_en_gb_route())))return;
  if(mrseo_locale()==='en' && mrseo_slug()===''){
-  echo '<meta name="description" content="'.esc_attr('Website design, online shops, SEO, PPC and bespoke development for UK businesses. Build something new or improve your existing website with MrSeo.tech.').'">'."\n";
+  echo '<meta name="description" content="'.esc_attr('Digital marketing agency for UK businesses: SEO, Google Ads and PPC, ecommerce website design and bespoke web development. Find the right solution with MrSeo.tech.').'">'."\n";
   return;
  }
  if(!mrseo_valid_route())return;

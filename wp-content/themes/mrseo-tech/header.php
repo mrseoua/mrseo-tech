@@ -32,4 +32,20 @@
   <a class="btn nav-cta" href="<?php echo esc_url(mrseo_url('contact',$current));?>"><?php echo esc_html(mrseo_t('Обговорити проєкт ↗','Обсудить проект ↗','Discuss project ↗'));?></a>
  </div>
 </header>
+<?php elseif($current==='en'):?>
+<header class="site-header mrseo-ua-mega-header">
+ <div class="container nav mrseo-catalog-nav">
+  <a class="logo" href="<?php echo esc_url(mrseo_url());?>">MrSeo<b>.</b>tech</a>
+  <button class="menu-toggle" aria-label="<?php echo esc_attr(mrseo_t('Відкрити меню','Открыть меню','Open menu'));?>" aria-expanded="false" aria-controls="main-navigation">☰</button>
+  <nav class="nav-links" id="main-navigation" aria-label="<?php echo esc_attr(mrseo_t('Основна навігація','Основная навигация','Main navigation'));?>">
+   <div class="nav-dropdown mrseo-catalog-dropdown"><button class="services-menu-toggle" type="button" aria-expanded="false" aria-controls="mrseo-services-menu"><?php echo esc_html(mrseo_t('Послуги','Услуги','Services'));?> <span class="services-menu-chevron" aria-hidden="true">⌄</span></button><div class="nav-submenu" id="mrseo-services-menu"><?php mrseo_en_gb_premium_catalog();?></div></div>
+   <a href="<?php echo esc_url(mrseo_url('portfolio',$current));?>"<?php if($slug==='portfolio')echo ' aria-current="page"';?>><?php echo esc_html(mrseo_t('Наш досвід','Наш опыт','Portfolio'));?></a>
+   <a href="<?php echo esc_url(mrseo_url('about',$current));?>"><?php echo esc_html(mrseo_t('Про нас','О нас','About'));?></a>
+   <a href="<?php echo esc_url(mrseo_url('contact',$current));?>"><?php echo esc_html(mrseo_t('Контакти','Контакты','Contact'));?></a>
+  </nav>
+  <?php mrseo_render_header_contact();?>
+  <?php mrseo_render_language_dropdown($slug,$current);?>
+  <a class="btn nav-cta" href="<?php echo esc_url(mrseo_url('contact',$current));?>"><?php echo esc_html(mrseo_t('Обговорити проєкт ↗','Обсудить проект ↗','Discuss project ↗'));?></a>
+ </div>
+</header>
 <?php else:?><header class="site-header"><div class="container nav"><a class="logo" href="<?php echo esc_url(mrseo_url());?>">MrSeo<b>.</b>tech</a><button class="menu-toggle" aria-label="<?php echo esc_attr(mrseo_t('Відкрити меню','Открыть меню','Open menu'));?>" aria-expanded="false" aria-controls="main-navigation">☰</button><nav class="nav-links" id="main-navigation" aria-label="<?php echo esc_attr(mrseo_t('Основна навігація','Основная навигация','Main navigation'));?>"><?php if($current==='uk')mrseo_ua_header_six(true);?><div class="nav-dropdown"><button class="services-menu-toggle" type="button" aria-expanded="false" aria-controls="mrseo-services-menu"><?php echo esc_html(mrseo_t('Послуги','Услуги','Services'));?> <span class="services-menu-chevron" aria-hidden="true">⌄</span></button><div class="nav-submenu" id="mrseo-services-menu"><?php mrseo_render_mega_menu();?></div></div><?php if($current!=='uk'):?><a href="<?php echo esc_url(mrseo_url('portfolio'));?>"><?php echo esc_html(mrseo_t('Портфоліо','Портфолио','Portfolio'));?></a><?php endif;?><a href="<?php echo esc_url(mrseo_url('about'));?>"><?php echo esc_html(mrseo_t('Про нас','О нас','About'));?></a><a href="<?php echo esc_url(mrseo_url('contact'));?>"><?php echo esc_html(mrseo_t('Контакти','Контакты','Contact'));?></a></nav><?php mrseo_render_header_contact();?><?php mrseo_render_language_dropdown($slug,$current);?><a class="btn nav-cta" href="<?php echo esc_url(mrseo_url('contact'));?>"><?php echo esc_html(mrseo_t('Обговорити проєкт ↗','Обсудить проект ↗','Discuss project ↗'));?></a></div><?php if($current==='uk')mrseo_ua_header_six(false);?></header><?php endif;?><main id="main">
