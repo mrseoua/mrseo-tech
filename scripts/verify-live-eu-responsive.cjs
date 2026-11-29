@@ -550,7 +550,7 @@ async function audit(browser,viewport,lang,slug){
     if(!u.page||!u.scene||!u.css||u.pains!==3||u.faq!==3||u.unwantedRelated!==0||!u.geometry)
       item.errors.push('Ukrainian new service route/geometry missing: '+JSON.stringify(u));
   }
-  if(lang==='ru'&&ruNewSlugs.includes(slug)){
+  if(lang==='ru'&&ruNewSlugs.includes(slug)&&!clusterTarget&&!commercialTarget){
     const u=c.uaNewPages;
     if(!u.page||!u.scene||!u.css||!c.ruNewStyles||!c.ruSceneRussian||!c.ruNewCall||
        u.pains!==3||u.faq!==3||u.unwantedRelated!==0||!u.geometry)
@@ -641,7 +641,7 @@ async function audit(browser,viewport,lang,slug){
         !v.geometry||!v.formIntact||(services&&(!v.serviceStyles||v.cards!==0||v.planSteps!==3||!v.ordered)))
       item.errors.push('UA final interiors missing/inaccessible/out of viewport: '+JSON.stringify(v));
   }
-  if(lang!=='uk'&&!(lang==='ru'&&['about','contact'].includes(slug))&&!c.uaFinalScenes.noLeak)
+  if(lang!=='uk'&&!(lang==='ru'&&['about','contact','seo-audit','performance-max'].includes(slug))&&!c.uaFinalScenes.noLeak)
     item.errors.push('UA final interior assets or content leaked into '+lang);
   if(lang==='uk'&&['analytics','service-websites'].includes(slug)&&!commercialTarget){
     const v=c.uaFourScenes;
@@ -649,7 +649,7 @@ async function audit(browser,viewport,lang,slug){
         !v.correctOrder||!v.geometry||v.headings.some(h=>!h))
       item.errors.push('UA four-service illustrated section missing/overflows: '+JSON.stringify(v));
   }
-  if(lang!=='uk'&&c.uaFourScenes.leak)
+  if(lang!=='uk'&&!(lang==='ru'&&['seo-audit','performance-max','service-websites'].includes(slug))&&c.uaFourScenes.leak)
     item.errors.push('UA-only four-service scenes leaked into '+lang);
   if(lang==='uk'&&['google-ads','web-development'].includes(slug)){
     const v=c.uaCommercialVisuals;
@@ -659,11 +659,11 @@ async function audit(browser,viewport,lang,slug){
   if(lang!=='uk'&&!ruHub&&['google-ads','web-development'].includes(slug)&&
      (!c.uaCommercialVisuals.hiddenOnForeign||c.uaCommercialVisuals.style))
     item.errors.push('UA-only illustrations leaked onto foreign market page');
-  if(lang==='uk'&&slug==='google-ads'){
+  if(['uk','ru'].includes(lang)&&slug==='google-ads'){
    const pricing=await page.evaluate(()=>({section:!!document.querySelector('#ukads-pricing'),text:document.querySelector('#ukads-pricing')?.textContent.trim(),answers:document.querySelectorAll('.service-problem-answer p').length,result:!!document.querySelector('.service-deliverable'),css:!!document.querySelector('link[href*="service-standard.css"]')}));
    if(!pricing.section||!pricing.text||pricing.answers!==3||!pricing.result||!pricing.css)item.errors.push('Google Ads approved pricing/work structure '+JSON.stringify(pricing));
   }
-  if(!(lang==='uk'&&slug==='google-ads')&&!c.uaAdsPricing.noLeak)
+  if(!(['uk','ru'].includes(lang)&&slug==='google-ads')&&!c.uaAdsPricing.noLeak)
     item.errors.push('Ukrainian Google Ads pricing leaked onto other pages');
   if(lang==='uk'&&slug==='ecommerce-seo'){
     const lab=await page.locator('#ukcommerce-lab .local-ref-work-card').count();

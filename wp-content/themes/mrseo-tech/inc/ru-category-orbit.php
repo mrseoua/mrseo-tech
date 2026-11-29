@@ -40,7 +40,7 @@ function mrseo_ru_category_orbit($slug){
  <h1 class="pt-home-title" id="category-title"><?php echo esc_html($d[1]);?><br><em><?php echo esc_html($d[2]);?></em></h1>
  <p class="pt-home-lead"><?php echo esc_html($d[3]);?></p>
  <?php if($slug==='horoshop'):?><div class="category-partner"><img src="<?php echo esc_url($assets.'horoshop-wordmark.svg');?>" alt="Хорошоп" width="150" height="28"><img src="<?php echo esc_url($assets.'horoshop-partner-active.svg');?>" alt="Официальный партнёр Хорошоп — Partner ACTIVE" width="70" height="52"></div><?php endif;?>
- 
+ <?php if($slug==='google-ads'&&function_exists('mrseo_ru_ads_position_hero'))mrseo_ru_ads_position_hero('google-ads');?>
  <div class="pt-home-actions"><a class="pt-home-cta" href="<?php echo esc_url(mrseo_url('contact','ru'));?>"><?php echo esc_html($d[4]);?> ↗</a><a class="pt-home-secondary" href="#<?php echo esc_attr($d[7]);?>">Посмотреть услуги ↓</a></div>
  <p class="pt-home-caption"><i aria-hidden="true"></i>Выберите спутник или посмотрите каталог ниже.</p></div>
  <div class="pt-orbit-shell"><div class="pt-orbit<?php if(count($nodes)>6)echo ' category-dense-orbit';?>" aria-label="Подкатегории услуг"><div class="pt-orbit-ring" aria-hidden="true"></div><div class="pt-orbit-ring r2" aria-hidden="true"></div><div class="pt-orbit-ring r3" aria-hidden="true"></div><svg class="pt-orbit-lines" aria-hidden="true"></svg>
@@ -77,6 +77,6 @@ add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_style('mrseo-ru-hub-base',$uri.'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
  wp_enqueue_style('mrseo-ru-hub-engine',$uri.'/assets/home-uk-premium.css',array('mrseo-ru-hub-base'),'1.0.1');
  wp_enqueue_style('mrseo-ru-hub-layout',$uri.'/assets/ru-category-home.css',array('mrseo-ru-hub-engine'),'1.0.0');
- wp_enqueue_style('mrseo-ru-hub-tiles',$uri.'/assets/category-tiles.css',array('mrseo-ru-hub-layout'),'2.0.2');
+ wp_enqueue_style('mrseo-ru-hub-tiles',$uri.'/assets/ru-category-tiles.css',array('mrseo-ru-hub-layout'),'2.0.2');
  wp_enqueue_script('mrseo-ru-hub-orbit',$uri.'/assets/ru-category-orbit-engine.js',array(),'1.0.0',true);
 },150);

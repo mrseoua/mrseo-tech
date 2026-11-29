@@ -17,6 +17,10 @@ const out='shots/ru-parity';
 // Structural UA/RU parity gate. Different translated text lengths are allowed;
 // missing sections, different artwork, controls or typography are not.
 const assert=require('node:assert/strict');
+const asset=name=>fs.readFileSync(path.join(root,'assets',name),'utf8');
+assert.equal(asset('ru-mobile-compact.js'),asset('ua-mobile-compact.js').replaceAll('uk-UA','ru').replaceAll("'uk'","'ru'").replaceAll('Згорнути','Свернуть').replaceAll('Деталі проблеми','Детали проблемы').replaceAll('Докладніше','Подробнее'),'Both languages must run identical adaptive disclosure logic');
+assert.equal(asset('ru-mobile-compact.css'),asset('ua-mobile-compact.css').replaceAll('uk-UA','ru'),'Identical responsive rules');
+assert.equal(asset('ru-category-orbit-engine.js'),asset('category-orbit-engine.js'),'Identical category orbit engine');
 (async()=>{
  await fsp.mkdir(out,{recursive:true});
  const browser=await chromium.launch({headless:true});
@@ -41,9 +45,11 @@ const assert=require('node:assert/strict');
       stages:q('[data-ua-stage]').map(e=>e.dataset.uaStage),
       sections:q('section').filter(visible).map(e=>({tag:e.tagName,heading:!!e.querySelector('h1,h2'),layout:getComputedStyle(e).display})),
       headingStyles:q('h1,h2').filter(visible).map(style),
-      art:q('svg[viewBox]').filter(e=>!e.closest('button,a')).map(e=>({viewBox:e.getAttribute('viewBox'),geometry:[...e.querySelectorAll('path,circle,rect,ellipse,polygon,animate,animateMotion,animateTransform')].map(x=>x.tagName),scene:e.dataset.pueScene||e.dataset.pucScene||e.dataset.pscScene||''})),
+      art:q('svg[viewBox]').filter(e=>!e.closest('button,a')).map(e=>({viewBox:e.classList.contains('pt-orbit-lines')?'responsive-orbit':e.getAttribute('viewBox'),geometry:[...e.querySelectorAll('path,circle,rect,ellipse,polygon,animate,animateMotion,animateTransform')].map(x=>x.tagName),scene:e.dataset.pueScene||e.dataset.pucScene||e.dataset.pscScene||''})),
       canvas:q('canvas').length,images:q('img').map(e=>e.getAttribute('src')).filter(Boolean).map(s=>s.startsWith('data:')?'embedded:'+s.length:new URL(s,location.href).pathname),
-      controls:q('button:not([hidden]),details>summary').filter(visible).map(e=>e.tagName),
+      controls:q('button:not([hidden]):not(.ua-mobile-detail-toggle),details>summary').filter(visible).map(e=>e.tagName),
+      orbits:q('.pt-orbit').map(e=>({nodes:e.querySelectorAll('.pt-node').length,lines:e.querySelectorAll('.pt-orbit-lines path').length,texture:e.querySelector('.pt-globe')?.dataset.map})),
+      adaptiveIssues:q('.ua-mobile-detail-toggle').flatMap(b=>{const target=document.getElementById(b.getAttribute('aria-controls'));if(!target||!target.classList.contains('ua-mobile-optional')||!target.textContent.trim()||!target.hidden||b.getAttribute('aria-expanded')!=='false'||!visible(b))return ['Invalid collapsed text target'];b.click();const opened=!target.hidden&&b.getAttribute('aria-expanded')==='true';b.click();return opened&&target.hidden&&b.getAttribute('aria-expanded')==='false'?[]:['Disclosure does not expand and restore'];}),
       form:q('form input[name],form textarea[name],form select[name]').map(e=>[e.tagName,e.name,e.type]),
       links:q('a[href]').map(route).filter(s=>s!=='/'),
       overflow:document.documentElement.scrollWidth-innerWidth
@@ -53,6 +59,8 @@ const assert=require('node:assert/strict');
   }
   const differences=Object.keys(pair.uk).filter(k=>k!=='links'&&k!=='overflow'&&JSON.stringify(pair.uk[k])!==JSON.stringify(pair.ru[k]));
   if(pair.ru.overflow>2)differences.push('overflow');
+  if(pair.ru.adaptiveIssues.length||pair.uk.adaptiveIssues.length)differences.push('adaptiveDisclosure');
+  if([...pair.ru.orbits,...pair.uk.orbits].some(o=>o.nodes!==o.lines||!o.texture))differences.push('orbitConnections');
   const ruSet=new Set(pair.ru.links);const missingLinks=[...new Set(pair.uk.links)].filter(x=>!ruSet.has(x));
   if(missingLinks.length)differences.push('links');
   reports.push({slug,width,differences,missingLinks,uk:pair.uk,ru:pair.ru});

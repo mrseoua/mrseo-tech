@@ -59,14 +59,15 @@ add_action('wp_head',static function(){
 },5);
 add_action('wp_enqueue_scripts',static function(){
  $uri=get_template_directory_uri();
- if(mrseo_ru_expansion_route()){
+ if(mrseo_ru_expansion_route()&&mrseo_slug()!=='google-search-ads'){
   wp_enqueue_style('mrseo-ru-puc-base',$uri.'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
   wp_enqueue_style('mrseo-ru-puc',$uri.'/assets/premium-ua-commercial.css',array('mrseo-ru-puc-base'),'1.0.0');
   wp_enqueue_script('mrseo-ru-puc',$uri.'/assets/ru-premium-commercial.js',array(),'1.1.0',true);
  }
  if(mrseo_ru_hs_key()){
   wp_enqueue_style('mrseo-ru-hs',$uri.'/assets/horoshop-premium-pages.css',array('mrseo-style'),'1.2.0');
-  wp_enqueue_style('mrseo-ru-hs-trust',$uri.'/assets/horoshop-partner-trust.css',array('mrseo-ru-hs'),'1.0.0');
+  // Original shared trust stylesheet is already enqueued by the base theme; preserve UA cascade order.
+  wp_enqueue_style('mrseo-horoshop-partner-trust',$uri.'/assets/horoshop-partner-trust.css',array('mrseo-ru-hs'),'1.0.0');
   wp_enqueue_script('mrseo-ru-hs-motion',$uri.'/assets/horoshop-premium-motion.js',array(),'1.0.0',true);
  }
 },150);
@@ -107,3 +108,15 @@ add_action('wp_enqueue_scripts',static function(){
   if($slug!=='service-websites')wp_enqueue_style('mrseo-ru-native-final-interiors',$uri.'/assets/ua-final-interiors.css',array('mrseo-ru-native-four-visuals'),'1.0.0');
  }
 },11);
+
+/* Share the approved UA interior finish on genuine Russian counterparts only. */
+add_action('wp_enqueue_scripts',static function(){
+ if(mrseo_locale()!=='ru'||mrseo_slug()==='')return;
+ $entry=mrseo_i18n_current_entry();if(!$entry||!isset($entry['alternates']['uk-UA']))return;
+ wp_enqueue_style('mrseo-ru-brand-accents',get_template_directory_uri().'/assets/ua-brand-accents.css',array('mrseo-style'),'1.0.2');
+},120);
+add_action('wp_enqueue_scripts',static function(){
+ if(mrseo_locale()!=='ru'||mrseo_slug()===''||in_array(mrseo_slug(),array('web-development','crm-development','web-applications','api-integrations','business-automation','ai-agents','custom-functionality','portfolio'),true))return;
+ $entry=mrseo_i18n_current_entry();if(!$entry||!isset($entry['alternates']['uk-UA']))return;
+ wp_enqueue_style('mrseo-ru-nondev-finish',get_template_directory_uri().'/assets/ua-nondev-premium-finish.css',array('mrseo-style'),'1.0.0');
+},130);
