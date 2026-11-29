@@ -1325,3 +1325,6 @@ Owner asked for UK query-led architecture rather than UA/RU menu parity. Serpsta
 Added primary query phrases to the eight new H1s, ported seven existing approved UA SVG geometries with English labels and reused the payment-specific premium WebP. Added genuine related-service links on UK landings only; grouped permissible data acquisition into catalogue automation rather than unsupported low-volume scraping claims. Tests now require original hero artwork and two related links on each of eight new services. No changes to UA/RU content or home Earth. No deployment; exact commit QA required.
 
 Theme international QA on 847061f failed at a stale fixture that read only parts 1–3 and therefore rejected a genuine new related service. Updated fixture to validate all five parts (30 specialist pages); still require final CI. No production changes.
+
+### UK completion QA
+On 42ddc90, British premium homepage, UK release safety and Ukrainian unified style passed. Theme international QA flagged two hardcoded legacy reds in the new UK related links. Mapped both to the existing global brand token and bumped the UK stylesheet version. Main is current (0 commits behind). No production deployment; verify the exact new head and remaining workflows.

@@ -109,5 +109,5 @@ html[lang="en-GB"] .gb-motion-button:focus-visible{outline:2px solid var(--mrseo
 /* UK commercial cluster links: genuine related services, not repeated full catalogues. */
 html[lang="en-GB"] .gb-service-crosslinks{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-block:24px;color:#514638;font-size:15px;line-height:1.5}
 html[lang="en-GB"] .gb-service-crosslinks>span{width:100%;font-weight:700;color:inherit}
-html[lang="en-GB"] .gb-service-crosslinks>a{display:inline-flex;align-items:center;gap:10px;border:1px solid #d8caba;background:#fffaf3;color:#8f392b;padding:9px 14px;border-radius:9px;font-weight:650;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
-html[lang="en-GB"] .gb-service-crosslinks>a:hover,html[lang="en-GB"] .gb-service-crosslinks>a:focus-visible{border-color:#a84432;outline-offset:3px}
+html[lang="en-GB"] .gb-service-crosslinks>a{display:inline-flex;align-items:center;gap:10px;border:1px solid #d8caba;background:#fffaf3;color:var(--mrseo-brand-red);padding:9px 14px;border-radius:9px;font-weight:650;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+html[lang="en-GB"] .gb-service-crosslinks>a:hover,html[lang="en-GB"] .gb-service-crosslinks>a:focus-visible{border-color:var(--mrseo-brand-red);outline-offset:3px}
