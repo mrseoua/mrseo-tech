@@ -52,7 +52,9 @@ get_header();
       <span class="uws-demo-dot"></span><strong>MRSEO / <?php echo esc_html($p['title']); ?></strong>
       <span class="uws-demo-signal">● ● ●</span>
      </div>
-     <?php if($kind==='local'): ?>
+     <?php if($en){require_once get_template_directory().'/inc/en-gb-service-art.php';}
+     if($en&&mrseo_gb_service_art(mrseo_slug())): ?>
+     <?php elseif($kind==='local'): ?>
       <div class="uws-demo-body uws-local" aria-hidden="true">
        <div class="uws-local-search">⌕ <span><?php echo esc_html($tr('Послуги поруч із вами','Услуги рядом с вами','Services near you')); ?></span><b>↗</b></div>
        <div class="uws-local-result">

@@ -10,6 +10,7 @@ if($pl_slug==='web-development'&&mrseo_locale()==='en'){
  foreach(array_slice($d['outcomes'],0,3) as $out)$pl_page['outcomes'][]=array(is_array($out)?$out[0]:$out,is_array($out)?($out[1]??''): 'Defined and verified within the agreed scope.');
 }
 $gb_hub=mrseo_gb_hub_route();
+require_once get_template_directory().'/inc/en-gb-service-art.php';
 if(mrseo_locale()!=='en'||!$pl_page){status_header(404);include get_404_template();return;}
 get_header();
 $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','google-shopping'),true)?'commerce':(
@@ -34,13 +35,14 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
    <div class="pl-svc-art">
     <div class="pl-svc-scene pl-svc-scene--<?php echo esc_attr($pl_slug); ?>" role="img" aria-label="<?php echo esc_attr(implode(' – ',$pl_page['visual']));?>">
      <div class="pl-svc-scene-head"><span class="pl-svc-light"></span><span>MRSEO.TECH / <?php echo esc_html($pl_page['kicker']);?></span><span aria-hidden="true">✳</span></div>
-     <div class="pl-svc-scene-mark" aria-hidden="true">
+     <?php if(!mrseo_gb_service_art($pl_slug)){?><div class="pl-svc-scene-mark" aria-hidden="true">
       <?php if($pl_group==='web'):?><div class="pl-svc-browser"><div><i></i><i></i><i></i></div><b></b><p></p><p></p><a></a></div>
       <?php elseif($pl_group==='commerce'):?><div class="pl-svc-shop"><i></i><i></i><i></i></div>
       <?php elseif($pl_group==='merchant'):?><div class="pl-svc-merchant"><span>!</span><span>✓</span><span>✓</span></div>
       <?php elseif($pl_group==='support'):?><div class="pl-svc-support"><i></i><i></i><i></i><i></i><i></i></div>
       <?php else:?><div class="pl-svc-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><?php endif;?>
      </div>
+     <?php }?>
      <div class="pl-svc-scene-steps">
       <?php foreach($pl_page['visual'] as $i=>$name):?>
        <div class="pl-svc-scene-step"><small><?php echo esc_html(sprintf('%02d',$i+1));?></small><strong><?php echo esc_html($name);?></strong></div>

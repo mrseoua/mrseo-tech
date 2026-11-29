@@ -1308,3 +1308,6 @@ British contact now uses the same direct POST, private backup, dual recipient ma
 
 ### Five UK category hubs — 2026-11-29
 Ported the approved UA/RU thematic category orbit and service directory to the five UK category hubs, with localised content and real routes. Ecommerce uses a shop-themed planet, not Horoshop branding. Retained lower British service copy, FAQs, and metadata. Added 30 service routes x 3 viewport screenshots and functional assertions; fresh CI required. Still need bespoke illustrations on individual landings, exact lower-section comparison, new demand-led services and pricing decision. No merge or deployment claim.
+
+### British service hero illustrations — 2026-11-29
+Ported 23 original UA SVG scene geometries to existing British subservices with translated visible labels, warm premium surfaces and a pause/resume mechanism respecting reduced motion and viewport visibility. API integrations and web applications retain their existing distinct scenes. No other locale runtime changed. CI and screenshot validation pending. Lower-page template parity and further high-intent service additions are still not verified.

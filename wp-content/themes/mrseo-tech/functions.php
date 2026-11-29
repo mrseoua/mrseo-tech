@@ -294,7 +294,8 @@ function mrseo_assets(){
  // British interior polish only; approved homepage Earth and all other locales untouched.
  if(mrseo_locale()==='en' && mrseo_slug()!=='' && mrseo_slug()!=='privacy'){
   wp_enqueue_style('mrseo-en-gb-interior',
-   get_template_directory_uri().'/assets/en-gb-interiors.css',array('mrseo-style'),'1.0.0');
+   get_template_directory_uri().'/assets/en-gb-interiors.css',array('mrseo-style'),'1.1.0');
+  wp_enqueue_script('mrseo-en-gb-service-motion',get_template_directory_uri().'/assets/en-gb-service-motion.js',array(),'1.0.0',true);
  }
  // Shared compact language dropdown, loaded after both header variants' styles.
  wp_enqueue_style('mrseo-language-dropdown',get_template_directory_uri().'/assets/language-dropdown.css',array('mrseo-style'),'1.0.2');
