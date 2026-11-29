@@ -83,4 +83,4 @@ add_filter('template_include',static function($template){if(mrseo_locale()==='ru
 
 add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('seo','google-ads','web-development'),true))return get_template_directory().'/premium-ru-interior.php';return $template;},222);
 
-add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&mrseo_slug()==='horoshop')return get_template_directory().'/horoshop-ru.php';return $template;},222);
+add_filter('template_include',static function($template){if(mrseo_ru_hub_route()&&mrseo_slug()==='horoshop')return get_template_directory().'/horoshop-ru.php';return $template;},222);
