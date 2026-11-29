@@ -107,7 +107,9 @@ async function audit(browser,viewport,lang,slug){
    const canonical=[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href);
    const body=document.body;
    const uaContactForm=document.querySelector('form#contact-form');
-   const uaContactValid=!!uaContactForm&&uaContactForm.method==='post'&&new URL(uaContactForm.action).origin===location.origin&&new URL(uaContactForm.action).pathname==='/contact/'&&
+   // A named input 'action' shadows HTMLFormElement.action; inspect the actual attribute instead.
+   const uaContactTarget=uaContactForm?new URL(uaContactForm.getAttribute('action')||location.href,location.href):null;
+   const uaContactValid=!!uaContactForm&&uaContactForm.getAttribute('method')?.toLowerCase()==='post'&&uaContactTarget?.origin===location.origin&&uaContactTarget.pathname==='/contact/'&&
     !!uaContactForm.querySelector('input[name="action"][value="mrseo_contact"]')&&!!uaContactForm.querySelector('input[name="mrseo_lang"][value="uk"]')&&
     !!uaContactForm.querySelector('input[name="mrseo_nonce"]')&&!!uaContactForm.querySelector('textarea[name="contact_message"]')&&!!uaContactForm.querySelector('.mrseo-privacy-notice');
    const uaHome=lang==='uk'&&slug==='';
