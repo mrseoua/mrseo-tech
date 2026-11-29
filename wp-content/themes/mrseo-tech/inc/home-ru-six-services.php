@@ -46,7 +46,7 @@ $services = [
      ][$key]);?></span></div>
      <div class="hsix-browser-screen" aria-hidden="true">
       <?php if($key==='seo'):?>
-       <div class="hsix-search"><span>⌕</span> ваш бізнес <b>↗</b></div>
+       <div class="hsix-search"><span>⌕</span> ваш бизнес <b>↗</b></div>
        <div class="hsix-serp"><small>example.com / services</small><i class="hsix-line hsix-line--blue"></i><i class="hsix-line hsix-line--mint"></i><i class="hsix-line hsix-line--gray"></i></div>
        <div class="hsix-serp hsix-serp--second"><small>example.com / solutions</small><i class="hsix-line hsix-line--pale"></i><i class="hsix-line hsix-line--gray"></i></div>
       <?php elseif($key==='ads'):?>
