@@ -414,7 +414,7 @@ async function audit(browser,viewport,lang,slug){
    if(expectedVisibleLead&&(['seo','google-ads','web-development',...premiumSeoSlugs,...premiumCommercialSlugs].includes(slug))&&!actualMeta.lead)item.errors.push('UA semantic hero lead absent '+slug);
   }
   const commercialTarget=lang==='uk'&&premiumCommercialSlugs.includes(slug);
-  const editorialTarget=lang==='uk'&&premiumEditorialSlugs.includes(slug);
+  const editorialTarget=(lang==='uk'&&premiumEditorialSlugs.includes(slug))||(lang==='ru'&&['about','contact'].includes(slug));
   const commercial=c.premiumCommercial,ed=c.premiumEditorial;
   if(commercialTarget&&slug!=='service-websites'){
     if(uaExpansionSlugs.includes(slug)){
@@ -467,7 +467,7 @@ async function audit(browser,viewport,lang,slug){
       await svg.scrollIntoViewIfNeeded();
       try{await page.waitForFunction(()=>{const s=[...document.querySelectorAll('svg.pue-motion')].at(-1);return s&&!s.animationsPaused()},{},{timeout:5000})}catch(_){item.errors.push('UA editorial lower motion not playing')}
       if(viewport.name==='mobile'){
-        await svg.screenshot({path:'shots/ua-'+slug+'-lower-mobile.jpg',type:'jpeg',quality:76});
+        await svg.screenshot({path:'shots/'+lang+'-'+slug+'-lower-mobile.jpg',type:'jpeg',quality:76});
         await auditUaScenePlayback(page,'svg.pue-motion',item);
         await svg.scrollIntoViewIfNeeded();
       }
@@ -641,7 +641,7 @@ async function audit(browser,viewport,lang,slug){
         !v.geometry||!v.formIntact||(services&&(!v.serviceStyles||v.cards!==0||v.planSteps!==3||!v.ordered)))
       item.errors.push('UA final interiors missing/inaccessible/out of viewport: '+JSON.stringify(v));
   }
-  if(lang!=='uk'&&!c.uaFinalScenes.noLeak)
+  if(lang!=='uk'&&!(lang==='ru'&&['about','contact'].includes(slug))&&!c.uaFinalScenes.noLeak)
     item.errors.push('UA final interior assets or content leaked into '+lang);
   if(lang==='uk'&&['analytics','service-websites'].includes(slug)&&!commercialTarget){
     const v=c.uaFourScenes;
