@@ -2,7 +2,7 @@
 /** Opt-in Ukrainian contact pilot. Never store the production secret in the theme. */
 if(!defined('ABSPATH'))exit;
 function mrseo_turnstile_active($lang='uk'){
- return $lang==='uk'&&defined('MRSEO_TURNSTILE_ENABLED')&&MRSEO_TURNSTILE_ENABLED===true;
+ return in_array($lang,array('uk','ru'),true)&&defined('MRSEO_TURNSTILE_ENABLED')&&MRSEO_TURNSTILE_ENABLED===true;
 }
 function mrseo_turnstile_verify($lang){
  if(!mrseo_turnstile_active($lang))return true;
@@ -21,8 +21,8 @@ function mrseo_turnstile_verify($lang){
   &&($result['hostname']??'')==='mrseo.tech'&&($result['action']??'')==='contact';
 }
 function mrseo_render_ua_turnstile(){
- if(!mrseo_turnstile_active())return;
+ if(!mrseo_turnstile_active(mrseo_locale()))return;
  wp_enqueue_script('mrseo-turnstile','https://challenges.cloudflare.com/turnstile/v0/api.js',array(),null,array('in_footer'=>true,'strategy'=>'defer'));
  echo '<div class="cf-turnstile" data-sitekey="0x4AAAAAAGW4oUSM5z0gmwex" data-action="contact" data-size="compact" data-appearance="interaction-only" data-refresh-expired="auto"></div>';
- echo '<p class="mrseo-privacy-notice">Захист від автоматичного спаму: Cloudflare Turnstile. <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Політика приватності Cloudflare</a>.</p>';
+ echo '<p class="mrseo-privacy-notice">'.esc_html(mrseo_t('Захист від автоматичного спаму: Cloudflare Turnstile.','Защита от автоматического спама: Cloudflare Turnstile.','Spam protection: Cloudflare Turnstile.')).' <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">'.esc_html(mrseo_t('Політика приватності Cloudflare','Политика конфиденциальности Cloudflare','Cloudflare privacy policy')).'</a>.</p>';
 }
