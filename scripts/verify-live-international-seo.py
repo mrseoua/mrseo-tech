@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 660
+EXPECTED_PAGES = 678
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -377,7 +377,15 @@ if __name__ == "__main__":
     status, target, headers, body = fetch(SITEMAP)
     if status != 200 or target != SITEMAP:
         fail(f"Sitemap inaccessible: {status} {target}")
-    root = ET.fromstring(body)
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError as exc:
+        fail(f"Invalid raw sitemap XML at {SITEMAP}: {exc}")
+    if root.tag != "{"+NS["s"]+"}urlset":
+        fail(f"Unexpected sitemap root: {root.tag}")
+    content_type = next((v for k,v in headers.items() if k.lower()=="content-type"), "")
+    if "xml" not in content_type.lower():
+        fail(f"Sitemap response is not XML: {content_type}")
     sitemap = {}
     for node in root.findall("s:url", NS):
         loc_node = node.find("s:loc", NS)

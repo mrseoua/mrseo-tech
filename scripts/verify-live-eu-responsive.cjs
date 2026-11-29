@@ -25,6 +25,7 @@ const commercialTwoFaq=["merchant-center","google-shopping","ga4-conversions","b
 const premiumEditorialFamilies={"horoshop":["hs-categories","hs-filters","hs-feed","hs-store-process","hs-next"],"about":["about-experience","about-listen","about-investigate","about-solve","about-network","about-fit-store","about-fit-service","about-fit-ads","about-next"],"portfolio":["portfolio-count","portfolio-seo","portfolio-ads","portfolio-data","portfolio-web","portfolio-sectors","portfolio-lock","portfolio-next"],"contact":["contact-describe","contact-address","contact-next"],"privacy":[]};
 const premiumEditorialSlugs=Object.keys(premiumEditorialFamilies);
 const categoryHubs={'seo':['seo',5],'google-ads':['ads',4],'horoshop':['horoshop',4],'service-websites':['sites',4],'web-development':['dev',14]};
+ const translatedRuExpansion=new Set(['google-search-ads','wordpress-development','business-automation','crm-development','ai-agents','chatbot-development']);
 const categoryCopySource=JSON.parse(readSource(require('node:path').join(require('node:path').dirname(sourcePath),'category-orbit.php'),'utf8').match(/function mrseo_category_home_data\(\)\{return json_decode\('([^']+)',true\);\}/)[1]);
 const premiumSeoSlugs=['local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'];
 const retiredUA=JSON.parse(readSource(require('node:path').join(require('node:path').dirname(sourcePath),'ua-retired-services.json'),'utf8'));
@@ -106,6 +107,12 @@ async function audit(browser,viewport,lang,slug){
   item.check=await page.evaluate(({lang,slug,width,coreShard})=>{
    const canonical=[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href);
    const body=document.body;
+   const uaContactForm=document.querySelector('form#contact-form');
+   // A named input 'action' shadows HTMLFormElement.action; inspect the actual attribute instead.
+   const uaContactTarget=uaContactForm?new URL(uaContactForm.getAttribute('action')||location.href,location.href):null;
+   const uaContactValid=!!uaContactForm&&uaContactForm.getAttribute('method')?.toLowerCase()==='post'&&uaContactTarget?.origin===location.origin&&uaContactTarget.pathname==='/contact/'&&
+    !!uaContactForm.querySelector('input[name="action"][value="mrseo_contact"]')&&!!uaContactForm.querySelector('input[name="mrseo_lang"][value="uk"]')&&
+    !!uaContactForm.querySelector('input[name="mrseo_nonce"]')&&!!uaContactForm.querySelector('textarea[name="contact_message"]')&&!!uaContactForm.querySelector('.mrseo-privacy-notice');
    const uaHome=lang==='uk'&&slug==='';
    const node=slug===''?document.querySelector(uaHome?'.pt-ua-home .pt-orbit':'.orbit-lab .lab-visual'):document.querySelector('.eu-orbit-scene');
    const earth=slug===''?node?.querySelector(uaHome?'.pt-globe':'.lab-core'):node?.querySelector('.eu-earth-core');
@@ -182,7 +189,7 @@ async function audit(browser,viewport,lang,slug){
       return {route:marker?.dataset.pueRoute||'',css:!!document.querySelector('link[href*="premium-ua-editorial.css"]'),
         families:scenes.map(el=>el.dataset.pueScene),geometry:scenes.every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-2&&r.right<=innerWidth+2}),
         animations:scenes.every(el=>!!el.querySelector('animate,animateMotion,animateTransform')),pause:document.querySelectorAll('.pue-pause').length,
-        privacy:!!document.querySelector('.mrseo-privacy-page'),contactForm:!!document.querySelector('form[action*="admin-post.php"] input[name="mrseo_nonce"]')&&!!document.querySelector('form textarea[name="contact_message"]')&&!!document.querySelector('form .mrseo-privacy-notice'),
+        privacy:!!document.querySelector('.mrseo-privacy-page'),contactForm:lang==='uk'?uaContactValid:!!document.querySelector('form[action*="admin-post.php"] input[name="mrseo_nonce"]')&&!!document.querySelector('form textarea[name="contact_message"]')&&!!document.querySelector('form .mrseo-privacy-notice'),
         partner:document.querySelectorAll('.hs-authentic-logo img,.hs-official-badge').length,
         portfolioCards:document.querySelectorAll('.client-directory-card').length,
         experience:document.querySelector('.about-experience-number')?.textContent.trim()||''};
@@ -274,8 +281,8 @@ async function audit(browser,viewport,lang,slug){
         planSteps:services?(compactAudit?sections[0]:sections[1])?.querySelectorAll('.ua4-plan-step').length||0:0,
         ordered:sections.length===1||(sections.length===2&&!!(sections[0].compareDocumentPosition(sections[1])&Node.DOCUMENT_POSITION_FOLLOWING)),
         geometry:boxRects.length>0&&boxRects.every(r=>r.w>250&&r.left>=-2&&r.right<=innerWidth+2),
-        formIntact:slug==='contact'?!!document.querySelector('form[action*="admin-post.php"] input[name="mrseo_nonce"]')&&
-            !!document.querySelector('form[action*="admin-post.php"] textarea[name="contact_message"]'):true,
+        formIntact:slug==='contact'?(lang==='uk'?uaContactValid:!!document.querySelector('form[action*="admin-post.php"] input[name="mrseo_nonce"]')&&
+            !!document.querySelector('form[action*="admin-post.php"] textarea[name="contact_message"]')):true,
         noLeak:!target&&!stylesheet&&sections.length===0};
     })(),
     uaFourScenes:(()=>{
@@ -412,7 +419,7 @@ async function audit(browser,viewport,lang,slug){
   if(commercialTarget&&slug!=='service-websites'){
     if(uaExpansionSlugs.includes(slug)){
      const meta=await page.evaluate(()=>({desc:[...document.querySelectorAll('meta[name="description"]')].map(x=>x.content),canonical:document.querySelector('link[rel="canonical"]')?.href,alternates:[...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(x=>x.hreflang),h1:document.querySelectorAll('h1').length}));
-     if(meta.desc.length!==1||!meta.desc[0]||meta.h1!==1||meta.canonical!==HOST+'/'+slug+'/'||JSON.stringify(meta.alternates)!==JSON.stringify(['uk-UA']))item.errors.push('UA expansion SEO metadata regression '+JSON.stringify(meta));
+     if(meta.desc.length!==1||!meta.desc[0]||meta.h1!==1||meta.canonical!==HOST+'/'+slug+'/'||JSON.stringify(meta.alternates)!==JSON.stringify(translatedRuExpansion.has(slug)?['uk-UA','ru']:['uk-UA']))item.errors.push('UA expansion SEO metadata regression '+JSON.stringify(meta));
     }
     const hasPlan=['performance-max','analytics','service-websites'].includes(slug);
     if(commercial.route!==slug||!commercial.css||!commercial.hero||commercial.heroWidth<240||commercial.heroParts!==3||!commercial.geometry||
@@ -505,9 +512,10 @@ async function audit(browser,viewport,lang,slug){
   }else if(cluster.route||cluster.css)item.errors.push('UA premium SEO cluster leaked to '+lang+'/'+slug);
   const premiumTarget=lang==='uk'&&['seo','google-ads','web-development'].includes(slug);
   const pi=c.premiumInterior;
-  if(!premiumTarget&&!clusterTarget&&!commercialTarget&&(pi.route||pi.style))item.errors.push('Premium UA interior leaked onto '+lang+'/'+slug);
+  const ruHub=lang==='ru'&&Object.hasOwn(categoryHubs,slug);
+   if(!premiumTarget&&!clusterTarget&&!commercialTarget&&!ruHub&&(pi.route||pi.style))item.errors.push('Premium UA interior leaked onto '+lang+'/'+slug);
   // Current approved five category hubs use orbit navigation, not retired stage illustrations.
-  if(lang==='uk'&&Object.hasOwn(categoryHubs,slug)){
+  if((lang==='uk'||lang==='ru')&&Object.hasOwn(categoryHubs,slug)){
    const [group,count]=categoryHubs[slug];
    const hub=await page.evaluate(({group,count})=>{
     const hero=document.querySelector('.category-home .pt-home'),catalog=document.querySelector('.category-catalog');
@@ -522,19 +530,10 @@ async function audit(browser,viewport,lang,slug){
     return {hero:shown(hero),planet:shown(globe),texture:!!image?.getAttribute('src'),canvas:!!globe?.querySelector('canvas'),planetName:globe?.querySelector('.category-planet-name')?.textContent.trim(),pause:!!hero?.querySelector('.pt-rotate'),engine:!!document.querySelector('script[src*="category-orbit-engine.js"]'),css:!!document.querySelector('link[href*="category-home.css"]'),menu,satellites,cards,fit:[...hero?.querySelectorAll('.pt-node')||[],...catalog?.querySelectorAll('.category-tile')||[]].every(shown),stages,answers:answers.length,visibleAnswers:answers.filter(e=>shown(e)&&e.textContent.trim().length>20&&parseFloat(getComputedStyle(e).fontSize)>=17.9).length,cta:!!document.querySelector('[data-ua-stage="cta"] a[href$="/contact/"]'),partner:hero?.querySelectorAll('.category-partner img').length||0};
    },{group,count});
    const order=['hero','problems','approach','catalog','work','result','terms','faq','cta'];
-   if(!hub.hero||!hub.planet||!hub.texture||!hub.canvas||!hub.planetName||!hub.pause||!hub.engine||!hub.css||!hub.fit||hub.menu.length!==count||JSON.stringify(hub.menu)!==JSON.stringify(hub.satellites)||JSON.stringify(hub.menu)!==JSON.stringify(hub.cards)||JSON.stringify(hub.stages)!==JSON.stringify(order)||hub.answers!==3||hub.visibleAnswers!==3||!hub.cta||(slug==='horoshop'&&hub.partner!==2))item.errors.push('Approved category orbit regression '+JSON.stringify(hub));
-   const rotate=page.locator('.category-home .pt-rotate');
-   if(await rotate.count()===1){
-    await page.waitForLoadState('load');
-    await page.emulateMedia({reducedMotion:'no-preference'});
-    await rotate.click({timeout:5000});
-    if(await rotate.getAttribute('aria-pressed')!=='true')item.errors.push('Category planet pause failed');
-    await rotate.click({timeout:5000});
-    if(await rotate.getAttribute('aria-pressed')!=='false')item.errors.push('Category planet resume failed');
-    await page.emulateMedia({reducedMotion:'reduce'});
-    await page.waitForFunction(()=>document.querySelector('.category-home .pt-rotate')?.disabled===true,undefined,{timeout:4000}).catch(()=>item.errors.push('Category planet reduced motion failed'));
-    await page.emulateMedia({reducedMotion:'no-preference'});
-   }
+   if(!hub.hero||!hub.planet||!hub.texture||!hub.canvas||!hub.planetName||hub.pause||!hub.engine||!hub.css||!hub.fit||hub.menu.length!==count||JSON.stringify(hub.menu)!==JSON.stringify(hub.satellites)||JSON.stringify(hub.menu)!==JSON.stringify(hub.cards)||JSON.stringify(hub.stages)!==JSON.stringify(order)||hub.answers!==3||hub.visibleAnswers!==3||!hub.cta||(slug==='horoshop'&&hub.partner!==2))item.errors.push('Approved category orbit regression '+JSON.stringify(hub));
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await page.waitForFunction(()=>document.querySelector('.category-home .pt-orbit')?.dataset.orbitMotion==='reduced',undefined,{timeout:4000}).catch(()=>item.errors.push('Category orbit reduced motion failed'));
+   await page.emulateMedia({reducedMotion:'no-preference'});
   }
   if(!c.title||c.title.length<(coreShard?8:12))item.errors.push('Missing document title');
   if(c.htmlLang.toLowerCase().split('-')[0]!==lang)item.errors.push('Wrong html lang '+c.htmlLang);
@@ -598,7 +597,7 @@ async function audit(browser,viewport,lang,slug){
       item.errors.push('UA compact existing service regression: '+JSON.stringify({compact,issues,outcomes,repeated,compactStyle}));
   }
   if(!c.sharedHeader||!c.sharedFooter)item.errors.push('Global header or footer missing');
-  if(lang==='ru'&&ruPilotSlugs.includes(slug)){
+  if(lang==='ru'&&!ruHub&&ruPilotSlugs.includes(slug)){
     const q=c.ruCompact;
     if(!q||!q.css||q.core!==ruCoreSlugs.includes(slug)||q.micro!==ruSpecialistSlugs.includes(slug)||
        q.problems!==3||q.outcomes!==3||q.faq<2||q.scenes!==1||q.redundant!==0||!q.contact)
@@ -631,7 +630,7 @@ async function audit(browser,viewport,lang,slug){
   if(lang==='uk'&&slug===''){
     if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==31||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==31||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
       item.errors.push('Approved UA Premium home regression: '+JSON.stringify(c));
-  }else if(c.uaPremiumHome||(c.uaPremiumStyles&&!(lang==='uk'&&Object.hasOwn(categoryHubs,slug))))item.errors.push('UA premium homepage leaked into '+lang+'/'+slug);
+  }else if(c.uaPremiumHome||(c.uaPremiumStyles&&!((lang==='uk'||lang==='ru')&&Object.hasOwn(categoryHubs,slug))))item.errors.push('UA premium homepage leaked into '+lang+'/'+slug);
   if(!coreShard&&['seo','google-ads','web-development'].includes(slug)&&c.marketOffers!==3)item.errors.push('Market offer cards '+c.marketOffers);
   if(!coreShard&&sceneSlugs.includes(slug)&&(!c.bespokeHeroArt||!c.bespokeHeroStyles))item.errors.push('Service-specific illustration or stylesheet missing: '+slug);
   if(slug==='portfolio'&&(lang==='uk'?c.portfolioCards!==0:c.portfolioCards<5))item.errors.push('Portfolio disclosure regression '+c.portfolioCards);
@@ -657,7 +656,7 @@ async function audit(browser,viewport,lang,slug){
     if(!v||!v.style||v.sections!==1||!v.properOrder||!v.goodGeometry||v.headings.length!==1)
       item.errors.push('UA commercial story missing or out of viewport: '+JSON.stringify(v));
   }
-  if(lang!=='uk'&&['google-ads','web-development'].includes(slug)&&
+  if(lang!=='uk'&&!ruHub&&['google-ads','web-development'].includes(slug)&&
      (!c.uaCommercialVisuals.hiddenOnForeign||c.uaCommercialVisuals.style))
     item.errors.push('UA-only illustrations leaked onto foreign market page');
   if(lang==='uk'&&slug==='google-ads'){
@@ -902,7 +901,9 @@ async function audit(browser,viewport,lang,slug){
       if(lower.count!==7||!lower.geometry)item.errors.push('Horoshop below-fold visual geometry '+JSON.stringify(lower));
       if(state.canon!==url)item.errors.push('Horoshop self-canonical '+state.canon);
       if(!/noindex/i.test(state.robots))item.errors.push('Horoshop noindex missing');
-      if(/ru\/horoshop\/(setup|seo|audit|ads|feeds|ga4)\//.test(await page.content()))item.errors.push('Invented RU Horoshop subservice URL');
+      const ruAlt=await page.locator('link[rel="alternate"][hreflang="ru"]').getAttribute('href').catch(()=>null);
+       if(!ruAlt||new URL(ruAlt).pathname!=='/ru/horoshop/'+key+'/')item.errors.push('Missing exact RU Horoshop counterpart '+key);
+       if(/ru\/horoshop\/(setup|ga4|search-ads|shopping|pmax)\//.test(await page.content()))item.errors.push('Invented RU Horoshop subservice URL');
       await page.screenshot({path:'shots/horoshop-'+key+'-'+viewport.name+'.jpg',type:'jpeg',quality:76,fullPage:false});
      }catch(error){item.errors.push('Horoshop page stage '+String(error).slice(0,500));}
      results.push(item);
