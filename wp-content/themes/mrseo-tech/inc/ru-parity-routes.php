@@ -79,4 +79,4 @@ add_action('wp_enqueue_scripts',static function(){
 
 add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),true))return get_template_directory().'/premium-ru-seo-cluster.php';return $template;},220);
 
-add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('local-business-websites','landing-pages','corporate-websites','web-applications','api-integrations','business-dashboards'),true))return get_template_directory().'/premium-ru-commercial.php';return $template;},221);
+add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('local-business-websites','landing-pages','corporate-websites','web-applications','api-integrations','business-dashboards','performance-max','google-shopping','local-google-ads','google-search-ads'),true))return get_template_directory().'/premium-ru-commercial.php';return $template;},221);
