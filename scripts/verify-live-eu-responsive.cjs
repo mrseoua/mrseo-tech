@@ -633,7 +633,7 @@ async function audit(browser,viewport,lang,slug){
   }else if(c.uaPremiumHome||(c.uaPremiumStyles&&!((lang==='uk'||lang==='ru')&&Object.hasOwn(categoryHubs,slug))))item.errors.push('UA premium homepage leaked into '+lang+'/'+slug);
   if(!coreShard&&['seo','google-ads','web-development'].includes(slug)&&c.marketOffers!==3)item.errors.push('Market offer cards '+c.marketOffers);
   if(!coreShard&&sceneSlugs.includes(slug)&&(!c.bespokeHeroArt||!c.bespokeHeroStyles))item.errors.push('Service-specific illustration or stylesheet missing: '+slug);
-  if(slug==='portfolio'&&(lang==='uk'?c.portfolioCards!==0:c.portfolioCards<5))item.errors.push('Portfolio disclosure regression '+c.portfolioCards);
+  if(slug==='portfolio'&&(['uk','ru'].includes(lang)?c.portfolioCards!==0:c.portfolioCards<5))item.errors.push('Portfolio disclosure regression '+c.portfolioCards);
   if(lang==='uk'&&uaFinalSlugs.includes(slug)&&slug!=='portfolio'&&!clusterTarget&&!commercialTarget){
     const v=c.uaFinalScenes;
     const services=['seo-audit','performance-max'].includes(slug);
