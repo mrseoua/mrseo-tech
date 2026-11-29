@@ -76,3 +76,5 @@ add_action('wp_enqueue_scripts',static function(){
  $entry=mrseo_i18n_current_entry();if(!$entry||!isset($entry['alternates']['uk-UA']))return;
  wp_enqueue_style('mrseo-ru-unified',get_template_directory_uri().'/assets/ru-unified-style.css',array('mrseo-style'),'1.0.0');
 },999);
+
+add_filter('template_include',static function($template){if(mrseo_locale()==='ru'&&in_array(mrseo_slug(),array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),true))return get_template_directory().'/premium-ru-seo-cluster.php';return $template;},220);
