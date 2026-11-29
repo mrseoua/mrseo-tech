@@ -178,12 +178,14 @@ html[lang="ru"] .ua-api-label{display:block;color:#A84432;font-size:14px;line-he
 html[lang="ru"] .pti-page.psc-page[data-service-reference="v1"] [data-ua-stage="problems"] .local-ref-row p,
 html[lang="ru"] .pti-page.puc-ads-campaign.ads-v2 [data-ua-stage="problems"] .ads-problem-row p,
 html[lang="ru"] .pti-page[data-pti-service][data-service-standard="v1"] [data-ua-stage="problems"] .service-problem-list p,
+html[lang="ru"] .ru-category-hub [data-ua-stage="problems"] .service-problem-list p,
 html[lang="ru"] .seo-hub [data-ua-stage="problems"] .seo-problem p{
  font-size:clamp(18px,1.35vw,20px);line-height:1.62;color:#57554b;font-weight:400;margin:8px 0 0
 }
 html[lang="ru"] .pti-page.psc-page[data-service-reference="v1"] [data-ua-stage="problems"] .local-ref-answer,
 html[lang="ru"] .pti-page.puc-ads-campaign.ads-v2 [data-ua-stage="problems"] .ads-problem-fix,
 html[lang="ru"] .pti-page[data-pti-service][data-service-standard="v1"] [data-ua-stage="problems"] .service-problem-answer,
+html[lang="ru"] .ru-category-hub [data-ua-stage="problems"] .service-problem-answer,
 html[lang="ru"] .seo-hub [data-ua-stage="problems"] .seo-problem-answer{
  padding:0 0 0 18px;border:0;border-left:2px solid #A84432;
  border-radius:0;background:transparent;box-shadow:none;min-width:0
@@ -191,6 +193,7 @@ html[lang="ru"] .seo-hub [data-ua-stage="problems"] .seo-problem-answer{
 html[lang="ru"] .pti-page.psc-page[data-service-reference="v1"] [data-ua-stage="problems"] .local-ref-label,
 html[lang="ru"] .pti-page.puc-ads-campaign.ads-v2 [data-ua-stage="problems"] .ads-problem-fix>span,
 html[lang="ru"] .pti-page[data-pti-service][data-service-standard="v1"] [data-ua-stage="problems"] .service-label,
+html[lang="ru"] .ru-category-hub [data-ua-stage="problems"] .service-label,
 html[lang="ru"] .seo-hub [data-ua-stage="problems"] .seo-problem-answer>span{font-size:14px;line-height:1.4;font-weight:800;letter-spacing:.045em}
 html[lang="ru"] .udv-page [data-ua-stage="problems"] .udv-illustrated-grid{
  display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.65fr);gap:clamp(18px,3vw,38px);align-items:start
@@ -233,3 +236,13 @@ html[lang="ru"] .pti-page[data-pti-service="web-development"] #problems .ua-api-
 html[lang="ru"] .hs-premium [data-ua-stage="problems"] .ua-api-list,
 html[lang="ru"] .ukseo--horoshop [data-ua-stage="problems"] .ua-api-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 html[lang="ru"] .pti-page[data-pti-service="web-development"] #problems .ua-api-row>.pti-solution{border-left:2px solid #A84432}
+
+/* The UA SEO hub has its own 1.06 desktop heading rhythm. The localized
+   template retains the same SEO class hierarchy. */
+@media(min-width:681px){html[lang="ru"] .pti-page[data-pti-service="seo"] .seo-hub :is(#seo-problems-title,#ukseo-priorities-title,#seo-faq-title){line-height:1.06}}
+/* Match the actual UA compact closing-panel typography, including its dark background. */
+html[lang="ru"] .pti-page:not([data-pti-service="google-ads"]) .category-hub-cta h2,html[lang="ru"] .ukseo--horoshop .category-hub-cta h2{font-size:clamp(28px,3vw,40px);line-height:1.12;color:#fffaf3;margin:0 0 8px}
+/* The UA mobile nondevelopment finish sets the same closing heading size. */
+@media(max-width:600px){html[lang="ru"] .pti-page.puc-ads-campaign.ads-v2 .psc-final h2{font-size:clamp(35px,9vw,48px);line-height:1.12}}
+/* UA trust heading inherits the premium service typography on nested pages. */
+html[lang="ru"] .hs-premium .hs-trust-copy h2{font-size:clamp(35px,4vw,59px);line-height:1.12;color:#27302a}

@@ -4,7 +4,7 @@ if(!defined('ABSPATH'))exit;
 function mrseo_ru_category_home_data(){
  $data=mrseo_category_home_data();$sem=mrseo_ru_semantic_map();
  $copy=array('seo'=>array('SEO-ПРОДВИЖЕНИЕ САЙТОВ','Найти причину слабой видимости','SEO / ПОИСК'),'google-ads'=>array('КОНТЕКСТНАЯ РЕКЛАМА GOOGLE ADS','Проверить эффективность рекламы','ADS / КАМПАНИИ'),'horoshop'=>array('СОЗДАНИЕ И РАЗВИТИЕ МАГАЗИНОВ','Найти точки роста магазина','HOROSHOP / МАГАЗИН'),'service-websites'=>array('СОЗДАНИЕ САЙТОВ ДЛЯ БИЗНЕСА','Обсудить будущий сайт','WEB / ДИЗАЙН'),'web-development'=>array('ВЕБ-РАЗРАБОТКА ДЛЯ БИЗНЕСА','Разобрать бизнес-процесс','DEV / СИСТЕМЫ'));
- foreach($data as $slug=>&$d){$d[0]=$copy[$slug][0];$d[1]=$sem[$slug]['headline'][0];$d[2]=$sem[$slug]['headline'][1];$d[3]=$sem[$slug]['lead'];$d[4]=$copy[$slug][1];$d[5]=$copy[$slug][2];$d[6]='ru-hub-problems';$d[7]='ru-hub-catalog';}unset($d);
+ foreach($data as $slug=>&$d){$d[0]=$copy[$slug][0];$d[1]=$sem[$slug]['headline'][0];$d[2]=$sem[$slug]['headline'][1];$d[3]=$sem[$slug]['lead'];$d[4]=$copy[$slug][1];$d[5]=$copy[$slug][2];}unset($d);
  return $data;
 }
 function mrseo_ru_hub_route(){return mrseo_locale()==='ru'&&isset(mrseo_ru_semantic_map()[mrseo_slug()])&&in_array(mrseo_slug(),array('seo','google-ads','horoshop','service-websites','web-development'),true)&&trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/')==='ru/'.mrseo_slug();}
@@ -40,7 +40,7 @@ function mrseo_ru_category_orbit($slug){
  <h1 class="pt-home-title" id="category-title"><?php echo esc_html($d[1]);?><br><em><?php echo esc_html($d[2]);?></em></h1>
  <p class="pt-home-lead"><?php echo esc_html($d[3]);?></p>
  <?php if($slug==='horoshop'):?><div class="category-partner"><img src="<?php echo esc_url($assets.'horoshop-wordmark.svg');?>" alt="Хорошоп" width="150" height="28"><img src="<?php echo esc_url($assets.'horoshop-partner-active.svg');?>" alt="Официальный партнёр Хорошоп — Partner ACTIVE" width="70" height="52"></div><?php endif;?>
- 
+ <?php if($slug==='google-ads'&&function_exists('mrseo_ru_ads_position_hero'))mrseo_ru_ads_position_hero('google-ads');?>
  <div class="pt-home-actions"><a class="pt-home-cta" href="<?php echo esc_url(mrseo_url('contact','ru'));?>"><?php echo esc_html($d[4]);?> ↗</a><a class="pt-home-secondary" href="#<?php echo esc_attr($d[7]);?>">Посмотреть услуги ↓</a></div>
  <p class="pt-home-caption"><i aria-hidden="true"></i>Выберите спутник или посмотрите каталог ниже.</p></div>
  <div class="pt-orbit-shell"><div class="pt-orbit<?php if(count($nodes)>6)echo ' category-dense-orbit';?>" aria-label="Подкатегории услуг"><div class="pt-orbit-ring" aria-hidden="true"></div><div class="pt-orbit-ring r2" aria-hidden="true"></div><div class="pt-orbit-ring r3" aria-hidden="true"></div><svg class="pt-orbit-lines" aria-hidden="true"></svg>
@@ -55,7 +55,7 @@ function mrseo_ru_category_orbit($slug){
 function mrseo_ru_category_catalog($slug){
  $items=mrseo_ru_category_items($slug);$heading=array('seo'=>'Поисковые решения для вашего сайта','google-ads'=>'Кампании под вашу экономику','horoshop'=>'Инструменты развития магазина','service-websites'=>'Выберите формат вашего сайта','web-development'=>'Разработка для бизнес-процессов, а не ради кода.')[$slug];
  ?>
- <section data-ua-stage="catalog" class="category-catalog" id="ru-hub-catalog"><div class="category-shell"><span class="category-kicker">НАПРАВЛЕНИЯ РАБОТЫ</span><h2><?php echo esc_html($heading);?></h2><div class="category-tiles"><?php $i=0;foreach($items as $path=>$item):?><article class="category-tile"><span class="category-kicker"><?php echo esc_html(sprintf('%02d / %02d',++$i,count($items)));?></span><div class="category-tile-art" aria-hidden="true"><?php mrseo_category_tile_art($path,$i);?></div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[2]);?></p><a href="<?php echo esc_url($item[1]);?>">Подробнее <span aria-hidden="true">↗</span></a></article><?php endforeach;?></div></div></section><?php
+ <section data-ua-stage="catalog" class="category-catalog" id="<?php echo esc_attr(mrseo_ru_category_home_data()[$slug][7]);?>"><div class="category-shell"><span class="category-kicker">НАПРАВЛЕНИЯ РАБОТЫ</span><h2><?php echo esc_html($heading);?></h2><div class="category-tiles"><?php $i=0;foreach($items as $path=>$item):?><article class="category-tile"<?php if($slug==='horoshop')echo ' id="hs-'.esc_attr(basename($path)).'"';?>><span class="category-kicker"><?php echo esc_html(sprintf('%02d / %02d',++$i,count($items)));?></span><div class="category-tile-art" aria-hidden="true"><?php mrseo_category_tile_art($path,$i);?></div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[2]);?></p><a href="<?php echo esc_url($item[1]);?>">Подробнее <span aria-hidden="true">↗</span></a></article><?php endforeach;?></div></div></section><?php
 }
 function mrseo_ru_header_catalog(){
  $names=array('seo'=>'SEO','ads'=>'Google Ads','horoshop'=>'Хорошоп','sites'=>'Сайты','dev'=>'Веб-разработка');
@@ -77,6 +77,6 @@ add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_style('mrseo-ru-hub-base',$uri.'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
  wp_enqueue_style('mrseo-ru-hub-engine',$uri.'/assets/home-uk-premium.css',array('mrseo-ru-hub-base'),'1.0.1');
  wp_enqueue_style('mrseo-ru-hub-layout',$uri.'/assets/ru-category-home.css',array('mrseo-ru-hub-engine'),'1.0.0');
- wp_enqueue_style('mrseo-ru-hub-tiles',$uri.'/assets/category-tiles.css',array('mrseo-ru-hub-layout'),'2.0.2');
+ wp_enqueue_style('mrseo-ru-hub-tiles',$uri.'/assets/ru-category-tiles.css',array('mrseo-ru-hub-layout'),'2.0.2');
  wp_enqueue_script('mrseo-ru-hub-orbit',$uri.'/assets/ru-category-orbit-engine.js',array(),'1.0.0',true);
 },150);

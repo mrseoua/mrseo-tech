@@ -109,14 +109,14 @@ get_header();
    </div>
   </div>
  </section>
- <?php mrseo_ru_parity_approach('horoshop/'.$key,$p[1],$p[2]);?>
+ <?php require_once get_template_directory().'/inc/ru-hub-sequence-v2.php';mrseo_ru_hub_v2_approach('horoshop/'.$key);?>
  <?php mrseo_hs_trust(); ?>
  <?php mrseo_hs_paid_scene($key);?>
  <?php mrseo_ru_hs_workbench($key);?>
  <section data-ua-stage="result" class="hs-premium-outcome">
   <div class="hs-premium-wrap hs-premium-outcome-grid"><div><span class="hs-premium-eyebrow">05 / ПРОВЕРЯЕМЫЙ РЕЗУЛЬТАТ</span><h2>Что вы <em>получите.</em></h2></div><div><p><?php echo esc_html($p[11]);?></p><?php mrseo_ru_hs_result_visual($key);?><a class="hs-premium-button" href="<?php echo esc_url(mrseo_url('contact','ru'));?>">Обсудить мой магазин ↗</a></div></div>
  </section>
- <?php mrseo_ru_parity_terms('Перед изменениями проверяем возможности тарифа Хорошоп; оплату платформы и сторонних сервисов согласуем отдельно.');?>
+ <?php mrseo_ru_hub_v2_terms('Перед изменениями проверяем возможности тарифа Хорошоп; оплату платформы и сторонних сервисов согласуем отдельно.');?>
  <section data-ua-stage="faq" class="hs-premium-faq">
   <div class="hs-premium-wrap hs-premium-faq-grid"><div><span class="hs-premium-eyebrow">07 / ПЕРЕД НАЧАЛОМ</span><h2>Коротко о <em>работе.</em></h2></div><div class="hs-premium-faq-list">
    <details><summary><?php echo esc_html($p[12]);?><span aria-hidden="true">+</span></summary><p><?php echo esc_html($p[13]);?></p></details>
@@ -124,7 +124,7 @@ get_header();
    <details><summary>Зависят ли изменения от тарифа Хорошоп?<span aria-hidden="true">+</span></summary><p>Да. Прежде чем обещать конкретные функции, проверим их доступность в вашем тарифе и способы реализации.</p></details>
   </div></div>
  </section>
- <section class="hs-premium-related"><div class="hs-premium-wrap"><span class="hs-premium-eyebrow">СВЯЗАННЫЕ УСЛУГИ</span><div class="hs-premium-related-grid"><a href="<?php echo esc_url(mrseo_url('horoshop','ru'));?>">Все услуги Хорошоп <span aria-hidden="true">↗</span></a><a href="<?php echo esc_url(mrseo_url($p[16],'ru'));?>"><?php echo esc_html($p[17]);?> <span aria-hidden="true">↗</span></a><?php if($key==='seo'):?><a href="<?php echo esc_url(mrseo_ru_hs_url('audit'));?>">SEO-аудит сайтов на Хорошоп <span aria-hidden="true">↗</span></a><?php elseif($key==='audit'):?><a href="<?php echo esc_url(mrseo_ru_hs_url('seo'));?>">SEO-продвижение сайтов на Хорошоп <span aria-hidden="true">↗</span></a><?php elseif(in_array($key,array('ads','search-ads','shopping','pmax'),true)):?><?php foreach(array('search-ads'=>'Поискова реклама для Хорошоп','shopping'=>'Google Shopping для Хорошоп','pmax'=>'Performance Max для Хорошоп') as $other=>$label):?><?php if($key!==$other):?><a href="<?php echo esc_url(mrseo_ru_hs_url($other));?>"><?php echo esc_html($label);?> <span aria-hidden="true">↗</span></a><?php endif;?><?php endforeach;?><?php endif;?></div></div></section>
+ <section class="hs-premium-related"><div class="hs-premium-wrap"><span class="hs-premium-eyebrow">СВЯЗАННЫЕ УСЛУГИ</span><div class="hs-premium-related-grid"><a href="<?php echo esc_url(mrseo_url('horoshop','ru'));?>">Все услуги Хорошоп <span aria-hidden="true">↗</span></a><a href="<?php echo esc_url(mrseo_url($p[16],'ru'));?>"><?php echo esc_html($p[17]);?> <span aria-hidden="true">↗</span></a><?php if($key==='seo'):?><a href="<?php echo esc_url(mrseo_ru_hs_url('audit'));?>">SEO-аудит сайтов на Хорошоп <span aria-hidden="true">↗</span></a><?php elseif($key==='audit'):?><a href="<?php echo esc_url(mrseo_ru_hs_url('seo'));?>">SEO-продвижение сайтов на Хорошоп <span aria-hidden="true">↗</span></a><?php elseif(in_array($key,array('ads','search-ads','shopping','pmax'),true)):?><?php foreach(array('search-ads'=>'Поисковая реклама для Хорошоп','shopping'=>'Google Shopping для Хорошоп','pmax'=>'Performance Max для Хорошоп') as $other=>$label):?><?php if($key!==$other):?><a href="<?php echo esc_url(mrseo_ru_hs_url($other));?>"><?php echo esc_html($label);?> <span aria-hidden="true">↗</span></a><?php endif;?><?php endforeach;?><?php endif;?></div></div></section>
  <section data-ua-stage="cta" class="hs-premium-final"><div class="hs-premium-wrap"><div class="hs-story-final-orbit" aria-hidden="true"><i></i><i></i><i></i><span></span></div><span class="hs-premium-eyebrow">ЕСТЬ КОНКРЕТНАЯ ПРОБЛЕМА?</span><h2>Опишите задачу. <em>Найдём реальное решение.</em></h2><p>Пришлите адрес магазина и объясните, что не работает. Сначала проверим объём задачи и возможности платформы.</p><a class="hs-premium-button hs-premium-button-light" href="<?php echo esc_url(mrseo_url('contact','ru'));?>">Обсудить Хорошоп ↗</a></div></section>
 </div>
 <?php get_footer();?>

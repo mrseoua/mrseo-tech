@@ -5,6 +5,9 @@ on:
     paths:
       - 'wp-content/themes/mrseo-tech/**'
       - 'scripts/verify-ru-parity-browser.cjs'
+      - 'scripts/verify-ru-home-exact.cjs'
+      - 'scripts/verify-ua-ru-structural-parity.cjs'
+      - 'scripts/verify-ru-contact-submit.cjs'
       - 'scripts/verify-ua-contact-submit.cjs'
       - 'scripts/fixtures/ci-contact-mail.php'
       - '.github/workflows/ru-parity-qa.yml'
@@ -97,6 +100,22 @@ jobs:
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
         run: node scripts/verify-ru-parity-browser.cjs
+      - name: Compare all 42 Russian pages with their Ukrainian design reference
+        if: always()
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+        run: node scripts/verify-ua-ru-structural-parity.cjs
+      - name: Test Russian contact submission in isolated WordPress with intercepted mail
+        if: always()
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+          MRSEO_MAIL_CAPTURE: /tmp/mrseo-ci-mail.json
+        run: |
+          set -euo pipefail
+          mkdir -p preview-wp/wp-content/mu-plugins
+          cp scripts/fixtures/ci-contact-mail.php preview-wp/wp-content/mu-plugins/ci-contact-mail.php
+          rm -f "$MRSEO_MAIL_CAPTURE"
+          node scripts/verify-ru-contact-submit.cjs
       - name: Upload Russian diagnostics and screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -71,23 +71,23 @@
 /* UA phone-only: one message action; telephone remains in footer and contact page.
    Keep this shared rule independent of the compact service-page stylesheet. */
 @media(max-width:700px){
- html[lang="uk-UA"] .mrseo-header-phone,
- html[lang="uk-UA"] .mrseo-mobile-contact-bar>.mrseo-mobile-call{display:none}
- html[lang="uk-UA"] .mrseo-mobile-contact-bar{
+ :is(html[lang="uk-UA"],html[lang="ru"]) .mrseo-header-phone,
+ :is(html[lang="uk-UA"],html[lang="ru"]) .mrseo-mobile-contact-bar>.mrseo-mobile-call{display:none}
+ :is(html[lang="uk-UA"],html[lang="ru"]) .mrseo-mobile-contact-bar{
   box-sizing:border-box;left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;
   width:min(144px,calc(100% - 32px));max-width:calc(100% - 32px);padding:0;gap:0;
   background:transparent;border:0;border-radius:999px;box-shadow:none
  }
- html[lang="uk-UA"] .mrseo-mobile-contact-bar>.mrseo-contact-popover{box-sizing:border-box;flex:1 1 100%;min-width:0;width:100%;margin:0}
- html[lang="uk-UA"] .mrseo-mobile-contact-bar .mrseo-contact-popover>summary{
+ :is(html[lang="uk-UA"],html[lang="ru"]) .mrseo-mobile-contact-bar>.mrseo-contact-popover{box-sizing:border-box;flex:1 1 100%;min-width:0;width:100%;margin:0}
+ :is(html[lang="uk-UA"],html[lang="ru"]) .mrseo-mobile-contact-bar .mrseo-contact-popover>summary{
   box-sizing:border-box;display:flex;align-items:center;justify-content:center;
   width:100%;min-height:48px;margin:0;padding:10px 14px;gap:8px;
   border-radius:999px;font-size:14px;line-height:1.25;white-space:nowrap;
   color:#fff;background:#292f2a;border:1px solid #292f2a;box-shadow:0 8px 26px #14251b30
  }
- html[lang="uk-UA"] .mrseo-mobile-contact-bar .mrseo-contact-popover[open]>summary,
- html[lang="uk-UA"] .mrseo-mobile-contact-bar .mrseo-contact-popover>summary:hover{background:#414840;border-color:#414840}
- html[lang="uk-UA"] .mrseo-mobile-contact-bar .mrseo-contact-ui-panel{
+ :is(html[lang="uk-UA"],html[lang="ru"]) .mrseo-mobile-contact-bar .mrseo-contact-popover[open]>summary,
+ :is(html[lang="uk-UA"],html[lang="ru"]) .mrseo-mobile-contact-bar .mrseo-contact-popover>summary:hover{background:#414840;border-color:#414840}
+ :is(html[lang="uk-UA"],html[lang="ru"]) .mrseo-mobile-contact-bar .mrseo-contact-ui-panel{
   box-sizing:border-box;left:auto;right:0;top:auto;bottom:calc(100% + 12px);
   width:min(305px,calc(100vw - max(16px,env(safe-area-inset-right,0px)) - 16px));
   max-height:calc(100vh - 100px - env(safe-area-inset-bottom,0px));overflow-y:auto
@@ -95,13 +95,13 @@
 }
 
 /* Explicit form receipt, anchored below the fixed header. UA contact only. */
-html[lang="uk-UA"] :is(#contact-status,#contact-form){scroll-margin-top:110px}
-html[lang="uk-UA"] .contact-receipt{padding:22px;border:1px solid #d6cbbd;border-radius:14px;background:#f8f5f0;color:#292f2a;margin-bottom:20px}
-html[lang="uk-UA"] .contact-receipt-success{background:#f1f5ed;border-color:#b7c5b2}
-html[lang="uk-UA"] .contact-receipt-error{background:#fff3ef;border-color:#c78471}
-html[lang="uk-UA"] .contact-receipt-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#292f2a;color:white;font-size:27px;font-weight:800;margin-bottom:15px}
-html[lang="uk-UA"] .contact-receipt h3{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:0 0 12px}
-html[lang="uk-UA"] .contact-receipt p{font-size:17px;line-height:1.55;margin:0 0 18px}
-html[lang="uk-UA"] .contact-receipt-again{margin-top:20px;white-space:normal}
-html[lang="uk-UA"] .contact-receipt:focus-visible{outline:2px solid var(--mrseo-brand-red);outline-offset:4px}
-html[lang="uk-UA"] #contact-form button[disabled]{opacity:.65;cursor:wait}
+:is(html[lang="uk-UA"],html[lang="ru"]) :is(#contact-status,#contact-form){scroll-margin-top:110px}
+:is(html[lang="uk-UA"],html[lang="ru"]) .contact-receipt{padding:22px;border:1px solid #d6cbbd;border-radius:14px;background:#f8f5f0;color:#292f2a;margin-bottom:20px}
+:is(html[lang="uk-UA"],html[lang="ru"]) .contact-receipt-success{background:#f1f5ed;border-color:#b7c5b2}
+:is(html[lang="uk-UA"],html[lang="ru"]) .contact-receipt-error{background:#fff3ef;border-color:#c78471}
+:is(html[lang="uk-UA"],html[lang="ru"]) .contact-receipt-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#292f2a;color:white;font-size:27px;font-weight:800;margin-bottom:15px}
+:is(html[lang="uk-UA"],html[lang="ru"]) .contact-receipt h3{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:0 0 12px}
+:is(html[lang="uk-UA"],html[lang="ru"]) .contact-receipt p{font-size:17px;line-height:1.55;margin:0 0 18px}
+:is(html[lang="uk-UA"],html[lang="ru"]) .contact-receipt-again{margin-top:20px;white-space:normal}
+:is(html[lang="uk-UA"],html[lang="ru"]) .contact-receipt:focus-visible{outline:2px solid var(--mrseo-brand-red);outline-offset:4px}
+:is(html[lang="uk-UA"],html[lang="ru"]) #contact-form button[disabled]{opacity:.65;cursor:wait}
