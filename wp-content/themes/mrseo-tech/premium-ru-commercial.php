@@ -29,7 +29,7 @@ get_header();
 if($psc_ads_campaign){require get_template_directory().'/inc/premium-ru-ads-campaign-page.php';get_footer();return;}
 ?>
 <div class="pti-page puc-page<?php echo $psc_ads_campaign?' puc-ads-campaign':'';?>" data-puc-route="<?php echo esc_attr($psc_slug);?>" id="main-content">
- <?php if($psc_slug==='service-websites'){mrseo_category_orbit('service-websites');}else{?><section data-ua-stage="hero" class="pti-hero psc-hero" aria-labelledby="<?php echo esc_attr($psc_title_id);?>">
+ <?php if($psc_slug==='service-websites'){mrseo_ru_category_orbit('service-websites');}else{?><section data-ua-stage="hero" class="pti-hero psc-hero" aria-labelledby="<?php echo esc_attr($psc_title_id);?>">
   <div class="pti-wrap pti-hero-grid">
    <div class="pti-hero-copy">
     <nav class="pti-crumb" aria-label="Навигация"><a href="<?php echo esc_url(mrseo_url());?>">Главная</a> / <?php if(!empty($psc['parent'])):?><a href="<?php echo esc_url(mrseo_ru_commercial_url($psc['parent']));?>"><?php echo esc_html($psc['group']);?></a><?php else:?><span><?php echo esc_html($psc['group']);?></span><?php endif;?> / <span><?php echo esc_html($psc['title']);?></span></nav>
@@ -74,7 +74,7 @@ if($psc_ads_campaign){require get_template_directory().'/inc/premium-ru-ads-camp
   </div>
  </section>
  <?php mrseo_ru_commercial_approach($psc_slug);?>
- <?php $ua_v2_hubs=array('service-websites'=>'sites','analytics'=>'data','online-store-development'=>'commerce');if($psc_slug==='service-websites')mrseo_category_catalog('service-websites');elseif(isset($ua_v2_hubs[$psc_slug]))mrseo_ua_v2_catalog($ua_v2_hubs[$psc_slug]);?>
+ <?php $ua_v2_hubs=array('service-websites'=>'sites','analytics'=>'data','online-store-development'=>'commerce');if($psc_slug==='service-websites')mrseo_ru_category_catalog('service-websites');elseif(isset($ua_v2_hubs[$psc_slug]))mrseo_ua_v2_catalog($ua_v2_hubs[$psc_slug]);?>
  <?php if(!empty($psc['plan'])):$plan=$psc['plan'];?>
  <section class="pti-section pti-alt puc-plan" aria-labelledby="puc-plan-title"><div class="pti-wrap psc-story-grid<?php if($psc_slug==='service-websites')echo ' category-text-work';?>">
   <?php if($psc_slug!=='service-websites'){?><div class="psc-story-visual"><?php mrseo_ru_commercial_art($psc_art['plan']);?></div><?php }?>
