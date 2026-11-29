@@ -9,8 +9,8 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "kicker": "TECHNICAL SEO",
     "scene": "technical-seo",
     "headline": [
-      "Technical SEO that fixes barriers.",
-      "Make important pages accessible."
+      "Technical SEO services.",
+      "Fix barriers to crawling and indexing."
     ],
     "lead": "We implement and verify technical SEO improvements for websites and online shops. Unlike a one-off SEO audit, this service covers the agreed corrections, controlled releases and checks after implementation.",
     "pains": [
@@ -79,8 +79,8 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "kicker": "SHOPIFY SEO",
     "scene": "shopify-seo",
     "headline": [
-      "Your Shopify shop has products.",
-      "Can buyers find the right collections?"
+      "Shopify SEO for online shops.",
+      "Help buyers find the right collections."
     ],
     "lead": "We optimise Shopify shops around category and product demand, collection architecture, internal links and theme-level SEO. We separate organic search work from Shopify development and paid advertising, with changes tested on the agreed store.",
     "pains": [
@@ -149,7 +149,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "kicker": "AI SEARCH OPTIMISATION",
     "scene": "ai-search-optimization",
     "headline": [
-      "Search is changing.",
+      "AI SEO & search optimisation.",
       "Make your expertise easier to understand."
     ],
     "lead": "We help businesses improve how their website communicates its services, evidence and expertise for conventional search and AI-assisted discovery. We review relevant questions, sources and technical accessibility, then agree changes that are useful to real readers.",
@@ -219,8 +219,8 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "kicker": "WHITE LABEL SEO",
     "scene": "white-label-seo",
     "headline": [
-      "Need SEO delivery capacity?",
-      "Keep your client relationship."
+      "White label SEO for agencies.",
+      "Extend capacity without losing client ownership."
     ],
     "lead": "We provide scoped SEO delivery for agencies that need technical analysis, on-page work or ecommerce optimisation under an agreed white label arrangement. The agency retains client ownership, and reporting, access, confidentiality and approval boundaries are agreed before work starts.",
     "pains": [
@@ -289,8 +289,8 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "kicker": "PAID SEARCH · GOOGLE ADS",
     "scene": "paid-search",
     "headline": [
-      "Pay for relevant searches.",
-      "Turn intent into useful enquiries."
+      "Paid search management.",
+      "Turn relevant searches into useful enquiries."
     ],
     "lead": "We set up and manage Google Search campaigns around commercially relevant queries, service areas and landing pages. Paid search is distinct from Shopping and Performance Max: we focus on search keywords, adverts, query quality and verified conversion tracking.",
     "pains": [
@@ -359,8 +359,8 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "kicker": "AI AUTOMATION",
     "scene": "ai-automation",
     "headline": [
-      "Repetitive work needs a better process.",
-      "Use AI only where it adds value."
+      "AI automation & agent development.",
+      "Use AI where it adds measurable value."
     ],
     "lead": "We assess business workflows and develop scoped AI-assisted automation and agents where appropriate. We agree inputs, permitted actions, human approval, data handling and failure controls before connecting an assistant to business systems.",
     "pains": [
@@ -429,8 +429,8 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "kicker": "CHATBOT DEVELOPMENT",
     "scene": "chatbot-development",
     "headline": [
-      "Customers ask the same questions.",
-      "Help them find accurate answers."
+      "Chatbot development.",
+      "Help customers find accurate answers."
     ],
     "lead": "We design chatbots for defined customer support and enquiry journeys, using approved business information and an agreed route to human staff. We choose rule-based or AI-assisted approaches based on the task, accuracy requirements and integration constraints.",
     "pains": [
@@ -499,7 +499,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "kicker": "PAYMENT INTEGRATION",
     "scene": "payment-integration",
     "headline": [
-      "Payments should not get lost.",
+      "Payment gateway integration.",
       "Connect checkout to verified order status."
     ],
     "lead": "We implement scoped payment gateway integrations for websites and business applications using the selected provider's supported interfaces. We focus on reliable checkout, authenticated notifications, order reconciliation and controlled testing rather than providing merchant acquiring services.",

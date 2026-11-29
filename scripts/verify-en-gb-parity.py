@@ -109,4 +109,8 @@ styles=text("assets/en-gb-interiors.css")+text("assets/en-gb-scenes.css")
 assert "@media(prefers-reduced-motion:reduce)" in styles
 assert "font-size:12px" in styles
 assert ".orbit-lab" not in styles and ".lab-shell" not in styles
+assert 'gb-service-crosslinks' in shared and 'gb-service-crosslinks' in existing_tpl
+for slug,p in part5.items():
+    assert p['headline'][0] and p['title']
+assert len(part5)==8
 print("UK parity PASS: 43 UK service pages (13 existing + 30 new), 25 real menu destinations, distinct GA4/marketing, native UX, noindex.")

@@ -124,6 +124,9 @@ get_header();
      <a href="<?php echo esc_url(mrseo_url('analytics','en')); ?>">Explore marketing analytics <span aria-hidden="true">↗</span></a>
     </p>
     <?php endif;?>
+    <?php if($en&&!empty($p['related'])):?>
+    <nav class="gb-service-crosslinks" aria-label="Related services"><span>Related services</span><?php foreach($p['related'] as $link):?><a href="<?php echo esc_url(mrseo_url($link[0],'en'));?>"><?php echo esc_html($link[1]);?> <b aria-hidden="true">↗</b></a><?php endforeach;?></nav>
+    <?php endif;?>
     <a class="ukseo-text-link" href="<?php echo esc_url(mrseo_url('contact')); ?>"><?php echo esc_html($tr('Обговорити рішення','Обсудить решение','Discuss the approach')); ?> <span aria-hidden="true">↗</span></a>
    </div>
    <div class="uws-solution-list">

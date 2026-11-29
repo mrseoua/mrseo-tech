@@ -131,8 +131,8 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "ctaLead": "Share catalogue size, current system, fulfilment model and the features you require.",
     "related": [
       [
-        "online-shop-development",
-        "E-commerce website development"
+        "shopify-seo",
+        "Shopify SEO"
       ],
       [
         "store-migration",
@@ -171,7 +171,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "benefits": [
       [
         "Map the catalogue data flow",
-        "Identify source fields, product IDs, variants and the systems that use them."
+        "Identify source fields, product IDs and variants. Prefer supported APIs or files; assess permitted collection of public data only where appropriate."
       ],
       [
         "Build controlled update rules",
@@ -185,8 +185,8 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "result": "A documented catalogue update process with tested product mapping and repeatable exception checks.",
     "faq": [
       [
-        "Can this work with multiple suppliers?",
-        "Potentially. We assess their export formats, identifiers and update schedules first."
+        "Can you synchronise several suppliers or collect public data?",
+        "Potentially. We assess APIs, permitted collection, source terms, identifiers, refresh schedules and applicable data protection requirements."
       ],
       [
         "Will automation solve every Merchant Center warning?",
@@ -271,8 +271,8 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "ctaLead": "List the systems and an example record that currently needs manual transfer.",
     "related": [
       [
-        "web-development",
-        "Bespoke web development"
+        "payment-integration",
+        "Payment gateway integration"
       ],
       [
         "catalog-automation",
