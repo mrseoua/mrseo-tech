@@ -7,7 +7,7 @@ require_once get_template_directory().'/inc/premium-ua-commercial-art.php';
 require_once get_template_directory().'/inc/premium-ads-campaign-art.php';
 $psc_slug=mrseo_slug();
 $psc_art=mrseo_puc_route($psc_slug);
-$psc_ads_campaign=false;
+$psc_ads_campaign=in_array($psc_slug,array('performance-max','google-shopping','local-google-ads','google-search-ads'),true);
 $psc=mrseo_ru_commercial_copy($psc_slug);
 if(mrseo_locale()!=='ru'||!$psc_art||!$psc){status_header(404);include get_404_template();return;}
 $psc_problem_id=$psc['problemId']??'uws-pains';
@@ -16,17 +16,17 @@ $psc_title_id=$psc['titleId']??'uws-title';
 $psc_final_id=$psc['finalId']??'uws-final-title';
 $psc_faq_id=$psc['faqId']??'uws-faq-title';
 $psc_head=static function($value){echo wp_kses($value,array('em'=>array()));};
-require_once get_template_directory().'/inc/ua-ads-position.php';
+require_once get_template_directory().'/inc/ru-ads-position.php';
 require_once get_template_directory().'/inc/ua-problem-answers.php';
 add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_style('mrseo-puc-base',get_template_directory_uri().'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
  wp_enqueue_style('mrseo-puc',get_template_directory_uri().'/assets/premium-ua-commercial.css',array('mrseo-puc-base'),'1.0.0');
  wp_enqueue_script('mrseo-puc',get_template_directory_uri().'/assets/ru-premium-commercial.js',array(),'1.1.0',true);
  if(in_array(mrseo_slug(),mrseo_puc_ads_campaign_slugs(),true))wp_enqueue_style('mrseo-puc-ads-campaign',get_template_directory_uri().'/assets/premium-ads-campaign.css',array('mrseo-puc'),'2.0.0');
- if(mrseo_ads_position_copy(mrseo_slug()))wp_enqueue_style('mrseo-ua-ads-position',get_template_directory_uri().'/assets/ua-ads-position.css',array(in_array(mrseo_slug(),mrseo_puc_ads_campaign_slugs(),true)?'mrseo-puc-ads-campaign':'mrseo-puc'),'1.0.0');
+ if(mrseo_ru_ads_position_copy(mrseo_slug()))wp_enqueue_style('mrseo-ua-ads-position',get_template_directory_uri().'/assets/ua-ads-position.css',array(in_array(mrseo_slug(),mrseo_puc_ads_campaign_slugs(),true)?'mrseo-puc-ads-campaign':'mrseo-puc'),'1.0.0');
 },100);
 get_header();
-if($psc_ads_campaign){require get_template_directory().'/inc/premium-ads-campaign-page.php';get_footer();return;}
+if($psc_ads_campaign){require get_template_directory().'/inc/premium-ru-ads-campaign-page.php';get_footer();return;}
 ?>
 <div class="pti-page puc-page<?php echo $psc_ads_campaign?' puc-ads-campaign':'';?>" data-puc-route="<?php echo esc_attr($psc_slug);?>" id="main-content">
  <?php if($psc_slug==='service-websites'){mrseo_category_orbit('service-websites');}else{?><section data-ua-stage="hero" class="pti-hero psc-hero" aria-labelledby="<?php echo esc_attr($psc_title_id);?>">
@@ -36,7 +36,7 @@ if($psc_ads_campaign){require get_template_directory().'/inc/premium-ads-campaig
     <span class="pti-kicker"><?php echo esc_html($psc['kicker']);?></span>
     <h1 id="<?php echo esc_attr($psc_title_id);?>"><?php echo esc_html($psc['headline'][0]);?> <em><?php echo esc_html($psc['headline'][1]);?></em></h1>
     <p class="pti-lead"><?php echo esc_html($psc['lead']);?></p>
-    <?php mrseo_ads_position_hero($psc_slug);?>
+    <?php mrseo_ru_ads_position_hero($psc_slug);?>
     <div class="pti-actions"><a class="pti-pill" href="<?php echo esc_url(mrseo_url('contact'));?>"><?php echo esc_html($psc['button']);?> ↗</a><a class="pti-pill pti-secondary" href="#<?php echo esc_attr($psc_problem_id);?>">С чего начнём ↓</a></div>
     <p class="pti-footnote"><?php echo esc_html($psc['foot']);?></p>
    </div>
