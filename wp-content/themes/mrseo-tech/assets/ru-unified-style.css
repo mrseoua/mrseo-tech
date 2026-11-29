@@ -241,7 +241,7 @@ html[lang="ru"] .pti-page[data-pti-service="web-development"] #problems .ua-api-
    template retains the same SEO class hierarchy. */
 @media(min-width:681px){html[lang="ru"] .pti-page[data-pti-service="seo"] .seo-hub :is(#seo-problems-title,#ukseo-priorities-title,#seo-faq-title){line-height:1.06}}
 /* Match the actual UA compact closing-panel typography, including its dark background. */
-html[lang="ru"] .pti-page .category-hub-cta h2,html[lang="ru"] .ukseo--horoshop .category-hub-cta h2{font-size:clamp(28px,3vw,40px);line-height:1.12;color:#fffaf3;margin:0 0 8px}
+html[lang="ru"] .pti-page:not([data-pti-service="google-ads"]) .category-hub-cta h2,html[lang="ru"] .ukseo--horoshop .category-hub-cta h2{font-size:clamp(28px,3vw,40px);line-height:1.12;color:#fffaf3;margin:0 0 8px}
 /* The UA mobile nondevelopment finish sets the same closing heading size. */
 @media(max-width:600px){html[lang="ru"] .pti-page.puc-ads-campaign.ads-v2 .psc-final h2{font-size:clamp(35px,9vw,48px);line-height:1.12}}
 /* UA trust heading inherits the premium service typography on nested pages. */
