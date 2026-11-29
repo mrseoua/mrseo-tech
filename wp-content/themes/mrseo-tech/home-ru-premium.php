@@ -9,6 +9,7 @@ add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_style('mrseo-home-cinematic-polish',get_template_directory_uri().'/assets/home-cinematic-polish.css',array('mrseo-home-six-services'),'1.0.2');
  wp_enqueue_script('mrseo-home-uk-premium',get_template_directory_uri().'/assets/home-ru-premium.js',array(),'1.0.1',true);
 
+ wp_enqueue_style('mrseo-ru-home-contact',get_template_directory_uri().'/assets/ru-home-contact.css',array('mrseo-style'),'1.0.0');
  wp_enqueue_style('mrseo-ru-home-mobile',get_template_directory_uri().'/assets/ru-mobile-compact.css',array('mrseo-style'),'1.0.1','(max-width: 680px)');
  wp_enqueue_script('mrseo-ru-home-mobile',get_template_directory_uri().'/assets/ru-mobile-compact.js',array(),'1.0.0',true);
 },100);
