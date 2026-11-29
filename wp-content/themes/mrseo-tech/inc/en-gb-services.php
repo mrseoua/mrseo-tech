@@ -5,26 +5,28 @@ require_once __DIR__.'/en-gb-services-part1.php';
 require_once __DIR__.'/en-gb-services-part2.php';
 require_once __DIR__.'/en-gb-services-part3.php';
 require_once __DIR__.'/en-gb-services-part4.php';
+require_once __DIR__.'/en-gb-services-part5.php';
 function mrseo_en_gb_data($slug=null){
  static $data=null;
  if($data===null){
-  $data=array_merge(mrseo_en_gb_part1(),mrseo_en_gb_part2(),mrseo_en_gb_part3(),mrseo_en_gb_part4());
+  $data=array_merge(mrseo_en_gb_part1(),mrseo_en_gb_part2(),mrseo_en_gb_part3(),mrseo_en_gb_part4(),mrseo_en_gb_part5());
   foreach($data as $serviceSlug=>&$page){
-   $page['group']=in_array($serviceSlug,array('local-seo','service-business-seo','international-seo'),true)?'SEO':(
-    $serviceSlug==='local-google-ads'?'Google Ads':(
+   $page['group']=in_array($serviceSlug,array('local-seo','service-business-seo','international-seo','technical-seo','shopify-seo','ai-search-optimization','white-label-seo'),true)?'SEO':(
+    in_array($serviceSlug,array('local-google-ads','google-search-ads'),true)?'Google Ads':(
     in_array($serviceSlug,array('store-conversion','store-migration','woocommerce-shopify-stores','catalog-automation'),true)?'E-commerce':(
     $serviceSlug==='ga4-conversions'?'Analytics':(
-    in_array($serviceSlug,array('website-speed-security','api-integrations','web-applications','business-automation','crm-development','business-dashboards','client-portals','mobile-app-development'),true)?'Web development':'Website design'))));
+    in_array($serviceSlug,array('website-speed-security','api-integrations','web-applications','business-automation','crm-development','business-dashboards','client-portals','mobile-app-development','ai-agents','chatbot-development','payment-integration'),true)?'Web development':'Website design'))));
   }
   unset($page);
  }
  return $slug===null?$data:($data[$slug]??null);
 }
+function mrseo_en_gb_exclusive_slugs(){return array('technical-seo','shopify-seo','white-label-seo');}
 function mrseo_en_gb_slugs(){return array_keys(mrseo_en_gb_data());}
 /** Landing-page language switch fallback: always a REAL broader page, never an invented URL. */
 function mrseo_en_gb_parent($slug,$locale){
  $sites=array('local-business-websites','landing-pages','corporate-websites','website-redesign','wordpress-development');
- $seo=array('local-seo','service-business-seo','international-seo');
+ $seo=array('local-seo','service-business-seo','international-seo','technical-seo','shopify-seo','ai-search-optimization','white-label-seo');
  $shops=array('store-conversion','store-migration','woocommerce-shopify-stores','catalog-automation');
  if(in_array($locale,array('uk','ru'),true) &&
     in_array($slug,array('catalog-automation','api-integrations','web-applications'),true))return $slug;
@@ -33,7 +35,7 @@ function mrseo_en_gb_parent($slug,$locale){
    ($locale==='pl'?'tworzenie-stron-internetowych':
     ($locale==='de'?'web-development':'website-design'));
  if(in_array($slug,$seo,true))return 'seo';
- if($slug==='local-google-ads')return 'google-ads';
+ if(in_array($slug,array('local-google-ads','google-search-ads'),true))return 'google-ads';
  if(in_array($slug,$shops,true))
   return in_array($locale,array('uk','ru'),true)?'online-store-development':
    ($locale==='pl'?'tworzenie-sklepow-internetowych':
@@ -68,8 +70,8 @@ add_action('wp_head',function(){
  if($p)echo '<meta name="description" content="'.esc_attr($p['description']).'">'."\n";
 },4);
 add_action('init',function(){
- if(get_option('mrseo_en_gb_services_v2')!=='ready'){
+ if(get_option('mrseo_en_gb_services_v3')!=='ready'){
   flush_rewrite_rules(false);
-  update_option('mrseo_en_gb_services_v2','ready',false);
+  update_option('mrseo_en_gb_services_v3','ready',false);
  }
 },41);

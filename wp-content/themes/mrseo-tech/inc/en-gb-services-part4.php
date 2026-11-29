@@ -128,8 +128,8 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     ],
     "related": [
       [
-        "api-integrations",
-        "API integrations"
+        "ai-agents",
+        "AI automation and agents"
       ],
       [
         "crm-development",
@@ -380,7 +380,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "benefits": [
       [
         "Define the first release",
-        "Prioritise core user tasks and compare suitable mobile technologies."
+        "Prioritise tasks such as ecommerce checkout or internal team workflows; compare native, cross-platform and progressive web app approaches."
       ],
       [
         "Build agreed screens and integrations",
@@ -394,8 +394,8 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "result": "A scoped mobile application or validated prototype with tested core journeys, integration documentation and an agreed release plan.",
     "faq": [
       [
-        "Should we build for iOS and Android?",
-        "We assess audience, functionality, cost and maintenance before recommending a platform approach."
+        "Do we need native apps, a cross-platform app or a PWA?",
+        "We assess audience, offline features, app-store distribution and maintenance before choosing. Ecommerce and internal team apps have distinct requirements, assessed within the project scope."
       ],
       [
         "Will app-store approval be guaranteed?",

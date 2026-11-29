@@ -36,3 +36,19 @@ Serpstat Google UK (`g_uk`), bulk `get_keywords_info` and top-five SERP checks f
 | /en/web-development/ | Web Development Agency & Bespoke Software Development UK | web development agency: 880; bespoke software development: 390 |
 
 Additional measured opportunities (not yet new routes): WordPress development agency 390, business process automation 590, business automation services 50, CRM development 70, custom CRM development 50, mobile app development agency 390, mobile app development 4,400, web scraping services 20, client portal development 10, payment gateway integration 70, ecommerce app development 40, business app development 70, progressive web app development 70, business intelligence dashboards 320, dashboard development 70, white label SEO 260, white label PPC 90, white label web development 110. Validate SERP overlap before adding standalone routes. No fabricated UK office, partner status or client claims. Horoshop remains UA/RU only; ecommerce replaces its visual slot, not hreflang equivalence.
+
+## Demand and SERP follow-up — 29 November 2026
+Google UK bulk lookup and twelve sampled SERPs. Distinct implementation vs audit, platform SEO vs general ecommerce SEO, AI search vs AI workflow automation, white-label agency vs direct customers, Search campaigns vs broad PPC. CPC not relied upon. Missing phrases not treated as zero.
+
+| New UK URL | Primary / secondary UK queries (estimated monthly searches) | Intent decision |
+|---|---|---|
+| /en/technical-seo/ | technical seo agency 480; technical seo services 480 | Ongoing implementation, audit remains one-off report |
+| /en/shopify-seo/ | shopify seo agency 720; shopify seo services 480 | Shopify-specific organic SEO, not store building |
+| /en/ai-search-optimization/ | ai seo agency 590; generative engine optimisation agency 70 | AI search visibility, not AI workflow automation |
+| /en/white-label-seo/ | white label seo 260 | Agency delivery and confidentiality |
+| /en/google-search-ads/ | paid search agency 170; paid search management 140; google search ads agency 10 | Search-only PPC, not general Ads management |
+| /en/ai-agents/ | ai automation services 90; ai agents for business 90 | Controlled AI workflow, not general process automation |
+| /en/chatbot-development/ | chatbot development agency 50; services 30; company 30 | Dedicated conversational support and lead capture |
+| /en/payment-integration/ | payment integration services 210; payment gateway integration services 40; payment gateway integration 70 | Mixed SERP, target development not payment processor |
+
+Deferred standalone pages: PWA development 70 (top six dominated by documentation/tutorials), ecommerce mobile app development 70 (mixed commercial/informational), enterprise mobile app development 50 (retain in mobile app service until SERP/offer validation), web scraping services 20 (tool/vendor-heavy SERP; catalogue/API scope only unless separate offer approved). White label PPC 90 and white label web development 110 remain opportunities, not included under white label SEO keyword target. WooCommerce SEO services 110 retained in ecommerce SEO cluster until independent platform intent checked. No volume aggregation or claims of rankings.

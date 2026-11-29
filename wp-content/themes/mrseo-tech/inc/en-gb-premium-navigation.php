@@ -12,6 +12,14 @@ function mrseo_en_gb_premium_groups(){return json_decode(<<<'MRSEO_GB_PREMIUM_NA
           "Local SEO services"
         ],
         [
+          "technical-seo",
+          "Technical SEO services"
+        ],
+        [
+          "shopify-seo",
+          "Shopify SEO"
+        ],
+        [
           "ecommerce-seo",
           "Ecommerce SEO services"
         ],
@@ -28,12 +36,29 @@ function mrseo_en_gb_premium_groups(){return json_decode(<<<'MRSEO_GB_PREMIUM_NA
           "SEO audit services"
         ]
       ]
+    ],
+    [
+      "AI search and agency partners",
+      [
+        [
+          "ai-search-optimization",
+          "AI SEO & GEO"
+        ],
+        [
+          "white-label-seo",
+          "White label SEO"
+        ]
+      ]
     ]
   ],
   "ads": [
     [
       "PPC management",
       [
+        [
+          "google-search-ads",
+          "Paid search management"
+        ],
         [
           "google-ads-audit",
           "Google Ads audit"
@@ -168,6 +193,23 @@ function mrseo_en_gb_premium_groups(){return json_decode(<<<'MRSEO_GB_PREMIUM_NA
         [
           "mobile-app-development",
           "Mobile app development"
+        ]
+      ]
+    ],
+    [
+      "AI and payments",
+      [
+        [
+          "ai-agents",
+          "AI automation & agents"
+        ],
+        [
+          "chatbot-development",
+          "Chatbot development"
+        ],
+        [
+          "payment-integration",
+          "Payment gateway integration"
         ]
       ]
     ]

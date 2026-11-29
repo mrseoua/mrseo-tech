@@ -107,14 +107,14 @@ function mrseo_uk_core_data(){
     "introText": "If a key service page cannot appear in Google, we check that URL, its offer and how customers reach it before recommending extra content."
   },
   "seo-audit": {
-    "title": "Technical SEO Audit Services UK | MrSeo.tech",
+    "title": "SEO Audit Services UK | MrSeo.tech",
     "desc": "Technical SEO audit for UK websites: crawlability, indexation, canonical URLs, redirects and prioritised fixes with concrete examples.",
     "kicker": "TECHNICAL SEO AUDIT",
     "hero": [
       "Is Google overlooking key pages?",
       "Find the underlying cause."
     ],
-    "lead": "We check crawling, indexing, redirects and page templates, separating confirmed barriers from low-impact scanner warnings.",
+    "lead": "A standalone SEO audit checks crawling, indexing, redirects and page templates, separating confirmed barriers from low-impact scanner warnings. You receive a prioritised report; ongoing technical implementation is scoped separately.",
     "focus": "An audit should produce a plan, not a pile of alerts.",
     "problems": [
       [
@@ -188,14 +188,14 @@ function mrseo_uk_core_data(){
     "risk": "Not every audit warning explains poor rankings. We distinguish proof from hypotheses.",
     "related": [
       [
-        "seo",
-        "SEO services",
-        "Ongoing SEO support"
+        "technical-seo",
+        "Technical SEO implementation",
+        "Implement and verify agreed corrections"
       ],
       [
-        "ecommerce-seo",
-        "Ecommerce SEO",
-        "Shop catalogue architecture"
+        "seo",
+        "SEO agency",
+        "Plan wider organic search work"
       ]
     ],
     "visual": [
@@ -289,9 +289,9 @@ function mrseo_uk_core_data(){
     "risk": "Search visibility and sales depend on demand, price and competition as well as technical SEO.",
     "related": [
       [
-        "online-shop-development",
-        "Ecommerce development",
-        "Improve the shop itself"
+        "shopify-seo",
+        "Shopify SEO",
+        "Specialist collection and product optimisation"
       ],
       [
         "google-shopping",
@@ -310,7 +310,7 @@ function mrseo_uk_core_data(){
   },
   "google-ads": {
     "title": "Google Ads Management & PPC Agency UK | MrSeo.tech",
-    "desc": "Google Ads and PPC support for UK services and online shops: Search, Shopping, Performance Max, conversion quality and accountable advertising budgets.",
+    "desc": "Google Ads management and PPC agency for UK services and online shops: paid search, Shopping, Performance Max, tracking quality and accountable budgets.",
     "kicker": "GOOGLE ADS · PPC",
     "hero": [
       "Paying for clicks.",
@@ -390,9 +390,9 @@ function mrseo_uk_core_data(){
     "risk": "We do not guarantee a particular cost per lead, ROAS or sales volume.",
     "related": [
       [
-        "google-ads-audit",
-        "Google Ads audit",
-        "Review existing campaigns"
+        "google-search-ads",
+        "Paid search management",
+        "Manage Google Search campaigns"
       ],
       [
         "analytics",

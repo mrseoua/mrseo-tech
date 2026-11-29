@@ -4,7 +4,7 @@
  * Load actual routing/data files and execute their registered wp_head callbacks.
  *
  * Assertions:
- * - all completed pages are represented exactly once (685 URLs)
+ * - all completed pages are represented exactly once (693 URLs)
  * - locale tags and self canonicals have no invented parent-page alternates
  * - reciprocal hreflang annotations are the same in sitemap and in HTML
  * - localized slugs with different spellings resolve in the language selector
@@ -72,8 +72,8 @@ function assert_seo($condition, $message) {
 $inventory = mrseo_i18n_inventory();
 $groups = mrseo_i18n_page_groups();
 $codes = mrseo_i18n_locale_codes();
-assert_seo(count($groups) === 60, 'Expected 60 active editorial equivalence groups');
-assert_seo(count($inventory) === 685, 'Expected 685 completed country-language URLs, got ' . count($inventory));
+assert_seo(count($groups) === 64, 'Expected 64 active editorial equivalence groups');
+assert_seo(count($inventory) === 693, 'Expected 693 completed country-language URLs, got ' . count($inventory));
 
 $expected = [
     'uk' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy','pricing'],mrseo_new_service_slugs(),mrseo_ua_website_slugs(),mrseo_ua_expansion_slugs(),array_keys(mrseo_ua_dev_new_pages()),array_map(static fn($key)=>'horoshop/'.$key,array_keys(mrseo_hs_pages()))),
@@ -126,7 +126,7 @@ foreach ($inventory as $entry) {
         $home_count++;
     }
 }
-assert_seo(count($seen) === 685 && $home_count === 20, 'Unexpected sitemap coverage or fallback');
+assert_seo(count($seen) === 693 && $home_count === 20, 'Unexpected sitemap coverage or fallback');
 foreach ($expected as $lang => $slugs) {
     foreach ($slugs as $slug) {
         $expected_url = mrseo_i18n_exact_url($lang, $slug);
@@ -288,7 +288,7 @@ foreach(mrseo_ua_website_slugs() as $slug){
 }
 
 // Sixteen actual new UK services: fifteen genuine UA/RU equivalents and one UK-specific offer.
-assert_seo(count(mrseo_en_gb_slugs())===22,'Expected 22 genuinely distinct new UK services');
+assert_seo(count(mrseo_en_gb_slugs())===30,'Expected 30 genuinely distinct new UK services');
 foreach(mrseo_en_gb_slugs() as $slug){
  $_SERVER['REQUEST_URI']='/en/'.$slug.'/';
  assert_seo(mrseo_en_gb_route(),'Missing UK WordPress page '.$slug);

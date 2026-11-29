@@ -50,12 +50,20 @@ function mrseo_render_ua_service_scene($kind,$locale='uk'){
   'crm-development'=>array('CRM','CUSTOMER WORKFLOW','One reliable pipeline','Enquiry','Customer record','Status'),
   'business-dashboards'=>array('BI','BUSINESS DASHBOARD','Reliable figures','Sources','Metrics','Decisions'),
   'client-portals'=>array('PORTAL','CLIENT SELF-SERVICE','The right data for each user','Sign in','Documents','Status'),
-  'mobile-app-development'=>array('APP','MOBILE PRODUCT','One useful user journey','User task','App screen','Tested action')
+  'mobile-app-development'=>array('APP','MOBILE PRODUCT','One useful user journey','User task','App screen','Tested action'),
+  'technical-seo'=>array('CRAWL','TECHNICAL SEO','Fix crawl and indexing barriers','URL inspection','Agreed fix','Verified result'),
+  'shopify-seo'=>array('SHOP','SHOPIFY SEO','From collection to organic search','Collection','Product','Search result'),
+  'ai-search-optimization'=>array('AI','AI SEARCH','Useful sources and answers','Question','Source evidence','Observed answer'),
+  'white-label-seo'=>array('B2B','AGENCY DELIVERY','A clear delivery handover','Agency brief','SEO work','Review'),
+  'paid-search'=>array('PPC','PAID SEARCH','Relevant searches and enquiries','Search query','Advert','Enquiry'),
+  'ai-automation'=>array('AI','AI AUTOMATION','A controlled workflow','Input','Approval','Verified action'),
+  'chatbot-development'=>array('CHAT','CUSTOMER SUPPORT','Answer and escalate','Question','Approved answer','Human handover'),
+  'payment-integration'=>array('PAY','PAYMENT INTEGRATION','Verify payment status','Checkout','Gateway','Order')
  );
  if(!isset($presets[$kind]))return;
  $v=$presets[$kind];
- $type=in_array($kind,array('local-seo','service-seo','international-seo'),true)?'search':
-  (in_array($kind,array('local-ads','ads-audit'),true)?'ads':
+ $type=in_array($kind,array('local-seo','service-seo','international-seo','technical-seo','shopify-seo','ai-search-optimization'),true)?'search':
+  (in_array($kind,array('local-ads','ads-audit','paid-search'),true)?'ads':
   (in_array($kind,array('store-conversion','store-migration','shop-platforms','catalog-automation'),true)?'commerce':'tech'));
  ?>
  <div class="uws-demo-body uws-scene uws-scene--<?php echo esc_attr($kind); ?> uws-scene--<?php echo esc_attr($type); ?>" aria-hidden="true">

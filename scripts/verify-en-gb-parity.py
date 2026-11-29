@@ -20,13 +20,14 @@ part1=load("inc/en-gb-services-part1.php","MRSEO_GB_PART1")
 part2=load("inc/en-gb-services-part2.php","MRSEO_GB_PART2")
 part3=load("inc/en-gb-services-part3.php","MRSEO_GB_PART3")
 part4=load("inc/en-gb-services-part4.php","MRSEO_GB_PART4")
-new={**part1,**part2,**part3,**part4}
-assert (len(core),len(existing),len(new))==(7,6,22)
-assert len(set(core)|set(existing)|set(new))==35, "UK service slug collision"
-assert len(set(p["title"] for p in new.values()))==22
-assert len(set(p["description"] for p in new.values()))==22
-assert len(set(tuple(p["headline"]) for p in new.values()))==22
-assert len(set(p["result"] for p in new.values()))==22
+part5=load("inc/en-gb-services-part5.php","MRSEO_GB_PART5")
+new={**part1,**part2,**part3,**part4,**part5}
+assert (len(core),len(existing),len(new))==(7,6,30)
+assert len(set(core)|set(existing)|set(new))==43, "UK service slug collision"
+assert len(set(p["title"] for p in new.values()))==30
+assert len(set(p["description"] for p in new.values()))==30
+assert len(set(tuple(p["headline"]) for p in new.values()))==30
+assert len(set(p["result"] for p in new.values()))==30
 for slug,p in new.items():
     assert 50<=len(p["description"])<=195,(slug,"meta description")
     assert len(p["lead"])>=115 and len(p["result"])>=65,slug
@@ -108,4 +109,4 @@ styles=text("assets/en-gb-interiors.css")+text("assets/en-gb-scenes.css")
 assert "@media(prefers-reduced-motion:reduce)" in styles
 assert "font-size:12px" in styles
 assert ".orbit-lab" not in styles and ".lab-shell" not in styles
-print("UK parity PASS: 35 UK service pages (13 existing + 22 new), 25 real menu destinations, distinct GA4/marketing, native UX, noindex.")
+print("UK parity PASS: 43 UK service pages (13 existing + 30 new), 25 real menu destinations, distinct GA4/marketing, native UX, noindex.")

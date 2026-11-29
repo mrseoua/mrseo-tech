@@ -210,6 +210,7 @@ function mrseo_i18n_page_groups() {
     // Additional original UA services: one genuine Ukrainian version each.
     foreach(array_keys(mrseo_ua_dev_new_pages()) as $slug){$pages=array('uk'=>$slug);if(function_exists('mrseo_ru_dev_pages')&&isset(mrseo_ru_dev_pages()[$slug]))$pages['ru']=$slug;if(in_array($slug,mrseo_en_gb_slugs(),true))$pages['en']=$slug;$groups[]=array('group'=>'ua-dev:'.$slug,'pages'=>$pages);}
     foreach(array_keys(mrseo_hs_pages()) as $key){$pages=array('uk'=>'horoshop/'.$key);if(function_exists('mrseo_ru_hs_pages')&&isset(mrseo_ru_hs_pages()[$key]))$pages['ru']='horoshop/'.$key;$groups[]=array('group'=>'ua-horoshop:'.$key,'pages'=>$pages);}
+    foreach(mrseo_en_gb_exclusive_slugs() as $slug)$groups[]=array('group'=>'en-GB:'.$slug,'pages'=>array('en'=>$slug));
     foreach($groups as $i=>$group){
         if(isset($group['pages']['uk'])&&isset(mrseo_ua_retired_services()[$group['pages']['uk']]))unset($groups[$i]['pages']['uk']);
         if(!$groups[$i]['pages'])unset($groups[$i]);
