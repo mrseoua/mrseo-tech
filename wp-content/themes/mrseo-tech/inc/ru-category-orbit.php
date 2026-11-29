@@ -4,7 +4,7 @@ if(!defined('ABSPATH'))exit;
 function mrseo_ru_category_home_data(){
  $data=mrseo_category_home_data();$sem=mrseo_ru_semantic_map();
  $copy=array('seo'=>array('SEO-ПРОДВИЖЕНИЕ САЙТОВ','Найти причину слабой видимости','SEO / ПОИСК'),'google-ads'=>array('КОНТЕКСТНАЯ РЕКЛАМА GOOGLE ADS','Проверить эффективность рекламы','ADS / КАМПАНИИ'),'horoshop'=>array('СОЗДАНИЕ И РАЗВИТИЕ МАГАЗИНОВ','Найти точки роста магазина','HOROSHOP / МАГАЗИН'),'service-websites'=>array('СОЗДАНИЕ САЙТОВ ДЛЯ БИЗНЕСА','Обсудить будущий сайт','WEB / ДИЗАЙН'),'web-development'=>array('ВЕБ-РАЗРАБОТКА ДЛЯ БИЗНЕСА','Разобрать бизнес-процесс','DEV / СИСТЕМЫ'));
- foreach($data as $slug=>&$d){$d[0]=$copy[$slug][0];$d[1]=$sem[$slug]['headline'][0];$d[2]=$sem[$slug]['headline'][1];$d[3]=$sem[$slug]['lead'];$d[4]=$copy[$slug][1];$d[5]=$copy[$slug][2];$d[6]='ru-hub-problems';$d[7]='ru-hub-catalog';}unset($d);
+ foreach($data as $slug=>&$d){$d[0]=$copy[$slug][0];$d[1]=$sem[$slug]['headline'][0];$d[2]=$sem[$slug]['headline'][1];$d[3]=$sem[$slug]['lead'];$d[4]=$copy[$slug][1];$d[5]=$copy[$slug][2];}unset($d);
  return $data;
 }
 function mrseo_ru_hub_route(){return mrseo_locale()==='ru'&&isset(mrseo_ru_semantic_map()[mrseo_slug()])&&in_array(mrseo_slug(),array('seo','google-ads','horoshop','service-websites','web-development'),true)&&trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/')==='ru/'.mrseo_slug();}
@@ -55,7 +55,7 @@ function mrseo_ru_category_orbit($slug){
 function mrseo_ru_category_catalog($slug){
  $items=mrseo_ru_category_items($slug);$heading=array('seo'=>'Поисковые решения для вашего сайта','google-ads'=>'Кампании под вашу экономику','horoshop'=>'Инструменты развития магазина','service-websites'=>'Выберите формат вашего сайта','web-development'=>'Разработка для бизнес-процессов, а не ради кода.')[$slug];
  ?>
- <section data-ua-stage="catalog" class="category-catalog" id="ru-hub-catalog"><div class="category-shell"><span class="category-kicker">НАПРАВЛЕНИЯ РАБОТЫ</span><h2><?php echo esc_html($heading);?></h2><div class="category-tiles"><?php $i=0;foreach($items as $path=>$item):?><article class="category-tile"><span class="category-kicker"><?php echo esc_html(sprintf('%02d / %02d',++$i,count($items)));?></span><div class="category-tile-art" aria-hidden="true"><?php mrseo_category_tile_art($path,$i);?></div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[2]);?></p><a href="<?php echo esc_url($item[1]);?>">Подробнее <span aria-hidden="true">↗</span></a></article><?php endforeach;?></div></div></section><?php
+ <section data-ua-stage="catalog" class="category-catalog" id="<?php echo esc_attr(mrseo_ru_category_home_data()[$slug][7]);?>"><div class="category-shell"><span class="category-kicker">НАПРАВЛЕНИЯ РАБОТЫ</span><h2><?php echo esc_html($heading);?></h2><div class="category-tiles"><?php $i=0;foreach($items as $path=>$item):?><article class="category-tile"><span class="category-kicker"><?php echo esc_html(sprintf('%02d / %02d',++$i,count($items)));?></span><div class="category-tile-art" aria-hidden="true"><?php mrseo_category_tile_art($path,$i);?></div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[2]);?></p><a href="<?php echo esc_url($item[1]);?>">Подробнее <span aria-hidden="true">↗</span></a></article><?php endforeach;?></div></div></section><?php
 }
 function mrseo_ru_header_catalog(){
  $names=array('seo'=>'SEO','ads'=>'Google Ads','horoshop'=>'Хорошоп','sites'=>'Сайты','dev'=>'Веб-разработка');
