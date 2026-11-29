@@ -1,0 +1,47 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
+const {chromium}=require('playwright');
+const origin=process.env.MRSEO_TEST_ORIGIN;
+assert.equal(origin,'http://127.0.0.1:8080');
+const out='shots/en-gb-premium';
+const theme=path.resolve(__dirname,'../wp-content/themes/mrseo-tech');
+const parents=["seo","google-ads","online-shop-development","website-design","web-development"],sub=["local-seo","ecommerce-seo","service-business-seo","international-seo","seo-audit","google-ads-audit","performance-max","google-shopping","local-google-ads","ga4-conversions","analytics","woocommerce-shopify-stores","store-conversion","store-migration","catalog-automation","merchant-center-help","local-business-websites","service-websites","landing-pages","corporate-websites","website-redesign","wordpress-care","web-applications","api-integrations","website-speed-security"];
+(async()=>{
+ await fs.mkdir(out,{recursive:true});
+ const uaJs=await fs.readFile(path.join(theme,'assets/home-uk-premium.js'),'utf8');
+ const enJs=await fs.readFile(path.join(theme,'assets/home-en-gb-premium.js'),'utf8');
+ assert.equal(enJs.replaceAll('Resume motion','Увімкнути рух').replaceAll('Pause motion','Призупинити рух'),uaJs);
+ const browser=await chromium.launch({headless:true});
+ try{
+ for(const width of [1440,1920,390,360]){
+  const results={};
+  for(const lang of ['uk','en']){
+   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const res=await page.goto(origin+(lang==='uk'?'/':'/en/'),{waitUntil:'load',timeout:30000});
+   assert.equal(res.status(),200);
+   await page.evaluate(()=>document.fonts.ready);
+   await page.waitForFunction(()=>document.querySelectorAll('.pt-orbit-lines path').length===5);
+   const m=await page.evaluate(()=>{
+    const root=document.querySelector('.pt-ua-home:not(.category-home)'),globe=root.querySelector('.pt-globe'),image=globe.querySelector('img');
+    const nodes=[...root.querySelectorAll('.pt-node')],url=a=>new URL(a.href).pathname;
+    return {lang:document.documentElement.lang,text:root.innerText,texture:globe.dataset.map,source:globe.dataset.earthSrc,fallback:image.getAttribute('src'),loaded:image.naturalWidth>0,canvas:!!globe.querySelector('canvas'),diameter:globe.getBoundingClientRect().width,icons:nodes.map(n=>n.querySelector('.pt-node-icon').innerHTML),urls:nodes.map(url),sub:[...root.querySelectorAll('.hsix-subgroup a[href]')].map(url),header:[...document.querySelectorAll('.mrseo-catalog-link[href]')].map(url),cards:root.querySelectorAll('.hsix-card').length,overflow:document.documentElement.scrollWidth-innerWidth,robots:document.querySelector('meta[name=robots]')?.content};
+   });
+   assert.equal(m.lang,lang==='uk'?'uk-UA':'en-GB');assert.equal(m.cards,5);assert.ok(m.loaded&&m.canvas&&m.overflow<=2&&m.robots.includes('noindex'));assert.deepEqual(errors,[]);
+   if(lang==='en'){assert.ok(!/[\p{Script=Cyrillic}]/u.test(m.text));assert.deepEqual(m.urls,parents.map(s=>'/en/'+s+'/'));assert.deepEqual(m.sub.sort(),sub.map(s=>'/en/'+s+'/').sort());assert.deepEqual(m.header.sort(),m.sub);}
+   await page.screenshot({path:path.join(out,lang+'-'+width+'.png'),fullPage:true});
+   results[lang]=m;await page.close();
+  }
+  for(const k of ['texture','source','fallback'])assert.equal(results.uk[k],results.en[k],k);
+  assert.ok(Math.abs(results.uk.diameter-results.en.diameter)<=3,'Earth diameter '+width);
+  for(const i of [0,1,3,4])assert.equal(results.uk.icons[i],results.en.icons[i],'Unchanged satellite '+i);
+ }
+ for(const slug of [...parents,...sub]){
+  const page=await browser.newPage();
+  const url=origin+'/en/'+slug+'/';const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
+  assert.equal(res.status(),200,slug);assert.equal(page.url(),url,slug+' redirect');
+  assert.equal(await page.locator('html').getAttribute('lang'),'en-GB');assert.equal(await page.locator('h1').count(),1,slug+' H1');assert.equal(await page.locator('head meta[name=description]').count(),1,slug+' description');assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),url,slug+' canonical');assert.ok((await page.locator('head meta[name=robots]').getAttribute('content')).includes('noindex'));await page.close();
+ }
+ console.log('PASS: UK Earth at four widths and all 30 real service destinations');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

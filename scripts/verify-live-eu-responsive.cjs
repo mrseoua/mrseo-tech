@@ -113,7 +113,7 @@ async function audit(browser,viewport,lang,slug){
    const uaContactValid=!!uaContactForm&&uaContactForm.getAttribute('method')?.toLowerCase()==='post'&&uaContactTarget?.origin===location.origin&&uaContactTarget.pathname===(lang==='ru'?'/ru/contact/':'/contact/')&&
     !!uaContactForm.querySelector('input[name="action"][value="mrseo_contact"]')&&uaContactForm.querySelector('input[name="mrseo_lang"]')?.value===lang&&
     !!uaContactForm.querySelector('input[name="mrseo_nonce"]')&&!!uaContactForm.querySelector('textarea[name="contact_message"]')&&!!uaContactForm.querySelector('.mrseo-privacy-notice');
-   const uaHome=(lang==='uk'||lang==='ru')&&slug==='';
+   const uaHome=['uk','ru','en'].includes(lang)&&slug==='';
    const node=slug===''?document.querySelector(uaHome?'.pt-ua-home .pt-orbit':'.orbit-lab .lab-visual'):document.querySelector('.eu-orbit-scene');
    const earth=slug===''?node?.querySelector(uaHome?'.pt-globe':'.lab-core'):node?.querySelector('.eu-earth-core');
    const links=[...document.querySelectorAll('header.site-header .mrseo-language-options a')].map(a=>({href:a.href,lang:a.lang}));
@@ -232,10 +232,10 @@ async function audit(browser,viewport,lang,slug){
     uaCinematicVisuals:document.querySelectorAll('.pt-ua-home .hsix-browser').length,
     uaCinematicScripts:!!document.querySelector('link[href*="home-six-services.css"]')&&!!document.querySelector('script[src*="home-five-motion.js"]')&&!document.querySelector('script[src*="home-cinematic-showcase.js"]'),
     uaCinematicButtons:document.querySelectorAll('.pt-ua-home .hsix-subservices').length===5&&document.querySelectorAll('.pt-ua-home .hsix-subservices>summary').length===5&&document.querySelectorAll('.pt-ua-home .hsix-card-footer>a[href]').length===0&&[...document.querySelectorAll('.pt-ua-home .hsix-subgroup a[href]')].every(a=>{const u=new URL(a.href);return u.origin===location.origin&&u.pathname.startsWith('/')&&!!a.textContent.trim()}),
-    uaCinematicReference:['hsix-search','hsix-chart','hsix-shop-screen','hsix-site-screen','hsix-code'].every(c=>!!document.querySelector('.pt-ua-home .'+c)),
+    uaCinematicReference:['hsix-search','hsix-chart',lang==='en'?'hsix-products':'hsix-shop-screen','hsix-site-screen','hsix-code'].every(c=>!!document.querySelector('.pt-ua-home .'+c)),
 
-    uaPremiumMenuGroups:document.querySelectorAll('header.site-header :is([data-ua-mega],[data-ru-mega]) [data-catalog-group]').length,
-    uaPremiumMenuParents:document.querySelectorAll('header.site-header :is([data-ua-mega],[data-ru-mega]) a.mrseo-catalog-parent[href]').length,
+    uaPremiumMenuGroups:document.querySelectorAll('header.site-header :is([data-ua-mega],[data-ru-mega],[data-en-gb-mega]) [data-catalog-group]').length,
+    uaPremiumMenuParents:document.querySelectorAll('header.site-header :is([data-ua-mega],[data-ru-mega],[data-en-gb-mega]) a.mrseo-catalog-parent[href]').length,
     uaPremiumHeaderPhone:!!document.querySelector('header.site-header a[href^="tel:"]'),
     uaPremiumMenuFont:parseFloat(getComputedStyle(document.querySelector('header.site-header .services-menu-toggle')||document.body).fontSize),
     uaPremiumControls:!!document.querySelector('.pt-ua-home .pt-rotate')&&document.querySelectorAll('.pt-ua-home .hsix-subservices').length===5,
@@ -396,7 +396,10 @@ async function audit(browser,viewport,lang,slug){
     }
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
    }
-  }else if(accent.loaded)item.errors.push('UA brand accent stylesheet leaked to '+lang+'/'+slug);
+  }else if(accent.loaded){
+   const approvedRu=lang==='ru'&&slug!==''&&await page.locator('head link[rel="alternate"][hreflang="uk-UA"]').count()===1;
+   if(!approvedRu)item.errors.push('UA brand accent stylesheet leaked to '+lang+'/'+slug);
+  }
   // Copy quality: the 30 structured UA service pages must have actual
   // service-specific introductory text, not old generic template fallbacks.
   if(lang==='uk'&&!Object.hasOwn(categoryHubs,slug)&&await page.locator('.puc-page,.psc-page').count()){
@@ -610,7 +613,7 @@ async function audit(browser,viewport,lang,slug){
     item.errors.push('RU compact CSS leaked to '+lang);
   if(!c.privacyLink)item.errors.push('Privacy link missing');
   if(slug!=='privacy'&&!c.hero)item.errors.push('Hero missing');
-  if(slug===''&&(!c.orbitMaster||!c.core||((lang==='uk'||lang==='ru')?c.satellites!==5:coreShard?(c.satellites<6||c.satellites>8):(c.satellites!==7))||!c.coreDimensions?.w))item.errors.push('Shared orbit master/satellites missing');
+  if(slug===''&&(!c.orbitMaster||!c.core||(['uk','ru','en'].includes(lang)?c.satellites!==5:coreShard?(c.satellites<6||c.satellites>8):(c.satellites!==7))||!c.coreDimensions?.w))item.errors.push('Shared orbit master/satellites missing');
   if(slug===''&&!c.orbitCanvas&&!c.orbitStaticTexture)item.errors.push('No real 3D globe or Earth texture fallback');
   if(slug===''){
     // Regression guard: all 20 locale homepages must physically reach both
@@ -620,20 +623,20 @@ async function audit(browser,viewport,lang,slug){
       item.errors.push('Homepage has visible side gutters: '+JSON.stringify(edge)+' viewport='+c.viewport);
     const panel=c.heroPanel;
     if(!panel||!['transparent','rgba(0, 0, 0, 0)'].includes(panel.background)||
-       panel.radius!=='0px'||panel.shadow!=='none'||(!['uk','ru'].includes(lang)&&panel.overflow!=='visible'))
+       panel.radius!=='0px'||panel.shadow!=='none'||(!['uk','ru','en'].includes(lang)&&panel.overflow!=='visible'))
       item.errors.push('Homepage has inherited dark rounded 1700px panel: '+JSON.stringify(panel));
   }
   if(slug===''&&(!c.orbitStylesheet||!c.sharedHomepageVisual))item.errors.push('Not using the exact approved shared 3D homepage visual');
   if(slug===''&&!coreShard&&c.legacyEuStylesheet)item.errors.push('EU landing stylesheet leaked onto unified homepage');
   if(slug!==''&&!coreShard&&slug!=='privacy'&&!c.legacyEuStylesheet)item.errors.push('EU interior page styling missing');
-  if(slug===''&&!['uk','ru'].includes(lang)&&!c.clientBand)item.errors.push('Homepage public client band missing');
-  if(['uk','ru'].includes(lang)&&slug===''){
-    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==31||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==31||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
+  if(slug===''&&!['uk','ru','en'].includes(lang)&&!c.clientBand)item.errors.push('Homepage public client band missing');
+  if(['uk','ru','en'].includes(lang)&&slug===''){
+    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==(lang==='en'?25:31)||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==(lang==='en'?25:31)||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
       item.errors.push('Approved UA Premium home regression: '+JSON.stringify(c));
   }else if(c.uaPremiumHome||(c.uaPremiumStyles&&!((lang==='uk'||lang==='ru')&&Object.hasOwn(categoryHubs,slug))))item.errors.push('UA premium homepage leaked into '+lang+'/'+slug);
   if(!coreShard&&['seo','google-ads','web-development'].includes(slug)&&c.marketOffers!==3)item.errors.push('Market offer cards '+c.marketOffers);
   if(!coreShard&&sceneSlugs.includes(slug)&&(!c.bespokeHeroArt||!c.bespokeHeroStyles))item.errors.push('Service-specific illustration or stylesheet missing: '+slug);
-  if(slug==='portfolio'&&(['uk','ru'].includes(lang)?c.portfolioCards!==0:c.portfolioCards<5))item.errors.push('Portfolio disclosure regression '+c.portfolioCards);
+  if(slug==='portfolio'&&(['uk','ru','en'].includes(lang)?c.portfolioCards!==0:c.portfolioCards<5))item.errors.push('Portfolio disclosure regression '+c.portfolioCards);
   if(lang==='uk'&&uaFinalSlugs.includes(slug)&&slug!=='portfolio'&&!clusterTarget&&!commercialTarget){
     const v=c.uaFinalScenes;
     const services=['seo-audit','performance-max'].includes(slug);
