@@ -1,0 +1,30 @@
+<?php
+if(!defined('ABSPATH'))exit;
+$pti_slug=mrseo_slug();
+if(mrseo_locale()!=='ru'||!in_array($pti_slug,array('seo','google-ads','web-development'),true)){status_header(404);include get_404_template();return;}
+if($pti_slug==='google-ads')require_once get_template_directory().'/inc/ru-ads-position.php';
+require_once get_template_directory().'/inc/ru-hub-sequence-v2.php';
+add_action('wp_enqueue_scripts',static function(){
+ wp_enqueue_style('mrseo-premium-ua-interiors',get_template_directory_uri().'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
+ wp_enqueue_script('mrseo-premium-ua-interiors',get_template_directory_uri().'/assets/premium-ru-interiors.js',array(),'1.1.2',true);
+ if(mrseo_slug()==='google-ads')wp_enqueue_style('mrseo-service-standard',get_template_directory_uri().'/assets/service-standard.css',array('mrseo-premium-ua-interiors'),'1.0.0');
+ if(mrseo_slug()==='google-ads')wp_enqueue_style('mrseo-ua-ads-position',get_template_directory_uri().'/assets/ua-ads-position.css',array('mrseo-service-standard'),'1.0.0');
+ if(mrseo_slug()==='seo'){
+  wp_enqueue_style('mrseo-seo-hub',get_template_directory_uri().'/assets/seo-hub.css',array('mrseo-premium-ua-interiors'),'1.3.0');
+  wp_enqueue_script('mrseo-seo-cinematic',get_template_directory_uri().'/assets/seo-cinematic.js',array(),'2.3.0',true);
+ }
+},100);
+// Mobile-only SEO hub pilot; leave desktop and all other routes untouched.
+if($pti_slug==='seo'){
+ add_action('wp_enqueue_scripts',static function(){
+  wp_enqueue_style('mrseo-seo-mobile-pilot',get_template_directory_uri().'/assets/ru-seo-mobile-pilot.css',array('mrseo-seo-hub'),'1.0.0','(max-width: 680px)');
+  wp_enqueue_script('mrseo-seo-mobile-pilot',get_template_directory_uri().'/assets/ru-seo-mobile-pilot.js',array(),'1.0.0',true);
+ },210);
+}
+get_header();
+?>
+<div class="pti-page" data-pti-service="<?php echo esc_attr($pti_slug);?>"<?php if($pti_slug==='google-ads')echo ' data-service-standard="v1"';?>>
+<?php require get_template_directory().'/inc/premium-ru-interiors/'.$pti_slug.'.php';?>
+
+</div>
+<?php get_footer();?>
