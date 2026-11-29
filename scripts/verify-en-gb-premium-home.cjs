@@ -42,6 +42,32 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
   assert.equal(res.status(),200,slug);assert.equal(page.url(),url,slug+' redirect');
   assert.equal(await page.locator('html').getAttribute('lang'),'en-GB');assert.equal(await page.locator('h1').count(),1,slug+' H1');assert.equal(await page.locator('head meta[name=description]').count(),1,slug+' description');assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),url,slug+' canonical');assert.ok((await page.locator('head meta[name=robots]').getAttribute('content')).includes('noindex'));await page.close();
  }
- console.log('PASS: UK Earth at four widths and all 30 real service destinations');
+ for(const slug of ['about','contact']){
+  for(const width of [1440,390,360]){
+   const metrics={};
+   for(const lang of ['uk','en']){
+    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const url=origin+'/'+(lang==='en'?'en/':'')+slug+'/';
+    const res=await page.goto(url,{waitUntil:'load',timeout:30000});
+    assert.equal(res.status(),200,url);
+    await page.evaluate(()=>document.fonts.ready);
+    const m=await page.evaluate(()=>({
+     scenes:[...document.querySelectorAll('svg.pue-motion')].map(s=>[s.dataset.pueScene,s.getAttribute('viewBox'),s.querySelectorAll('path').length]),
+     pauses:document.querySelectorAll('.pue-pause').length,
+     overflow:document.documentElement.scrollWidth-innerWidth,
+     artText:[...document.querySelectorAll('svg.pue-motion text')].map(t=>t.textContent).join(' '),
+     form:!!document.querySelector('#contact-form'),
+     robots:document.querySelector('meta[name=robots]')?.content
+    }));
+    assert.ok(m.scenes.length>0&&m.pauses>0,slug+' illustrations and controls');assert.ok(m.overflow<=2,slug+' overflow '+width);assert.ok(m.robots.includes('noindex'));assert.deepEqual(errors,[]);
+    if(lang==='en'){assert.ok(!/[\p{Script=Cyrillic}]/u.test(m.artText));assert.equal(await page.locator('html').getAttribute('lang'),'en-GB');assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),url);}
+    if(slug==='contact')assert.ok(m.form);
+    metrics[lang]=m;await page.screenshot({path:path.join(out,slug+'-'+lang+'-'+width+'.png'),fullPage:true});await page.close();
+   }
+   assert.deepEqual(metrics.en.scenes,metrics.uk.scenes,slug+' SVG geometry');assert.equal(metrics.en.pauses,metrics.uk.pauses,slug+' motion controls');
+  }
+ }
+ console.log('PASS: UK Earth at four widths, all 30 real service destinations, and editorial SVG parity at three widths');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
