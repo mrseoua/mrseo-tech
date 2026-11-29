@@ -413,11 +413,11 @@ async function audit(browser,viewport,lang,slug){
    if(expectedVisibleLead&&actualMeta.lead&&actualMeta.lead!==expectedVisibleLead)item.errors.push('UA semantic visible lead mismatch '+slug);
    if(expectedVisibleLead&&(['seo','google-ads','web-development',...premiumSeoSlugs,...premiumCommercialSlugs].includes(slug))&&!actualMeta.lead)item.errors.push('UA semantic hero lead absent '+slug);
   }
-  const commercialTarget=lang==='uk'&&premiumCommercialSlugs.includes(slug);
-  const editorialTarget=(lang==='uk'&&premiumEditorialSlugs.includes(slug))||(lang==='ru'&&['about','contact'].includes(slug));
+  const commercialTarget=(lang==='uk'&&premiumCommercialSlugs.includes(slug))||(lang==='ru'&&['service-websites','local-business-websites','landing-pages','corporate-websites','web-applications','api-integrations','business-dashboards','performance-max','google-shopping','local-google-ads','google-search-ads'].includes(slug));
+  const editorialTarget=(lang==='uk'&&premiumEditorialSlugs.includes(slug))||(lang==='ru'&&['about','contact','horoshop'].includes(slug));
   const commercial=c.premiumCommercial,ed=c.premiumEditorial;
   if(commercialTarget&&slug!=='service-websites'){
-    if(uaExpansionSlugs.includes(slug)){
+    if(lang==='uk'&&uaExpansionSlugs.includes(slug)){
      const meta=await page.evaluate(()=>({desc:[...document.querySelectorAll('meta[name="description"]')].map(x=>x.content),canonical:document.querySelector('link[rel="canonical"]')?.href,alternates:[...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(x=>x.hreflang),h1:document.querySelectorAll('h1').length}));
      if(meta.desc.length!==1||!meta.desc[0]||meta.h1!==1||meta.canonical!==HOST+'/'+slug+'/'||JSON.stringify(meta.alternates)!==JSON.stringify(translatedRuExpansion.has(slug)?['uk-UA','ru']:['uk-UA']))item.errors.push('UA expansion SEO metadata regression '+JSON.stringify(meta));
     }
@@ -480,7 +480,7 @@ async function audit(browser,viewport,lang,slug){
       await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>window.scrollTo(0,0));
     }
   }else if(!editorialTarget&&(ed.route||ed.css||ed.families.length))item.errors.push('UA editorial redesign leaked to '+lang+'/'+slug);
-  const clusterTarget=lang==='uk'&&premiumSeoSlugs.includes(slug);
+  const clusterTarget=['uk','ru'].includes(lang)&&premiumSeoSlugs.includes(slug);
   const cluster=c.premiumSeoCluster;
   if(clusterTarget){
     const families={
@@ -597,7 +597,7 @@ async function audit(browser,viewport,lang,slug){
       item.errors.push('UA compact existing service regression: '+JSON.stringify({compact,issues,outcomes,repeated,compactStyle}));
   }
   if(!c.sharedHeader||!c.sharedFooter)item.errors.push('Global header or footer missing');
-  if(lang==='ru'&&!ruHub&&ruPilotSlugs.includes(slug)){
+  if(lang==='ru'&&!ruHub&&!commercialTarget&&!clusterTarget&&ruPilotSlugs.includes(slug)){
     const q=c.ruCompact;
     if(!q||!q.css||q.core!==ruCoreSlugs.includes(slug)||q.micro!==ruSpecialistSlugs.includes(slug)||
        q.problems!==3||q.outcomes!==3||q.faq<2||q.scenes!==1||q.redundant!==0||!q.contact)
