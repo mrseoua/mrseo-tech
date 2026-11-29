@@ -59,16 +59,17 @@ function mrseo_ru_category_catalog($slug){
 }
 function mrseo_ru_header_catalog(){
  $names=array('seo'=>'SEO','ads'=>'Google Ads','horoshop'=>'Хорошоп','sites'=>'Сайты','dev'=>'Веб-разработка');
+ $icons=array('seo'=>'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>','ads'=>'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>','horoshop'=>'<path d="M4 8h16l1 13H3zM8 8V6a4 4 0 0 1 8 0v2"/>','sites'=>'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.1M10 6.5h.1"/>','dev'=>'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-5 18"/>');
  $parents=array('seo'=>'seo','ads'=>'google-ads','horoshop'=>'horoshop','sites'=>'service-websites','dev'=>'web-development');
  echo '<div class="mrseo-mega mrseo-mega--catalog" data-ru-mega="v4"><div class="mrseo-mega-grid mrseo-catalog-grid">';
- foreach($names as $key=>$label){echo '<section class="mrseo-catalog-group mrseo-catalog-group--'.esc_attr($key).'" data-catalog-group="'.esc_attr($key).'"><h3><a class="mrseo-catalog-parent" href="'.esc_url(mrseo_url($parents[$key],'ru')).'"><span class="mrseo-catalog-title">'.esc_html($label).'</span><span class="mrseo-catalog-arrow" aria-hidden="true">↗</span></a></h3><div class="mrseo-catalog-links">';
+ foreach($names as $key=>$label){echo '<section class="mrseo-catalog-group mrseo-catalog-group--'.esc_attr($key).'" data-catalog-group="'.esc_attr($key).'"><h3><a class="mrseo-catalog-parent" href="'.esc_url(mrseo_url($parents[$key],'ru')).'"><svg class="mrseo-catalog-icon" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.$icons[$key].'</svg><span class="mrseo-catalog-title">'.esc_html($label).'</span><span class="mrseo-catalog-arrow" aria-hidden="true">↗</span></a></h3><div class="mrseo-catalog-links">';
  foreach(mrseo_ru_menu_sections($key) as $section){echo '<section class="mrseo-catalog-subgroup"><h3>'.esc_html($section['title']).'</h3>';foreach($section['items'] as $service)echo '<a class="mrseo-mega-item mrseo-catalog-link" href="'.esc_url($service['url']).'">'.esc_html($service['label']).'</a>';echo '</section>';}
  echo '</div></section>';}
  echo '</div><div class="mrseo-catalog-footer"><div><strong>Нестандартная задача?</strong><p>Расскажите о ней — предложим возможное решение.</p></div><a href="'.esc_url(mrseo_url('contact','ru')).'">Обсудить проект ↗</a></div></div>';
 }
 add_filter('template_include',static fn($template)=>mrseo_ru_hub_route()?get_template_directory().'/ru-category-hub.php':$template,200);
 add_action('wp_enqueue_scripts',static function(){
- if(mrseo_locale()!=='ru'||mrseo_slug()==='')return;
+ if(mrseo_locale()!=='ru')return;
  $uri=get_template_directory_uri();
  wp_enqueue_style('mrseo-ru-simple-menu',$uri.'/assets/ua-simple-menu.css',array('mrseo-services-menu-toggle'),'1.1.0');
  wp_enqueue_style('mrseo-ru-catalog-header',$uri.'/assets/ua-catalog-header.css',array('mrseo-ru-simple-menu'),'4.0.1');
