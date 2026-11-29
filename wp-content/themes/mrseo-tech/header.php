@@ -15,7 +15,7 @@
   <a class="btn nav-cta" href="<?php echo esc_url(mrseo_url('contact','uk'));?>">Обговорити проєкт ↗</a>
  </div>
 </header>
-<?php elseif($current==='ru'&&$slug!==''):?>
+<?php elseif($current==='ru'):?>
 <header class="site-header mrseo-ua-mega-header">
  <div class="container nav mrseo-catalog-nav">
   <a class="logo" href="<?php echo esc_url(mrseo_url());?>">MrSeo<b>.</b>tech</a>
