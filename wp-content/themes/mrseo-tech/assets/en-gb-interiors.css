@@ -102,3 +102,6 @@ html[lang="en-GB"] .gb-premium-art svg text{font-family:system-ui,sans-serif}
 @media(max-width:680px){html[lang="en-GB"] .gb-premium-art svg{max-height:320px}html[lang="en-GB"] .pl-svc--en-gb-compact .pl-svc-need-action strong{font-size:17px}}
 
 html[lang="en-GB"] .gb-motion-button{border:1px solid #c3b4a4;color:#453c34;background:#fffaf3;border-radius:999px;padding:7px 12px;font:600 12px system-ui;cursor:pointer;margin:4px 0}html[lang="en-GB"] .gb-motion-button:disabled{opacity:.55;cursor:default}
+
+html[lang="en-GB"] .gb-premium-art img{display:block;max-width:100%;width:100%;height:auto;max-height:430px;object-fit:contain;border-radius:16px}
+html[lang="en-GB"] .gb-motion-button:focus-visible{outline:2px solid var(--mrseo-brand-red);outline-offset:3px}
