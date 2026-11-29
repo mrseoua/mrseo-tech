@@ -329,6 +329,8 @@ add_action('wp_enqueue_scripts',static function(){
 },130);
 
 function mrseo_meta_description(){
+ // Real RU counterparts own their page-specific metadata; suppress generic fallback.
+ if(mrseo_locale()==='ru'&&(mrseo_ru_dev_route()||mrseo_ru_price_route()||mrseo_ru_expansion_route()||mrseo_ru_hs_key()))return;
  $ruSemantic=mrseo_ru_semantic_current();
  if($ruSemantic){echo '<meta name="description" content="'.esc_attr($ruSemantic['description']).'">'."\n";return;}
  if(function_exists('mrseo_ua_semantic_current')&&mrseo_ua_semantic_current())return;
