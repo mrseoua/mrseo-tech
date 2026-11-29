@@ -42,6 +42,19 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
   assert.equal(res.status(),200,slug);assert.equal(page.url(),url,slug+' redirect');
   assert.equal(await page.locator('html').getAttribute('lang'),'en-GB');assert.equal(await page.locator('h1').count(),1,slug+' H1');assert.equal(await page.locator('head meta[name=description]').count(),1,slug+' description');assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),url,slug+' canonical');assert.ok((await page.locator('head meta[name=robots]').getAttribute('content')).includes('noindex'));await page.close();
  }
+ for(const slug of [...parents,...sub]){
+  for(const width of [1440,390,360]){
+   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const url=origin+'/en/'+slug+'/';const res=await page.goto(url,{waitUntil:'load',timeout:30000});
+   assert.equal(res.status(),200,url);await page.evaluate(()=>document.fonts.ready);
+   assert.equal(await page.locator('h1').count(),1,slug+' H1');assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),url);
+   const m=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,text:document.querySelector('main')?.innerText||'',planet:document.querySelector('.category-home .pt-globe')!==null,nodes:[...document.querySelectorAll('.category-home .pt-node')].map(a=>a.pathname).sort(),tiles:[...document.querySelectorAll('.category-tile a')].map(a=>a.pathname).sort(),robots:document.querySelector('meta[name=robots]')?.content}));
+   assert.ok(m.overflow<=2,slug+' overflow '+width);assert.ok(!/[\p{Script=Cyrillic}]/u.test(m.text),slug+' untranslated text');assert.ok(m.robots.includes('noindex'));assert.deepEqual(errors,[]);
+   if(parents.includes(slug)){assert.ok(m.planet&&m.nodes.length>=3);assert.deepEqual(m.nodes,m.tiles);await page.waitForFunction(()=>document.querySelectorAll('.category-home .pt-orbit-lines path').length===document.querySelectorAll('.category-home .pt-node').length);}
+   await page.screenshot({path:path.join(out,'service-'+slug+'-'+width+'.png'),fullPage:true});await page.close();
+  }
+ }
  for(const slug of ['about','contact']){
   for(const width of [1440,390,360]){
    const metrics={};

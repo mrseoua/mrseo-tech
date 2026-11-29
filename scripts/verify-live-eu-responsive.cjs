@@ -139,7 +139,7 @@ async function audit(browser,viewport,lang,slug){
       const rect=scene?.getBoundingClientRect();
       return {
         existing:!!old,newPage:!!newer,
-        oldScene:!!old?.querySelector('.pl-svc-scene'),
+        oldScene:!!old?.querySelector('.pl-svc-scene,.category-home .pt-globe'),
         pains:old?.querySelectorAll('.pl-svc-need').length||newer?.querySelectorAll('.uws-pains .ukseo-problem-card').length||0,
         outcomes:old?.querySelectorAll('.pl-svc-outcome-list>div').length||newer?.querySelectorAll('.uws-solution-list>div').length||0,
         faq:old?.querySelectorAll('.pl-svc-faq-items details').length||newer?.querySelectorAll('.uws-faq details').length||0,

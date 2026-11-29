@@ -59,7 +59,7 @@ const read=()=>fs.existsSync(capture)?JSON.parse(fs.readFileSync(capture,'utf8')
   const mail=records[0];
   assert.deepEqual([].concat(mail.to),['mrseo.com.ua@gmail.com','chessnok@ukr.net']);
   assert.ok([].concat(mail.headers).join('\n').includes('From: MrSeo.tech <hello@mrseo.tech>'));
-  assert.ok(mail.subject.includes('[RU]'));
+  assert.ok(mail.subject.includes('[EN]'));
   assert.ok(mail.message.includes(payload.contact_message));
   assert.ok([].concat(mail.headers).join('\n').includes('Reply-To: '+payload.contact_email));
   assert.equal(await send(),'error','Rate limiting failed');
