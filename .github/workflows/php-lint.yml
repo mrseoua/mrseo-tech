@@ -538,13 +538,13 @@ jobs:
           assert len({x['desc'] for x in uk_all.values()})==13
           # Real UK specialist pages may be linked from existing UK commercial offers.
           gb={}
-          for part in (1,2,3):
+          for part in (1,2,3,4,5):
               raw=(root/('inc/en-gb-services-part'+str(part)+'.php')).read_text()
               marker='MRSEO_GB_PART'+str(part)
               m=re.search(r"<<<'"+marker+r"'\n([\s\S]*?)\n"+marker+r";",raw)
               assert m,('Missing original UK service data',part)
               gb.update(json.loads(m.group(1)))
-          assert len(gb)==16
+          assert len(gb)==30
           all_links=set(uk_all)|set(gb)|{'web-development','about','contact','portfolio'}
           for slug,entry in uk_all.items():
               for key in ('title','desc','lead','intro','introText','risk','cta','kicker'):
