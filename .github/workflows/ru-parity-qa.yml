@@ -97,6 +97,11 @@ jobs:
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
         run: node scripts/verify-ru-parity-browser.cjs
+      - name: Compare all 42 Russian pages with their Ukrainian design reference
+        if: always()
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+        run: node scripts/verify-ua-ru-structural-parity.cjs
       - name: Upload Russian diagnostics and screenshots
         if: always()
         uses: actions/upload-artifact@v4
