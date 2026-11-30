@@ -38,3 +38,14 @@ html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) :is(.intl
 html[lang="en-GB"] .gb-native-sequence :is(.intl-final-grid,.ukseo-final-grid):has(.gb-native-final-art){grid-template-columns:minmax(0,.25fr) minmax(0,1fr) auto;align-items:center}
 @media(max-width:940px){html[lang="en-GB"] .gb-native-sequence .ua-paired-row>.gb-problem-art{grid-column:1/-1;width:min(100%,240px);margin-inline:auto}html[lang="en-GB"] .gb-native-sequence :is(.intl-final-grid,.ukseo-final-grid):has(.gb-native-final-art){grid-template-columns:1fr}}
 @media(max-width:560px){html[lang="en-GB"] .gb-native-sequence .ua-paired-row>.gb-problem-art{grid-column:1;width:min(100%,160px);margin-inline:0}html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid h2{font-size:clamp(32px,8vw,45px)}}
+
+/* Native UA delivery components are not dependent on legacy PL/intl styles.
+ * Text-only hubs use a full-width editorial column, never edge-to-edge. */
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .gb-native-work-text{grid-template-columns:minmax(0,1fr)}
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .pti-wrap{box-sizing:border-box}
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .pti-step>div{min-width:0}
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .pti-extra-visual svg{display:block;width:100%;height:auto}
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .pti-card{overflow-wrap:break-word}
+html[lang="en-GB"] .gb-native-sequence .gb-native-related-wrap,
+html[lang="en-GB"] .gb-native-sequence>.gb-service-crosslinks{width:min(1350px,90%);margin-inline:auto}
+@media(max-width:700px){html[lang="en-GB"] .gb-native-sequence .gb-native-related-wrap,html[lang="en-GB"] .gb-native-sequence>.gb-service-crosslinks{width:calc(100% - 36px)}}
