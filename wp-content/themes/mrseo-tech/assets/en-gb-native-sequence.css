@@ -28,10 +28,13 @@ html[lang="en-GB"] .gb-native-sequence .gb-native-problems h2,html[lang="en-GB"]
 @media(prefers-reduced-motion:reduce){html[lang="en-GB"] .gb-native-sequence .gb-lower-art *{animation:none!important;transition:none!important}}
 
 html[lang="en-GB"] .gb-native-sequence .ua-paired-row:last-child{border-bottom:1px solid #ded3c7}
-html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final){background:#eee6da;color:#252c26}
-html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) :is(h2,p){color:#252c26}
-html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) :is(em,.intl-kicker,.ukseo-kicker){color:var(--mrseo-brand-red)}
-html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) :is(.intl-final-link,.ukseo-button-light){background:var(--mrseo-brand-red);color:#fff;border-color:var(--mrseo-brand-red)}
+html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final){background:#f7f3ed;border:0;padding:0 0 clamp(45px,6vw,85px)}
+html[lang="en-GB"] .gb-native-sequence :is(.intl-final-grid,.ukseo-final-grid){box-sizing:border-box;background:#292e28;border-radius:18px;padding:clamp(24px,4vw,48px);gap:clamp(20px,3vw,38px)}
+html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) h2{color:#fffaf3;font-size:clamp(32px,3.3vw,50px)}
+html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) p{color:#e4ddd3;font-size:18px;line-height:1.6}
+html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) :is(em,.intl-kicker,.ukseo-kicker){color:#efb8a8}
+html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) :is(.intl-final-link,.ukseo-button-light){color:#252c26;background:#fffaf3;border-color:#fffaf3;white-space:normal;text-align:center}
+html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) :is(.intl-final-link,.ukseo-button-light):hover{background:#ead8c9;border-color:#ead8c9;color:#252c26}
 html[lang="en-GB"] .gb-native-sequence :is(.intl-final-grid,.ukseo-final-grid):has(.gb-native-final-art){grid-template-columns:minmax(0,.25fr) minmax(0,1fr) auto;align-items:center}
 @media(max-width:940px){html[lang="en-GB"] .gb-native-sequence .ua-paired-row>.gb-problem-art{grid-column:1/-1;width:min(100%,240px);margin-inline:auto}html[lang="en-GB"] .gb-native-sequence :is(.intl-final-grid,.ukseo-final-grid):has(.gb-native-final-art){grid-template-columns:1fr}}
 @media(max-width:560px){html[lang="en-GB"] .gb-native-sequence .ua-paired-row>.gb-problem-art{grid-column:1;width:min(100%,160px);margin-inline:0}html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid h2{font-size:clamp(32px,8vw,45px)}}

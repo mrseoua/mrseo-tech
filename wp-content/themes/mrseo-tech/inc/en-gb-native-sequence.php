@@ -11,7 +11,7 @@ MRSEO_GB_NATIVE_DATA
 }
 function mrseo_gb_native_assets(){
  $uri=get_template_directory_uri();
- wp_enqueue_style('mrseo-gb-native-sequence',$uri.'/assets/en-gb-native-sequence.css',array('mrseo-en-gb-interior'),'1.0.0');
+ wp_enqueue_style('mrseo-gb-native-sequence',$uri.'/assets/en-gb-native-sequence.css',array('mrseo-en-gb-interior'),'1.0.1');
 }
 function mrseo_gb_lower_art($slug,$index){
  static $groups=array();
