@@ -78,6 +78,13 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    }
 
    if(slug==='web-development'){assert.equal(delivery.resultCards,3);assert.equal(delivery.resultArt,3);}
+   if(!parents.includes(slug)){
+    const hero=page.locator('.gb-native-hero-shell');assert.equal(await hero.count(),1,slug+' UA first screen');
+    const tabs=hero.locator('[data-gb-tab]');assert.equal(await tabs.count(),3,slug+' native phase tabs');
+    await tabs.nth(2).click();assert.equal(await tabs.nth(2).getAttribute('aria-pressed'),'true');assert.equal(await hero.locator('[data-gb-index]').textContent(),'03 / 03');
+    assert.equal(await hero.locator('[data-gb-caption-text]').textContent(),await tabs.nth(2).getAttribute('data-gb-caption'));
+    await tabs.nth(0).click();
+   }
    const cta=await page.locator('.gb-native-sequence [data-ua-stage="cta"] a').evaluate(e=>{const s=getComputedStyle(e);const rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number);const lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);const l=[lum(s.color),lum(s.backgroundColor)].sort((a,b)=>a-b);return {text:e.innerText.trim(),contrast:(l[1]+.05)/(l[0]+.05)}});
    assert.ok(cta.text&&cta.contrast>=4.5,slug+' visible CTA '+JSON.stringify(cta));
    if(parents.includes(slug)){
