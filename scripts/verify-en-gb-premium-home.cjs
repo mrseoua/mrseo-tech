@@ -70,6 +70,13 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    assert.ok(delivery.left>=16&&width-delivery.right>=16&&Math.abs(delivery.left-(width-delivery.right))<=3,slug+' UA delivery margins '+width+': '+JSON.stringify(delivery));
    assert.ok(delivery.border>=1&&delivery.heading>=22&&delivery.body>=17,slug+' native work style '+width+': '+JSON.stringify(delivery));
    assert.equal(new Set(delivery.copy).size,delivery.copy.length,slug+' repeated generic work descriptions');
+   for(const stage of ['problems','faq','cta']){
+    const geometry=await page.locator('.gb-native-sequence [data-ua-stage="'+stage+'"]').evaluate(e=>{
+     const wrap=e.querySelector('.pti-wrap,.category-cta-inner');const r=wrap.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};
+    });
+    assert.ok(geometry.left>=15&&width-geometry.right>=15,slug+' native '+stage+' margins '+width+' '+JSON.stringify(geometry));
+   }
+
    if(slug==='web-development'){assert.equal(delivery.resultCards,3);assert.equal(delivery.resultArt,3);}
 
    assert.ok(!/[\p{Script=Cyrillic}]/u.test(await page.locator('.gb-native-sequence').innerText()),slug+' untranslated interior');
