@@ -1,0 +1,126 @@
+name: British production link audit (read only)
+on:
+  pull_request:
+    branches: [chatgpt/live-link-audit-base-20261130]
+permissions:
+  contents: read
+jobs:
+  live-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit public live URLs, targets and anchors
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, urllib.parse, re, json, time
+          from html.parser import HTMLParser
+          from concurrent.futures import ThreadPoolExecutor
+          from collections import Counter
+          BASE='https://mrseo.tech'
+          SEEDS=["/en/","/en/about/","/en/portfolio/","/en/contact/","/en/privacy/","/en/pricing/","/en/seo/","/en/google-ads/","/en/online-shop-development/","/en/website-design/","/en/web-development/","/en/local-seo/","/en/ecommerce-seo/","/en/service-business-seo/","/en/international-seo/","/en/seo-audit/","/en/google-ads-audit/","/en/performance-max/","/en/google-shopping/","/en/local-google-ads/","/en/ga4-conversions/","/en/analytics/","/en/woocommerce-shopify-stores/","/en/store-conversion/","/en/store-migration/","/en/catalog-automation/","/en/merchant-center-help/","/en/local-business-websites/","/en/service-websites/","/en/landing-pages/","/en/corporate-websites/","/en/website-redesign/","/en/wordpress-care/","/en/web-applications/","/en/api-integrations/","/en/website-speed-security/","/en/wordpress-development/","/en/business-automation/","/en/crm-development/","/en/business-dashboards/","/en/client-portals/","/en/mobile-app-development/","/en/technical-seo/","/en/shopify-seo/","/en/ai-search-optimization/","/en/white-label-seo/","/en/google-search-ads/","/en/ai-agents/","/en/chatbot-development/","/en/payment-integration/"]
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True); self.links=[]; self.ids=set(); self.lang=''; self.canonical=''; self.robots=''; self.h1=[]; self.inh1=False; self.anchor=None; self.classes=set()
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs); c=a.get('class','').split(); self.classes.update(c)
+                  if a.get('id'): self.ids.add(a['id'])
+                  if t=='a' and a.get('name'): self.ids.add(a['name'])
+                  if t=='html': self.lang=a.get('lang','')
+                  if t=='link' and a.get('rel','').lower()=='canonical': self.canonical=a.get('href','')
+                  if t=='meta' and a.get('name','').lower()=='robots': self.robots=a.get('content','')
+                  if t=='h1': self.h1.append(''); self.inh1=True
+                  if t=='a' and a.get('href') is not None:
+                      self.anchor={'href':a['href'],'text':a.get('aria-label',''),'classes':c}; self.links.append(self.anchor)
+              def handle_endtag(self,t):
+                  if t=='a': self.anchor=None
+                  if t=='h1': self.inh1=False
+              def handle_data(self,d):
+                  if self.inh1: self.h1[-1]+=d
+                  if self.anchor is not None: self.anchor['text']+=d
+          def fetch(url):
+              for attempt in range(2):
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; MrSeo-LinkAudit/1.0)','Accept':'text/html,application/xhtml+xml,*/*;q=0.5','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=18) as r:
+                          p=Page(); typ=r.headers.get('Content-Type','')
+                          if 'html' in typ: p.feed(r.read(6_000_000).decode(r.headers.get_content_charset() or 'utf-8',errors='replace'))
+                          return (r.status,r.geturl(),p,r.headers.get('X-Robots-Tag',''),'')
+                  except urllib.error.HTTPError as e:
+                      if e.code in (429,500,502,503,504) and attempt==0: time.sleep(1); continue
+                      return (e.code,e.geturl(),None,'',str(e))
+                  except Exception as e:
+                      if attempt==0: time.sleep(1); continue
+                      return (0,url,None,'',str(e))
+          def get(urls):
+              urls=sorted(set(urls))
+              with ThreadPoolExecutor(max_workers=5) as ex: return dict(zip(urls,ex.map(fetch,urls)))
+          def local(u): return urllib.parse.urlsplit(u).hostname in ('mrseo.tech','www.mrseo.tech')
+          def path(u): return urllib.parse.urlsplit(u).path
+          def en(u): return local(u) and path(u).startswith('/en/')
+          def norm(u): return urllib.parse.urldefrag(u)[0]
+          issues=[]; rows=[]; all_edges=[]; ignored=Counter()
+          pages=get(BASE+p for p in SEEDS)
+          # Crawl any other discovered English pages, without following forms or unsafe action URLs.
+          for iteration in range(3):
+              extra=set()
+              for src,(status,end,p,robots,err) in list(pages.items()):
+                  if status!=200 or not p or not en(src): continue
+                  for a in p.links:
+                      h=a['href'].strip(); u=urllib.parse.urljoin(end,h); parsed=urllib.parse.urlsplit(u)
+                      if en(u) and parsed.scheme in ('http','https') and not parsed.query and '/wp-admin' not in parsed.path and not parsed.path.endswith(('.pdf','.zip','.xml','.jpg','.png','.webp')):
+                          if norm(u) not in pages: extra.add(norm(u))
+              if not extra: break
+              if len(pages)+len(extra)>250: issues.append({'type':'crawl_limit','count':len(extra)}); break
+              pages.update(get(extra))
+          for src,(status,end,p,robots,err) in pages.items():
+              row={'url':src,'status':status,'final':end,'h1':p.h1 if p else [],'lang':p.lang if p else '', 'canonical':p.canonical if p else '', 'noindex':bool(p and 'noindex' in (p.robots+' '+robots).lower()),'native':bool(p and 'gb-native-sequence' in p.classes),'new_art':bool(p and 'gb-catalog-native-art' in p.classes),'links':len(p.links) if p else 0}
+              rows.append(row)
+              if status!=200 or not p: issues.append({'type':'page_status','url':src,'status':status,'error':err}); continue
+              if end.rstrip('/')!=src.rstrip('/'): issues.append({'type':'page_redirect','url':src,'final':end})
+              if p.lang!='en-GB' or len(p.h1)!=1 or 'error404' in p.classes: issues.append({'type':'wrong_page','url':src,'lang':p.lang,'h1':p.h1})
+              if p.canonical.rstrip('/')!=src.rstrip('/'): issues.append({'type':'canonical','url':src,'actual':p.canonical})
+              if not row['noindex']: issues.append({'type':'noindex_missing','url':src})
+              for a in p.links:
+                  h=a['href'].strip(); u=urllib.parse.urljoin(end,h); parsed=urllib.parse.urlsplit(u)
+                  if not h or h=='#': ignored['empty_or_ui_fragment']+=1; continue
+                  if parsed.scheme not in ('http','https'): ignored[parsed.scheme or 'other']+=1; continue
+                  if '/wp-admin' in parsed.path or 'logout' in parsed.path or parsed.query and re.search(r'(^|&)(action|add-to-cart|_wpnonce)=',parsed.query): ignored['action_url']+=1; continue
+                  all_edges.append({'source':src,'href':h,'target':norm(u),'fragment':urllib.parse.unquote(parsed.fragment),'text':' '.join(a['text'].split())[:180],'class':a['classes']})
+          targets={e['target'] for e in all_edges if local(e['target'])}
+          pages.update(get(targets-set(pages)))
+          external={e['target'] for e in all_edges if not local(e['target'])}
+          ext=get(external)
+          problems=set()
+          for e in all_edges:
+              tgt=e['target']; status,end,p,robots,err=(pages if local(tgt) else ext)[tgt]
+              kind=None
+              if status>=400 or status==0: kind='broken_internal' if local(tgt) else 'external_unverified'
+              elif local(tgt) and en(tgt) and (not en(end) or (p and (p.lang!='en-GB' or 'error404' in p.classes))): kind='wrong_language_or_soft404'
+              elif local(tgt) and en(tgt) and norm(end).rstrip('/')!=tgt.rstrip('/'): kind='internal_redirect'
+              elif local(tgt) and e['fragment'] and p and e['fragment'] not in p.ids: kind='missing_anchor'
+              elif local(tgt) and any(c in e['class'] for c in ('pt-node','mrseo-catalog-link','mrseo-catalog-parent')) and not en(tgt): kind='wrong_menu_language'
+              if kind:
+                  key=(kind,e['source'],e['href'])
+                  if key not in problems: issues.append(dict(e,type=kind,status=status,final=end,error=err)); problems.add(key)
+          # Compare the real header service links with the source-of-truth UK navigation catalogue.
+          raw=open('wp-content/themes/mrseo-tech/inc/en-gb-premium-navigation.php').read()
+          expected=json.loads(raw.split("<<<'MRSEO_GB_PREMIUM_NAV'\n",1)[1].split('\nMRSEO_GB_PREMIUM_NAV',1)[0])
+          expected_paths={'/en/'+slug+'/' for groups in expected.values() for _,items in groups for slug,label in items}
+          home=BASE+'/en/'
+          actual_paths={path(e['target']) for e in all_edges if e['source']==home and 'mrseo-catalog-link' in e['class']}
+          if expected_paths!=actual_paths: issues.append({'type':'menu_inventory','missing':sorted(expected_paths-actual_paths),'unexpected':sorted(actual_paths-expected_paths)})
+          for row in rows:
+              if path(row['url']) in ['/en/seo/','/en/google-ads/','/en/web-development/','/en/website-design/','/en/online-shop-development/'] and not row['new_art']: issues.append({'type':'release_marker_missing','url':row['url']})
+          counts=Counter(i['type'] for i in issues)
+          report={'checked_seed_pages':len(SEEDS),'crawled_en_pages':len(rows),'http_200_en':sum(x['status']==200 for x in rows),'total_link_occurrences':len(all_edges),'unique_internal_targets':len(targets),'unique_external_targets':len(external),'expected_menu_links':len(expected_paths),'actual_menu_links':len(actual_paths),'ignored':dict(ignored),'issues':dict(counts),'pages':rows,'details':issues}
+          with open('live-link-audit.json','w') as f: json.dump(report,f,ensure_ascii=False,indent=2)
+          print('AUDIT_SUMMARY '+json.dumps({k:v for k,v in report.items() if k not in ('pages','details')},ensure_ascii=False))
+          for row in rows: print('PAGE '+json.dumps(row,ensure_ascii=False))
+          for issue in issues: print('ISSUE '+json.dumps(issue,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: british-production-link-audit
+          path: live-link-audit.json
