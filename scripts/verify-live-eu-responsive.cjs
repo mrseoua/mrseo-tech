@@ -140,12 +140,20 @@ async function audit(browser,viewport,lang,slug){
       const newer=document.querySelector('.uws-page');
       const scene=newer?.querySelector('.uws-demo');
       const rect=scene?.getBoundingClientRect();
+      const native=document.querySelector('.gb-native-sequence');
+      const work=native?.querySelector('[data-ua-stage="work"] .pti-wrap');
+      const step=work?.querySelector('.pti-step');
+      const box=work?.getBoundingClientRect();
+      const copy=[...native?.querySelectorAll('.gb-native-delivery .pti-step p')||[]].map(x=>x.textContent.trim());
       return {
         existing:!!old,newPage:!!newer,
+        native:!!native,workStyled:!!box&&box.left>=15&&box.right<=innerWidth-15&&!!step&&parseFloat(getComputedStyle(step).borderTopWidth)>=1&&parseFloat(getComputedStyle(step.querySelector('h3')).fontSize)>=22&&copy.length>=3&&copy.length===new Set(copy).size,
+        nativeStyles:!!document.querySelector('#mrseo-gb-native-ua-base-css')&&!!document.querySelector('#mrseo-gb-native-ua-commercial-css'),
+        stages:[...native?.querySelectorAll('[data-ua-stage]')||[]].map(e=>e.dataset.uaStage),
         oldScene:!!old?.querySelector('.pl-svc-scene,.category-home .pt-globe'),
-        pains:old?.querySelectorAll('.pl-svc-need').length||newer?.querySelectorAll('.uws-pains .ukseo-problem-card').length||0,
-        outcomes:old?.querySelectorAll('.pl-svc-outcome-list>div').length||newer?.querySelectorAll('.uws-solution-list>div').length||0,
-        faq:old?.querySelectorAll('.pl-svc-faq-items details').length||newer?.querySelectorAll('.uws-faq details').length||0,
+        pains:native?.querySelectorAll('[data-gb-problem-pair]').length||0,
+        outcomes:native?.querySelectorAll('[data-ua-stage="work"] .pti-step').length||0,
+        faq:native?.querySelectorAll('[data-ua-stage="faq"] details').length||0,
         unnecessary:old?.querySelectorAll('.pl-svc-process,.pl-svc-example,.pl-svc-limits,.pl-svc-related').length||0,
         actualUK:!!newer&&!(/[А-Яа-яІіЇїЄєҐґ]/.test(scene?.textContent||'')),
         heroGeometry:!!newer?!!rect&&rect.width>240&&rect.left>=-2&&rect.right<=innerWidth+2:true,
@@ -176,8 +184,8 @@ async function audit(browser,viewport,lang,slug){
     orbitMaster:!!document.querySelector(uaHome?'.pt-ua-home .pt-orbit':'.orbit-lab .lab-shell .lab-visual'),
     uaPremiumHome:!!document.querySelector('.pt-ua-home:not(.category-home)'),
     premiumCommercial:(()=>{
-      const root=document.querySelector('.puc-page'),hero=root?.querySelector('.psc-hero-stage'),scenes=[...root?.querySelectorAll('svg.puc-motion')||[]];
-      return {route:root?.dataset.pucRoute||'',css:!!document.querySelector('link[href*="premium-ua-commercial.css"]'),hero:!!hero,
+      const root=document.querySelector('.puc-page:not(.gb-native-problem-shell):not(.gb-native-delivery):not(.gb-native-close)'),hero=root?.querySelector('.psc-hero-stage'),scenes=[...root?.querySelectorAll('svg.puc-motion')||[]];
+      return {route:root?.dataset.pucRoute||'',css:!!document.querySelector('link[href*="premium-ua-commercial.css"]:not(#mrseo-gb-native-ua-commercial-css)'),hero:!!hero,
         heroWidth:hero?.getBoundingClientRect().width||0,heroParts:hero?.querySelectorAll('[data-puc-part]').length||0,
         geometry:scenes.every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-2&&r.right<=innerWidth+2}),
         families:scenes.map(el=>el.dataset.pucScene),animations:scenes.every(el=>!!el.querySelector('animate,animateMotion,animateTransform')),
@@ -208,10 +216,10 @@ async function audit(browser,viewport,lang,slug){
        final:!!root?.querySelector('.psc-final a[href$="/contact/"]'),result:!!root?.querySelector('.psc-result p')};
     })(),
     premiumInterior:(()=>{
-      const root=document.querySelector('.pti-page'),stage=root?.querySelector('.pti-stage'),scene=root?.querySelector('.pti-scene');
+      const root=document.querySelector('.pti-page:not(.gb-native-problem-shell):not(.gb-native-delivery):not(.gb-native-close)'),stage=root?.querySelector('.pti-stage'),scene=root?.querySelector('.pti-scene');
       const rect=stage?.getBoundingClientRect(),story=root?.querySelector('[data-pti-story]');
       const imgs=[...root?.querySelectorAll('img')||[]];
-      return {seoHub:!!root?.querySelector('.seo-hub'),route:root?.dataset.ptiService||'',style:!!document.querySelector('link[href*="premium-ua-interiors.css"]'),
+      return {seoHub:!!root?.querySelector('.seo-hub'),route:root?.dataset.ptiService||'',style:!!document.querySelector('link[href*="premium-ua-interiors.css"]:not(#mrseo-gb-native-ua-base-css)'),
         geometry:!!rect&&rect.width>240&&rect.left>=-2&&rect.right<=innerWidth+2,
         scene:!!scene,sceneSvg:!!stage?.querySelector('svg.pti-scene-svg'),sceneMotion:stage?.querySelectorAll('animate,animateMotion,animateTransform').length||0,
         images:imgs.length,realImages:imgs.every(x=>x.getAttribute('src')?.startsWith('data:image/webp;base64,')),
@@ -569,18 +577,18 @@ async function audit(browser,viewport,lang,slug){
     item.errors.push('UA/RU/UK-only new service page leaked to '+lang);
   if(lang==='en'&&slug!==''&&slug!=='privacy'&&!c.enGbStyles)
     item.errors.push('UK premium interior stylesheet missing');
-  if(lang!=='en'&&(c.enGbStyles||c.enGbScenesCss))
+  if(lang!=='en'&&(c.enGbStyles||c.enGbScenesCss||c.enGbPages.native||c.enGbPages.nativeStyles))
     item.errors.push('UK-only interior stylesheet leaked to '+lang);
   if(lang==='en'&&enGbNewSlugs.includes(slug)){
     const u=c.enGbPages;
-    if(!u.newPage||!u.actualUK||!u.heroGeometry||!u.contact||!c.enGbScenesCss||
+    if(!u.newPage||!u.actualUK||!u.heroGeometry||!u.contact||!c.enGbScenesCss||!u.native||!u.nativeStyles||!u.workStyled||
        u.pains!==3||u.outcomes!==3||u.faq!==3)
       item.errors.push('UK service/scene/copy failed '+slug+': '+JSON.stringify(u));
   }
   if(lang==='en'&&enGbExisting.includes(slug)){
     const u=c.enGbPages;
-    if(!u.existing||!u.oldScene||!u.contact||u.unnecessary!==0||
-       u.pains!==3||u.outcomes!==3||u.faq!==3)
+    if(!u.existing||!u.oldScene||!u.contact||u.unnecessary!==0||!u.native||!u.nativeStyles||!u.workStyled||
+       u.pains!==3||u.outcomes!==(['seo','google-ads','online-shop-development','website-design'].includes(slug)?4:3)||u.faq!==3)
       item.errors.push('UK compact commercial page failed '+slug+': '+JSON.stringify(u));
   }
   if(lang!=='ru'&&c.ruNewStyles)
