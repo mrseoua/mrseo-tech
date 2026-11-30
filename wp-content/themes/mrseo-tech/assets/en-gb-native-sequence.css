@@ -1,0 +1,28 @@
+/* UK-only native paired problem / approach / work / result / terms sequence. */
+html[lang="en-GB"] .gb-native-sequence .ua-paired-rows{display:grid;grid-template-columns:1fr;gap:14px}
+html[lang="en-GB"] .gb-native-sequence .ua-paired-row{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,42px);align-items:center;padding:clamp(20px,3vw,34px);background:#fffaf2;border:1px solid #d5c4af;border-radius:20px;text-align:left;min-height:0}
+html[lang="en-GB"] .gb-native-sequence .ua-paired-row>*{min-width:0;margin:0;grid-column:auto;grid-row:auto}
+html[lang="en-GB"] .gb-native-sequence .ua-paired-problem h3{font-size:clamp(21px,2vw,28px);line-height:1.16;margin:8px 0 10px}
+html[lang="en-GB"] .gb-native-sequence .ua-paired-row p{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:#514b43;overflow-wrap:anywhere;margin:0}
+html[lang="en-GB"] .gb-native-sequence .ua-paired-answer{border-left:2px solid #cbb79f;padding-left:clamp(16px,2vw,28px)}
+html[lang="en-GB"] .gb-native-sequence .gb-stage-label{display:block;color:var(--mrseo-brand-red);font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:9px}
+html[lang="en-GB"] .gb-native-sequence .ua-paired-answer p{font-weight:650;color:#292e28}
+html[lang="en-GB"] .gb-native-sequence .gb-lower-art svg{display:block;width:100%;height:auto}
+html[lang="en-GB"] .gb-native-sequence .gb-problem-number{font-size:clamp(34px,4vw,64px);font-weight:800;color:#8c725d}
+html[lang="en-GB"] .gb-native-sequence .gb-native-work-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+html[lang="en-GB"] .gb-native-sequence .gb-native-work-grid:not(:has(.gb-work-art)){grid-template-columns:1fr}
+html[lang="en-GB"] .gb-native-sequence .gb-work-art{min-width:0}
+html[lang="en-GB"] .gb-native-sequence .gb-native-result{margin:24px 0 0;padding:22px;border:1px solid #d5c4af;background:#fffaf2;border-radius:14px}
+html[lang="en-GB"] .gb-native-sequence .gb-native-result p{font-size:18px;line-height:1.55;margin-top:8px}
+html[lang="en-GB"] .gb-native-sequence .gb-native-band{padding:clamp(32px,5vw,66px) 0;background:#f5efe5;border-block:1px solid #d5c4af}
+html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid{width:min(100% - 96px,1510px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid h2{font-size:clamp(30px,3.4vw,46px);line-height:1.12;margin:8px 0;letter-spacing:-.045em;color:#292e28}
+html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid h2 em{color:var(--mrseo-brand-red);font-style:normal}
+html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid p{font-size:18px;line-height:1.55;margin:8px 0;color:#514b43}
+html[lang="en-GB"] .gb-native-sequence .gb-native-final-art{width:clamp(90px,13vw,170px);flex-shrink:0}
+html[lang="en-GB"] .gb-native-sequence .gb-native-final-art:empty{display:none}
+html[lang="en-GB"] .gb-native-sequence .gb-native-final-art svg{width:100%;height:auto;display:block}
+html[lang="en-GB"] .gb-native-sequence .gb-native-problems h2,html[lang="en-GB"] .gb-native-sequence .gb-native-work h2{font-size:clamp(32px,4vw,54px)}
+@media(max-width:940px){html[lang="en-GB"] .gb-native-sequence .ua-paired-row{grid-template-columns:minmax(0,.36fr) minmax(0,1fr)}html[lang="en-GB"] .gb-native-sequence .ua-paired-answer{grid-column:2;border-left:0;border-top:1px solid #d5c4af;padding:16px 0 0}html[lang="en-GB"] .gb-native-sequence .gb-native-work-grid,html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){html[lang="en-GB"] .gb-native-sequence .ua-paired-row{grid-template-columns:1fr;gap:14px;padding:20px}html[lang="en-GB"] .gb-native-sequence .ua-paired-answer{grid-column:1}html[lang="en-GB"] .gb-native-sequence .gb-problem-art{width:min(160px,55%)}html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid{width:calc(100% - 36px)}}
+@media(prefers-reduced-motion:reduce){html[lang="en-GB"] .gb-native-sequence .gb-lower-art *{animation:none!important;transition:none!important}}

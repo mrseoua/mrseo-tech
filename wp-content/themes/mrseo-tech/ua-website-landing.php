@@ -24,10 +24,11 @@ $kind=$p['scene'];
 require_once get_template_directory().'/inc/ua-service-scenes.php';
 $category=$p['group']??($tr('Створення сайтів','Создание сайтов','Website design'));
 $foot=$p['foot']??($tr('Дизайн · Мобільна версія · Зручний зв’язок','Дизайн · Мобильная версия · Связь','Design · Mobile · Enquiries'));
+if($en){require_once get_template_directory().'/inc/en-gb-native-sequence.php';add_action('wp_enqueue_scripts','mrseo_gb_native_assets',155);}
 get_header();
 ?>
-<div class="ukseo uws-page uws-page--<?php echo esc_attr($kind); ?>" id="main-content">
- <section class="ukseo-hero uws-hero" aria-labelledby="uws-title">
+<div class="ukseo uws-page uws-page--<?php echo esc_attr($kind); ?><?php if($en)echo ' gb-native-sequence';?>" id="main-content">
+ <section<?php if($en)echo ' data-ua-stage="hero"';?> class="ukseo-hero uws-hero" aria-labelledby="uws-title">
   <div class="container ukseo-hero-grid">
    <div class="ukseo-hero-copy">
     <nav class="ukseo-crumbs" aria-label="<?php echo esc_attr($tr('Навігація','Навигация','Breadcrumb')); ?>">
@@ -91,21 +92,22 @@ get_header();
    </div>
   </div>
  </section>
- <section class="ukseo-cases uws-pains" id="uws-pains" aria-labelledby="uws-pain-title">
+ <section<?php if($en)echo ' data-ua-stage="problems"';?> class="ukseo-cases uws-pains<?php if($en)echo ' gb-native-problems';?>" id="uws-pains" aria-labelledby="uws-pain-title">
   <div class="container">
    <div class="ukseo-section-head"><div><span class="ukseo-kicker"><?php echo esc_html($tr('ЗНАЙОМІ ПРОБЛЕМИ?','ЗНАКОМЫЕ СИТУАЦИИ?','FAMILIAR CHALLENGES?')); ?></span><h2 id="uws-pain-title"><?php echo esc_html($tr('Що заважає','Что мешает','What stops')); ?> <em><?php echo esc_html($tr('отримувати результат?','получать результат?','customers taking the next step?')); ?></em></h2></div></div>
-   <div class="ukseo-problem-grid">
-    <?php foreach($p['pains'] as $i=>$pain): ?>
+   <div class="ukseo-problem-grid<?php if($en)echo ' ua-paired-rows';?>">
+    <?php if($en){mrseo_gb_paired_rows(mrseo_slug(),$p['pains'],mrseo_gb_native_data()['answers'][mrseo_slug()]);}else{foreach($p['pains'] as $i=>$pain): ?>
     <article class="ukseo-problem-card">
      <div class="ukseo-card-number"><?php echo esc_html(sprintf('%02d',$i+1)); ?><span aria-hidden="true"><?php echo esc_html(array('◎','↗','◇')[$i]); ?></span></div>
      <h3><?php echo esc_html($pain[0]); ?></h3>
      <p><?php echo esc_html($pain[1]); ?></p>
     </article>
-    <?php endforeach; ?>
+    <?php endforeach;} ?>
    </div>
   </div>
  </section>
- <section class="uws-solution" id="uws-solution" aria-labelledby="uws-solution-title">
+ <?php if($en)mrseo_gb_native_approach(mrseo_slug());?>
+ <section<?php if($en)echo ' data-ua-stage="work"';?> class="uws-solution<?php if($en)echo ' gb-native-work';?>" id="uws-solution" aria-labelledby="uws-solution-title">
   <div class="container uws-solution-grid">
    <div class="uws-solution-lead">
     <span class="ukseo-kicker"><?php echo esc_html($tr('ЩО РОБИМО','ЧТО ДЕЛАЕМ','HOW WE HELP')); ?></span>
@@ -115,7 +117,8 @@ get_header();
      echo esc_html($parts[0]);
      if(isset($parts[1]))echo ' <em>'.esc_html(str_replace('</em>','',$parts[1])).'</em>';
     ?></h2>
-    <div class="uws-result" aria-label="<?php echo esc_attr($tr('Що ви отримаєте','Что вы получите','What you receive')); ?>">
+    <?php if($en){ob_start();$has=mrseo_gb_lower_art(mrseo_slug(),3);$scene=ob_get_clean();if($has)echo '<div class="gb-work-art">'.$scene.'</div>';}?>
+    <div<?php if($en)echo ' data-ua-stage="result"';?> class="uws-result<?php if($en)echo ' gb-native-result';?>" aria-label="<?php echo esc_attr($tr('Що ви отримаєте','Что вы получите','What you receive')); ?>">
      <span><?php echo esc_html($tr('ЩО ВИ ОТРИМАЄТЕ','ЧТО ВЫ ПОЛУЧИТЕ','WHAT YOU RECEIVE')); ?></span>
      <p><?php echo esc_html($p['result']); ?></p>
     </div>
@@ -136,7 +139,8 @@ get_header();
    </div>
   </div>
  </section>
- <section class="ukseo-faq uws-faq" aria-labelledby="uws-faq-title">
+ <?php if($en)mrseo_gb_native_terms();?>
+ <section<?php if($en)echo ' data-ua-stage="faq"';?> class="ukseo-faq uws-faq" aria-labelledby="uws-faq-title">
   <div class="container ukseo-faq-grid">
    <div><span class="ukseo-kicker"><?php echo esc_html($tr('ПЕРЕД ПОЧАТКОМ','ПЕРЕД НАЧАЛОМ','BEFORE YOU START')); ?></span><h2 id="uws-faq-title"><?php echo esc_html($tr('Коротко про','Коротко о','A few')); ?> <em><?php echo esc_html($tr('важливе.','важном.','practical questions.')); ?></em></h2></div>
    <div class="ukseo-faq-items">
@@ -146,8 +150,9 @@ get_header();
    </div>
   </div>
  </section>
- <section class="ukseo-final uws-final" aria-labelledby="uws-final-title">
+ <section<?php if($en)echo ' data-ua-stage="cta"';?> class="ukseo-final uws-final" aria-labelledby="uws-final-title">
   <div class="container ukseo-final-grid">
+   <?php if($en){ob_start();$has=mrseo_gb_lower_art(mrseo_slug(),4);$scene=ob_get_clean();if($has)echo '<div class="gb-native-final-art">'.$scene.'</div>';}?>
    <div><span class="ukseo-kicker"><?php echo esc_html($tr('ПОЧНІМО З ВАШОЇ ЗАДАЧІ','НАЧНЁМ С ВАШЕЙ ЗАДАЧИ','START WITH THE REAL PROBLEM')); ?></span><h2 id="uws-final-title"><?php
      $parts=explode('<em>',$p['ctaTitle'],2);
      echo esc_html($parts[0]);
