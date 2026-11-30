@@ -55,6 +55,14 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    assert.equal(await page.locator('h1').count(),1,slug+' H1');assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),url);
    const m=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,text:document.querySelector('main')?.innerText||'',planet:document.querySelector('.category-home .pt-globe')!==null,nodes:[...document.querySelectorAll('.category-home .pt-node')].map(a=>a.pathname).sort(),tiles:[...document.querySelectorAll('.category-tile a')].map(a=>a.pathname).sort(),robots:document.querySelector('meta[name=robots]')?.content}));
    assert.ok(m.overflow<=2,slug+' overflow '+width);assert.ok(!/[\p{Script=Cyrillic}]/u.test(m.text),slug+' untranslated text');assert.ok(m.robots.includes('noindex'));assert.deepEqual(errors,[]);
+   assert.equal(await page.locator('.gb-native-sequence').count(),1,slug+' native sequence');
+   const pairs=await page.locator('[data-gb-problem-pair]').evaluateAll(es=>es.map(e=>({problem:e.querySelector('.ua-paired-problem h3')?.textContent.trim(),solution:e.querySelector('.ua-paired-answer p')?.textContent.trim(),width:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right})));
+   assert.equal(pairs.length,3,slug+' paired problems');
+   assert.ok(pairs.every(x=>x.problem&&x.solution&&x.width>200&&x.right<=width+2),slug+' pair copy/geometry');
+   const stages=await page.locator('.gb-native-sequence [data-ua-stage]').evaluateAll(es=>es.map(e=>e.dataset.uaStage));
+   const expected=['hero','problems','approach',...(parents.includes(slug)?['catalog']:[]),'work','result','terms','faq','cta'];
+   assert.deepEqual(stages,expected,slug+' native stage order');
+   assert.ok(!/[\p{Script=Cyrillic}]/u.test(await page.locator('.gb-native-sequence').innerText()),slug+' untranslated interior');
    if(["technical-seo","shopify-seo","ai-search-optimization","white-label-seo","google-search-ads","ai-agents","chatbot-development","payment-integration"].includes(slug)){assert.equal(await page.locator('.gb-premium-art svg,.gb-premium-art img').count(),1,slug+' original illustration');assert.ok(await page.locator('.gb-service-crosslinks a').count()>=2,slug+' genuine related links');}
    if(parents.includes(slug)){assert.ok(m.planet&&m.nodes.length>=3);assert.deepEqual(m.nodes,m.tiles);await page.waitForFunction(()=>document.querySelectorAll('.category-home .pt-orbit-lines path').length===document.querySelectorAll('.category-home .pt-node').length);}
    await page.screenshot({path:path.join(out,'service-'+slug+'-'+width+'.png'),fullPage:true});await page.close();
