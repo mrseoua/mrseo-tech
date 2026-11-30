@@ -28,6 +28,7 @@ if($en){require_once get_template_directory().'/inc/en-gb-native-sequence.php';a
 get_header();
 ?>
 <div class="ukseo uws-page uws-page--<?php echo esc_attr($kind); ?><?php if($en)echo ' gb-native-sequence';?>" id="main-content">
+ <?php if($en){mrseo_gb_native_hero(mrseo_slug(),$p['kicker'],$p['headline'],$p['lead'],$p['button'],'uws-pains',$foot,$p['title'],$p['benefits'],$category);}else{?>
  <section<?php if($en)echo ' data-ua-stage="hero"';?> class="ukseo-hero uws-hero" aria-labelledby="uws-title">
   <div class="container ukseo-hero-grid">
    <div class="ukseo-hero-copy">
@@ -92,6 +93,7 @@ get_header();
    </div>
   </div>
  </section>
+ <?php }?>
  <?php if($en){mrseo_gb_native_problems(mrseo_slug(),$p['pains'],mrseo_gb_native_data()['answers'][mrseo_slug()],'What is holding your business back?','','uws-pains');}else{?>
  <section<?php if($en)echo ' data-ua-stage="problems"';?> class="ukseo-cases uws-pains<?php if($en)echo ' gb-native-problems';?>" id="uws-pains" aria-labelledby="uws-pain-title">
   <div class="container">
