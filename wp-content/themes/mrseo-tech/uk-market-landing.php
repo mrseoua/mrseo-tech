@@ -12,6 +12,8 @@ if($pl_slug==='web-development'&&mrseo_locale()==='en'){
 $gb_hub=mrseo_gb_hub_route();
 require_once get_template_directory().'/inc/en-gb-service-art.php';
 if(mrseo_locale()!=='en'||!$pl_page){status_header(404);include get_404_template();return;}
+require_once get_template_directory().'/inc/en-gb-native-sequence.php';
+add_action('wp_enqueue_scripts','mrseo_gb_native_assets',155);
 get_header();
 $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','google-shopping'),true)?'commerce':(
  in_array($pl_slug,array('google-ads','google-ads-audit','performance-max'),true)?'ads':(
@@ -20,9 +22,9 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
  $pl_slug==='merchant-center-help'?'merchant':(
  $pl_slug==='wordpress-care'?'support':'web')))));
 ?>
-<div class="pl-svc pl-svc--en-gb-compact pl-svc--<?php echo esc_attr($pl_group);?> pl-svc-<?php echo esc_attr($pl_slug);?>" id="main-content">
+<div class="gb-native-sequence pl-svc pl-svc--en-gb-compact pl-svc--<?php echo esc_attr($pl_group);?> pl-svc-<?php echo esc_attr($pl_slug);?>" id="main-content">
  <?php if($gb_hub){mrseo_gb_category_orbit($pl_slug);}else{?>
- <section class="pl-svc-hero" aria-labelledby="pl-title">
+ <section data-ua-stage="hero" class="pl-svc-hero" aria-labelledby="pl-title">
   <div class="intl-wrap pl-svc-hero-grid">
    <div class="pl-svc-hero-copy">
     <nav class="pl-svc-crumb" aria-label="Breadcrumb"><a href="<?php echo esc_url(mrseo_url('','en'));?>">Home</a><span aria-hidden="true">/</span><span><?php echo esc_html($pl_page['kicker']);?></span></nav>
@@ -55,20 +57,20 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
   </div>
  </section>
  <?php }?>
- <section class="pl-svc-needs" id="pl-needs" aria-labelledby="pl-needs-h">
+ <section data-ua-stage="problems" class="pl-svc-needs gb-native-problems" id="pl-needs" aria-labelledby="pl-needs-h">
   <div class="intl-wrap">
    <div class="pl-svc-section-head"><div><div class="intl-kicker">BUSINESS CHALLENGES</div><h2 id="pl-needs-h"><?php echo esc_html($pl_page['intro']);?></h2></div><p><?php echo esc_html($pl_page['introText']);?></p></div>
-   <div class="pl-svc-need-grid">
-    <?php foreach($pl_page['problems'] as $i=>$item):?>
-     <article class="pl-svc-need"><div class="pl-svc-need-index">0<?php echo esc_html($i+1);?> <span aria-hidden="true">↗</span></div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p><div class="pl-svc-need-action"><small>OUR APPROACH</small><strong><?php echo esc_html($item[2]);?></strong></div></article>
-    <?php endforeach;?>
+   <div class="pl-svc-need-grid ua-paired-rows">
+    <?php mrseo_gb_paired_rows($pl_slug,$pl_page['problems'],array_column($pl_page['problems'],2),true);?>
    </div>
   </div>
  </section>
- <?php if($gb_hub)mrseo_gb_category_catalog($pl_slug);?>
- <section class="pl-svc-outcomes" aria-labelledby="pl-outcomes-title"><div class="intl-wrap pl-svc-outcomes-grid">
-  <div><div class="intl-kicker">WHAT YOU RECEIVE</div><h2 id="pl-outcomes-title">What you get <em>from our work.</em></h2><p><?php echo esc_html($pl_page['risk']); ?></p></div>
+ <?php mrseo_gb_native_approach($pl_slug);if($gb_hub)mrseo_gb_category_catalog($pl_slug);?>
+ <section data-ua-stage="work" class="pl-svc-outcomes gb-native-work" aria-labelledby="pl-outcomes-title"><div class="intl-wrap gb-native-work-grid">
+  <?php if(!$gb_hub){ob_start();$has=mrseo_gb_lower_art($pl_slug,3);$scene=ob_get_clean();if($has)echo '<div class="gb-work-art">'.$scene.'</div>';}?>
+  <div><div class="intl-kicker">04 / THE WORK WE DO</div><h2 id="pl-outcomes-title">What you get <em>from our work.</em></h2>
   <div class="pl-svc-outcome-list"><?php foreach($pl_page['outcomes'] as $i=>$item):?><div><span>0<?php echo esc_html($i+1);?></span><div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p></div></div><?php endforeach;?></div>
+  <div class="gb-native-result" data-ua-stage="result"><span class="gb-stage-label">05 / WHAT YOUR BUSINESS RECEIVES</span><p><?php echo esc_html(mrseo_gb_native_data()['results'][$pl_slug]);?></p></div></div>
  </div>
  <?php if(!empty($pl_page['related'])):?>
  <nav class="intl-wrap gb-service-crosslinks" aria-label="Related services"><span>Related services</span><?php foreach($pl_page['related'] as $link):?><a href="<?php echo esc_url(mrseo_url($link[0],'en'));?>"><?php echo esc_html($link[1]);?> <b aria-hidden="true">↗</b></a><?php endforeach;?></nav>
@@ -79,11 +81,13 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
  </p>
  <?php endif;?>
  </section>
- <section class="pl-svc-faq" aria-labelledby="pl-faq-title"><div class="intl-wrap pl-svc-faq-grid">
+ <?php mrseo_gb_native_terms($pl_page['risk']);?>
+ <section data-ua-stage="faq" class="pl-svc-faq" aria-labelledby="pl-faq-title"><div class="intl-wrap pl-svc-faq-grid">
   <div><div class="intl-kicker">COMMON QUESTIONS</div><h2 id="pl-faq-title">Before we work together.</h2></div>
   <div class="pl-svc-faq-items"><?php foreach($pl_page['faq'] as $row):?><details><summary><?php echo esc_html($row[0]);?> <span aria-hidden="true">+</span></summary><p><?php echo esc_html($row[1]);?></p></details><?php endforeach;?></div>
  </div></section>
  <section class="intl-final pl-svc-final" data-ua-stage="cta"><div class="intl-wrap intl-final-grid">
+  <?php if(!$gb_hub){ob_start();$has=mrseo_gb_lower_art($pl_slug,4);$scene=ob_get_clean();if($has)echo '<div class="gb-native-final-art">'.$scene.'</div>';}?>
   <div><div class="intl-kicker">MRSEO.TECH / NEXT STEP</div><h2>Tell us what you'd like to build or improve.</h2><p>A brief description and your current website (if any) are enough. We'll discuss scope, constraints and useful next steps before making a proposal.</p></div>
   <a class="intl-final-link" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($pl_page['cta']);?> ↗</a>
  </div></section>
