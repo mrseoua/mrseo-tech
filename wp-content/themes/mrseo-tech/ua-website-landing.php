@@ -92,6 +92,7 @@ get_header();
    </div>
   </div>
  </section>
+ <?php if($en){mrseo_gb_native_problems(mrseo_slug(),$p['pains'],mrseo_gb_native_data()['answers'][mrseo_slug()],'What is holding your business back?','','uws-pains');}else{?>
  <section<?php if($en)echo ' data-ua-stage="problems"';?> class="ukseo-cases uws-pains<?php if($en)echo ' gb-native-problems';?>" id="uws-pains" aria-labelledby="uws-pain-title">
   <div class="container">
    <div class="ukseo-section-head"><div><span class="ukseo-kicker"><?php echo esc_html($tr('ЗНАЙОМІ ПРОБЛЕМИ?','ЗНАКОМЫЕ СИТУАЦИИ?','FAMILIAR CHALLENGES?')); ?></span><h2 id="uws-pain-title"><?php echo esc_html($tr('Що заважає','Что мешает','What stops')); ?> <em><?php echo esc_html($tr('отримувати результат?','получать результат?','customers taking the next step?')); ?></em></h2></div></div>
@@ -106,6 +107,7 @@ get_header();
    </div>
   </div>
  </section>
+ <?php }?>
  <?php if($en)mrseo_gb_native_approach(mrseo_slug());?>
  <?php if($en){$gbHeading=explode('<em>',$p['sectionTitle'],2);$gbHeading[1]=str_replace('</em>','',$gbHeading[1]??'');mrseo_gb_native_work(mrseo_slug(),$p['benefits'],$p['result'],$gbHeading);?>
  <div class="gb-native-related-wrap">
@@ -147,6 +149,7 @@ get_header();
  </section>
  <?php }?>
  <?php if($en)mrseo_gb_native_terms();?>
+ <?php if($en){$gbFinal=explode('<em>',$p['ctaTitle'],2);$gbFinal[1]=str_replace('</em>','',$gbFinal[1]??'');mrseo_gb_native_close(mrseo_slug(),$p['faq'],$gbFinal,$p['ctaLead'],'Discuss your project');}else{?>
  <section<?php if($en)echo ' data-ua-stage="faq"';?> class="ukseo-faq uws-faq" aria-labelledby="uws-faq-title">
   <div class="container ukseo-faq-grid">
    <div><span class="ukseo-kicker"><?php echo esc_html($tr('ПЕРЕД ПОЧАТКОМ','ПЕРЕД НАЧАЛОМ','BEFORE YOU START')); ?></span><h2 id="uws-faq-title"><?php echo esc_html($tr('Коротко про','Коротко о','A few')); ?> <em><?php echo esc_html($tr('важливе.','важном.','practical questions.')); ?></em></h2></div>
@@ -168,5 +171,6 @@ get_header();
    <a class="ukseo-button ukseo-button-light" href="<?php echo esc_url(mrseo_url('contact')); ?>"><?php echo esc_html($tr('Обговорити проєкт','Обсудить проект','Discuss your project')); ?> <span aria-hidden="true">↗</span></a>
   </div>
  </section>
+ <?php }?>
 </div>
 <?php get_footer(); ?>
