@@ -62,6 +62,16 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    const stages=await page.locator('.gb-native-sequence [data-ua-stage]').evaluateAll(es=>es.map(e=>e.dataset.uaStage));
    const expected=['hero','problems','approach',...(parents.includes(slug)?['catalog']:[]),'work','result','terms','faq','cta'];
    assert.deepEqual(stages,expected,slug+' native stage order');
+   const delivery=await page.locator('.gb-native-delivery').evaluate(e=>{
+    const wrap=e.querySelector('[data-ua-stage="work"] .pti-wrap'), step=e.querySelector('.pti-step'), heading=e.querySelector('.pti-step h3'), body=e.querySelector('.pti-step p');
+    const rect=wrap.getBoundingClientRect(), style=getComputedStyle(step);
+    return {left:rect.left,right:rect.right,width:rect.width,display:style.display,border:parseFloat(style.borderTopWidth),heading:parseFloat(getComputedStyle(heading).fontSize),body:body?parseFloat(getComputedStyle(body).fontSize):0,copy:[...e.querySelectorAll('.pti-step p')].map(x=>x.textContent.trim()),resultCards:e.querySelectorAll('[data-ua-stage="result"] .pti-card').length,resultArt:e.querySelectorAll('[data-ua-stage="result"] .pti-card svg').length};
+   });
+   assert.ok(delivery.left>=16&&width-delivery.right>=16&&Math.abs(delivery.left-(width-delivery.right))<=3,slug+' UA delivery margins '+width+': '+JSON.stringify(delivery));
+   assert.ok(delivery.border>=1&&delivery.heading>=22&&delivery.body>=17,slug+' native work style '+width+': '+JSON.stringify(delivery));
+   assert.equal(new Set(delivery.copy).size,delivery.copy.length,slug+' repeated generic work descriptions');
+   if(slug==='web-development'){assert.equal(delivery.resultCards,3);assert.equal(delivery.resultArt,3);}
+
    assert.ok(!/[\p{Script=Cyrillic}]/u.test(await page.locator('.gb-native-sequence').innerText()),slug+' untranslated interior');
    if(["technical-seo","shopify-seo","ai-search-optimization","white-label-seo","google-search-ads","ai-agents","chatbot-development","payment-integration"].includes(slug)){assert.equal(await page.locator('.gb-premium-art svg,.gb-premium-art img').count(),1,slug+' original illustration');assert.ok(await page.locator('.gb-service-crosslinks a').count()>=2,slug+' genuine related links');}
    if(parents.includes(slug)){assert.ok(m.planet&&m.nodes.length>=3);assert.deepEqual(m.nodes,m.tiles);await page.waitForFunction(()=>document.querySelectorAll('.category-home .pt-orbit-lines path').length===document.querySelectorAll('.category-home .pt-node').length);}
