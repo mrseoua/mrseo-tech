@@ -84,14 +84,13 @@ assert shared.count("<h1 ")==1 and shared.count('class="ukseo-final uws-final"')
 assert "mrseo_ru_website_data(mrseo_slug())" in shared and "mrseo_ua_website_data(mrseo_slug())" in shared
 existing_tpl=text("uk-market-landing.php")
 assert "pl-svc--en-gb-compact" in existing_tpl
-assert existing_tpl.count("<h1 ")==1
-assert "pl-svc-hero" in existing_tpl
+assert "mrseo_gb_native_hero(" in existing_tpl and "mrseo_gb_native_hero(" in shared
 native=text("inc/en-gb-native-sequence.php")
 for helper in ("mrseo_gb_native_problems","mrseo_gb_native_work","mrseo_gb_native_close"):
     assert helper+"(" in existing_tpl and helper+"(" in shared and "function "+helper+"(" in native
 for stage in ("problems","work","result","faq","cta"):
     assert 'data-ua-stage="'+stage+'"' in native
-for component in ("pti-wrap","pti-step","pti-faq","psc-result","psc-final"):
+for component in ("pti-wrap","pti-step","pti-faq","psc-result","psc-final","pti-hero-grid","psc-hero-stage","pti-tabs"):
     assert component in native
 assert "assets/premium-ua-interiors.css" in native and "assets/premium-ua-commercial.css" in native and "assets/ua-unified-style.css" in native
 assert "Tested against the requirements agreed for your project." not in native
