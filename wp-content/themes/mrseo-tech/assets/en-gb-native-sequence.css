@@ -61,3 +61,7 @@ html[lang="en-GB"] .gb-native-sequence .pl-svc-technical-link{width:min(1350px,9
 html[lang="en-GB"] .gb-native-sequence .gb-catalog-native-art{display:grid;place-items:center;overflow:hidden}
 html[lang="en-GB"] .gb-native-sequence .gb-catalog-native-art .gb-premium-art{width:100%;height:100%;margin:0;display:grid;place-items:center}
 html[lang="en-GB"] .gb-native-sequence .gb-catalog-native-art :is(svg,img){display:block;width:100%;height:100%;object-fit:contain;max-height:100%}
+
+/* Preserve the UA final button's dark-on-light contrast against legacy UK button rules. */
+html[lang="en-GB"] .gb-native-sequence .gb-native-close .psc-final a.pti-pill{color:#252c26!important;background:#fffaf3!important;border-color:#fffaf3!important}
+html[lang="en-GB"] .gb-native-sequence .gb-native-close .psc-final a.pti-pill:hover{color:#252c26!important;background:#ead8c9!important;border-color:#ead8c9!important}
