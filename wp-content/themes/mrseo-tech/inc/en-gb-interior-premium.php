@@ -52,7 +52,7 @@ function mrseo_gb_category_tile_art($path){
  $art=preg_replace('~\bid="([^"]+)"~','id="'.$prefix.'$1"',$art);
  $art=preg_replace('~url\(#([^)]+)\)~','url(#'.$prefix.'$1)',$art);
  $art=preg_replace('~(href|xlink:href)="#([^"]+)"~','$1="#'.$prefix.'$2"',$art);
- echo '<div class="ct-premium-scene gb-catalog-native-art" data-ct-service="'.esc_attr($path).'">'.$art.'</div>';
+ echo '<div class="ct-premium-scene gb-catalog-native-art gb-premium-art" data-ct-service="'.esc_attr($path).'">'.$art.'</div>';
 }
 
 function mrseo_gb_category_catalog($slug){
