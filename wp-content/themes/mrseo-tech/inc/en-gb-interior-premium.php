@@ -38,21 +38,21 @@ function mrseo_gb_category_orbit($slug){
  </section></div><?php
 }
 
-/** Use approved Ukrainian artwork for existing services and native UK hero art for new ones.
- * Load the bounded catalogue thumbnails eagerly so no card is empty in a complete page render. */
+/** Keep the approved native category card geometry, with English service artwork.
+ * Never use UA-only raster thumbnails with embedded Ukrainian labels.
+ * Render the same already-localized SVG/hero asset as the corresponding service;
+ * the artwork itself must not depend on a lazy-load or a nested grid wrapper. */
 function mrseo_gb_category_tile_art($path){
- $files=mrseo_category_tile_artwork();
- $aliases=array('technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo','merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance');
- $key=$aliases[$path]??$path;
- $file=$files[$key]??null;
- if($file&&is_file(get_template_directory().'/assets/'.$file)){
-  echo '<div class="ct-premium-scene" data-ct-service="'.esc_attr($path).'"><img src="'.esc_url(get_template_directory_uri().'/assets/'.$file).'" alt="" width="480" height="280" loading="eager" decoding="async"></div>';
-  return;
- }
  require_once __DIR__.'/en-gb-service-art.php';
- echo '<div class="ct-premium-scene gb-catalog-native-art" data-ct-service="'.esc_attr($path).'">';
- mrseo_gb_service_art($path);
- echo '</div>';
+ ob_start();$has=mrseo_gb_service_art($path);$art=ob_get_clean();
+ if(!$has||$art==='')return;
+ $art=preg_replace('~^<div class="gb-premium-art">|</div>$~','',$art);
+ $art=str_replace('decoding="async"','loading="eager" decoding="sync"',$art);
+ $prefix='gb-tile-'.sanitize_key($path).'-';
+ $art=preg_replace('~\bid="([^"]+)"~','id="'.$prefix.'$1"',$art);
+ $art=preg_replace('~url\(#([^)]+)\)~','url(#'.$prefix.'$1)',$art);
+ $art=preg_replace('~(href|xlink:href)="#([^"]+)"~','$1="#'.$prefix.'$2"',$art);
+ echo '<div class="ct-premium-scene gb-catalog-native-art" data-ct-service="'.esc_attr($path).'">'.$art.'</div>';
 }
 
 function mrseo_gb_category_catalog($slug){
