@@ -24,7 +24,7 @@ get_header();if(mrseo_locale()==='uk')mrseo_pue_marker('about');elseif(mrseo_loc
         <p class="about-hero-lead"><?php echo esc_html(mrseo_t(
           'Ми — невелика команда професіоналів із 10-річним досвідом у SEO, Google Ads, аналітиці та створенні сайтів. Як агентство інтернет-маркетингу, поєднуємо ці напрями, щоб знаходити причини проблем бізнесу й вирішувати їх без зайвої складності.',
           'Мы — небольшая команда профессионалов с 10-летним опытом в SEO, Google Ads, аналитике и создании сайтов. Помогаем бизнесу находить причины проблем и решать их без лишней сложности.',
-          'We are a small team of professionals with 10 years of experience in SEO, Google Ads, analytics and website development. We help businesses understand what is not working and fix it without unnecessary complexity.'
+          (mrseo_locale()==='en'?'We are a small team with 10 years of experience in SEO, Google Ads, analytics and web development. We find why businesses struggle to attract customers, make sales or manage their online operations, then put practical improvements in place.':'We are a small team of professionals with 10 years of experience in SEO, Google Ads, analytics and website development. We help businesses understand what is not working and fix it without unnecessary complexity.')
         ));?></p>
         <a class="btn about-hero-action" href="<?php echo esc_url(mrseo_url('contact'));?>"><?php echo esc_html(mrseo_t('Обговорити вашу задачу','Обсудить вашу задачу','Discuss your challenge'));?> <span aria-hidden="true">↗</span></a>
       </div>
@@ -57,7 +57,7 @@ get_header();if(mrseo_locale()==='uk')mrseo_pue_marker('about');elseif(mrseo_loc
           array('01',mrseo_t('Слухаємо','Слушаем','We listen'),mrseo_t(
             'З’ясовуємо, що турбує бізнес: мало звернень, дорогі продажі чи сайт, який не знаходять у Google.',
             'Выясняем, что беспокоит бизнес: мало заявок, дорогие продажи или сайт, который не находят в Google.',
-            'We start with the real issue: too few enquiries, expensive sales or a website that customers cannot find.'
+            (mrseo_locale()==='en'?'We start with what matters to you: too few enquiries, high customer acquisition costs or a website customers cannot find.':'We start with the real issue: too few enquiries, expensive sales or a website that customers cannot find.')
           )),
           array('02',mrseo_t('Перевіряємо','Проверяем','We investigate'),mrseo_t(
             'Дивимося на сайт, рекламу та дані. Шукаємо причини, а не припускаємо, що потрібно все переробляти.',

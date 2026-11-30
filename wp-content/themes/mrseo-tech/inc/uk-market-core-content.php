@@ -6,14 +6,14 @@ function mrseo_uk_core_data(){
   $raw=<<<'MRSEO_UK_CORE'
 {
   "seo": {
-    "title": "SEO Agency & SEO Services for UK Businesses | MrSeo.tech",
+    "title": "SEO Agency for UK Businesses | MrSeo.tech",
     "desc": "Technical SEO and organic search for UK firms: indexing, service pages, search intent and priorities for attracting relevant enquiries.",
     "kicker": "SEO SERVICES · UK",
     "hero": [
       "Customers are searching.",
-      "Can they find your business?"
+      "Make sure they can find you."
     ],
-    "lead": "We investigate search demand, technical barriers and service pages before recommending SEO work. Every change should have a purpose and a way to check it.",
+    "lead": "We identify why your website is missing valuable searches, improve the pages customers need and fix technical barriers to visibility. Our focus is on attracting the right people and turning organic search into a stronger source of business.",
     "focus": "Organic search needs useful pages, not just SEO reports.",
     "problems": [
       [
@@ -52,16 +52,16 @@ function mrseo_uk_core_data(){
     ],
     "outcomes": [
       [
-        "Prioritised SEO plan",
-        "A page-by-page priority list explaining what needs attention and why."
+        "Better-targeted service pages",
+        "Improve the pages that match your customers' searches and explain your offer clearly."
       ],
       [
-        "Developer-ready technical tasks",
-        "Specific URL, template and internal-linking tasks for implementation."
+        "Technical improvements",
+        "Fix confirmed crawling, indexing and internal-linking issues within the project scope."
       ],
       [
-        "Clear visibility and enquiry reporting",
-        "Defined measures for checking search visibility and useful enquiries."
+        "Visibility and enquiry reporting",
+        "Track relevant searches and enquiries so you can see how the work is progressing."
       ]
     ],
     "example": [
@@ -84,7 +84,7 @@ function mrseo_uk_core_data(){
         "We scope technical and content work separately."
       ]
     ],
-    "risk": "We do not guarantee rankings, leads or traffic.",
+    "risk": "We prioritise work with a clear commercial purpose. Rankings and enquiry volumes depend on competition, your offer and search demand.",
     "related": [
       [
         "seo-audit",
@@ -103,8 +103,8 @@ function mrseo_uk_core_data(){
       "ENQUIRIES"
     ],
     "cta": "Discuss SEO",
-    "intro": "Organic search needs useful pages, not just SEO reports.",
-    "introText": "If a key service page cannot appear in Google, we check that URL, its offer and how customers reach it before recommending extra content."
+    "intro": "Where is your website losing potential customers?",
+    "introText": "We focus on the searches, pages and technical issues that matter to your business, then implement the improvements agreed for your project."
   },
   "seo-audit": {
     "title": "SEO Audit Services UK | MrSeo.tech",
@@ -114,7 +114,7 @@ function mrseo_uk_core_data(){
       "Is Google overlooking key pages?",
       "Find the underlying cause."
     ],
-    "lead": "A standalone SEO audit checks crawling, indexing, redirects and page templates, separating confirmed barriers from low-impact scanner warnings. You receive a prioritised report; ongoing technical implementation is scoped separately.",
+    "lead": "Find out why important pages are not performing before spending more on SEO. We investigate crawling, indexing, redirects, internal links and page templates, then deliver a prioritised report with examples and practical fixes. Implementation can be arranged separately.",
     "focus": "An audit should produce a plan, not a pile of alerts.",
     "problems": [
       [
@@ -153,16 +153,16 @@ function mrseo_uk_core_data(){
     ],
     "outcomes": [
       [
-        "Evidence-led findings",
-        "Findings with example URLs, observed evidence and clear priorities."
+        "Evidence of the real problems",
+        "Specific affected URLs, examples and an explanation of why each issue matters."
       ],
       [
-        "Clear developer tasks",
-        "Developer-ready instructions describing the intended behaviour."
+        "An actionable fix list",
+        "Clear instructions your developer or our team can implement."
       ],
       [
-        "A rechecking plan",
-        "A checklist for verifying corrections after they are implemented."
+        "A way to verify the fixes",
+        "A checklist to confirm each issue has been addressed."
       ]
     ],
     "example": [
@@ -204,18 +204,18 @@ function mrseo_uk_core_data(){
       "FIX PLAN"
     ],
     "cta": "Request an SEO audit",
-    "intro": "An audit should produce a plan, not a pile of alerts.",
-    "introText": "We show precise affected URLs and the reason for each finding. The audit produces evidence and a fix list, not unrequested implementation."
+    "intro": "Find the issues worth fixing first.",
+    "introText": "We distinguish confirmed SEO problems from harmless scanner warnings, so your team knows where to concentrate its time and budget."
   },
   "ecommerce-seo": {
-    "title": "Ecommerce SEO Agency for UK Online Shops | MrSeo.tech",
+    "title": "Ecommerce SEO Agency UK | MrSeo.tech",
     "desc": "Ecommerce SEO for UK retailers: category structure, faceted navigation, indexation, product pages and valuable commercial searches.",
     "kicker": "ECOMMERCE SEO",
     "hero": [
       "Thousands of products.",
       "But can shoppers find them?"
     ],
-    "lead": "We plan indexable categories and product pages around genuine buying searches, avoiding duplicate filter combinations that offer little value.",
+    "lead": "We improve category and product pages around real buying searches, resolve duplicate and indexing issues, and strengthen internal links. The goal is to bring shoppers to the products they want, not simply increase visits.",
     "focus": "Useful category pages matter more than URL volume.",
     "problems": [
       [
@@ -254,16 +254,16 @@ function mrseo_uk_core_data(){
     ],
     "outcomes": [
       [
-        "A search-led catalogue map",
-        "A category and filter landing-page plan tied to buying demand."
+        "Category and product improvements",
+        "Prioritise commercial searches and improve the pages shoppers need."
       ],
       [
-        "Technical indexing priorities",
-        "A developer-ready list of affected URLs, canonicals and linking changes."
+        "A more manageable search structure",
+        "Address duplicate filters, canonical URLs and internal linking within the project scope."
       ],
       [
-        "Transparent measurement",
-        "Defined checks for useful search visibility and product enquiries or orders."
+        "Organic sales and visibility reporting",
+        "Track relevant search demand, visibility and organic orders where measurement allows."
       ]
     ],
     "example": [
@@ -316,7 +316,7 @@ function mrseo_uk_core_data(){
       "Paying for clicks.",
       "Are they becoming useful enquiries?"
     ],
-    "lead": "We plan campaigns around qualified enquiries or real orders, review tracking quality and manage changes against agreed business goals.",
+    "lead": "We manage Google Ads around genuine enquiries and sales, not just clicks. We check conversion tracking, cut irrelevant traffic where possible and direct spend towards campaigns and products that support your commercial goals.",
     "focus": "Good PPC decisions need more than clicks and impressions.",
     "problems": [
       [
@@ -355,16 +355,16 @@ function mrseo_uk_core_data(){
     ],
     "outcomes": [
       [
-        "Clear campaign structure",
-        "A campaign structure and targeting plan linked to the agreed business goal."
+        "Campaigns managed around your goals",
+        "Build and optimise campaigns for relevant searches, enquiries and sales."
       ],
       [
-        "More credible conversion data",
-        "Tested key conversions with any remaining tracking gaps documented."
+        "More reliable conversion tracking",
+        "Test important conversions and correct confirmed tracking issues within scope."
       ],
       [
-        "Transparent optimisation decisions",
-        "A practical review of spend, enquiries or orders and next actions."
+        "Accountable advertising spend",
+        "See spend, cost per enquiry or order, and the reasons behind optimisation decisions."
       ]
     ],
     "example": [
@@ -406,18 +406,18 @@ function mrseo_uk_core_data(){
       "ENQUIRIES"
     ],
     "cta": "Discuss PPC",
-    "intro": "Good PPC decisions need more than clicks and impressions.",
-    "introText": "Before changing bids, we check the searches behind clicks and whether tracked calls or form events represent genuine enquiries."
+    "intro": "Where is your advertising budget being wasted?",
+    "introText": "We examine what people search for, which campaigns generate real business and whether conversion values reflect your actual orders or leads."
   },
   "performance-max": {
-    "title": "Performance Max Agency & Campaign Management UK | MrSeo.tech",
+    "title": "Performance Max Campaign Management UK | MrSeo.tech",
     "desc": "Performance Max reviews for UK retailers: Merchant Center feed quality, purchase measurement, product grouping and controlled campaign tests.",
     "kicker": "PERFORMANCE MAX",
     "hero": [
-      "Performance Max is automated.",
-      "Are its signals accurate?"
+      "Performance Max spending your budget?",
+      "Make sure it works towards real sales."
     ],
-    "lead": "We inspect product eligibility, purchase values and campaign structure before changing an automated bidding strategy.",
+    "lead": "We manage Performance Max using reliable purchase data, accurate product feeds and sensible campaign grouping. We review product margins and campaign goals where data is available, then test changes against commercial performance.",
     "focus": "Automation cannot compensate for misleading data.",
     "problems": [
       [
@@ -456,16 +456,16 @@ function mrseo_uk_core_data(){
     ],
     "outcomes": [
       [
-        "Measurement priorities",
-        "A documented list of purchase discrepancies and agreed checks."
+        "More reliable bidding signals",
+        "Check purchase values and duplicates, and fix confirmed issues within scope."
       ],
       [
-        "Product feed priorities",
-        "Specific eligible-product and feed-quality improvements."
+        "Improved product feed and campaign structure",
+        "Address eligibility problems and group products according to relevant business goals."
       ],
       [
-        "A controlled testing plan",
-        "Change dates, evaluation measures and known data limitations."
+        "Controlled campaign optimisation",
+        "Evaluate changes in spend, orders and return on ad spend using reliable data."
       ]
     ],
     "example": [
@@ -507,8 +507,8 @@ function mrseo_uk_core_data(){
       "TEST"
     ],
     "cta": "Review PMax",
-    "intro": "Automation cannot compensate for misleading data.",
-    "introText": "We inspect product eligibility, purchase values and campaign structure before changing an automated bidding strategy."
+    "intro": "Is automation working for your business?",
+    "introText": "We check the data Google uses to bid, product eligibility and the relationship between advertising spend and real sales."
   },
   "analytics": {
     "title": "Marketing Analytics & Reporting Services UK | MrSeo.tech",
@@ -518,7 +518,7 @@ function mrseo_uk_core_data(){
       "You know what the adverts cost.",
       "Which channels bring real business?"
     ],
-    "lead": "Clicks alone don't tell you which channels produce useful enquiries or completed orders. We bring the available figures together, explain discrepancies and make reporting understandable. Fixing GA4 events is a separate technical service.",
+    "lead": "Know which marketing channels bring enquiries and orders, and where your budget is going. We bring together available advertising, GA4 and business data, explain discrepancies and build reporting around decisions you need to make.",
     "focus": "Connect marketing spend to useful commercial outcomes, not just event counts.",
     "problems": [
       [
@@ -557,16 +557,16 @@ function mrseo_uk_core_data(){
     ],
     "outcomes": [
       [
-        "Defined commercial measures",
-        "A clear map of meaningful outcomes and their source records."
+        "Numbers tied to business results",
+        "Understand what counts as a useful lead, order or sale and where that data comes from."
       ],
       [
-        "Channel-level reporting",
-        "A usable summary of spending, enquiries and confirmed orders."
+        "Clear reporting across channels",
+        "Compare advertising spend and actual outcomes using available data."
       ],
       [
-        "Known measurement limitations",
-        "An explanation of discrepancies and next tracking priorities."
+        "A clear view of measurement gaps",
+        "Know which figures are reliable and what needs a separate tracking fix."
       ]
     ],
     "example": [
@@ -619,7 +619,7 @@ function mrseo_uk_core_data(){
       "Need a new website for your services?",
       "Help customers understand and enquire."
     ],
-    "lead": "We design and build new websites for service providers. Visitors should quickly understand what you offer, where you operate and how to contact you. Improving the SEO of an existing website is a separate service.",
+    "lead": "We build websites that help potential customers understand your services, trust your business and contact you. Clear pages, mobile-friendly forms and a sensible site structure are designed around the enquiries you want to receive. Ongoing SEO for an existing website is a separate service.",
     "focus": "A useful new service website makes the offer and next step clear.",
     "problems": [
       [

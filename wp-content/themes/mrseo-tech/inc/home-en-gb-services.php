@@ -8,19 +8,19 @@ if (!defined('ABSPATH')) exit;
 require_once __DIR__.'/home-service-sublinks.php';
 $services = [
  ['key'=>'seo','number'=>'01','kicker'=>'SEARCH','name'=>'SEO','slug'=>'seo',
-  'copy'=>'Are competitors more visible on Google? Our SEO services identify search demand, indexing barriers and service pages that need improvement.',
+  'copy'=>'Competitors showing up ahead of you? We improve the pages customers search for and fix technical SEO issues to help attract relevant enquiries.',
   'link'=>'Explore SEO'],
  ['key'=>'ads','number'=>'02','kicker'=>'GOOGLE ADS','name'=>'Google Ads','slug'=>'google-ads',
-  'copy'=>'Spending on PPC without knowing what works? Our Google Ads management connects campaigns, product feeds and genuine enquiries or orders.',
+  'copy'=>'Paying for clicks but not enough sales? We optimise campaigns, check conversion tracking and focus spend on genuine enquiries and orders.',
   'link'=>'Explore Google Ads'],
  ['key'=>'commerce','number'=>'03','kicker'=>'ECOMMERCE','name'=>'Ecommerce','slug'=>'online-shop-development',
-  'copy'=>'Need an online shop or more orders from your existing store? We build and improve ecommerce websites, including Shopify and WooCommerce, with a clear catalogue and checkout journey.',
+  'copy'=>'Need more online orders? We build and improve Shopify, WooCommerce and other ecommerce websites, making products easier to find and buy.',
   'link'=>'Explore ecommerce'],
  ['key'=>'sites','number'=>'04','kicker'=>'WEBSITES','name'=>'Web Design','slug'=>'website-design',
-  'copy'=>'Need a website that turns interest into enquiries? We design clear service websites, landing pages and corporate websites around your customers.',
+  'copy'=>'Visitors leave without getting in touch? We design clear, mobile-friendly websites and landing pages that help customers choose you.',
   'link'=>'Explore web design'],
  ['key'=>'dev','number'=>'05','kicker'=>'DEVELOPMENT','name'=>'Web Development','slug'=>'web-development',
-  'copy'=>'Manual work and disconnected systems slowing you down? We build bespoke web applications, API integrations and business automation around your workflows.',
+  'copy'=>'Losing time to manual tasks? We build software, CRM integrations and automation that help your team work more efficiently.',
   'link'=>'Explore development']
 ];
 ?>
@@ -28,7 +28,7 @@ $services = [
  <div class="hsix-shell">
   <div class="hsix-heading">
    <div><span class="hsix-heading-rule" aria-hidden="true"></span><h2 id="hsix-heading">MrSeo.tech services</h2></div>
-   <p>Five connected disciplines. Solutions for your business.</p>
+   <p>Five ways to solve the problems holding your business back.</p>
   </div>
   <div class="hsix-grid">
    <?php foreach ($services as $service):
@@ -89,7 +89,7 @@ $services = [
     <div class="hsix-cta-content">
      <span class="hsix-cta-kicker"><span aria-hidden="true">↗</span> NOT JUST SERVICES. A SOLUTION TO YOUR PROBLEM.</span>
      <h3 id="hsix-cta-title">A challenge?<br><em>We'll find a solution.</em></h3>
-     <p>Too few enquiries, PPC that does not pay off, poor search visibility or a new product to build? We start with the cause, not a sales pitch.</p>
+     <p>Too few enquiries, costly advertising or a new product to build? Tell us what is not working. We will find the cause and recommend the work that makes sense.</p>
      <a href="<?php echo esc_url(mrseo_i18n_exact_url('en','contact'));?>">Tell us about your project <span aria-hidden="true">↗</span></a>
     </div>
    </aside>
