@@ -11,7 +11,11 @@ const HOST=(process.env.MRSEO_TEST_ORIGIN||'https://mrseo.tech').replace(/\/$/,'
 const allLocales=['fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'];
 const shard=process.env.MRSEO_LOCALE_SHARD===undefined?-1:Number(process.env.MRSEO_LOCALE_SHARD);
 const coreShard=shard===3;
-const locales=coreShard?['uk','ru','en','pl','de']:allLocales.filter((_,index)=>shard<0||index%3===shard);
+const shardLocales=coreShard?['uk','ru','en','pl','de']:allLocales.filter((_,index)=>shard<0||index%3===shard);
+const scope=process.env.MRSEO_SCOPE_LOCALES||'all';
+const requested=scope==='all'?shardLocales:scope.split(',');
+if(!requested.length||requested.some(x=>!shardLocales.includes(x))||new Set(requested).size!==requested.length)throw Error('Invalid browser locale scope: '+scope);
+const locales=requested;
 if(!Number.isInteger(shard)||shard>3)throw Error('Invalid locale shard');
 const quick=process.env.MRSEO_AUDIT_QUICK==='1';
 // A full live crawl is 435+ browser views; isolated PR preview checks the critical
@@ -860,7 +864,7 @@ async function audit(browser,viewport,lang,slug){
  }
  // Standalone Horoshop services are intentionally not duplicated in the international inventory.
  // Smoke-test each real Ukrainian URL on desktop and mobile in isolated WordPress.
- if(coreShard){
+ if(coreShard&&locales.includes('uk')){
   for(const viewport of [{name:'wide',width:1440,height:900},{name:'mobile',width:390,height:844}]){
    const browser=await chromium.launch(launchOptions);
    try{
@@ -930,7 +934,7 @@ async function audit(browser,viewport,lang,slug){
  }
  // Seven new Ukrainian-only WebDev service routes: real WordPress URL, canonical,
  // structured original copy, unique art, responsive viewport and global noindex.
- if(coreShard){
+ if(coreShard&&locales.includes('uk')){
   const newDevSlugs=['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'];
   for(const vp of [{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844},{name:'narrow',width:360,height:780}]){
    const browser=await chromium.launch(launchOptions);
