@@ -78,6 +78,13 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    }
 
    if(slug==='web-development'){assert.equal(delivery.resultCards,3);assert.equal(delivery.resultArt,3);}
+   const cta=await page.locator('.gb-native-sequence [data-ua-stage="cta"] a').evaluate(e=>{const s=getComputedStyle(e);const rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number);const lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);const l=[lum(s.color),lum(s.backgroundColor)].sort((a,b)=>a-b);return {text:e.innerText.trim(),contrast:(l[1]+.05)/(l[0]+.05)}});
+   assert.ok(cta.text&&cta.contrast>=4.5,slug+' visible CTA '+JSON.stringify(cta));
+   if(parents.includes(slug)){
+    const art=await page.locator('.category-tile-art').evaluateAll(es=>es.map(e=>{const a=e.querySelector('img,svg');return {valid:!!a&&(a.tagName.toLowerCase()!=='img'||(a.complete&&a.naturalWidth>0)),box:a?.getBoundingClientRect().width||0}}));
+    assert.ok(art.length>=3&&art.every(x=>x.valid&&x.box>40),slug+' complete catalogue artwork '+JSON.stringify(art));
+   }
+
 
    assert.ok(!/[\p{Script=Cyrillic}]/u.test(await page.locator('.gb-native-sequence').innerText()),slug+' untranslated interior');
    if(["technical-seo","shopify-seo","ai-search-optimization","white-label-seo","google-search-ads","ai-agents","chatbot-development","payment-integration"].includes(slug)){assert.equal(await page.locator('.gb-premium-art svg,.gb-premium-art img').count(),1,slug+' original illustration');assert.ok(await page.locator('.gb-service-crosslinks a').count()>=2,slug+' genuine related links');}
