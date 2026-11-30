@@ -5,9 +5,9 @@ $pl_slug=mrseo_slug();
 $pl_page=mrseo_uk_market_page($pl_slug);
 if($pl_slug==='web-development'&&mrseo_locale()==='en'){
  $d=mrseo_dev_page('en');
- $pl_page=array('kicker'=>'BESPOKE SOFTWARE DEVELOPMENT · UK','hero'=>array('Bespoke web development.','Build around your business.'),'lead'=>$d['lead'],'cta'=>'Discuss your project','intro'=>'Where do your systems slow you down?','introText'=>'We review existing workflows and agree the scope before building.','problems'=>array(),'outcomes'=>array(),'faq'=>array_slice($d['faq'],0,3),'risk'=>'The scope, integrations and acceptance criteria are agreed before implementation.','visual'=>array('WORKFLOW','INTEGRATION','VERIFICATION'));
+ $pl_page=array('kicker'=>'BESPOKE SOFTWARE DEVELOPMENT · UK','hero'=>array('Bespoke web development.','Build around your business.'),'lead'=>$d['lead'],'cta'=>'Discuss your project','intro'=>'Where do your systems slow you down?','introText'=>'We find the tasks that cost your team time and build the simplest suitable solution.','problems'=>array(),'outcomes'=>array(),'faq'=>array_slice($d['faq'],0,3),'risk'=>'We agree what the software needs to do, what it will cost and how we will test it before work begins.','visual'=>array('WORKFLOW','INTEGRATION','VERIFICATION'));
  foreach(array_slice($d['problems'],0,3) as $i=>$p)$pl_page['problems'][]=array($p[0],$p[1],$d['solutions'][$i][1]);
- foreach(array_slice($d['outcomes'],0,3) as $out)$pl_page['outcomes'][]=array(is_array($out)?$out[0]:$out,is_array($out)?($out[1]??''): 'Defined and verified within the agreed scope.');
+ foreach(array_slice($d['outcomes'],0,3) as $out)$pl_page['outcomes'][]=array(is_array($out)?$out[0]:$out,is_array($out)?($out[1]??''): 'Tested against the requirements agreed for your project.');
 }
 $gb_hub=mrseo_gb_hub_route();
 require_once get_template_directory().'/inc/en-gb-service-art.php';
@@ -30,7 +30,7 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
     <h1 id="pl-title"><?php echo esc_html($pl_page['hero'][0]);?> <em><?php echo esc_html($pl_page['hero'][1]);?></em></h1>
     <p><?php echo esc_html($pl_page['lead']);?></p>
     <div class="pl-svc-hero-actions"><a class="intl-button" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($pl_page['cta']);?> <span aria-hidden="true">↗</span></a><a class="pl-svc-text-link" href="#pl-needs">See how we help <span aria-hidden="true">↓</span></a></div>
-    <div class="pl-svc-hero-note">A defined scope, useful deliverables and no promises we cannot substantiate.</div>
+    <div class="pl-svc-hero-note">Clear priorities, practical work and transparent results.</div>
    </div>
    <div class="pl-svc-art">
     <div class="pl-svc-scene pl-svc-scene--<?php echo esc_attr($pl_slug); ?>" role="img" aria-label="<?php echo esc_attr(implode(' – ',$pl_page['visual']));?>">
@@ -67,7 +67,7 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
  </section>
  <?php if($gb_hub)mrseo_gb_category_catalog($pl_slug);?>
  <section class="pl-svc-outcomes" aria-labelledby="pl-outcomes-title"><div class="intl-wrap pl-svc-outcomes-grid">
-  <div><div class="intl-kicker">WHAT YOU RECEIVE</div><h2 id="pl-outcomes-title">What you can <em>actually check.</em></h2><p><?php echo esc_html($pl_page['risk']); ?></p></div>
+  <div><div class="intl-kicker">WHAT YOU RECEIVE</div><h2 id="pl-outcomes-title">What you get <em>from our work.</em></h2><p><?php echo esc_html($pl_page['risk']); ?></p></div>
   <div class="pl-svc-outcome-list"><?php foreach($pl_page['outcomes'] as $i=>$item):?><div><span>0<?php echo esc_html($i+1);?></span><div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p></div></div><?php endforeach;?></div>
  </div>
  <?php if(!empty($pl_page['related'])):?>

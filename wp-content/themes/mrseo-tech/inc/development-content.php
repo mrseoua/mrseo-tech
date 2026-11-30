@@ -293,7 +293,7 @@ function mrseo_dev_content(){
     "description": "Bespoke web application development for UK businesses: client portals, CRM workflows, API integrations, SaaS platforms and dependable automation.",
     "eyebrow": "BESPOKE SOFTWARE · BUSINESS AUTOMATION",
     "headline": "Off-the-shelf tools don't fit?<br><em>Build a solution around your team.</em>",
-    "lead": "When spreadsheets and disconnected systems slow down your team, we help assess whether an integration, a client portal or a bespoke web application is the sensible next step. We don't recommend building software from scratch unless there is a business case.",
+    "lead": "We build software that saves your team time: from CRM integrations that remove duplicate data entry to customer portals and bespoke applications. We start with the problem, choose the simplest suitable solution and test it before release.",
     "problems": [
       [
         "Manual data entry wastes time",
@@ -311,21 +311,21 @@ function mrseo_dev_content(){
     "solutions": [
       [
         "Connect existing systems",
-        "Plan APIs, data checks, retry handling and auditability."
+        "Build integrations that transfer orders and enquiries automatically, with checks and error alerts."
       ],
       [
-        "Build for real workflows",
-        "Design a client portal or internal application around actual users."
+        "Build tools your team can use",
+        "Develop a CRM, portal or application around the tasks staff and customers need to complete."
       ],
       [
-        "Modernise in measured stages",
-        "Keep critical services running while adding verified improvements."
+        "Extend what already works",
+        "Add the features you need in stages, testing critical functionality before release."
       ]
     ],
     "outcomes": [
-      "Documented architecture and implementation roadmap",
-      "Prioritized milestones with acceptance criteria",
-      "Integration documentation and maintenance plan"
+      "Working software or integrations for the agreed business problem",
+      "Tested key functions, data flows and access controls",
+      "Practical handover and a plan for ongoing support"
     ],
     "verification": [
       [
@@ -348,7 +348,7 @@ function mrseo_dev_content(){
     "capabilities": [
       [
         "Websites and e-commerce",
-        "Company websites, catalogs, online stores and advanced customer journeys."
+        "Company websites, catalogues, online stores and advanced customer journeys."
       ],
       [
         "SaaS and web applications",
@@ -360,14 +360,14 @@ function mrseo_dev_content(){
       ],
       [
         "API integrations",
-        "Connect CRM, ERP, payment, fulfillment, analytics and third-party tools."
+        "Connect CRM, ERP, payment, fulfilment, analytics and third-party tools."
       ],
       [
         "Workflow automation",
         "Replace repetitive manual steps with observable processes."
       ],
       [
-        "Modernization and support",
+        "Modernisation and support",
         "Extend existing platforms, resolve bottlenecks and improve performance."
       ]
     ],
@@ -400,7 +400,7 @@ function mrseo_dev_content(){
       ],
       [
         "How much does bespoke development cost?",
-        "We price the agreed scope and delivery stages after reviewing requirements, technical constraints and access. We don't advertise an invented fixed fee."
+        "We quote after reviewing your requirements and existing systems, with costs and delivery stages agreed before work begins."
       ]
     ],
     "labels": {

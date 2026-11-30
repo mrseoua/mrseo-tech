@@ -6,14 +6,14 @@ function mrseo_uk_market_data(){
   $raw=<<<'MRSEO_UK_MARKET'
 {
   "website-design": {
-    "title": "Web Design Agency & Website Design Services UK | MrSeo.tech",
+    "title": "Web Design Agency UK | MrSeo.tech",
     "desc": "Bespoke websites for UK businesses. Clear service pages, mobile-first design, reliable enquiry forms, WordPress when suitable, and SEO-ready foundations.",
     "kicker": "WEBSITE DESIGN · UNITED KINGDOM",
     "hero": [
       "Need a new business website?",
       "Make it easy for people to choose you."
     ],
-    "lead": "We design and build business websites around the decisions your customers need to make: what you offer, why it matters and how to get in touch. A clean design is only the beginning.",
+    "lead": "We create business websites that make your offer clear, work well on mobile and help visitors become customers. We plan service pages, navigation and contact options around your audience, then test them before launch.",
     "intro": "A website should answer questions, not create more of them.",
     "introText": "Whether you're launching a business or replacing an ageing website, we agree the goals, pages and editing workflow before choosing a technology.",
     "problems": [
@@ -53,16 +53,16 @@ function mrseo_uk_market_data(){
     ],
     "outcomes": [
       [
-        "A website tailored to your business",
-        "Not a generic template filled with unrelated promises."
+        "A website built for your audience",
+        "Clear service pages and a design that reflects your business."
       ],
       [
-        "A clear enquiry journey",
-        "Visitors can understand services and reach your team on mobile."
+        "A straightforward enquiry journey",
+        "Tested mobile forms and contact options."
       ],
       [
-        "A foundation for marketing",
-        "Structured pages and space for SEO and conversion tracking."
+        "A foundation for growth",
+        "Useful page structure with room for search visibility and conversion measurement."
       ]
     ],
     "example": [
@@ -106,14 +106,14 @@ function mrseo_uk_market_data(){
     "cta": "Discuss a new website"
   },
   "online-shop-development": {
-    "title": "Ecommerce Web Design & Website Development UK | MrSeo.tech",
+    "title": "Ecommerce Website Development UK | MrSeo.tech",
     "desc": "Ecommerce website design and development for UK retailers. Product catalogues, checkout, payments, delivery workflows, SEO and practical integrations.",
     "kicker": "ECOMMERCE WEBSITE DEVELOPMENT",
     "hero": [
       "Planning an online shop?",
       "Build around the buying journey."
     ],
-    "lead": "A good online shop helps customers find products, compare options and complete an order without unnecessary friction. We select the platform and integrations around your catalogue, stock and fulfilment requirements.",
+    "lead": "We build online shops that make products easy to find and purchases easy to complete. We choose the platform, catalogue, payment and delivery setup around your business, then test the full shopping journey.",
     "intro": "A shop is more than a product grid.",
     "introText": "From product variants to checkout and delivery, we design the entire buying journey and check it with test orders before launch.",
     "problems": [
@@ -153,16 +153,16 @@ function mrseo_uk_market_data(){
     ],
     "outcomes": [
       [
-        "A tested buying journey",
-        "A practical route from browsing to confirmed orders."
+        "A working online shop",
+        "Test the journey from browsing and basket to payment and order confirmation."
       ],
       [
-        "A manageable catalogue",
-        "Product structure designed for users and future SEO."
+        "A catalogue your team can manage",
+        "Organise products, categories and stock updates around daily operations."
       ],
       [
-        "Suitable platform choices",
-        "Features and ongoing costs matched to business requirements."
+        "A platform suited to your growth",
+        "Match integrations, features and ongoing costs to your requirements."
       ]
     ],
     "example": [
@@ -213,7 +213,7 @@ function mrseo_uk_market_data(){
       "Getting clicks but not enough customers?",
       "Find out where your ad spend goes."
     ],
-    "lead": "We audit Google Ads accounts for service businesses and online shops, focusing on useful enquiries, measured orders and genuine campaign constraints. Not vanity metrics.",
+    "lead": "Find out why your Google Ads account is spending money without producing the business you need. We review search terms, campaign structure, conversion tracking and costs, then deliver an actionable list of improvements.",
     "intro": "Are the numbers in Google Ads telling the whole story?",
     "introText": "Start with trustworthy conversion data, then assess traffic quality, landing pages and budget decisions.",
     "problems": [
@@ -253,16 +253,16 @@ function mrseo_uk_market_data(){
     ],
     "outcomes": [
       [
-        "A list of verified issues",
-        "Distinguish confirmed faults from assumptions."
+        "Identify wasted spend and missed opportunities",
+        "Separate confirmed issues from assumptions using account evidence."
       ],
       [
-        "Measurement recommendations",
-        "Identify questionable conversions and reporting gaps."
+        "Check whether the numbers are trustworthy",
+        "Identify conversion and reporting faults that affect decisions."
       ],
       [
-        "A sensible testing plan",
-        "Propose changes that can be evaluated."
+        "A prioritised improvement plan",
+        "Know what to change first and how to assess whether it helped."
       ]
     ],
     "example": [
@@ -313,7 +313,7 @@ function mrseo_uk_market_data(){
       "Merchant Center suspended?",
       "Identify the real cause before appealing."
     ],
-    "lead": "A suspension or large number of disapproved products can disrupt Shopping campaigns. We assess Google's notices, the shopping experience and product feeds to identify fixable issues without evading the rules.",
+    "lead": "If products are disapproved or Merchant Center is suspended, Shopping campaigns can lose visibility. We investigate Google's notices, your website and feed, fix agreed issues and help prepare a policy-compliant review request where appropriate.",
     "intro": "A product mismatch and an account suspension are different problems.",
     "introText": "We work from specific policy notices and real purchase journeys, not generic promises to 'unlock' an account.",
     "problems": [
@@ -353,16 +353,16 @@ function mrseo_uk_market_data(){
     ],
     "outcomes": [
       [
-        "A clear list of discrepancies",
-        "Concrete product or policy problems supported by evidence."
+        "A clear explanation of the issue",
+        "Identify the product, website or policy problems supported by the available evidence."
       ],
       [
-        "A remediation plan",
-        "Fixes to the website, feed and account setup."
+        "Practical corrections",
+        "Address confirmed feed, account or website issues within the agreed work."
       ],
       [
-        "Verification before resubmission",
-        "A testable account and shopping experience."
+        "Readiness for review",
+        "Recheck the relevant requirements before requesting a review; reinstatement remains Google's decision."
       ]
     ],
     "example": [
@@ -413,7 +413,7 @@ function mrseo_uk_market_data(){
       "Your products are showing.",
       "Are they generating worthwhile orders?"
     ],
-    "lead": "Product campaigns depend on accurate stock, prices, landing pages and purchase data. We examine the catalogue and advertising together, with your business economics in mind.",
+    "lead": "We manage Shopping campaigns with accurate product feeds, relevant product grouping and reliable purchase tracking. We review spend and orders against your commercial targets to improve how your catalogue is advertised.",
     "intro": "Product data and real orders must tell the same story.",
     "introText": "Fixing tracking, feed quality and campaign structure are three separate jobs. We deal with them in a sensible order.",
     "problems": [
@@ -453,16 +453,16 @@ function mrseo_uk_market_data(){
     ],
     "outcomes": [
       [
-        "Product data priorities",
-        "Which issues affect advertising eligibility."
+        "Improved product feed quality",
+        "Address confirmed price, stock and product eligibility problems in scope."
       ],
       [
-        "Clearer catalogue decisions",
-        "A segmentation approach tied to business goals."
+        "Better-informed campaign management",
+        "Allocate spend using product performance and business goals."
       ],
       [
-        "More trustworthy reporting",
-        "Purchase events that can be independently checked."
+        "Clear reporting on sales and costs",
+        "Check recorded purchase values and evaluate return on ad spend using available data."
       ]
     ],
     "example": [
@@ -510,10 +510,10 @@ function mrseo_uk_market_data(){
     "desc": "WordPress website maintenance: planned updates, backups, performance checks, technical troubleshooting and changes with agreed support scope.",
     "kicker": "WORDPRESS MAINTENANCE",
     "hero": [
-      "Your WordPress website needs looking after?",
-      "Keep updates controlled and problems visible."
+      "Is your WordPress site becoming difficult to maintain?",
+      "Keep it working for your customers."
     ],
-    "lead": "We help businesses manage changes, technical faults and maintenance risks on WordPress. The starting point is a review of the existing site, hosting and backups, not a promise of zero downtime.",
+    "lead": "We help keep WordPress websites reliable through planned updates, backups and technical troubleshooting. We assess the existing site, fix agreed problems and check important pages and forms after changes.",
     "intro": "Keep the site usable while it evolves.",
     "introText": "Agree a support scope that separates routine updates from major redevelopment or incident recovery.",
     "problems": [
@@ -553,16 +553,16 @@ function mrseo_uk_market_data(){
     ],
     "outcomes": [
       [
-        "A defined scope of care",
-        "Know what routine support includes and excludes."
+        "Practical ongoing support",
+        "Know which maintenance tasks and fixes are included."
       ],
       [
-        "A safer change process",
-        "Backups and checks reduce avoidable update surprises."
+        "Safer updates",
+        "Back up and test important functionality when making changes."
       ],
       [
-        "A clear technical backlog",
-        "Separate small fixes from wider redevelopment."
+        "Clear next steps for larger issues",
+        "Separate routine maintenance from work that needs a dedicated development project."
       ]
     ],
     "example": [

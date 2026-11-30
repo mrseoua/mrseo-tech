@@ -42,7 +42,7 @@ get_header();
 </style>
 <div class="mx-experience" data-experience="en-gb">
  <section class="mx-wrap mx-hero" aria-labelledby="mx-title">
-  <div><span class="mx-kicker">OUR EXPERIENCE / MRSEO.TECH</span><h1 id="mx-title">Your business. Your data. <em>Our responsibility.</em></h1><p class="mx-intro">A small team with ten years of professional experience in SEO, Google Ads, website design and digital technology.</p></div>
+  <div><span class="mx-kicker">OUR EXPERIENCE / MRSEO.TECH</span><h1 id="mx-title">Your business. Your data. <em>Our responsibility.</em></h1><p class="mx-intro">A small team with ten years of professional experience in SEO, Google Ads, analytics, websites and development. We bring these skills together to solve practical business problems.</p></div>
   <div class="mx-art" aria-hidden="true">
    <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -66,13 +66,13 @@ get_header();
    </svg><span class="mx-art-label">MRSEO / CONFIDENTIALITY</span>
   </div>
  </section>
- <section class="mx-wrap mx-policy" aria-labelledby="mx-policy-title"><div><span class="mx-kicker">PROFESSIONAL ETHICS</span><h2 id="mx-policy-title">Trust matters more than publicity.</h2></div><div><p>We deliberately do not publish client names, financial figures, advertising budgets, marketing strategies or internal business processes.</p><p>The results of our work belong to our clients. We do not use their commercial data to promote ourselves.</p></div></section>
+ <section class="mx-wrap mx-policy" aria-labelledby="mx-policy-title"><div><span class="mx-kicker">PROFESSIONAL ETHICS</span><h2 id="mx-policy-title">Your business information stays private.</h2></div><div><p>We respect client confidentiality. We do not publish names, financial figures, advertising budgets, strategies or internal processes without permission.</p><p>We can discuss relevant experience, the problems we tackle and how we measure our work without revealing another client's commercial data.</p></div></section>
  <div class="mx-wrap mx-values" aria-label="Our principles">
  <?php $values=array('Confidentiality'=>'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/>','Data protection'=>'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>','Professional ethics'=>'<path d="M4 12 8 5l4 2 4-2 4 7-7 7-3-1-6-6zM9 10l3-3m-1 8 3 3"/>','Accountability'=>'<path d="M6 3h9l4 4v14H6zM15 3v5h4m-9 6 2 2 4-5"/>');foreach($values as $label=>$svg):?>
  <div class="mx-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $svg;?></svg><h3><?php echo esc_html($label);?></h3></div>
  <?php endforeach;?>
  </div>
- <section class="mx-wrap mx-skills" aria-labelledby="mx-skills-title"><span class="mx-kicker">EXPERTISE</span><h2 id="mx-skills-title">Experience that serves your business.</h2><p>We work with online retailers, local businesses and organisations that need practical digital solutions.</p><div class="mx-skills-grid"><?php foreach(array('seo'=>'SEO services','google-ads'=>'Google Ads','online-shop-development'=>'Ecommerce website development','website-design'=>'Website design','web-development'=>'Bespoke development and automation') as $slug=>$label):?><a class="mx-skill" href="<?php echo esc_url(mrseo_i18n_exact_url('en',$slug));?>"><?php echo esc_html($label);?><span aria-hidden="true">↗</span></a><?php endforeach;?></div></section>
- <section class="mx-wrap mx-cta"><h2>Focused on your business, not our own publicity.</h2><a class="mx-button" href="<?php echo esc_url(mrseo_i18n_exact_url('en','contact'));?>">Discuss your project ↗</a></section>
+ <section class="mx-wrap mx-skills" aria-labelledby="mx-skills-title"><span class="mx-kicker">EXPERTISE</span><h2 id="mx-skills-title">Expertise focused on your business goals.</h2><p>From improving ecommerce sales and Google Ads performance to building websites and automating business processes, our work starts with your commercial goals.</p><div class="mx-skills-grid"><?php foreach(array('seo'=>'SEO services','google-ads'=>'Google Ads','online-shop-development'=>'Ecommerce website development','website-design'=>'Website design','web-development'=>'Bespoke development and automation') as $slug=>$label):?><a class="mx-skill" href="<?php echo esc_url(mrseo_i18n_exact_url('en',$slug));?>"><?php echo esc_html($label);?><span aria-hidden="true">↗</span></a><?php endforeach;?></div></section>
+ <section class="mx-wrap mx-cta"><h2>Tell us what you want to improve.</h2><a class="mx-button" href="<?php echo esc_url(mrseo_i18n_exact_url('en','contact'));?>">Discuss your project ↗</a></section>
 </div>
 <?php get_footer();?>
