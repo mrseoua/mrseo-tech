@@ -9,10 +9,10 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "kicker": "WORDPRESS DEVELOPMENT",
     "scene": "wordpress-development",
     "headline": [
-      "Need a WordPress website built properly?",
-      "Keep control of your content."
+      "Need a WordPress website?",
+      "Build it around customers and your team."
     ],
-    "lead": "We develop WordPress websites around your customers and the people who manage the site. We agree the content model, page templates, integrations and editing workflow before choosing plugins or custom code.",
+    "lead": "We develop WordPress websites with the pages, editing tools and integrations your business needs. We test key features and forms before handover, so managing the site is straightforward.",
     "pains": [
       [
         "Editing is harder than it should be",
@@ -41,7 +41,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
         "Check mobile layouts, forms, redirects and the editor before launch."
       ]
     ],
-    "result": "A tested WordPress build with agreed functionality, editable content templates and a documented handover.",
+    "result": "A working WordPress website with agreed features, editable content and tested contact routes.",
     "faq": [
       [
         "Do you use off-the-shelf themes?",
@@ -72,17 +72,17 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "A site your team can manage. <em>Built around real requirements.</em>",
     "ctaTitle": "Planning a WordPress build? <em>Start with your content and goals.</em>",
     "ctaLead": "Share the existing site, the pages you need and who will edit them.",
-    "scenelabel": "Illustrative WordPress Development Agency workflow, not client data"
+    "scenelabel": "Illustration of wordpress development, not client data"
   },
   "business-automation": {
     "title": "Business Process Automation Services UK",
     "kicker": "BUSINESS PROCESS AUTOMATION",
     "scene": "business-automation",
     "headline": [
-      "Still copying the same data every day?",
-      "Automate the steps that waste time."
+      "Repetitive work eating into your day?",
+      "Give your team that time back."
     ],
-    "lead": "We analyse repetitive business workflows before choosing automation tools. From passing enquiries to a CRM to synchronising orders and reporting, we agree rules, exceptions and a way to measure the completed process.",
+    "lead": "We automate practical tasks such as sending enquiries to your CRM, synchronising orders and preparing reports. We test the rules and add safeguards so exceptions are visible rather than silently lost.",
     "pains": [
       [
         "Staff repeat the same manual task",
@@ -111,7 +111,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
         "Check representative records, retry behaviour and alerts."
       ]
     ],
-    "result": "A documented automated workflow with tested rules, error handling and a clear route to manual intervention.",
+    "result": "A working automation for the agreed task, with tested error handling and manual fallback.",
     "faq": [
       [
         "Can you automate any process?",
@@ -142,17 +142,17 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Less repetitive work. <em>More reliable processes.</em>",
     "ctaTitle": "Which task should stop consuming your team's time? <em>Show us the workflow.</em>",
     "ctaLead": "Describe the repetitive step, systems involved and how often it happens.",
-    "scenelabel": "Illustrative Business Process Automation Services workflow, not client data"
+    "scenelabel": "Illustration of business process automation, not client data"
   },
   "crm-development": {
     "title": "Bespoke CRM Development Services UK",
     "kicker": "CRM DEVELOPMENT",
     "scene": "crm-development",
     "headline": [
-      "Enquiries and orders live in different places?",
-      "Give your team one reliable workflow."
+      "Losing track of leads and orders?",
+      "Give your team one place to manage them."
     ],
-    "lead": "We design CRM solutions around the way your team handles enquiries, customers and orders. We assess whether adapting an existing CRM is sufficient before recommending bespoke development, integrations or migration.",
+    "lead": "We configure or develop CRM tools around your sales process, connect relevant systems and test how leads move from first contact to follow-up. We recommend custom software only when it adds value.",
     "pains": [
       [
         "Customer information is scattered",
@@ -181,7 +181,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
         "Test assignment, access, updates, imports and exception handling."
       ]
     ],
-    "result": "A scoped CRM implementation with agreed customer records, pipeline stages, access controls and tested business workflows.",
+    "result": "A usable CRM with the agreed sales stages, customer records, permissions and tested integrations.",
     "faq": [
       [
         "Must we replace our existing CRM?",
@@ -212,17 +212,17 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "A CRM that fits your team. <em>Not the other way round.</em>",
     "ctaTitle": "Is your CRM slowing your team down? <em>Explain how you work.</em>",
     "ctaLead": "Share your current systems, the process you need and the main obstacles.",
-    "scenelabel": "Illustrative Bespoke CRM Development Services workflow, not client data"
+    "scenelabel": "Illustration of crm development, not client data"
   },
   "business-dashboards": {
     "title": "Business Intelligence Dashboard Development UK",
     "kicker": "BUSINESS INTELLIGENCE DASHBOARDS",
     "scene": "business-dashboards",
     "headline": [
-      "Reports disagree or take hours to assemble?",
-      "Put useful figures in one place."
+      "Reports take hours to prepare?",
+      "See the numbers that matter."
     ],
-    "lead": "We build business dashboards around the decisions your team needs to make. We establish the source of each metric, reporting frequency and data definitions before connecting systems and designing a useful reporting interface.",
+    "lead": "We connect the relevant data sources and build dashboards around the decisions your team makes. We reconcile metric definitions and check refreshes so reports are easier to trust and use.",
     "pains": [
       [
         "Reports arrive too late",
@@ -251,7 +251,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
         "Reconcile sample periods with source systems and test filters and access."
       ]
     ],
-    "result": "A business dashboard with documented metrics, verified source connections, access controls and a repeatable update process.",
+    "result": "A working dashboard with checked data sources, clear metric definitions and repeatable updates.",
     "faq": [
       [
         "Can you use GA4 and Google Ads data?",
@@ -282,7 +282,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Make reporting useful. <em>Know where every figure comes from.</em>",
     "ctaTitle": "Need a clearer view of your business? <em>Start with the decisions you make.</em>",
     "ctaLead": "Tell us what you measure, your data sources and what the current reports fail to show.",
-    "scenelabel": "Illustrative Business Intelligence Dashboard Development workflow, not client data"
+    "scenelabel": "Illustration of business intelligence dashboards, not client data"
   },
   "client-portals": {
     "title": "Client Portal Development Services UK",
@@ -290,9 +290,9 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "scene": "client-portals",
     "headline": [
       "Customers keep asking for updates?",
-      "Give them a secure place to find answers."
+      "Give them a secure way to help themselves."
     ],
-    "lead": "We develop client portals around self-service needs, such as order status, documents, invoices and support requests. We define who can access each record and how updates arrive from your existing systems before implementation.",
+    "lead": "We build client portals for order updates, documents, invoices or support requests. We connect the necessary systems and test permissions so customers can access their own information.",
     "pains": [
       [
         "Customers call for routine updates",
@@ -321,7 +321,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
         "Verify records, permissions, updates and error handling against agreed scenarios."
       ]
     ],
-    "result": "A tested customer portal with agreed self-service functions, account roles and verified access to the right customer records.",
+    "result": "A tested client portal with agreed self-service features and checked access controls.",
     "faq": [
       [
         "Do customers need an app?",
@@ -352,17 +352,17 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Let customers help themselves. <em>Keep access under control.</em>",
     "ctaTitle": "Which information do customers ask for repeatedly? <em>Make it available safely.</em>",
     "ctaLead": "Share the tasks customers need to complete and the systems that hold their data.",
-    "scenelabel": "Illustrative Client Portal Development Services workflow, not client data"
+    "scenelabel": "Illustration of client portal development, not client data"
   },
   "mobile-app-development": {
     "title": "Mobile App Development Services UK",
     "kicker": "MOBILE APP DEVELOPMENT",
     "scene": "mobile-app-development",
     "headline": [
-      "Your service needs a mobile app?",
-      "Build around a task people actually use."
+      "Need a mobile app for your business?",
+      "Build something people will use."
     ],
-    "lead": "We scope mobile applications for business workflows and customer services, reviewing whether a native app, cross-platform application or responsive web solution is the right fit. We define the first useful release and testable user journeys.",
+    "lead": "We develop mobile solutions around real customer or staff tasks, choosing native, cross-platform or web technology according to the need. We test the essential features before release.",
     "pains": [
       [
         "The idea has too many features",
@@ -391,7 +391,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
         "Verify representative devices, error states and agreed release requirements."
       ]
     ],
-    "result": "A scoped mobile application or validated prototype with tested core journeys, integration documentation and an agreed release plan.",
+    "result": "A tested first app release or agreed prototype with the core user journeys and integrations covered.",
     "faq": [
       [
         "Do we need native apps, a cross-platform app or a PWA?",
@@ -422,7 +422,7 @@ function mrseo_en_gb_part4(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Start with the useful journey. <em>Build the right mobile product.</em>",
     "ctaTitle": "Have a mobile application idea? <em>Define the first useful release.</em>",
     "ctaLead": "Describe the audience, core tasks and existing systems the app needs to use.",
-    "scenelabel": "Illustrative Mobile App Development Services workflow, not client data"
+    "scenelabel": "Illustration of mobile app development, not client data"
   }
 }
 MRSEO_GB_PART4;

@@ -9,10 +9,10 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "kicker": "WEBSITE PERFORMANCE AND SECURITY",
     "scene": "speed-security",
     "headline": [
-      "Pages are slow or difficult to use.",
-      "Which technical problems matter most?"
+      "Slow or unreliable website?",
+      "Make it easier and safer to use."
     ],
-    "lead": "A slow page, exposed software or inaccessible contact form can prevent customers using your site. We measure the symptoms, identify causes we can verify and agree safe fixes before touching production.",
+    "lead": "We identify performance bottlenecks, confirmed security weaknesses and accessibility obstacles, then implement agreed fixes. We test the affected pages before and after the changes.",
     "pains": [
       [
         "Key pages take too long to load",
@@ -42,7 +42,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
         "Compare measurements and check contact, navigation and purchase actions."
       ]
     ],
-    "result": "A measured improvement plan and evidence of agreed speed, security and accessibility corrections.",
+    "result": "Verified improvements to the agreed performance, security or accessibility issues, with remaining risks explained.",
     "faq": [
       [
         "Can you promise a perfect performance score?",
@@ -72,17 +72,17 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "foot": "Load time · Protection · Access",
     "description": "Website speed, security and accessibility reviews for UK businesses: measured problems, safe fixes and tested key user journeys.",
     "button": "Review website issues",
-    "scenelabel": "Illustrative website speed, security and accessibility workflow, not client performance data"
+    "scenelabel": "Illustration of website performance and security, not client data"
   },
   "woocommerce-shopify-stores": {
     "title": "Shopify & WooCommerce Development Agency UK",
     "kicker": "WOOCOMMERCE & SHOPIFY DEVELOPMENT",
     "scene": "shop-platforms",
     "headline": [
-      "Choosing WooCommerce or Shopify?",
-      "Build for your catalogue, not a trend."
+      "Launching an online shop?",
+      "Choose the platform that fits your business."
     ],
-    "lead": "Both platforms can support online retail, but their editing, integration and operating models differ. We review product structure, fulfilment, payment requirements and ongoing maintenance before proposing a build.",
+    "lead": "We build Shopify and WooCommerce shops around your products, delivery, payments and daily operations. We test the complete purchase journey and show your team how to manage the shop.",
     "pains": [
       [
         "The platform decision is based on popularity",
@@ -112,7 +112,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
         "Verify representative products, checkout, notifications and the staff editing experience."
       ]
     ],
-    "result": "A scoped WooCommerce or Shopify store build with tested buying and administration workflows.",
+    "result": "A working Shopify or WooCommerce shop within the project scope, with tested checkout and a practical handover.",
     "faq": [
       [
         "Will you always recommend Shopify?",
@@ -142,17 +142,17 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "foot": "Products · Platform · Checkout",
     "description": "WooCommerce and Shopify development for UK retailers: catalogue design, integrations, mobile checkout and verified store workflows.",
     "button": "Discuss an online shop",
-    "scenelabel": "Illustrative woocommerce and shopify store development workflow, not client performance data"
+    "scenelabel": "Illustration of woocommerce & shopify development, not client data"
   },
   "catalog-automation": {
     "title": "Ecommerce Catalogue Automation UK",
     "kicker": "PRODUCT FEEDS & STOCK AUTOMATION",
     "scene": "catalog-automation",
     "headline": [
-      "Your products change every day.",
-      "Why is the team still updating them by hand?"
+      "Still updating products by hand?",
+      "Keep stock and prices in sync."
     ],
-    "lead": "Large catalogues often need reliable stock, price and product-data updates across suppliers, the website and marketing feeds. We map the source of truth, agree update rules and test them with real sample products.",
+    "lead": "We connect supplier data, your shop and marketing feeds so approved product updates can happen automatically. We test rules, prevent unwanted overwrites and make failed updates visible.",
     "pains": [
       [
         "Availability differs between systems",
@@ -182,7 +182,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
         "Compare incoming and published data, log discrepancies and verify agreed corrections."
       ]
     ],
-    "result": "A documented catalogue update process with tested product mapping and repeatable exception checks.",
+    "result": "A tested catalogue update process that reduces repetitive work and flags exceptions for your team.",
     "faq": [
       [
         "Can you synchronise several suppliers or collect public data?",
@@ -212,17 +212,17 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "foot": "Suppliers · Catalogue · Feed",
     "description": "E-commerce catalogue automation: supplier feeds, stock and price mapping, Merchant Center attributes and tested product updates.",
     "button": "Review catalogue updates",
-    "scenelabel": "Illustrative e-commerce catalogue automation workflow, not client performance data"
+    "scenelabel": "Illustration of product feeds & stock automation, not client data"
   },
   "api-integrations": {
     "title": "API Integration Services UK",
     "kicker": "BUSINESS SYSTEM INTEGRATIONS",
     "scene": "api-integrations",
     "headline": [
-      "The same data is entered twice.",
-      "Could your systems exchange it safely?"
+      "Systems don't talk to each other?",
+      "Stop copying data between them."
     ],
-    "lead": "Orders, enquiries and status updates often move manually between a website, CRM and fulfilment tools. We define what needs to travel, when it should happen and what to do if a system fails.",
+    "lead": "We connect websites, CRMs and other business systems through supported APIs. Orders and enquiries can flow automatically, with checks and error alerts so your team knows when something needs attention.",
     "pains": [
       [
         "Staff copy information between tools",
@@ -252,7 +252,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
         "Check a sample enquiry or order, duplicates and a controlled failure path."
       ]
     ],
-    "result": "An agreed API integration with verified data exchange, error handling and a clear handover.",
+    "result": "A working integration with tested data transfer, error handling and handover.",
     "faq": [
       [
         "Can you connect any software?",
@@ -282,17 +282,17 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "foot": "API · CRM · Workflow",
     "description": "API integrations for UK businesses: connect websites, CRMs and order systems with verified data flows, controlled errors and handover.",
     "button": "Discuss an API integration",
-    "scenelabel": "Illustrative api integrations and business automation workflow, not client performance data"
+    "scenelabel": "Illustration of business system integrations, not client data"
   },
   "web-applications": {
     "title": "Bespoke Web Application Development UK",
     "kicker": "WEB APPLICATIONS & MVP",
     "scene": "web-applications",
     "headline": [
-      "Spreadsheets are running the business.",
-      "Would a purpose-built tool work better?"
+      "Outgrown spreadsheets?",
+      "Build a tool around your business."
     ],
-    "lead": "When teams manage complex workflows through email and spreadsheets, a focused web application may be more useful than another brochure site. We define users, permissions and one working process before proposing a larger platform.",
+    "lead": "We develop web applications that replace awkward manual processes with a tool your team can actually use. We start with a valuable task, build the right features and test them with the intended users.",
     "pains": [
       [
         "Business tasks are spread across tools",
@@ -322,7 +322,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
         "Verify permissions, important actions, errors and a usable handover."
       ]
     ],
-    "result": "A scoped web application or MVP delivering one verified workflow, with documented roles and next-stage priorities.",
+    "result": "A working application or agreed first release, with tested key functions, access controls and a handover.",
     "faq": [
       [
         "Is an MVP a complete enterprise system?",
@@ -352,17 +352,17 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "foot": "Users · Workflow · MVP",
     "description": "Bespoke web applications and MVPs for UK businesses: roles, portals, workflows, integrations and tested practical functionality.",
     "button": "Plan a web application",
-    "scenelabel": "Illustrative bespoke web applications and mvp development workflow, not client performance data"
+    "scenelabel": "Illustration of web applications & mvp, not client data"
   },
   "ga4-conversions": {
     "title": "GA4 Setup & Conversion Tracking UK",
     "kicker": "GA4 · CONVERSION TRACKING",
     "scene": "ga4-conversions",
     "headline": [
-      "A form is submitted or an order is placed.",
-      "Does GA4 record it correctly?"
+      "Don't trust your conversion numbers?",
+      "Find out what customers really do."
     ],
-    "lead": "Reliable marketing reports need trustworthy events. We test the actual enquiry or checkout journey, inspect GA4 and Google Tag Manager, identify duplicates and fix confirmed measurement faults within an agreed scope.",
+    "lead": "We test real enquiry and purchase journeys, identify missing or duplicate GA4 events and fix agreed tracking issues. You can make better-informed marketing decisions using more reliable data.",
     "pains": [
       [
         "One enquiry is counted more than once",
@@ -392,7 +392,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
         "Perform controlled test actions, check duplicates and document any known limits."
       ]
     ],
-    "result": "Tested GA4 conversion events for agreed forms or purchases, with documented values, duplicate checks and remaining limitations.",
+    "result": "Tested conversion events with checked values, duplicate prevention where applicable and known reporting limitations explained.",
     "faq": [
       [
         "Is this the same as a marketing dashboard?",
@@ -422,7 +422,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "foot": "Event · Value · Verification",
     "description": "GA4 conversion tracking for UK businesses: test lead and purchase events, identify duplicates, verify transaction values and document limits.",
     "button": "Review GA4 tracking",
-    "scenelabel": "Illustrative GA4 event verification journey, not real client data"
+    "scenelabel": "Illustration of ga4 · conversion tracking, not client data"
   }
 }
 MRSEO_GB_PART3;

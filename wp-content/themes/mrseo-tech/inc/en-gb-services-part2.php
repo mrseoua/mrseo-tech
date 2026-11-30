@@ -5,14 +5,14 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
  $raw=<<<'MRSEO_GB_PART2'
 {
   "service-business-seo": {
-    "title": "SEO for Small Businesses & Service Websites UK",
+    "title": "SEO for Service Businesses UK",
     "kicker": "SEO FOR EXISTING SERVICE WEBSITES",
     "scene": "service-seo",
     "headline": [
-      "You've already got a website.",
-      "Why isn't Google bringing relevant enquiries?"
+      "Your website is online.",
+      "Why aren't enquiries coming in?"
     ],
-    "lead": "We improve the search performance of an existing service website: check what customers actually search for, whether the right pages exist, and what stops them from finding useful information. Building a new site is a separate project.",
+    "lead": "We find the searches your potential customers use, improve the pages that should answer them and fix technical issues that keep those pages out of Google. We focus on relevant enquiries, not traffic for its own sake.",
     "pains": [
       [
         "Relevant searches lead somewhere else",
@@ -42,7 +42,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
         "Review relevant landing-page visibility and available enquiry evidence, not rankings alone."
       ]
     ],
-    "result": "A service-by-service search plan with specific existing-page improvements and agreed ways to check enquiries.",
+    "result": "Improved priority service pages and technical SEO, with reporting on relevant search visibility and enquiries.",
     "faq": [
       [
         "Do we need to rebuild the website?",
@@ -72,17 +72,17 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "foot": "Existing site · Search · Enquiries",
     "description": "SEO for existing UK service websites: commercial search intent, page structure, indexing and clearer routes to relevant enquiries.",
     "button": "Review my service SEO",
-    "scenelabel": "Illustrative process for seo for service businesses in the uk, not client performance data"
+    "scenelabel": "Illustration of seo for existing service websites, not client data"
   },
   "international-seo": {
     "title": "International SEO Agency UK",
     "kicker": "INTERNATIONAL SEARCH OPTIMISATION",
     "scene": "international-seo",
     "headline": [
-      "Planning to reach customers abroad?",
-      "A translation alone won't make you visible."
+      "Entering a new market?",
+      "Be found in the right country."
     ],
-    "lead": "Different countries may use different search terms and expect different offers. We assess market demand, language URLs, genuine page equivalents and technical signals so the right audience can reach the right content.",
+    "lead": "We research how customers search in each target market, improve localised pages and check that Google can identify the correct language and country versions. We avoid competing duplicate pages and misleading translations.",
     "pains": [
       [
         "Translated pages attract few useful visits",
@@ -112,7 +112,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
         "Agree content changes and verify the supported URLs and indexing signals."
       ]
     ],
-    "result": "A market-by-market content and technical SEO plan with checked language mappings and clear priorities.",
+    "result": "A market-specific SEO strategy, improved priority pages and checked language and country signals within the project scope.",
     "faq": [
       [
         "Do we need a different domain for each country?",
@@ -142,17 +142,17 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "foot": "Markets · Language · Search",
     "description": "International SEO for UK businesses: market demand, accurate hreflang, localised service pages and technical indexation checks.",
     "button": "Discuss target markets",
-    "scenelabel": "Illustrative process for international seo for uk businesses, not client performance data"
+    "scenelabel": "Illustration of international search optimisation, not client data"
   },
   "local-google-ads": {
-    "title": "Local PPC Management & Google Ads UK",
+    "title": "Local PPC & Google Ads Management UK",
     "kicker": "LOCAL GOOGLE ADS MANAGEMENT",
     "scene": "local-ads",
     "headline": [
-      "You only serve certain areas.",
-      "Why pay for irrelevant clicks?"
+      "Serve a local area?",
+      "Stop paying for the wrong clicks."
     ],
-    "lead": "Local companies need enquiries from places they actually cover. We plan search campaigns around real service areas, relevant terms and mobile contact routes, then review spend alongside recorded calls or leads.",
+    "lead": "We build and optimise Google Search campaigns for the areas you actually cover. We review search terms, exclude irrelevant traffic and track genuine calls and enquiries to make your budget work harder.",
     "pains": [
       [
         "Clicks arrive from outside your area",
@@ -182,7 +182,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
         "Check available call and form events and examine costs against real enquiries."
       ]
     ],
-    "result": "Local Google Ads campaigns with agreed location scope, relevant search themes and checked enquiry measurement.",
+    "result": "Managed local campaigns, relevant targeting and tested enquiry measurement, with clear spend and lead reporting.",
     "faq": [
       [
         "Can campaigns target only my postcode?",
@@ -212,17 +212,17 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "foot": "Locations · Search terms · Leads",
     "description": "Google Ads for local UK businesses: postcode and service-area targeting, relevant searches, call and form measurement, and spend reviews.",
     "button": "Discuss local PPC",
-    "scenelabel": "Illustrative process for google ads for local uk businesses, not client performance data"
+    "scenelabel": "Illustration of local google ads management, not client data"
   },
   "store-conversion": {
     "title": "Ecommerce Conversion Rate Optimisation UK",
     "kicker": "E-COMMERCE CONVERSION OPTIMISATION",
     "scene": "store-conversion",
     "headline": [
-      "Customers browse and add to basket.",
-      "What stops them completing checkout?"
+      "Shoppers leave before paying?",
+      "Remove barriers to the sale."
     ],
-    "lead": "Before redesigning an entire online shop, we go through the actual buying journey on mobile: product options, basket, delivery, payment and order confirmation. We identify specific obstacles and test agreed fixes.",
+    "lead": "We test the product, basket and checkout journey to find why shoppers struggle to buy. We fix agreed obstacles and measure the effect rather than redesigning an entire shop without evidence.",
     "pains": [
       [
         "Product choice feels uncertain",
@@ -252,7 +252,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
         "Place controlled test orders and check checkout and relevant tracking events."
       ]
     ],
-    "result": "A prioritised checkout improvement list and verification of any agreed changes to the buying journey.",
+    "result": "Tested checkout improvements and a clear way to monitor conversion rates and completed orders.",
     "faq": [
       [
         "Is a full redesign necessary?",
@@ -282,17 +282,17 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "foot": "Products · Basket · Checkout",
     "description": "E-commerce conversion optimisation for UK shops: product pages, basket, delivery, checkout and verified mobile purchase journeys.",
     "button": "Review my checkout",
-    "scenelabel": "Illustrative process for e-commerce conversion optimisation, not client performance data"
+    "scenelabel": "Illustration of e-commerce conversion optimisation, not client data"
   },
   "store-migration": {
     "title": "Ecommerce Website Migration UK",
     "kicker": "E-COMMERCE PLATFORM MIGRATION",
     "scene": "store-migration",
     "headline": [
-      "Your current shop is holding you back.",
-      "How do you move without losing what works?"
+      "Outgrown your online shop?",
+      "Move without losing valuable traffic."
     ],
-    "lead": "A store migration involves much more than copying products. We review whether a move is necessary, then plan catalogue, orders, integrations, URLs and measurement so the transition can be checked stage by stage.",
+    "lead": "We plan and carry out agreed store migrations, checking products, orders, integrations and important search URLs before launch. We test checkout and tracking so your new shop is ready to trade.",
     "pains": [
       [
         "The platform limits new requirements",
@@ -322,7 +322,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
         "Verify representative products, orders, tracking and important links before cutover."
       ]
     ],
-    "result": "A documented migration plan and, where implementation is agreed, verified product, order and URL continuity checks.",
+    "result": "A tested store migration when implementation is included, with checked catalogue, checkout, redirects and measurement.",
     "faq": [
       [
         "Can every existing URL stay unchanged?",
@@ -352,7 +352,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "foot": "Catalogue · URLs · Orders",
     "description": "E-commerce migration for UK shops: assess platforms, plan catalogue and order transfer, preserve important URLs and test checkout.",
     "button": "Plan a store migration",
-    "scenelabel": "Illustrative process for online store migration and modernisation, not client performance data"
+    "scenelabel": "Illustration of e-commerce platform migration, not client data"
   }
 }
 MRSEO_GB_PART2;

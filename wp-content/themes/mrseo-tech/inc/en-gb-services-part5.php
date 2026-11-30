@@ -5,14 +5,14 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
  $raw=<<<'MRSEO_GB_PART5'
 {
   "technical-seo": {
-    "title": "Technical SEO Agency & Services UK",
+    "title": "Technical SEO Agency UK",
     "kicker": "TECHNICAL SEO",
     "scene": "technical-seo",
     "headline": [
-      "Technical SEO services.",
-      "Fix barriers to crawling and indexing."
+      "Technical SEO that fixes problems.",
+      "Help Google reach your important pages."
     ],
-    "lead": "We implement and verify technical SEO improvements for websites and online shops. Unlike a one-off SEO audit, this service covers the agreed corrections, controlled releases and checks after implementation.",
+    "lead": "We implement technical SEO fixes for crawling, indexing, redirects and internal links. We test changes before and after release so confirmed problems are resolved without unnecessary disruption.",
     "pains": [
       [
         "Important pages remain excluded",
@@ -41,7 +41,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
         "Re-crawl affected URLs and record indexation and performance signals without promising rankings."
       ]
     ],
-    "result": "A documented technical SEO implementation with verified changes, rollback considerations and a monitoring plan.",
+    "result": "Implemented and checked technical SEO corrections, with remaining priorities and monitoring explained.",
     "faq": [
       [
         "How is this different from an audit?",
@@ -72,17 +72,17 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Fix what holds your site back. <em>Verify the work.</em>",
     "ctaTitle": "Need more than an audit? <em>Agree the implementation.</em>",
     "ctaLead": "Share the affected URLs, platform and available crawl or Search Console evidence.",
-    "scenelabel": "Illustrative technical seo workflow, not client data"
+    "scenelabel": "Illustration of technical seo, not client data"
   },
   "shopify-seo": {
-    "title": "Shopify SEO Agency & Services UK",
+    "title": "Shopify SEO Agency UK",
     "kicker": "SHOPIFY SEO",
     "scene": "shopify-seo",
     "headline": [
-      "Shopify SEO for online shops.",
-      "Help buyers find the right collections."
+      "Shopify SEO for your collections.",
+      "Help shoppers discover your products."
     ],
-    "lead": "We optimise Shopify shops around category and product demand, collection architecture, internal links and theme-level SEO. We separate organic search work from Shopify development and paid advertising, with changes tested on the agreed store.",
+    "lead": "We improve Shopify collection pages, product information, internal links and theme-level SEO around real buying searches. We implement agreed changes and monitor relevant organic visibility.",
     "pains": [
       [
         "Collections compete with one another",
@@ -111,7 +111,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
         "Validate changed URLs, crawl paths and measurement against agreed organic search objectives."
       ]
     ],
-    "result": "A prioritised Shopify SEO plan with implemented agreed storefront improvements and documented organic-search checks.",
+    "result": "Improved priority Shopify pages and technical settings, with search visibility and organic sales signals tracked where available.",
     "faq": [
       [
         "Is this Shopify development?",
@@ -142,17 +142,17 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Build a discoverable Shopify catalogue. <em>Connect demand to products.</em>",
     "ctaTitle": "Want more relevant organic traffic? <em>Start with your collections.</em>",
     "ctaLead": "Send your Shopify URL and the categories that matter most.",
-    "scenelabel": "Illustrative shopify seo workflow, not client data"
+    "scenelabel": "Illustration of shopify seo, not client data"
   },
   "ai-search-optimization": {
-    "title": "AI SEO Agency & AI Search Optimisation UK",
+    "title": "AI SEO & AI Search Optimisation UK",
     "kicker": "AI SEARCH OPTIMISATION",
     "scene": "ai-search-optimization",
     "headline": [
-      "AI SEO & search optimisation.",
-      "Make your expertise easier to understand."
+      "AI SEO for a changing search landscape.",
+      "Make your expertise easier to discover."
     ],
-    "lead": "We help businesses improve how their website communicates its services, evidence and expertise for conventional search and AI-assisted discovery. We review relevant questions, sources and technical accessibility, then agree changes that are useful to real readers.",
+    "lead": "We improve the clarity, accessibility and evidence on your website so search engines and AI-assisted search tools can understand your business. We track representative questions without promising inclusion in AI answers.",
     "pains": [
       [
         "Answers omit important business information",
@@ -181,7 +181,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
         "Record dated samples of mentions and citations with limitations; avoid attributing changes without evidence."
       ]
     ],
-    "result": "A documented AI-search visibility baseline and agreed content and technical improvements, with repeatable observation of relevant questions.",
+    "result": "Improved priority content and technical accessibility, plus a repeatable baseline for AI-search visibility.",
     "faq": [
       [
         "Can you guarantee a ChatGPT citation?",
@@ -212,7 +212,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Make useful expertise discoverable. <em>Measure what can be observed.</em>",
     "ctaTitle": "Explore AI search visibility. <em>Start with real customer questions.</em>",
     "ctaLead": "Tell us which services and questions you want to be visible for.",
-    "scenelabel": "Illustrative ai search optimisation workflow, not client data"
+    "scenelabel": "Illustration of ai search optimisation, not client data"
   },
   "white-label-seo": {
     "title": "White Label SEO Services for UK Agencies",
@@ -220,9 +220,9 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "scene": "white-label-seo",
     "headline": [
       "White label SEO for agencies.",
-      "Extend capacity without losing client ownership."
+      "Add delivery capacity without losing clients."
     ],
-    "lead": "We provide scoped SEO delivery for agencies that need technical analysis, on-page work or ecommerce optimisation under an agreed white label arrangement. The agency retains client ownership, and reporting, access, confidentiality and approval boundaries are agreed before work starts.",
+    "lead": "We support agencies with technical SEO, on-page optimisation and ecommerce SEO under your agreed brand and approval process. You retain client ownership while we deliver reviewable work.",
     "pains": [
       [
         "Your team has more work than capacity",
@@ -251,7 +251,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
         "Supply agreed reporting and documentation without bypassing the client relationship."
       ]
     ],
-    "result": "An agreed white label SEO delivery arrangement with documented tasks, reviewable outputs and defined confidentiality boundaries.",
+    "result": "Reliable SEO delivery for the agreed projects, with transparent outputs and clear confidentiality arrangements.",
     "faq": [
       [
         "Can we keep our branding?",
@@ -282,17 +282,17 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Extend your team's capacity. <em>Keep control of delivery.</em>",
     "ctaTitle": "Need a reliable SEO delivery partner? <em>Define the first project.</em>",
     "ctaLead": "Share your typical scope, review process and required turnaround.",
-    "scenelabel": "Illustrative white label seo workflow, not client data"
+    "scenelabel": "Illustration of white label seo, not client data"
   },
   "google-search-ads": {
-    "title": "Paid Search Agency & Google Search Ads Management UK",
+    "title": "Paid Search Agency | Google Search Ads Management UK",
     "kicker": "PAID SEARCH · GOOGLE ADS",
     "scene": "paid-search",
     "headline": [
-      "Paid search management.",
-      "Turn relevant searches into useful enquiries."
+      "Paid search that focuses on leads.",
+      "Spend on the searches that matter."
     ],
-    "lead": "We set up and manage Google Search campaigns around commercially relevant queries, service areas and landing pages. Paid search is distinct from Shopping and Performance Max: we focus on search keywords, adverts, query quality and verified conversion tracking.",
+    "lead": "We manage Google Search campaigns around commercially relevant keywords, persuasive adverts and suitable landing pages. We remove irrelevant traffic where evidence supports it and optimise for genuine enquiries or sales.",
     "pains": [
       [
         "Search terms are not relevant",
@@ -321,7 +321,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
         "Review spend, search terms and genuine enquiries against agreed economics."
       ]
     ],
-    "result": "A managed Google Search campaign structure with documented keyword choices, tested conversions and transparent optimisation decisions.",
+    "result": "Managed Search campaigns with tested conversion tracking, relevant targeting and clear cost and results reporting.",
     "faq": [
       [
         "Is paid search the same as PPC?",
@@ -352,17 +352,17 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Reach relevant demand. <em>Measure real enquiries.</em>",
     "ctaTitle": "Need better search campaigns? <em>Review your paid search.</em>",
     "ctaLead": "Share your service areas, campaign goals and advertising budget.",
-    "scenelabel": "Illustrative paid search · google ads workflow, not client data"
+    "scenelabel": "Illustration of paid search · google ads, not client data"
   },
   "ai-agents": {
-    "title": "AI Automation Services & AI Agent Development UK",
+    "title": "AI Agent Development & AI Automation UK",
     "kicker": "AI AUTOMATION",
     "scene": "ai-automation",
     "headline": [
-      "AI automation & agent development.",
-      "Use AI where it adds measurable value."
+      "AI automation for repetitive tasks.",
+      "Give your team useful assistance."
     ],
-    "lead": "We assess business workflows and develop scoped AI-assisted automation and agents where appropriate. We agree inputs, permitted actions, human approval, data handling and failure controls before connecting an assistant to business systems.",
+    "lead": "We build AI-assisted agents for defined business tasks such as sorting enquiries or preparing reports. We test accuracy, restrict actions and keep human approval where mistakes could matter.",
     "pains": [
       [
         "Staff repeatedly process similar requests",
@@ -391,7 +391,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
         "Evaluate representative inputs, errors, escalation and rollback before rollout."
       ]
     ],
-    "result": "A scoped AI automation or agent workflow with documented permissions, test cases, human oversight and failure handling.",
+    "result": "A tested AI workflow or agent with defined actions, permission limits, human oversight and failure handling.",
     "faq": [
       [
         "Do all automations need AI?",
@@ -422,17 +422,17 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Automate the right work. <em>Keep people in control.</em>",
     "ctaTitle": "Considering AI agents? <em>Start with a bounded workflow.</em>",
     "ctaLead": "Describe the repetitive task, systems, data and decisions involved.",
-    "scenelabel": "Illustrative ai automation workflow, not client data"
+    "scenelabel": "Illustration of ai automation, not client data"
   },
   "chatbot-development": {
     "title": "Chatbot Development Agency UK",
     "kicker": "CHATBOT DEVELOPMENT",
     "scene": "chatbot-development",
     "headline": [
-      "Chatbot development.",
-      "Help customers find accurate answers."
+      "Chatbots that answer real questions.",
+      "Help customers without keeping them waiting."
     ],
-    "lead": "We design chatbots for defined customer support and enquiry journeys, using approved business information and an agreed route to human staff. We choose rule-based or AI-assisted approaches based on the task, accuracy requirements and integration constraints.",
+    "lead": "We develop chatbots that use approved business information to answer common questions and collect enquiries. When the bot cannot help, it passes the conversation to your team.",
     "pains": [
       [
         "Routine questions occupy staff",
@@ -461,7 +461,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
         "Check representative questions, unsupported requests and transfer to staff."
       ]
     ],
-    "result": "A tested chatbot with agreed conversation journeys, approved information sources, escalation and a documented maintenance process.",
+    "result": "A tested chatbot with useful conversation paths, approved information and a clear route to human support.",
     "faq": [
       [
         "Can a chatbot use our product catalogue?",
@@ -492,17 +492,17 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Answer useful questions. <em>Know when to hand over.</em>",
     "ctaTitle": "Want a chatbot that helps customers? <em>Define its job first.</em>",
     "ctaLead": "Share the questions customers ask and the systems the bot needs to connect.",
-    "scenelabel": "Illustrative chatbot development workflow, not client data"
+    "scenelabel": "Illustration of chatbot development, not client data"
   },
   "payment-integration": {
     "title": "Payment Gateway Integration Services UK",
     "kicker": "PAYMENT INTEGRATION",
     "scene": "payment-integration",
     "headline": [
-      "Payment gateway integration.",
-      "Connect checkout to verified order status."
+      "Payment integration without guesswork.",
+      "Make checkout and order status work together."
     ],
-    "lead": "We implement scoped payment gateway integrations for websites and business applications using the selected provider's supported interfaces. We focus on reliable checkout, authenticated notifications, order reconciliation and controlled testing rather than providing merchant acquiring services.",
+    "lead": "We integrate supported payment gateways with websites and applications, test checkout and payment notifications, and check that successful or failed payments update orders correctly.",
     "pains": [
       [
         "Payments and order statuses disagree",
@@ -531,7 +531,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
         "Verify sandbox scenarios, refunds where scoped and reconciliation before rollout."
       ]
     ],
-    "result": "A tested payment gateway integration with documented checkout, status mapping, exception handling and agreed release criteria.",
+    "result": "A tested payment gateway integration with checked order status, error handling and release instructions.",
     "faq": [
       [
         "Do you provide payment accounts?",
@@ -562,7 +562,7 @@ function mrseo_en_gb_part5(){static $data=null;if($data!==null)return $data;
     "sectionTitle": "Connect payments reliably. <em>Verify every status.</em>",
     "ctaTitle": "Need a payment integration? <em>Start with your checkout flow.</em>",
     "ctaLead": "Share the platform, chosen provider and required payment scenarios.",
-    "scenelabel": "Illustrative payment integration workflow, not client data"
+    "scenelabel": "Illustration of payment integration, not client data"
   }
 }
 MRSEO_GB_PART5;

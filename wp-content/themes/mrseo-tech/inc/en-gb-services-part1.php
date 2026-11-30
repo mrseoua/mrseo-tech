@@ -10,10 +10,10 @@ function mrseo_en_gb_part1(){
     "kicker": "LOCAL BUSINESS WEBSITE DESIGN",
     "scene": "local",
     "headline": [
-      "People search for services nearby.",
-      "Will they find and contact you?"
+      "Need more local enquiries?",
+      "Make it easy to choose you."
     ],
-    "lead": "A local customer often needs an address, opening hours, a clear list of services and a quick way to call. We build mobile-friendly websites for real service areas, without inventing locations or business claims.",
+    "lead": "We build websites that help local customers find your services, understand your coverage and get in touch on their phones. From service pages to booking forms, we make the path to an enquiry straightforward.",
     "pains": [
       [
         "Your information is scattered",
@@ -43,7 +43,7 @@ function mrseo_en_gb_part1(){
         "Check contact links, opening-hours details and the destination of a test enquiry."
       ]
     ],
-    "result": "A working local business website with agreed service pages, mobile contact routes and tested enquiry controls.",
+    "result": "A mobile-friendly local business website with clear services, useful location details and tested contact forms.",
     "faq": [
       [
         "Do I need a physical shopfront?",
@@ -73,17 +73,17 @@ function mrseo_en_gb_part1(){
     "foot": "Services · Location · Enquiries",
     "description": "Local business website design for UK service providers: clear services, real opening hours, mobile contact options and working enquiry forms.",
     "button": "Plan my local website",
-    "scenelabel": "Illustrative websites for local businesses in the uk workflow, not real client data"
+    "scenelabel": "Illustration of local business website design, not client data"
   },
   "landing-pages": {
-    "title": "Landing Page Design for PPC Campaigns UK",
+    "title": "PPC Landing Page Design UK",
     "kicker": "PPC LANDING PAGE DESIGN",
     "scene": "landing",
     "headline": [
-      "Your ads are attracting visitors.",
-      "Does the page give them a reason to enquire?"
+      "Paying for clicks?",
+      "Give visitors a reason to enquire."
     ],
-    "lead": "Someone clicking an advert should land on the promised offer, not a generic homepage. We build focused landing pages with readable details, a clear next step and a working enquiry form.",
+    "lead": "We design landing pages that match your adverts, explain your offer and make the next step clear. We test forms and conversion tracking so you can see whether the campaign brings business.",
     "pains": [
       [
         "The ad and page tell different stories",
@@ -113,7 +113,7 @@ function mrseo_en_gb_part1(){
         "Check the form and any agreed conversion event before traffic is sent to the page."
       ]
     ],
-    "result": "A focused landing page for the agreed campaign, with mobile-friendly layout and verified enquiry submission.",
+    "result": "A campaign-specific landing page with a clear offer, tested forms and conversion tracking where included.",
     "faq": [
       [
         "Is a landing page the same as a full website?",
@@ -143,7 +143,7 @@ function mrseo_en_gb_part1(){
     "foot": "Offer · Trust · Enquiry",
     "description": "PPC landing pages for UK Google Ads campaigns: clear offers, mobile-first layouts, tested enquiry forms and optional conversion measurement.",
     "button": "Discuss a landing page",
-    "scenelabel": "Illustrative ppc landing pages for uk campaigns workflow, not real client data"
+    "scenelabel": "Illustration of ppc landing page design, not client data"
   },
   "corporate-websites": {
     "title": "Corporate Web Design UK",
@@ -151,9 +151,9 @@ function mrseo_en_gb_part1(){
     "scene": "corporate",
     "headline": [
       "Your business has grown.",
-      "Does the website reflect what you actually do?"
+      "Has your website kept up?"
     ],
-    "lead": "Prospective clients and partners need to understand your services, people and track record without searching through vague claims. We design corporate sites around verified company information and clear ways to make contact.",
+    "lead": "We build corporate websites that communicate what your company does, why customers should choose you and how to get in touch. Your team can keep important information up to date.",
     "pains": [
       [
         "The company's offer is hard to understand",
@@ -183,7 +183,7 @@ function mrseo_en_gb_part1(){
         "Agree who can update pages and test important forms and layouts before launch."
       ]
     ],
-    "result": "A corporate website with agreed service structure, accessible navigation, mobile layouts and a manageable publishing workflow.",
+    "result": "A responsive corporate website with clear service pages, tested contact routes and a practical editing system.",
     "faq": [
       [
         "Can we use our existing brand guidelines?",
@@ -213,17 +213,17 @@ function mrseo_en_gb_part1(){
     "foot": "Business · Expertise · Contact",
     "description": "Corporate website design for UK companies: clear services, genuine company information, mobile navigation and easy content management.",
     "button": "Discuss a corporate website",
-    "scenelabel": "Illustrative corporate website design for uk companies workflow, not real client data"
+    "scenelabel": "Illustration of corporate website design, not client data"
   },
   "website-redesign": {
-    "title": "Website Redesign & Modernisation UK",
+    "title": "Website Redesign Services UK",
     "kicker": "WEBSITE REDESIGN",
     "scene": "redesign",
     "headline": [
-      "The website feels dated.",
-      "Is it making enquiries harder?"
+      "Is your website costing you enquiries?",
+      "Improve it without losing what works."
     ],
-    "lead": "Tiny controls, confusing navigation and slow pages can discourage customers. We identify which parts of the current website need improvement, then redesign them while protecting useful URLs and working functionality.",
+    "lead": "We identify confusing navigation, slow pages and awkward forms, then redesign the areas that need improvement. We protect valuable URLs and existing features as we make your website easier to use.",
     "pains": [
       [
         "The offer is buried in dated layouts",
@@ -253,7 +253,7 @@ function mrseo_en_gb_part1(){
         "Check important URLs, redirects where needed and test forms and mobile layouts."
       ]
     ],
-    "result": "Redesigned agreed pages with verified contact routes and a plan for protecting important search URLs.",
+    "result": "Improved priority pages, tested mobile layouts and forms, with important search URLs protected through a migration plan.",
     "faq": [
       [
         "Do we need to migrate to another platform?",
@@ -283,17 +283,17 @@ function mrseo_en_gb_part1(){
     "foot": "Clarity · Mobile · Continuity",
     "description": "Website redesign for UK businesses: improve mobile layouts, navigation and enquiry forms while controlling URL and search migration risks.",
     "button": "Review my existing website",
-    "scenelabel": "Illustrative website redesign and modernisation workflow, not real client data"
+    "scenelabel": "Illustration of website redesign, not client data"
   },
   "local-seo": {
-    "title": "Local SEO Services & Local SEO Agency UK",
+    "title": "Local SEO Agency UK | Local SEO Services",
     "kicker": "LOCAL SEO · UNITED KINGDOM",
     "scene": "local-seo",
     "headline": [
-      "People are searching nearby.",
-      "Why do they find someone else first?"
+      "Local customers are searching.",
+      "Are they finding your competitors?"
     ],
-    "lead": "Local search depends on accurate business information, relevant service pages and real service areas. We review how customers find you, your Google Business Profile where eligible, and what prevents a useful enquiry.",
+    "lead": "We improve your service pages, local search relevance and eligible Google Business Profile so customers in the areas you serve can find and contact you. We track local visibility and enquiry signals.",
     "pains": [
       [
         "Relevant local searches miss your pages",
@@ -323,7 +323,7 @@ function mrseo_en_gb_part1(){
         "Measure available directions, calls and enquiry signals without claiming guaranteed rankings."
       ]
     ],
-    "result": "A prioritised local visibility and contact plan tied to real business locations or service areas.",
+    "result": "Improved priority local pages and business information, with clear reporting on relevant searches and enquiries.",
     "faq": [
       [
         "Do we need an address in every town?",
@@ -353,7 +353,7 @@ function mrseo_en_gb_part1(){
     "foot": "Area · Search · Contact",
     "description": "Local SEO for UK businesses: relevant service searches, Google Business Profile checks, accurate locations and better routes to enquiries.",
     "button": "Review local visibility",
-    "scenelabel": "Illustrative local seo for uk service businesses workflow, not real client data"
+    "scenelabel": "Illustration of local seo, not client data"
   }
 }
 MRSEO_GB_PART1;
