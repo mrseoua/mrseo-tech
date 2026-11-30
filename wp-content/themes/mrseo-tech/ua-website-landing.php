@@ -28,6 +28,7 @@ if($en){require_once get_template_directory().'/inc/en-gb-native-sequence.php';a
 get_header();
 ?>
 <div class="ukseo uws-page uws-page--<?php echo esc_attr($kind); ?><?php if($en)echo ' gb-native-sequence';?>" id="main-content">
+ <?php if($en){mrseo_gb_native_hero(mrseo_slug(),$p['kicker'],$p['headline'],$p['lead'],$p['button'],'uws-pains',$foot,$p['title'],$p['benefits'],$category);}else{?>
  <section<?php if($en)echo ' data-ua-stage="hero"';?> class="ukseo-hero uws-hero" aria-labelledby="uws-title">
   <div class="container ukseo-hero-grid">
    <div class="ukseo-hero-copy">
@@ -92,6 +93,8 @@ get_header();
    </div>
   </div>
  </section>
+ <?php }?>
+ <?php if($en){mrseo_gb_native_problems(mrseo_slug(),$p['pains'],mrseo_gb_native_data()['answers'][mrseo_slug()],'What is holding your business back?','','uws-pains');}else{?>
  <section<?php if($en)echo ' data-ua-stage="problems"';?> class="ukseo-cases uws-pains<?php if($en)echo ' gb-native-problems';?>" id="uws-pains" aria-labelledby="uws-pain-title">
   <div class="container">
    <div class="ukseo-section-head"><div><span class="ukseo-kicker"><?php echo esc_html($tr('ЗНАЙОМІ ПРОБЛЕМИ?','ЗНАКОМЫЕ СИТУАЦИИ?','FAMILIAR CHALLENGES?')); ?></span><h2 id="uws-pain-title"><?php echo esc_html($tr('Що заважає','Что мешает','What stops')); ?> <em><?php echo esc_html($tr('отримувати результат?','получать результат?','customers taking the next step?')); ?></em></h2></div></div>
@@ -106,7 +109,14 @@ get_header();
    </div>
   </div>
  </section>
+ <?php }?>
  <?php if($en)mrseo_gb_native_approach(mrseo_slug());?>
+ <?php if($en){$gbHeading=explode('<em>',$p['sectionTitle'],2);$gbHeading[1]=str_replace('</em>','',$gbHeading[1]??'');mrseo_gb_native_work(mrseo_slug(),$p['benefits'],$p['result'],$gbHeading);?>
+ <div class="gb-native-related-wrap">
+ <?php if(mrseo_slug()==='ga4-conversions'):?><p class="uws-en-gb-sibling">Need a commercial reporting view instead of technical event fixes? <a href="<?php echo esc_url(mrseo_url('analytics','en'));?>">Explore marketing analytics ↗</a></p><?php endif;?>
+ <?php if(!empty($p['related'])):?><nav class="gb-service-crosslinks" aria-label="Related services"><span>Related services</span><?php foreach($p['related'] as $link):?><a href="<?php echo esc_url(mrseo_url($link[0],'en'));?>"><?php echo esc_html($link[1]);?> <b aria-hidden="true">↗</b></a><?php endforeach;?></nav><?php endif;?>
+ </div>
+ <?php }else{?>
  <section<?php if($en)echo ' data-ua-stage="work"';?> class="uws-solution<?php if($en)echo ' gb-native-work';?>" id="uws-solution" aria-labelledby="uws-solution-title">
   <div class="container uws-solution-grid">
    <div class="uws-solution-lead">
@@ -139,7 +149,9 @@ get_header();
    </div>
   </div>
  </section>
+ <?php }?>
  <?php if($en)mrseo_gb_native_terms();?>
+ <?php if($en){$gbFinal=explode('<em>',$p['ctaTitle'],2);$gbFinal[1]=str_replace('</em>','',$gbFinal[1]??'');mrseo_gb_native_close(mrseo_slug(),$p['faq'],$gbFinal,$p['ctaLead'],'Discuss your project');}else{?>
  <section<?php if($en)echo ' data-ua-stage="faq"';?> class="ukseo-faq uws-faq" aria-labelledby="uws-faq-title">
   <div class="container ukseo-faq-grid">
    <div><span class="ukseo-kicker"><?php echo esc_html($tr('ПЕРЕД ПОЧАТКОМ','ПЕРЕД НАЧАЛОМ','BEFORE YOU START')); ?></span><h2 id="uws-faq-title"><?php echo esc_html($tr('Коротко про','Коротко о','A few')); ?> <em><?php echo esc_html($tr('важливе.','важном.','practical questions.')); ?></em></h2></div>
@@ -161,5 +173,6 @@ get_header();
    <a class="ukseo-button ukseo-button-light" href="<?php echo esc_url(mrseo_url('contact')); ?>"><?php echo esc_html($tr('Обговорити проєкт','Обсудить проект','Discuss your project')); ?> <span aria-hidden="true">↗</span></a>
   </div>
  </section>
+ <?php }?>
 </div>
 <?php get_footer(); ?>

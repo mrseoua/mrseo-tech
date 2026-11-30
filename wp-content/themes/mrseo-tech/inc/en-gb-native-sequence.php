@@ -11,9 +11,21 @@ MRSEO_GB_NATIVE_DATA
 }
 function mrseo_gb_native_assets(){
  $uri=get_template_directory_uri();
- wp_enqueue_style('mrseo-gb-native-sequence',$uri.'/assets/en-gb-native-sequence.css',array('mrseo-en-gb-interior'),'1.0.1');
+ wp_enqueue_style('mrseo-gb-native-ua-base',$uri.'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
+ wp_enqueue_style('mrseo-gb-native-ua-commercial',$uri.'/assets/premium-ua-commercial.css',array('mrseo-gb-native-ua-base'),'1.0.0');
+ wp_enqueue_style('mrseo-gb-native-sequence',$uri.'/assets/en-gb-native-sequence.css',array('mrseo-en-gb-interior','mrseo-gb-native-ua-commercial'),'1.2.0');
+ // Reuse the actual Ukrainian source stylesheet. Scope the mirrored selectors to UK service interiors only.
+ $native=file_get_contents(get_template_directory().'/assets/ua-unified-style.css');
+ if(is_string($native))wp_add_inline_style('mrseo-gb-native-sequence',str_replace('html[lang="uk-UA"]','html[lang="en-GB"] .gb-native-sequence',$native));
+ // The hub CTA is part of the Ukrainian category-tiles stylesheet, not unified-style.
+ $tiles=file(get_template_directory().'/assets/category-tiles.css');
+ if(is_array($tiles)){
+  $cta=implode('',array_filter($tiles,static function($line){return strpos($line,'html[lang="uk-UA"]')!==false&&strpos($line,'.category-hub-cta')!==false;}));
+  wp_add_inline_style('mrseo-gb-native-sequence',str_replace('html[lang="uk-UA"]','html[lang="en-GB"] .gb-native-sequence',$cta));
+ }
 }
 function mrseo_gb_lower_art($slug,$index){
+ if($slug==='web-development'&&$index<3){echo '<div class="gb-lower-art" aria-hidden="true">';mrseo_gb_webdev_native_art(array('dev-sync','dev-crm','dev-module')[$index]);echo '</div>';return true;}
  static $groups=array();
  $map=array('merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance','online-shop-development'=>'online-store-development','website-design'=>'service-websites','woocommerce-shopify-stores'=>'online-store-development','technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo');
  $key=$map[$slug]??$slug;
@@ -48,16 +60,104 @@ function mrseo_gb_lower_art($slug,$index){
 }
 function mrseo_gb_paired_rows($slug,$pains,$answers,$legacy=false){
  foreach($pains as $i=>$pain):?>
- <article class="ua-paired-row <?php echo $legacy?'pl-svc-need':'ukseo-problem-card';?>" data-gb-problem-pair>
- <div class="gb-problem-art"><?php if(!mrseo_gb_lower_art($slug,$i)):?><span class="gb-problem-number" aria-hidden="true"><?php echo esc_html(sprintf('%02d',$i+1));?></span><?php endif;?></div>
- <div class="ua-paired-problem"><span class="gb-stage-label"><?php echo esc_html(sprintf('%02d',$i+1));?> / PROBLEM</span><h3><?php echo esc_html($pain[0]);?></h3><p><?php echo esc_html($pain[1]);?></p></div>
+ <article class="ua-paired-row pti-card psc-problem-card" data-gb-problem-pair>
+ <div class="gb-problem-art psc-mini-art"><?php if(!mrseo_gb_lower_art($slug,$i)):?><span class="gb-problem-number" aria-hidden="true"><?php echo esc_html(sprintf('%02d',$i+1));?></span><?php endif;?></div>
+ <div class="ua-paired-problem"><span class="gb-stage-label pti-num"><?php echo esc_html(sprintf('%02d',$i+1));?> / PROBLEM</span><h3><?php echo esc_html($pain[0]);?></h3><p><?php echo esc_html($pain[1]);?></p></div>
  <div class="ua-paired-answer"><span class="gb-stage-label">OUR SOLUTION</span><p><?php echo esc_html($answers[$i]??$pain[2]??'');?></p></div>
  </article>
  <?php endforeach;
 }
-function mrseo_gb_native_approach($slug){$data=mrseo_gb_native_data();?>
- <section class="gb-native-band" data-ua-stage="approach" aria-labelledby="gb-approach-title"><div class="gb-native-band-grid"><div><span class="gb-stage-label">03 / OUR APPROACH</span><h2 id="gb-approach-title">Start with <em>the real problem.</em></h2></div><p><?php echo esc_html($data['approach'][$slug]);?></p></div></section>
+function mrseo_gb_native_approach($slug){$data=mrseo_gb_native_data();$heading=array('seo'=>array('Start with searches','that bring real business.'),'seo-audit'=>array('Evidence first.','Fixes in the right order.'),'ecommerce-seo'=>array('Give buying searches','a useful destination.'),'google-ads'=>array('Make spending decisions','around real sales.'),'performance-max'=>array('Reliable signals first.','Then bidding targets.'),'analytics'=>array('Start with decisions.','Not more charts.'),'service-websites'=>array('Help customers','choose your services.'),'website-design'=>array('Design for the next','customer decision.'),'online-shop-development'=>array('Make shopping easier.','Make the catalogue manageable.'),'google-ads-audit'=>array('Find wasted spend','before changing campaigns.'),'merchant-center-help'=>array('Find the cause.','Then request a review.'),'google-shopping'=>array('Accurate products.','Reliable purchase signals.'),'wordpress-care'=>array('Maintain what works.','Fix what needs attention.'),'web-development'=>array('Software should serve','your business process.'),'local-business-websites'=>array('Help nearby customers','call, book or visit.'),'landing-pages'=>array('One offer.','One clear next step.'),'corporate-websites'=>array('Show genuine expertise.','Make it easy to explore.'),'website-redesign'=>array('Improve what holds','customers back.'),'local-seo'=>array('Be visible where','you genuinely operate.'),'service-business-seo'=>array('Focus on the searches','that lead to enquiries.'),'international-seo'=>array('Research every market.','Adapt every useful page.'),'local-google-ads'=>array('Show up in the','areas you serve.'),'store-conversion'=>array('Find the obstacle','before changing the shop.'),'store-migration'=>array('Plan the move.','Protect useful data and URLs.'),'website-speed-security'=>array('Measure delays.','Address real risks.'),'woocommerce-shopify-stores'=>array('Choose the platform','around your operations.'),'catalog-automation'=>array('Agree data rules','before synchronising.'),'api-integrations'=>array('Agree the data flow.','Handle failures.'),'web-applications'=>array('Build for a real task.','Expand when useful.'),'ga4-conversions'=>array('Count real purchases.','Not extra events.'),'wordpress-development'=>array('Useful functionality.','Straightforward editing.'),'business-automation'=>array('Remove repetitive work.','Keep control.'),'crm-development'=>array('Fit the CRM','to your sales process.'),'business-dashboards'=>array('Answers for managers.','Not dozens of charts.'),'client-portals'=>array('Make information accessible.','Keep records protected.'),'mobile-app-development'=>array('Functions first.','Technology second.'),'technical-seo'=>array('Confirm the barriers.','Verify the fixes.'),'shopify-seo'=>array('Structure collections','around buying searches.'),'ai-search-optimization'=>array('Useful facts.','Clear supporting evidence.'),'white-label-seo'=>array('Fit into your agency.','Keep ownership clear.'),'google-search-ads'=>array('Relevant search intent.','Genuine conversions.'),'ai-agents'=>array('A bounded task.','Human oversight.'),'chatbot-development'=>array('Answer useful questions.','Escalate the rest.'),'payment-integration'=>array('Connect payments','to the correct orders.'))[$slug];?>
+ <section class="ua-v2-approach" data-ua-stage="approach" aria-labelledby="gb-approach-title"><div class="ua-v2-wrap ua-v2-approach-grid"><div><span class="ua-v2-label">03 / OUR APPROACH</span><h2 id="gb-approach-title"><?php echo esc_html($heading[0]);?> <em><?php echo esc_html($heading[1]);?></em></h2></div><div><p><?php echo esc_html($data['approach'][$slug]);?></p></div></div></section>
 <?php }
 function mrseo_gb_native_terms($detail=''){?>
- <section class="gb-native-band" data-ua-stage="terms" aria-labelledby="gb-terms-title"><div class="gb-native-band-grid"><div><span class="gb-stage-label">06 / WORKING TOGETHER</span><h2 id="gb-terms-title">Clear terms. <em>No surprises.</em></h2></div><div><p>We agree the work, cost, timescale and payment terms before starting. Extra work is discussed and quoted separately.</p><?php if($detail!==''):?><p><?php echo esc_html($detail);?></p><?php endif;?></div></div></section>
+ <section class="ua-v2-terms" data-ua-stage="terms" aria-labelledby="gb-terms-title"><div class="ua-v2-wrap ua-v2-terms-grid"><div><span class="ua-v2-label">06 / WORKING TOGETHER</span><h2 id="gb-terms-title">Clear terms. <em>No surprises.</em></h2></div><div><p>We agree the work, cost, timescale and payment terms before starting. Extra work is discussed and quoted separately.</p><?php if($detail!==''):?><p><?php echo esc_html($detail);?></p><?php endif;?></div></div></section>
 <?php }
+
+function mrseo_gb_webdev_native_art($key){
+ static $art=array(
+ 'dev-sync'=>'<svg class="pti-lower-motion" data-pti-motion="dev-sync" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="17" y="18" width="60" height="56" rx="8" fill="#f7f0e5" stroke="#c9b59f" stroke-width="1.4"/><rect x="143" y="18" width="60" height="56" rx="8" fill="#e3e6d9" stroke="#c9b59f" stroke-width="1.4"/><path d="M30 34h33" stroke="#988a77" stroke-width="3.5" stroke-linecap="round"/><path d="M30 48h24" stroke="#988a77" stroke-width="3.5" stroke-linecap="round"/><path d="M155 34h33" stroke="#988a77" stroke-width="3.5" stroke-linecap="round"/><path d="M155 48h24" stroke="#988a77" stroke-width="3.5" stroke-linecap="round"/><path d="M78 37H142M142 56H78" stroke="#b49c82" stroke-width="2"/><circle r="3.8" fill="#fff6d8" stroke="#bc7755" stroke-width="1.4"><animateMotion path="M78 37H142" dur="3s" begin="0s" repeatCount="indefinite"/></circle><circle r="3.8" fill="#fff6d8" stroke="#bc7755" stroke-width="1.4"><animateMotion path="M142 56H78" dur="3.4s" begin=".8s" repeatCount="indefinite"/></circle></svg>',
+ 'dev-crm'=>'<svg class="pti-lower-motion" data-pti-motion="dev-crm" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="12" width="170" height="68" rx="8" fill="#e9ddcc" stroke="#c9b59f" stroke-width="1.4"/><g fill="#faf5ea" stroke="#c9b59f"><rect x="37" y="25" width="42" height="43" rx="5"/><rect x="89" y="25" width="42" height="43" rx="5"/><rect x="141" y="25" width="42" height="43" rx="5"/></g><rect x="43" y="35" width="30" height="12" rx="3" fill="#ad664e"><animate attributeName="x" values="43;95;147;43" keyTimes="0;.33;.7;1" dur="5s" repeatCount="indefinite"/></rect></svg>',
+ 'dev-module'=>'<svg class="pti-lower-motion" data-pti-motion="dev-module" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="#b59b80" stroke-width="1.5"><rect x="31" y="25" width="50" height="42" rx="8" fill="#f7f0e5" stroke="#c9b59f" stroke-width="1.4"/><rect x="85" y="25" width="50" height="42" rx="8" fill="#dcbda4" stroke="#c9b59f" stroke-width="1.4"/><rect x="139" y="25" width="50" height="42" rx="8" fill="#f7f0e5" stroke="#c9b59f" stroke-width="1.4"/></g><path d="M81 46H85M135 46H139" stroke="#9b7257" stroke-width="2"/><rect x="145" y="30" width="38" height="32" rx="5" fill="#9e523f"><animate attributeName="opacity" values=".15;.85;.15" dur="4.4s" repeatCount="indefinite"/></rect><path d="M164 37v18m-9-9h18" stroke="#fff5e5" stroke-width="2" stroke-linecap="round"/></svg>',
+ 'dev-plan'=>'<svg class="pti-lower-motion" data-pti-motion="dev-plan" viewBox="0 0 220 92" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="55" y="10" width="110" height="72" rx="9" fill="#f4e9d9" stroke="#bfa58b"/><path d="M76 30h67M76 46h67M76 62h54" stroke="#aa937a" stroke-width="3" stroke-linecap="round"/><path d="M65 29l4 4 8-9M65 45l4 4 8-9M65 61l4 4 8-9" fill="none" stroke="#6d7f64" stroke-width="2.5" stroke-dasharray="12" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="12;0;0;12" dur="5s" repeatCount="indefinite"/></path></svg>',
+ 'dev-delivery'=>'<svg class="pti-lower-motion" data-pti-motion="dev-delivery" viewBox="0 0 220 92" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="35" y="18" width="150" height="55" rx="9" fill="#3c443a" stroke="#bba189"/><path d="M50 28h119v34H50Z" fill="#e4d5c1"/><path d="M80 46l11 9 21-20" stroke="#60745e" stroke-width="3" fill="none"/><path d="M118 38h38M118 49h26" stroke="#a89178" stroke-width="3" stroke-linecap="round"/><rect x="49" y="27" width="121" height="36" rx="4" fill="none" stroke="#c38059" stroke-width="2"><animate attributeName="opacity" values=".1;1;.1" dur="4s" repeatCount="indefinite"/></rect></svg>',
+ 'dev-support'=>'<svg class="pti-lower-motion" data-pti-motion="dev-support" viewBox="0 0 220 92" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="110" cy="46" r="28" fill="#eadbc7" stroke="#b69c82" stroke-width="2"/><path d="M110 19a27 27 0 0 1 23 41M133 60l-1-12m1 12 12-4M110 73a27 27 0 0 1-23-41M87 32l1 12m-1-12-12 4" stroke="#a44e38" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M102 45l6 6 11-13" stroke="#61775e" stroke-width="3" fill="none"/><circle r="4" fill="#fff6d8" stroke="#b66c48" stroke-width="1.6"><animateMotion path="M110 19A27 27 0 1 1 109.99 19" dur="5s" repeatCount="indefinite"/></circle></svg>'
+ );echo $art[$key]??'';
+}
+
+/** Native Ukrainian commercial delivery component, with British market data only. */
+function mrseo_gb_native_work($slug,$work,$result,$heading,$hub=false,$outcomes=array()){
+ $reference=mrseo_gb_native_reference($slug);
+ $webdev=$slug==='web-development';
+ if($webdev){
+  $work=array(array('Less duplicated work','Staff no longer enter the same information twice when the connected systems support it.'),array('Clear business processes','Agree statuses, roles and responsibilities before development.'),array('Control errors','Test data exchanges, access permissions and the handling of failures.'));
+  $heading=array('Connect your tools.','Remove manual work.');
+ }
+ $heading=is_array($heading)?$heading:array(strip_tags($heading),'');
+ ob_start();$has=!$hub&&mrseo_gb_lower_art($slug,3);$scene=ob_get_clean();
+ ?>
+ <div class="pti-page puc-page gb-native-delivery" data-puc-route="<?php echo esc_attr($reference);?>"<?php if($webdev)echo ' data-pti-service="web-development"';?>>
+ <section data-ua-stage="work" class="pti-section pti-alt psc-delivery gb-native-work" aria-labelledby="gb-work-title">
+  <div class="pti-wrap <?php echo $webdev?'pti-story ct-text-only gb-native-work-text':('psc-story-grid'.($has?'':' category-text-work gb-native-work-text'));?>">
+   <?php if($has):?><div class="psc-story-visual gb-work-art"><?php echo $scene;?></div><?php endif;?>
+   <div class="psc-delivery-copy"><span class="pti-kicker">04 / THE WORK WE DO</span><h2 id="gb-work-title"><?php echo esc_html($heading[0]);?> <?php if(!empty($heading[1])):?><em><?php echo esc_html($heading[1]);?></em><?php endif;?></h2>
+    <div class="pti-steps"><?php foreach($work as $i=>$item):?><div class="pti-step"><b><?php echo esc_html(sprintf('%02d',$i+1));?></b><div><h3><?php echo esc_html($item[0]);?></h3><?php if(!empty($item[1])):?><p><?php echo esc_html($item[1]);?></p><?php endif;?></div></div><?php endforeach;?></div>
+    <?php if(!$webdev):?><div data-ua-stage="result" class="psc-result"><span class="pti-kicker">05 / WHAT YOUR BUSINESS RECEIVES</span><p><?php echo esc_html($result);?></p></div><?php endif;?>
+   </div>
+  </div>
+ </section>
+ <?php if($webdev):?><section class="pti-section" data-ua-stage="result"><div class="pti-wrap"><span class="pti-kicker">05 / RESULTS</span><h2>What your business receives</h2><div class="pti-grid"><?php foreach(array('dev-plan','dev-delivery','dev-support') as $i=>$sceneKey):?><article class="pti-card"><span class="pti-num"><?php echo esc_html(sprintf('%02d',$i+1));?></span><div class="pti-problem-visual pti-extra-visual"><?php mrseo_gb_webdev_native_art($sceneKey);?></div><h3><?php echo esc_html(array('A plan for the functions your business actually needs','Working software, a portal or integration within the agreed scope','Tested scenarios and clear arrangements for ongoing support')[$i]);?></h3></article><?php endforeach;?></div></div></section><?php endif;?>
+ </div>
+ <?php
+}
+
+function mrseo_gb_native_problems($slug,$pains,$answers,$title,$lead,$id){
+ $reference=mrseo_gb_native_reference($slug);
+ ?>
+ <div class="pti-page puc-page gb-native-problem-shell" data-puc-route="<?php echo esc_attr($reference);?>">
+ <section data-ua-stage="problems" class="pti-section psc-problems gb-native-problems" id="<?php echo esc_attr($id);?>" aria-labelledby="gb-problem-title">
+ <div class="pti-wrap"><div class="pti-section-head"><div><span class="pti-kicker">02 / PROBLEM → SOLUTION</span><h2 id="gb-problem-title"><?php echo esc_html($title);?></h2></div><?php if($lead!==''):?><p><?php echo esc_html($lead);?></p><?php endif;?></div>
+ <div class="pti-grid psc-problem-grid ua-paired-rows"><?php mrseo_gb_paired_rows($slug,$pains,$answers);?></div></div></section></div>
+ <?php
+}
+function mrseo_gb_native_close($slug,$faq,$title,$lead,$button,$hub=false){
+ $heading=is_array($title)?$title:array($title,'');
+ $reference=mrseo_gb_native_reference($slug);
+ ?>
+ <div class="pti-page puc-page gb-native-close" data-puc-route="<?php echo esc_attr($reference);?>">
+ <section data-ua-stage="faq" class="pti-section psc-faq-section" aria-labelledby="gb-faq-title"><div class="pti-wrap pti-faq"><div><span class="pti-kicker">07 / BEFORE YOU START</span><h2 id="gb-faq-title">A few <em>practical questions.</em></h2></div><div>
+ <?php foreach($faq as $item):?><details><summary><?php echo esc_html($item[0]);?></summary><p><?php echo esc_html($item[1]);?></p></details><?php endforeach;?>
+ </div></div></section>
+ <?php if($hub):?><section data-ua-stage="cta" class="category-compact-cta category-hub-cta" aria-labelledby="gb-final-title"><div class="category-cta-inner"><div><h2 id="gb-final-title"><?php echo esc_html(implode(' ',$heading));?></h2><p><?php echo esc_html($lead);?></p></div><a class="category-cta-button" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($button);?> ↗</a></div></section>
+ <?php else:?><section data-ua-stage="cta" class="pti-final psc-final" aria-labelledby="gb-final-title"><div class="pti-wrap">
+ <?php ob_start();$has=mrseo_gb_lower_art($slug,4);$scene=ob_get_clean();if($has)echo '<div class="psc-final-art gb-native-final-art">'.$scene.'</div>';?>
+ <div><span class="pti-kicker">08 / FIRST STEP</span><h2 id="gb-final-title"><?php echo esc_html($heading[0]);?> <?php if(!empty($heading[1])):?><em><?php echo esc_html($heading[1]);?></em><?php endif;?></h2><p><?php echo esc_html($lead);?></p></div><a class="pti-pill" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($button);?> ↗</a></div></section><?php endif;?>
+ </div>
+ <?php
+}
+
+/** Native Ukrainian specialist first screen; local copy is supplied by the UK route. */
+function mrseo_gb_native_reference($slug){return array('technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo','white-label-seo'=>'service-business-seo','merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance','online-shop-development'=>'online-store-development','website-design'=>'service-websites','woocommerce-shopify-stores'=>'online-store-development')[$slug]??$slug;}
+function mrseo_gb_native_hero($slug,$kicker,$headline,$lead,$button,$anchor,$foot,$title,$work,$category=''){
+ require_once __DIR__.'/en-gb-service-art.php';
+ $reference=mrseo_gb_native_reference($slug);
+ $phases=array('local-business-websites'=>array('Information','Mobile contact','Enquiries'),'landing-pages'=>array('Offer','Page','Enquiry'),'corporate-websites'=>array('Services','Expertise','Editing'),'website-redesign'=>array('Offer','Navigation','Testing'),'local-seo'=>array('Search','Business profile','Contact'),'service-business-seo'=>array('Demand','Service pages','Enquiries'),'international-seo'=>array('Markets','Language URLs','Local content'),'local-google-ads'=>array('Locations','Search terms','Leads'),'store-conversion'=>array('Product','Basket','Checkout'),'store-migration'=>array('Platform','Data','Redirects'),'website-speed-security'=>array('Speed','Security','Testing'),'woocommerce-shopify-stores'=>array('Platform','Catalogue','Orders'),'catalog-automation'=>array('Stock','Prices','Feed'),'api-integrations'=>array('Request','Transfer','Response'),'web-applications'=>array('Task','Workflow','Release'),'ga4-conversions'=>array('Events','Purchase value','Validation'),'wordpress-development'=>array('Templates','Functions','Testing'),'business-automation'=>array('Task','Validation','Fallback'),'crm-development'=>array('Customer','Pipeline','Workflow'),'business-dashboards'=>array('Sources','Data','Decisions'),'client-portals'=>array('Status','Documents','Access'),'mobile-app-development'=>array('Features','APIs','Release'),'technical-seo'=>array('Crawl','Indexing','Checks'),'shopify-seo'=>array('Collections','Products','Checks'),'ai-search-optimization'=>array('Facts','Evidence','Answers'),'white-label-seo'=>array('Brief','Delivery','Review'),'google-search-ads'=>array('Search','Advert','Conversions'),'ai-agents'=>array('Task','Sources','Control'),'chatbot-development'=>array('Questions','Answers','Handover'),'payment-integration'=>array('Payment','Order','Validation'),'seo-audit'=>array('Crawl','Issues','Priorities'),'ecommerce-seo'=>array('Categories','Products','Demand'),'performance-max'=>array('Products','Signals','Results'),'analytics'=>array('Costs','Enquiries','Orders'),'service-websites'=>array('Services','Trust','Contact'),'google-ads-audit'=>array('Spend','Conversions','Priorities'),'merchant-center-help'=>array('Feed','Review','Products'),'google-shopping'=>array('Catalogue','Advert','Purchase'),'wordpress-care'=>array('Updates','Backups','Testing'))[$slug];
+ ?>
+ <div class="pti-page puc-page gb-native-hero-shell" data-puc-route="<?php echo esc_attr($reference);?>">
+ <section data-ua-stage="hero" class="pti-hero psc-hero" aria-labelledby="gb-hero-title">
+ <div class="pti-wrap pti-hero-grid"><div class="pti-hero-copy">
+ <nav class="pti-crumb" aria-label="Breadcrumb"><a href="<?php echo esc_url(mrseo_url('','en'));?>">Home</a> / <?php if($category!==''):?><span><?php echo esc_html($category);?></span> / <?php endif;?><span><?php echo esc_html($title);?></span></nav>
+ <span class="pti-kicker"><?php echo esc_html($kicker);?></span><h1 id="gb-hero-title"><?php echo esc_html($headline[0]);?> <em><?php echo esc_html($headline[1]);?></em></h1>
+ <p class="pti-lead"><?php echo esc_html($lead);?></p>
+ <div class="pti-actions"><a class="pti-pill" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($button);?> ↗</a><a class="pti-pill pti-secondary" href="#<?php echo esc_attr($anchor);?>">Where we start ↓</a></div>
+ <p class="pti-footnote"><?php echo esc_html($foot);?></p>
+ </div><div class="psc-hero-scene" data-puc-phase="0">
+ <div class="psc-hero-stage" role="img" aria-label="<?php echo esc_attr($kicker);?>"><div class="psc-stage-meta"><span><?php echo esc_html($kicker);?></span><span>MRSEO / 01</span></div>
+ <?php mrseo_gb_service_art($slug);?>
+ </div>
+ <div class="pti-scene-controls"><div class="pti-tabs" role="group" aria-label="Illustrated stages"><?php foreach($phases as $i=>$phase):?><button type="button" data-gb-tab="<?php echo esc_attr($i);?>" data-gb-caption="<?php echo esc_attr($work[$i][1]??$phase);?>" aria-pressed="<?php echo $i===0?'true':'false';?>"><?php echo esc_html($phase);?></button><?php endforeach;?></div><button class="pti-pause gb-motion-button" data-gb-motion type="button" aria-pressed="false">Pause motion</button></div>
+ <p class="pti-scene-caption" aria-live="polite"><b data-gb-index>01 / 03</b><span data-gb-caption-text><?php echo esc_html($work[0][1]??$phases[0]);?></span></p>
+ <p class="pti-footnote psc-demo-note">Illustration of the approach, not client project data.</p>
+ </div></div></section></div>
+ <?php
+}

@@ -38,3 +38,42 @@ html[lang="en-GB"] .gb-native-sequence :is(.pl-svc-final,.ukseo-final) :is(.intl
 html[lang="en-GB"] .gb-native-sequence :is(.intl-final-grid,.ukseo-final-grid):has(.gb-native-final-art){grid-template-columns:minmax(0,.25fr) minmax(0,1fr) auto;align-items:center}
 @media(max-width:940px){html[lang="en-GB"] .gb-native-sequence .ua-paired-row>.gb-problem-art{grid-column:1/-1;width:min(100%,240px);margin-inline:auto}html[lang="en-GB"] .gb-native-sequence :is(.intl-final-grid,.ukseo-final-grid):has(.gb-native-final-art){grid-template-columns:1fr}}
 @media(max-width:560px){html[lang="en-GB"] .gb-native-sequence .ua-paired-row>.gb-problem-art{grid-column:1;width:min(100%,160px);margin-inline:0}html[lang="en-GB"] .gb-native-sequence .gb-native-band-grid h2{font-size:clamp(32px,8vw,45px)}}
+
+/* Native UA delivery components are not dependent on legacy PL/intl styles.
+ * Text-only hubs use a full-width editorial column, never edge-to-edge. */
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .gb-native-work-text{grid-template-columns:minmax(0,1fr)}
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .pti-wrap{box-sizing:border-box}
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .pti-step>div{min-width:0}
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .pti-extra-visual svg{display:block;width:100%;height:auto}
+html[lang="en-GB"] .gb-native-sequence .gb-native-delivery .pti-card{overflow-wrap:break-word}
+html[lang="en-GB"] .gb-native-sequence .gb-native-related-wrap,
+html[lang="en-GB"] .gb-native-sequence>.gb-service-crosslinks{width:min(1350px,90%);margin-inline:auto}
+@media(max-width:700px){html[lang="en-GB"] .gb-native-sequence .gb-native-related-wrap,html[lang="en-GB"] .gb-native-sequence>.gb-service-crosslinks{width:calc(100% - 36px)}}
+
+/* Preserve the native UA components even on hub routes that do not enqueue legacy PL CSS. */
+html[lang="en-GB"] .gb-native-sequence .gb-native-problem-shell .pti-wrap,
+html[lang="en-GB"] .gb-native-sequence .gb-native-close .pti-wrap{box-sizing:border-box}
+html[lang="en-GB"] .gb-native-sequence .gb-native-close .pti-faq details{min-width:0}
+html[lang="en-GB"] .gb-native-sequence .gb-native-close .psc-final-art{flex-shrink:0}
+html[lang="en-GB"] .gb-native-sequence .pl-svc-technical-link{width:min(1350px,90%);margin:24px auto}
+@media(max-width:700px){html[lang="en-GB"] .gb-native-sequence .pl-svc-technical-link{width:calc(100% - 36px)}}
+
+html[lang="en-GB"] .gb-native-sequence .gb-catalog-native-art{display:grid;place-items:center;overflow:hidden}
+html[lang="en-GB"] .gb-native-sequence .gb-catalog-native-art .gb-premium-art{width:100%;height:100%;margin:0;display:grid;place-items:center}
+html[lang="en-GB"] .gb-native-sequence .gb-catalog-native-art :is(svg,img){display:block;width:100%;height:100%;object-fit:contain;max-height:100%}
+
+/* Preserve the UA final button's dark-on-light contrast against legacy UK button rules. */
+html[lang="en-GB"] .gb-native-sequence .gb-native-close .psc-final a.pti-pill{color:#252c26!important;background:#fffaf3!important;border-color:#fffaf3!important}
+html[lang="en-GB"] .gb-native-sequence .gb-native-close .psc-final a.pti-pill:hover{color:#252c26!important;background:#ead8c9!important;border-color:#ead8c9!important}
+
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-wrap{box-sizing:border-box}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .psc-hero-stage .gb-premium-art :is(svg,img){max-height:575px;width:100%;height:auto}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-pill:not(.pti-secondary){color:#fffaf3!important;background:#292e28!important;border-color:#292e28}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-secondary{color:#292e28!important;background:transparent!important}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-scene-controls .gb-motion-button{min-height:42px;margin:0}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-tabs{display:flex;flex-wrap:wrap;gap:6px}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .gb-premium-art img{transition:transform .3s ease}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell [data-puc-phase="1"] .gb-premium-art img{transform:scale(1.025)}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell [data-puc-phase="2"] .gb-premium-art img{transform:scale(.985)}
+@media(max-width:680px){html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .psc-hero-stage .gb-premium-art :is(svg,img){max-height:360px}}
+@media(prefers-reduced-motion:reduce){html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .gb-premium-art *{transition:none!important;animation:none!important}}

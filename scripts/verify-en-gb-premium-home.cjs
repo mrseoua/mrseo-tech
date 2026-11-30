@@ -62,6 +62,37 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    const stages=await page.locator('.gb-native-sequence [data-ua-stage]').evaluateAll(es=>es.map(e=>e.dataset.uaStage));
    const expected=['hero','problems','approach',...(parents.includes(slug)?['catalog']:[]),'work','result','terms','faq','cta'];
    assert.deepEqual(stages,expected,slug+' native stage order');
+   const delivery=await page.locator('.gb-native-delivery').evaluate(e=>{
+    const wrap=e.querySelector('[data-ua-stage="work"] .pti-wrap'), step=e.querySelector('.pti-step'), heading=e.querySelector('.pti-step h3'), body=e.querySelector('.pti-step p');
+    const rect=wrap.getBoundingClientRect(), style=getComputedStyle(step);
+    return {left:rect.left,right:rect.right,width:rect.width,display:style.display,border:parseFloat(style.borderTopWidth),heading:parseFloat(getComputedStyle(heading).fontSize),body:body?parseFloat(getComputedStyle(body).fontSize):0,copy:[...e.querySelectorAll('.pti-step p')].map(x=>x.textContent.trim()),resultCards:e.querySelectorAll('[data-ua-stage="result"] .pti-card').length,resultArt:e.querySelectorAll('[data-ua-stage="result"] .pti-card svg').length};
+   });
+   assert.ok(delivery.left>=16&&width-delivery.right>=16&&Math.abs(delivery.left-(width-delivery.right))<=3,slug+' UA delivery margins '+width+': '+JSON.stringify(delivery));
+   assert.ok(delivery.border>=1&&delivery.heading>=22&&delivery.body>=17,slug+' native work style '+width+': '+JSON.stringify(delivery));
+   assert.equal(new Set(delivery.copy).size,delivery.copy.length,slug+' repeated generic work descriptions');
+   for(const stage of ['problems','faq','cta']){
+    const geometry=await page.locator('.gb-native-sequence [data-ua-stage="'+stage+'"]').evaluate(e=>{
+     const wrap=e.querySelector('.pti-wrap,.category-cta-inner');const r=wrap.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};
+    });
+    assert.ok(geometry.left>=15&&width-geometry.right>=15,slug+' native '+stage+' margins '+width+' '+JSON.stringify(geometry));
+   }
+
+   if(slug==='web-development'){assert.equal(delivery.resultCards,3);assert.equal(delivery.resultArt,3);}
+   if(!parents.includes(slug)){
+    const hero=page.locator('.gb-native-hero-shell');assert.equal(await hero.count(),1,slug+' UA first screen');
+    const tabs=hero.locator('[data-gb-tab]');assert.equal(await tabs.count(),3,slug+' native phase tabs');
+    await tabs.nth(2).click();assert.equal(await tabs.nth(2).getAttribute('aria-pressed'),'true');assert.equal(await hero.locator('[data-gb-index]').textContent(),'03 / 03');
+    assert.equal(await hero.locator('[data-gb-caption-text]').textContent(),await tabs.nth(2).getAttribute('data-gb-caption'));
+    await tabs.nth(0).click();
+   }
+   const cta=await page.locator('.gb-native-sequence [data-ua-stage="cta"] a').evaluate(e=>{const s=getComputedStyle(e);const rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number);const lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);const l=[lum(s.color),lum(s.backgroundColor)].sort((a,b)=>a-b);return {text:e.innerText.trim(),contrast:(l[1]+.05)/(l[0]+.05)}});
+   assert.ok(cta.text&&cta.contrast>=4.5,slug+' visible CTA '+JSON.stringify(cta));
+   if(parents.includes(slug)){
+    const art=await page.locator('.category-tile-art').evaluateAll(es=>es.map(e=>{const a=e.querySelector('img,svg');return {valid:!!a&&(a.tagName.toLowerCase()!=='img'||(a.complete&&a.naturalWidth>0)),box:a?.getBoundingClientRect().width||0}}));
+    assert.ok(art.length>=3&&art.every(x=>x.valid&&x.box>40),slug+' complete catalogue artwork '+JSON.stringify(art));
+   }
+
+
    assert.ok(!/[\p{Script=Cyrillic}]/u.test(await page.locator('.gb-native-sequence').innerText()),slug+' untranslated interior');
    if(["technical-seo","shopify-seo","ai-search-optimization","white-label-seo","google-search-ads","ai-agents","chatbot-development","payment-integration"].includes(slug)){assert.equal(await page.locator('.gb-premium-art svg,.gb-premium-art img').count(),1,slug+' original illustration');assert.ok(await page.locator('.gb-service-crosslinks a').count()>=2,slug+' genuine related links');}
    if(parents.includes(slug)){assert.ok(m.planet&&m.nodes.length>=3);assert.deepEqual(m.nodes,m.tiles);await page.waitForFunction(()=>document.querySelectorAll('.category-home .pt-orbit-lines path').length===document.querySelectorAll('.category-home .pt-node').length);}
