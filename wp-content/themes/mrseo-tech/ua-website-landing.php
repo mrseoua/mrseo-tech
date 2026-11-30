@@ -107,6 +107,12 @@ get_header();
   </div>
  </section>
  <?php if($en)mrseo_gb_native_approach(mrseo_slug());?>
+ <?php if($en){$gbHeading=explode('<em>',$p['sectionTitle'],2);$gbHeading[1]=str_replace('</em>','',$gbHeading[1]??'');mrseo_gb_native_work(mrseo_slug(),$p['benefits'],$p['result'],$gbHeading);?>
+ <div class="gb-native-related-wrap">
+ <?php if(mrseo_slug()==='ga4-conversions'):?><p class="uws-en-gb-sibling">Need a commercial reporting view instead of technical event fixes? <a href="<?php echo esc_url(mrseo_url('analytics','en'));?>">Explore marketing analytics ↗</a></p><?php endif;?>
+ <?php if(!empty($p['related'])):?><nav class="gb-service-crosslinks" aria-label="Related services"><span>Related services</span><?php foreach($p['related'] as $link):?><a href="<?php echo esc_url(mrseo_url($link[0],'en'));?>"><?php echo esc_html($link[1]);?> <b aria-hidden="true">↗</b></a><?php endforeach;?></nav><?php endif;?>
+ </div>
+ <?php }else{?>
  <section<?php if($en)echo ' data-ua-stage="work"';?> class="uws-solution<?php if($en)echo ' gb-native-work';?>" id="uws-solution" aria-labelledby="uws-solution-title">
   <div class="container uws-solution-grid">
    <div class="uws-solution-lead">
@@ -139,6 +145,7 @@ get_header();
    </div>
   </div>
  </section>
+ <?php }?>
  <?php if($en)mrseo_gb_native_terms();?>
  <section<?php if($en)echo ' data-ua-stage="faq"';?> class="ukseo-faq uws-faq" aria-labelledby="uws-faq-title">
   <div class="container ukseo-faq-grid">
