@@ -67,8 +67,8 @@ function mrseo_gb_paired_rows($slug,$pains,$answers,$legacy=false){
  </article>
  <?php endforeach;
 }
-function mrseo_gb_native_approach($slug){$data=mrseo_gb_native_data();?>
- <section class="ua-v2-approach" data-ua-stage="approach" aria-labelledby="gb-approach-title"><div class="ua-v2-wrap ua-v2-approach-grid"><div><span class="ua-v2-label">03 / OUR APPROACH</span><h2 id="gb-approach-title">Our approach <em>to your project.</em></h2></div><div><p><?php echo esc_html($data['approach'][$slug]);?></p></div></div></section>
+function mrseo_gb_native_approach($slug){$data=mrseo_gb_native_data();$heading=array('seo'=>array('Start with searches','that bring real business.'),'seo-audit'=>array('Evidence first.','Fixes in the right order.'),'ecommerce-seo'=>array('Give buying searches','a useful destination.'),'google-ads'=>array('Make spending decisions','around real sales.'),'performance-max'=>array('Reliable signals first.','Then bidding targets.'),'analytics'=>array('Start with decisions.','Not more charts.'),'service-websites'=>array('Help customers','choose your services.'),'website-design'=>array('Design for the next','customer decision.'),'online-shop-development'=>array('Make shopping easier.','Make the catalogue manageable.'),'google-ads-audit'=>array('Find wasted spend','before changing campaigns.'),'merchant-center-help'=>array('Find the cause.','Then request a review.'),'google-shopping'=>array('Accurate products.','Reliable purchase signals.'),'wordpress-care'=>array('Maintain what works.','Fix what needs attention.'),'web-development'=>array('Software should serve','your business process.'),'local-business-websites'=>array('Help nearby customers','call, book or visit.'),'landing-pages'=>array('One offer.','One clear next step.'),'corporate-websites'=>array('Show genuine expertise.','Make it easy to explore.'),'website-redesign'=>array('Improve what holds','customers back.'),'local-seo'=>array('Be visible where','you genuinely operate.'),'service-business-seo'=>array('Focus on the searches','that lead to enquiries.'),'international-seo'=>array('Research every market.','Adapt every useful page.'),'local-google-ads'=>array('Show up in the','areas you serve.'),'store-conversion'=>array('Find the obstacle','before changing the shop.'),'store-migration'=>array('Plan the move.','Protect useful data and URLs.'),'website-speed-security'=>array('Measure delays.','Address real risks.'),'woocommerce-shopify-stores'=>array('Choose the platform','around your operations.'),'catalog-automation'=>array('Agree data rules','before synchronising.'),'api-integrations'=>array('Agree the data flow.','Handle failures.'),'web-applications'=>array('Build for a real task.','Expand when useful.'),'ga4-conversions'=>array('Count real purchases.','Not extra events.'),'wordpress-development'=>array('Useful functionality.','Straightforward editing.'),'business-automation'=>array('Remove repetitive work.','Keep control.'),'crm-development'=>array('Fit the CRM','to your sales process.'),'business-dashboards'=>array('Answers for managers.','Not dozens of charts.'),'client-portals'=>array('Make information accessible.','Keep records protected.'),'mobile-app-development'=>array('Functions first.','Technology second.'),'technical-seo'=>array('Confirm the barriers.','Verify the fixes.'),'shopify-seo'=>array('Structure collections','around buying searches.'),'ai-search-optimization'=>array('Useful facts.','Clear supporting evidence.'),'white-label-seo'=>array('Fit into your agency.','Keep ownership clear.'),'google-search-ads'=>array('Relevant search intent.','Genuine conversions.'),'ai-agents'=>array('A bounded task.','Human oversight.'),'chatbot-development'=>array('Answer useful questions.','Escalate the rest.'),'payment-integration'=>array('Connect payments','to the correct orders.'))[$slug];?>
+ <section class="ua-v2-approach" data-ua-stage="approach" aria-labelledby="gb-approach-title"><div class="ua-v2-wrap ua-v2-approach-grid"><div><span class="ua-v2-label">03 / OUR APPROACH</span><h2 id="gb-approach-title"><?php echo esc_html($heading[0]);?> <em><?php echo esc_html($heading[1]);?></em></h2></div><div><p><?php echo esc_html($data['approach'][$slug]);?></p></div></div></section>
 <?php }
 function mrseo_gb_native_terms($detail=''){?>
  <section class="ua-v2-terms" data-ua-stage="terms" aria-labelledby="gb-terms-title"><div class="ua-v2-wrap ua-v2-terms-grid"><div><span class="ua-v2-label">06 / WORKING TOGETHER</span><h2 id="gb-terms-title">Clear terms. <em>No surprises.</em></h2></div><div><p>We agree the work, cost, timescale and payment terms before starting. Extra work is discussed and quoted separately.</p><?php if($detail!==''):?><p><?php echo esc_html($detail);?></p><?php endif;?></div></div></section>
@@ -87,7 +87,7 @@ function mrseo_gb_webdev_native_art($key){
 
 /** Native Ukrainian commercial delivery component, with British market data only. */
 function mrseo_gb_native_work($slug,$work,$result,$heading,$hub=false,$outcomes=array()){
- $reference=array('merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance','online-shop-development'=>'online-store-development','website-design'=>'service-websites','woocommerce-shopify-stores'=>'online-store-development','technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo')[$slug]??$slug;
+ $reference=mrseo_gb_native_reference($slug);
  $webdev=$slug==='web-development';
  if($webdev){
   $work=array(array('Less duplicated work','Staff no longer enter the same information twice when the connected systems support it.'),array('Clear business processes','Agree statuses, roles and responsibilities before development.'),array('Control errors','Test data exchanges, access permissions and the handling of failures.'));
@@ -112,8 +112,9 @@ function mrseo_gb_native_work($slug,$work,$result,$heading,$hub=false,$outcomes=
 }
 
 function mrseo_gb_native_problems($slug,$pains,$answers,$title,$lead,$id){
+ $reference=mrseo_gb_native_reference($slug);
  ?>
- <div class="pti-page puc-page gb-native-problem-shell" data-puc-route="<?php echo esc_attr($slug);?>">
+ <div class="pti-page puc-page gb-native-problem-shell" data-puc-route="<?php echo esc_attr($reference);?>">
  <section data-ua-stage="problems" class="pti-section psc-problems gb-native-problems" id="<?php echo esc_attr($id);?>" aria-labelledby="gb-problem-title">
  <div class="pti-wrap"><div class="pti-section-head"><div><span class="pti-kicker">02 / PROBLEM → SOLUTION</span><h2 id="gb-problem-title"><?php echo esc_html($title);?></h2></div><?php if($lead!==''):?><p><?php echo esc_html($lead);?></p><?php endif;?></div>
  <div class="pti-grid psc-problem-grid ua-paired-rows"><?php mrseo_gb_paired_rows($slug,$pains,$answers);?></div></div></section></div>
@@ -121,8 +122,9 @@ function mrseo_gb_native_problems($slug,$pains,$answers,$title,$lead,$id){
 }
 function mrseo_gb_native_close($slug,$faq,$title,$lead,$button,$hub=false){
  $heading=is_array($title)?$title:array($title,'');
+ $reference=mrseo_gb_native_reference($slug);
  ?>
- <div class="pti-page puc-page gb-native-close" data-puc-route="<?php echo esc_attr($slug);?>">
+ <div class="pti-page puc-page gb-native-close" data-puc-route="<?php echo esc_attr($reference);?>">
  <section data-ua-stage="faq" class="pti-section psc-faq-section" aria-labelledby="gb-faq-title"><div class="pti-wrap pti-faq"><div><span class="pti-kicker">07 / BEFORE YOU START</span><h2 id="gb-faq-title">A few <em>practical questions.</em></h2></div><div>
  <?php foreach($faq as $item):?><details><summary><?php echo esc_html($item[0]);?></summary><p><?php echo esc_html($item[1]);?></p></details><?php endforeach;?>
  </div></div></section>
@@ -135,7 +137,7 @@ function mrseo_gb_native_close($slug,$faq,$title,$lead,$button,$hub=false){
 }
 
 /** Native Ukrainian specialist first screen; local copy is supplied by the UK route. */
-function mrseo_gb_native_reference($slug){return array('technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo','ai-search-optimization'=>'international-seo','white-label-seo'=>'service-business-seo','merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance','online-shop-development'=>'online-store-development','website-design'=>'service-websites','woocommerce-shopify-stores'=>'online-store-development')[$slug]??$slug;}
+function mrseo_gb_native_reference($slug){return array('technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo','white-label-seo'=>'service-business-seo','merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance','online-shop-development'=>'online-store-development','website-design'=>'service-websites','woocommerce-shopify-stores'=>'online-store-development')[$slug]??$slug;}
 function mrseo_gb_native_hero($slug,$kicker,$headline,$lead,$button,$anchor,$foot,$title,$work,$category=''){
  require_once __DIR__.'/en-gb-service-art.php';
  $reference=mrseo_gb_native_reference($slug);
