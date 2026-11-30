@@ -22,3 +22,7 @@
  }
 }
 
+
+/* British homepage only: the ecommerce equivalent occupies the original Horoshop slot. */
+html[lang="en-GB"] .pt-ua-home:not(.category-home) .hsix-card--commerce{order:5}
+html[lang="en-GB"] .pt-ua-home:not(.category-home) .hsix-gb-shop-wordmark{font-size:10px;font-weight:800;letter-spacing:.06em;line-height:1.2;color:#38423b;min-height:22px;display:flex;align-items:center}

@@ -25,7 +25,7 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    const m=await page.evaluate(()=>{
     const root=document.querySelector('.pt-ua-home:not(.category-home)'),globe=root.querySelector('.pt-globe'),image=globe.querySelector('img');
     const nodes=[...root.querySelectorAll('.pt-node')],url=a=>new URL(a.href).pathname;
-    return {lang:document.documentElement.lang,text:root.innerText,texture:globe.dataset.map,source:globe.dataset.earthSrc,fallback:image.getAttribute('src'),loaded:image.naturalWidth>0,canvas:!!globe.querySelector('canvas'),diameter:globe.getBoundingClientRect().width,icons:nodes.map(n=>n.querySelector('.pt-node-icon').innerHTML),urls:nodes.map(url),sub:[...root.querySelectorAll('.hsix-subgroup a[href]')].map(url),header:[...document.querySelectorAll('.mrseo-catalog-link[href]')].map(url),cards:root.querySelectorAll('.hsix-card').length,overflow:document.documentElement.scrollWidth-innerWidth,robots:document.querySelector('meta[name=robots]')?.content};
+    return {lang:document.documentElement.lang,text:root.innerText,texture:globe.dataset.map,source:globe.dataset.earthSrc,fallback:image.getAttribute('src'),loaded:image.naturalWidth>0,canvas:!!globe.querySelector('canvas'),diameter:globe.getBoundingClientRect().width,icons:nodes.map(n=>n.querySelector('.pt-node-icon').innerHTML),urls:nodes.map(url),sub:[...root.querySelectorAll('.hsix-subgroup a[href]')].map(url),header:[...document.querySelectorAll('.mrseo-catalog-link[href]')].map(url),cards:root.querySelectorAll('.hsix-card').length,visualOrder:[...root.querySelectorAll('.hsix-card,.hsix-cta')].sort((a,b)=>Number(getComputedStyle(a).order)-Number(getComputedStyle(b).order)).map(el=>el.matches('.hsix-cta')?'cta':[...el.classList].find(c=>c.startsWith('hsix-card--')).replace('hsix-card--','').replace('horoshop','commerce')),headlineHeight:root.querySelector('h1').getBoundingClientRect().height,headlineLine:parseFloat(getComputedStyle(root.querySelector('h1')).lineHeight),shopCatalogue:!!root.querySelector('.hsix-shop-screen .hsix-shop-list'),overflow:document.documentElement.scrollWidth-innerWidth,robots:document.querySelector('meta[name=robots]')?.content};
    });
    assert.equal(m.lang,lang==='uk'?'uk-UA':'en-GB');assert.equal(m.cards,5);assert.ok(m.loaded&&m.canvas&&m.overflow<=2&&m.robots.includes('noindex'));assert.deepEqual(errors,[]);
    if(lang==='en'){assert.ok(!/[\p{Script=Cyrillic}]/u.test(m.text));assert.deepEqual(m.urls,parents.map(s=>'/en/'+s+'/'));assert.deepEqual(m.sub.sort(),sub.map(s=>'/en/'+s+'/').sort());assert.deepEqual(m.header.sort(),m.sub);}
@@ -33,6 +33,10 @@ const parents=["seo","google-ads","online-shop-development","website-design","we
    results[lang]=m;await page.close();
   }
   for(const k of ['texture','source','fallback'])assert.equal(results.uk[k],results.en[k],k);
+  assert.deepEqual(results.uk.visualOrder,['seo','ads','dev','sites','commerce','cta']);
+  assert.deepEqual(results.en.visualOrder,results.uk.visualOrder,'Visible service grid order '+width);
+  assert.ok(results.en.shopCatalogue,'British ecommerce uses reference catalogue geometry');
+  assert.ok(results.en.headlineHeight<=results.uk.headlineHeight+results.en.headlineLine+2,'British headline grows by more than one line '+width);
   assert.ok(Math.abs(results.uk.diameter-results.en.diameter)<=3,'Earth diameter '+width);
   for(const i of [0,1,3,4])assert.equal(results.uk.icons[i],results.en.icons[i],'Unchanged satellite '+i);
  }

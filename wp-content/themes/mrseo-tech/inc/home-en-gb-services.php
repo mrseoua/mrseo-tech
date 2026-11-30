@@ -54,9 +54,7 @@ $services = [
        <svg class="hsix-chart" viewBox="0 0 300 100" preserveAspectRatio="none" focusable="false" aria-hidden="true"><path d="M0 99V77 C35 70 50 69 65 54 S110 51 133 47 S170 16 192 24 S235 35 256 14 S285 12 300 3 V99Z" fill="#e0efed"/><path d="M0 77 C35 70 50 69 65 54 S110 51 133 47 S170 16 192 24 S235 35 256 14 S285 12 300 3" fill="none" stroke="#158eb2" stroke-width="3" stroke-linecap="round"/><circle cx="192" cy="24" r="5" fill="#fff" stroke="#158eb2" stroke-width="2"/></svg>
        <div class="hsix-metrics"><span>Clicks</span><span>Enquiries</span><span>Cost</span><span>ROAS</span></div>
       <?php elseif($key==='commerce'):?>
-       <div class="hsix-commerce-bar"><span></span><span></span></div>
-       <div class="hsix-products"><div><span class="hsix-product-shoe">◕</span><i></i><small></small></div><div><span class="hsix-product-headphones">◉</span><i></i><small></small></div><div><span class="hsix-product-bag">▣</span><i></i><small></small></div></div>
-       <div class="hsix-sales"><span>Orders</span><div class="hsix-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+       <div class="hsix-shop-screen"><div class="hsix-shop-sidebar"><strong class="hsix-gb-shop-wordmark">STORE</strong><i></i><i></i><i></i><i></i></div><div class="hsix-shop-list"><strong>Store catalogue</strong><div><i class="hsix-folder"></i><span>Categories</span><b>✓</b></div><div><i class="hsix-folder"></i><span>Products</span><b>✓</b></div><div><i class="hsix-folder"></i><span>Filters</span><b>✓</b></div><div><i class="hsix-gear">✦</i><span>SEO settings</span><b>✓</b></div></div></div>
       <?php elseif($key==='dev'):?>
        <div class="hsix-dev-screen"><div class="hsix-code"><span>01&nbsp; <b>const</b> project = {</span><span>02&nbsp; &nbsp; crm: <em>true</em>,</span><span>03&nbsp; &nbsp; api: <em>'connected'</em>,</span><span>04&nbsp; &nbsp; payment: <em>true</em>,</span><span>05&nbsp; &nbsp; workflows: [</span><span>06&nbsp; &nbsp; &nbsp; <em>'automation'</em></span><span>07&nbsp; &nbsp; ]</span><span>08&nbsp; }</span></div><div class="hsix-dev-panel"><i></i><div><span>Portal</span><b></b></div><div><span>CRM / API</span><b></b></div><div><span>Payments</span><b></b></div></div></div>
       <?php else:?>
@@ -90,7 +88,7 @@ $services = [
     <div class="hsix-cta-orbit hsix-cta-orbit--two" aria-hidden="true"></div>
     <div class="hsix-cta-content">
      <span class="hsix-cta-kicker"><span aria-hidden="true">↗</span> NOT JUST SERVICES. A SOLUTION TO YOUR PROBLEM.</span>
-     <h3 id="hsix-cta-title">Have a challenge?<br><em>Find the right solution.</em></h3>
+     <h3 id="hsix-cta-title">A challenge?<br><em>We'll find a solution.</em></h3>
      <p>Too few enquiries, PPC that does not pay off, poor search visibility or a new product to build? We start with the cause, not a sales pitch.</p>
      <a href="<?php echo esc_url(mrseo_i18n_exact_url('en','contact'));?>">Tell us about your project <span aria-hidden="true">↗</span></a>
     </div>

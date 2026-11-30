@@ -235,7 +235,7 @@ async function audit(browser,viewport,lang,slug){
     uaCinematicVisuals:document.querySelectorAll('.pt-ua-home .hsix-browser').length,
     uaCinematicScripts:!!document.querySelector('link[href*="home-six-services.css"]')&&!!document.querySelector('script[src*="home-five-motion.js"]')&&!document.querySelector('script[src*="home-cinematic-showcase.js"]'),
     uaCinematicButtons:document.querySelectorAll('.pt-ua-home .hsix-subservices').length===5&&document.querySelectorAll('.pt-ua-home .hsix-subservices>summary').length===5&&document.querySelectorAll('.pt-ua-home .hsix-card-footer>a[href]').length===0&&[...document.querySelectorAll('.pt-ua-home .hsix-subgroup a[href]')].every(a=>{const u=new URL(a.href);return u.origin===location.origin&&u.pathname.startsWith('/')&&!!a.textContent.trim()}),
-    uaCinematicReference:['hsix-search','hsix-chart',lang==='en'?'hsix-products':'hsix-shop-screen','hsix-site-screen','hsix-code'].every(c=>!!document.querySelector('.pt-ua-home .'+c)),
+    uaCinematicReference:['hsix-search','hsix-chart','hsix-shop-screen','hsix-site-screen','hsix-code'].every(c=>!!document.querySelector('.pt-ua-home .'+c)),
 
     uaPremiumMenuGroups:document.querySelectorAll('header.site-header :is([data-ua-mega],[data-ru-mega],[data-en-gb-mega]) [data-catalog-group]').length,
     uaPremiumMenuParents:document.querySelectorAll('header.site-header :is([data-ua-mega],[data-ru-mega],[data-en-gb-mega]) a.mrseo-catalog-parent[href]').length,
