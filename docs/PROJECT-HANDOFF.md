@@ -1328,3 +1328,6 @@ Theme international QA on 847061f failed at a stale fixture that read only parts
 
 ### UK completion QA
 On 42ddc90, British premium homepage, UK release safety and Ukrainian unified style passed. Theme international QA flagged two hardcoded legacy reds in the new UK related links. Mapped both to the existing global brand token and bumped the UK stylesheet version. Main is current (0 commits behind). No production deployment; verify the exact new head and remaining workflows.
+
+### UK release CI timeout correction — 2026-11-30
+Owner explicitly authorised extending the premerge browser timeout and publication of the resulting verified UK head. On d111a12 all five other workflows passed; shard 3 of the general preview was cancelled twice at the 25-minute job limit (runs 46271592722, jobs 141373593460 and 141381047267). Increased only the preview job timeout to 45 minutes. No runtime theme files, routes, visuals, assertions, deployment settings or index policy changed. All six checks must pass on the new exact head before merging PR #242 under this approval. Verify actual deploy; do not claim real mail delivery or manual visual inspection. Owner additionally authorises autonomous CI infrastructure repairs that retain test coverage and safety; new market releases still require separate explicit approval.
