@@ -1,6 +1,6 @@
 # MrSeo.tech — Development and Design Guidelines for Claude Code
 
-This file is the authoritative **repository-local brief** for Claude Code contributors. The project is a live WordPress theme and uses GitHub as source of truth.
+This file is a repository-local brief for all contributors (ChatGPT, Claude, Codex and autonomous tasks). **Mandatory first read: [Development Playbook](docs/DEVELOPMENT-PLAYBOOK.md), [current queue #243](https://github.com/mrseoua/mrseo-tech/issues/243) and [Project Handoff](docs/PROJECT-HANDOFF.md).** The owner's current instructions and playbook override historical guidance. Reconstruct the active work from GitHub, not by asking the owner to repeat it. The project is a live WordPress theme and uses GitHub as source of truth.
 
 ## Project and architecture
 
@@ -17,11 +17,11 @@ This file is the authoritative **repository-local brief** for Claude Code contri
 
 ## Visual direction — not negotiable without owner approval
 
-Warm ivory / cream backgrounds, graphite / black typography, restrained muted red accents, generous whitespace, highly readable headings and descriptions, premium minimalism, polished but light motion. Match the **existing Ukrainian/Russian homepage** as the design reference.
+Warm ivory / cream backgrounds, graphite / black typography, restrained muted red accents, generous whitespace, highly readable headings and descriptions, premium minimalism, polished but light motion. Use the **actual approved Ukrainian page, page by page**, as the sole design reference; reuse its native components and CSS, including for market-specific new services. See the playbook.
 
 - Never replace premium styling with generic SaaS dashboards, neon green, dark full-page backgrounds, vibrant orange Horoshop panels, giant blurred glows or toy-like illustrations.
 - Never reduce legibility to make a mockup look trendy. Verify readable text contrast, fonts, spacing and responsive layout at desktop (1440px) and mobile (390px and 360px); avoid sideways overflow.
-- **Homepage:** maintain the real rotating 3D Earth and usable service satellites on all five versions.
+- **Homepage:** maintain the real rotating 3D Earth and usable service satellites on all 20 versions.
 - **Internal service pages:** each should have a distinctive service-relevant animated scene — SEO/SERP, SEO audit scanner, e-commerce catalog, Google Ads campaigns, analytics event flow, Web Development SaaS↔API↔CRM, Website Creation wireframes, Performance Max feeds. Do **not** put the same Earth on every service page.
 - **Horoshop:** preserve the approved interactive partner/commerce visual and authentic partner logo, in the neutral premium palette; service is **Ukrainian and Russian only**.
 - Motion must respect `prefers-reduced-motion`, be performant, avoid layout shifts, and remain useful without JavaScript. Interactive controls must work with keyboard and show focus.
@@ -43,15 +43,15 @@ Warm ivory / cream backgrounds, graphite / black typography, restrained muted re
 
 GitHub is the handoff surface; neither agent sees the other agent's ongoing conversation.
 
-1. **Before edits:** pull the latest `main`; inspect existing related PHP/CSS/JS and the design. State the exact files you intend to change and why.
+1. **Before edits:** pull the latest `main`; inspect existing related PHP/CSS/JS and the design. Record intended changes in the PR, not in routine owner-facing status reports.
 2. **Never push directly to `main`.** Use a distinct branch, such as `claude/design-service-hero`, and create a Pull Request. `main` may deploy automatically.
 3. Keep changes narrow and reversible; do not simultaneously rewrite the homepage, headers, translations, and all service pages to solve one visual issue.
 4. Do not reformat entire large PHP files or replace other contributors' work unrelated to the task.
 5. For a design PR: describe original visual problem, the intended design, animations, mobile changes, accessibility and performance.
 6. Run checks: `php -l` on changed PHP, `node --check` for changed JS, and repo CI. Verify URLs, H1/metadata, language switches, contact links, and `noindex`.
-7. **Visual verification:** capture/inspect desktop and mobile screenshots **when available**. If not available, explicitly label visual QA *not verified*. Never assert a live deploy is confirmed without checking.
+7. **Visual verification:** capture and inspect actual paired UA/localized desktop and mobile screenshots for design changes. A passing structural test is not visual parity. If screenshots are inaccessible, do not claim visual completion. Never assert a live deploy is confirmed without checking.
 8. PR must include a concise diff summary, affected languages/routes, risk assessment, check outcomes, before/after screenshots where possible, and a rollback path.
-9. Wait for human review/approval before merging. Do not auto-merge or enable auto-deploy on unreviewed changes.
+9. Require explicit release approval before merging; do not repeat approval for an unchanged already-authorized release. Never bypass checks or alter deployment settings. Resolve routine defects autonomously.
 10. ChatGPT can review the Claude PR via the connected GitHub repository and provide architecture/SEO/content feedback. Claude can also review ChatGPT branches. Neither agent is an automatic reviewer without a deliberately configured trigger.
 
 ## Priority work
