@@ -286,7 +286,7 @@ function mrseo_en_gb_part1(){
     "scenelabel": "Illustration of website redesign, not client data"
   },
   "local-seo": {
-    "title": "Local SEO Agency UK | Local SEO Services",
+    "title": "Local SEO Agency & Services UK",
     "kicker": "LOCAL SEO · UNITED KINGDOM",
     "scene": "local-seo",
     "headline": [

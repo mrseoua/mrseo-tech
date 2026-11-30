@@ -619,7 +619,7 @@ function mrseo_uk_core_data(){
       "Need a new website for your services?",
       "Help customers understand and enquire."
     ],
-    "lead": "We build websites that help potential customers understand your services, trust your business and contact you. Clear pages, mobile-friendly forms and a sensible site structure are designed around the enquiries you want to receive.",
+    "lead": "We build websites that help potential customers understand your services, trust your business and contact you. Clear pages, mobile-friendly forms and a sensible site structure are designed around the enquiries you want to receive. Ongoing SEO for an existing website is a separate service.",
     "focus": "A useful new service website makes the offer and next step clear.",
     "problems": [
       [
