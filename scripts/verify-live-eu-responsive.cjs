@@ -313,7 +313,12 @@ async function audit(browser,viewport,lang,slug){
     uaCommercialVisuals:(()=>{
       const target=lang==='uk'&&['google-ads','web-development'].includes(slug);
       const sections=target?[...document.querySelectorAll('.pti-page [data-pti-story],.ua-sv')]:[];
-      const style=!!document.querySelector('link[href*="ua-commercial-visuals.css"],.pti-page')&&!!document.querySelector('link[href*="premium-ua-interiors.css"],link[href*="ua-commercial-visuals.css"]');
+      // The UK deliberately shares native component CSS under separate handles.
+      // Detect actual UA-only markup/assets, not the approved UK reuse.
+      const uaRoot=document.querySelector('.pti-page:not(.gb-native-hero-shell):not(.gb-native-problem-shell):not(.gb-native-delivery):not(.gb-native-close)');
+      const uaVisualCss=!!document.querySelector('link[href*="ua-commercial-visuals.css"]');
+      const uaInteriorCss=!!document.querySelector('link[href*="premium-ua-interiors.css"]:not(#mrseo-gb-native-ua-base-css)');
+      const style=(uaVisualCss||!!uaRoot)&&(uaInteriorCss||uaVisualCss);
       const expected=lang==='uk'?1:2;
       const roots=sections.map(e=>({id:e.querySelector('h2')?.id||'',width:Math.round(e.getBoundingClientRect().width),
         left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right)}));
