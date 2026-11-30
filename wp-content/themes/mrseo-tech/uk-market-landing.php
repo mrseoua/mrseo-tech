@@ -23,40 +23,7 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
  $pl_slug==='wordpress-care'?'support':'web')))));
 ?>
 <div class="gb-native-sequence pl-svc pl-svc--en-gb-compact pl-svc--<?php echo esc_attr($pl_group);?> pl-svc-<?php echo esc_attr($pl_slug);?>" id="main-content">
- <?php if($gb_hub){mrseo_gb_category_orbit($pl_slug);}else{?>
- <section data-ua-stage="hero" class="pl-svc-hero" aria-labelledby="pl-title">
-  <div class="intl-wrap pl-svc-hero-grid">
-   <div class="pl-svc-hero-copy">
-    <nav class="pl-svc-crumb" aria-label="Breadcrumb"><a href="<?php echo esc_url(mrseo_url('','en'));?>">Home</a><span aria-hidden="true">/</span><span><?php echo esc_html($pl_page['kicker']);?></span></nav>
-    <div class="intl-kicker"><?php echo esc_html($pl_page['kicker']);?></div>
-    <h1 id="pl-title"><?php echo esc_html($pl_page['hero'][0]);?> <em><?php echo esc_html($pl_page['hero'][1]);?></em></h1>
-    <p><?php echo esc_html($pl_page['lead']);?></p>
-    <div class="pl-svc-hero-actions"><a class="intl-button" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($pl_page['cta']);?> <span aria-hidden="true">↗</span></a><a class="pl-svc-text-link" href="#pl-needs">See how we help <span aria-hidden="true">↓</span></a></div>
-    <div class="pl-svc-hero-note">Clear priorities, practical work and transparent results.</div>
-   </div>
-   <div class="pl-svc-art">
-    <div class="pl-svc-scene pl-svc-scene--<?php echo esc_attr($pl_slug); ?>" role="img" aria-label="<?php echo esc_attr(implode(' – ',$pl_page['visual']));?>">
-     <div class="pl-svc-scene-head"><span class="pl-svc-light"></span><span>MRSEO.TECH / <?php echo esc_html($pl_page['kicker']);?></span><span aria-hidden="true">✳</span></div>
-     <?php if(!mrseo_gb_service_art($pl_slug)){?><div class="pl-svc-scene-mark" aria-hidden="true">
-      <?php if($pl_group==='web'):?><div class="pl-svc-browser"><div><i></i><i></i><i></i></div><b></b><p></p><p></p><a></a></div>
-      <?php elseif($pl_group==='commerce'):?><div class="pl-svc-shop"><i></i><i></i><i></i></div>
-      <?php elseif($pl_group==='merchant'):?><div class="pl-svc-merchant"><span>!</span><span>✓</span><span>✓</span></div>
-      <?php elseif($pl_group==='support'):?><div class="pl-svc-support"><i></i><i></i><i></i><i></i><i></i></div>
-      <?php else:?><div class="pl-svc-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><?php endif;?>
-     </div>
-     <?php }?>
-     <div class="pl-svc-scene-steps">
-      <?php foreach($pl_page['visual'] as $i=>$name):?>
-       <div class="pl-svc-scene-step"><small><?php echo esc_html(sprintf('%02d',$i+1));?></small><strong><?php echo esc_html($name);?></strong></div>
-       <?php if($i<2):?><span class="pl-svc-step-arrow" aria-hidden="true">→</span><?php endif;?>
-      <?php endforeach;?>
-     </div>
-     <div class="pl-svc-scene-end"><span>ILLUSTRATIVE WORKFLOW · NOT CLIENT DATA</span><span class="pl-svc-scene-beat" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    </div>
-   </div>
-  </div>
- </section>
- <?php }?>
+ <?php if($gb_hub){mrseo_gb_category_orbit($pl_slug);}else{mrseo_gb_native_hero($pl_slug,$pl_page['kicker'],$pl_page['hero'],$pl_page['lead'],$pl_page['cta'],'pl-needs',$pl_page['focus']??$pl_page['introText'],$pl_page['kicker'],$pl_page['outcomes']);}?>
  <?php mrseo_gb_native_problems($pl_slug,$pl_page['problems'],array_column($pl_page['problems'],2),$pl_page['intro'],$pl_page['introText'],'pl-needs');?>
  <?php mrseo_gb_native_approach($pl_slug);if($gb_hub)mrseo_gb_category_catalog($pl_slug);?>
  <?php mrseo_gb_native_work($pl_slug,$gb_hub?($pl_page['process']??$pl_page['outcomes']):$pl_page['outcomes'],mrseo_gb_native_data()['results'][$pl_slug],array('What we do','for your business.'),$gb_hub);?>
