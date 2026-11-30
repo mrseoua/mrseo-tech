@@ -38,10 +38,27 @@ function mrseo_gb_category_orbit($slug){
  </section></div><?php
 }
 
+/** Use approved Ukrainian artwork for existing services and native UK hero art for new ones.
+ * Load the bounded catalogue thumbnails eagerly so no card is empty in a complete page render. */
+function mrseo_gb_category_tile_art($path){
+ $files=mrseo_category_tile_artwork();
+ $aliases=array('technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo','merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance');
+ $key=$aliases[$path]??$path;
+ $file=$files[$key]??null;
+ if($file&&is_file(get_template_directory().'/assets/'.$file)){
+  echo '<div class="ct-premium-scene" data-ct-service="'.esc_attr($path).'"><img src="'.esc_url(get_template_directory_uri().'/assets/'.$file).'" alt="" width="480" height="280" loading="eager" decoding="async"></div>';
+  return;
+ }
+ require_once __DIR__.'/en-gb-service-art.php';
+ echo '<div class="ct-premium-scene gb-catalog-native-art" data-ct-service="'.esc_attr($path).'">';
+ mrseo_gb_service_art($path);
+ echo '</div>';
+}
+
 function mrseo_gb_category_catalog($slug){
  $items=mrseo_gb_category_items($slug);$heading=array('seo'=>'Search solutions for your business','google-ads'=>'Campaigns built around your commercial goals','online-shop-development'=>'Tools to build and improve your online shop','website-design'=>'Choose the right website for your business','web-development'=>'Software that works around your business processes')[$slug];
  ?>
- <section data-ua-stage="catalog" class="category-catalog" id="<?php echo esc_attr(mrseo_gb_category_home_data()[$slug][7]);?>"><div class="category-shell"><span class="category-kicker">SERVICES</span><h2><?php echo esc_html($heading);?></h2><div class="category-tiles"><?php $i=0;foreach($items as $path=>$item):?><article class="category-tile"><span class="category-kicker"><?php echo esc_html(sprintf('%02d / %02d',++$i,count($items)));?></span><div class="category-tile-art" aria-hidden="true"><?php mrseo_category_tile_art($path,$i);?></div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[2]);?></p><a href="<?php echo esc_url($item[1]);?>">Explore service <span aria-hidden="true">↗</span></a></article><?php endforeach;?></div></div></section><?php
+ <section data-ua-stage="catalog" class="category-catalog" id="<?php echo esc_attr(mrseo_gb_category_home_data()[$slug][7]);?>"><div class="category-shell"><span class="category-kicker">SERVICES</span><h2><?php echo esc_html($heading);?></h2><div class="category-tiles"><?php $i=0;foreach($items as $path=>$item):?><article class="category-tile"><span class="category-kicker"><?php echo esc_html(sprintf('%02d / %02d',++$i,count($items)));?></span><div class="category-tile-art" aria-hidden="true"><?php mrseo_gb_category_tile_art($path);?></div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[2]);?></p><a href="<?php echo esc_url($item[1]);?>">Explore service <span aria-hidden="true">↗</span></a></article><?php endforeach;?></div></div></section><?php
 }
 
 function mrseo_gb_hub_route(){return mrseo_locale()==='en'&&isset(mrseo_gb_category_home_data()[mrseo_slug()])&&trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/')==='en/'.mrseo_slug();}
