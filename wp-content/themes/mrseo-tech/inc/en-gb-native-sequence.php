@@ -54,18 +54,18 @@ function mrseo_gb_lower_art($slug,$index){
 }
 function mrseo_gb_paired_rows($slug,$pains,$answers,$legacy=false){
  foreach($pains as $i=>$pain):?>
- <article class="ua-paired-row <?php echo $legacy?'pl-svc-need':'ukseo-problem-card';?>" data-gb-problem-pair>
- <div class="gb-problem-art"><?php if(!mrseo_gb_lower_art($slug,$i)):?><span class="gb-problem-number" aria-hidden="true"><?php echo esc_html(sprintf('%02d',$i+1));?></span><?php endif;?></div>
- <div class="ua-paired-problem"><span class="gb-stage-label"><?php echo esc_html(sprintf('%02d',$i+1));?> / PROBLEM</span><h3><?php echo esc_html($pain[0]);?></h3><p><?php echo esc_html($pain[1]);?></p></div>
+ <article class="ua-paired-row pti-card psc-problem-card" data-gb-problem-pair>
+ <div class="gb-problem-art psc-mini-art"><?php if(!mrseo_gb_lower_art($slug,$i)):?><span class="gb-problem-number" aria-hidden="true"><?php echo esc_html(sprintf('%02d',$i+1));?></span><?php endif;?></div>
+ <div class="ua-paired-problem"><span class="gb-stage-label pti-num"><?php echo esc_html(sprintf('%02d',$i+1));?> / PROBLEM</span><h3><?php echo esc_html($pain[0]);?></h3><p><?php echo esc_html($pain[1]);?></p></div>
  <div class="ua-paired-answer"><span class="gb-stage-label">OUR SOLUTION</span><p><?php echo esc_html($answers[$i]??$pain[2]??'');?></p></div>
  </article>
  <?php endforeach;
 }
 function mrseo_gb_native_approach($slug){$data=mrseo_gb_native_data();?>
- <section class="gb-native-band" data-ua-stage="approach" aria-labelledby="gb-approach-title"><div class="gb-native-band-grid"><div><span class="gb-stage-label">03 / OUR APPROACH</span><h2 id="gb-approach-title">Start with <em>the real problem.</em></h2></div><p><?php echo esc_html($data['approach'][$slug]);?></p></div></section>
+ <section class="ua-v2-approach" data-ua-stage="approach" aria-labelledby="gb-approach-title"><div class="ua-v2-wrap ua-v2-approach-grid"><div><span class="ua-v2-label">03 / OUR APPROACH</span><h2 id="gb-approach-title">Our approach <em>to your project.</em></h2></div><div><p><?php echo esc_html($data['approach'][$slug]);?></p></div></div></section>
 <?php }
 function mrseo_gb_native_terms($detail=''){?>
- <section class="gb-native-band" data-ua-stage="terms" aria-labelledby="gb-terms-title"><div class="gb-native-band-grid"><div><span class="gb-stage-label">06 / WORKING TOGETHER</span><h2 id="gb-terms-title">Clear terms. <em>No surprises.</em></h2></div><div><p>We agree the work, cost, timescale and payment terms before starting. Extra work is discussed and quoted separately.</p><?php if($detail!==''):?><p><?php echo esc_html($detail);?></p><?php endif;?></div></div></section>
+ <section class="ua-v2-terms" data-ua-stage="terms" aria-labelledby="gb-terms-title"><div class="ua-v2-wrap ua-v2-terms-grid"><div><span class="ua-v2-label">06 / WORKING TOGETHER</span><h2 id="gb-terms-title">Clear terms. <em>No surprises.</em></h2></div><div><p>We agree the work, cost, timescale and payment terms before starting. Extra work is discussed and quoted separately.</p><?php if($detail!==''):?><p><?php echo esc_html($detail);?></p><?php endif;?></div></div></section>
 <?php }
 
 function mrseo_gb_webdev_native_art($key){
@@ -101,6 +101,29 @@ function mrseo_gb_native_work($slug,$work,$result,$heading,$hub=false,$outcomes=
   </div>
  </section>
  <?php if($webdev):?><section class="pti-section" data-ua-stage="result"><div class="pti-wrap"><span class="pti-kicker">05 / RESULTS</span><h2>What your business receives</h2><div class="pti-grid"><?php foreach(array('dev-plan','dev-delivery','dev-support') as $i=>$sceneKey):?><article class="pti-card"><span class="pti-num"><?php echo esc_html(sprintf('%02d',$i+1));?></span><div class="pti-problem-visual pti-extra-visual"><?php mrseo_gb_webdev_native_art($sceneKey);?></div><h3><?php echo esc_html(array('A plan for the functions your business actually needs','Working software, a portal or integration within the agreed scope','Tested scenarios and clear arrangements for ongoing support')[$i]);?></h3></article><?php endforeach;?></div></div></section><?php endif;?>
+ </div>
+ <?php
+}
+
+function mrseo_gb_native_problems($slug,$pains,$answers,$title,$lead,$id){
+ ?>
+ <div class="pti-page puc-page gb-native-problem-shell" data-puc-route="<?php echo esc_attr($slug);?>">
+ <section data-ua-stage="problems" class="pti-section psc-problems gb-native-problems" id="<?php echo esc_attr($id);?>" aria-labelledby="gb-problem-title">
+ <div class="pti-wrap"><div class="pti-section-head"><div><span class="pti-kicker">02 / PROBLEM → SOLUTION</span><h2 id="gb-problem-title"><?php echo esc_html($title);?></h2></div><?php if($lead!==''):?><p><?php echo esc_html($lead);?></p><?php endif;?></div>
+ <div class="pti-grid psc-problem-grid ua-paired-rows"><?php mrseo_gb_paired_rows($slug,$pains,$answers);?></div></div></section></div>
+ <?php
+}
+function mrseo_gb_native_close($slug,$faq,$title,$lead,$button,$hub=false){
+ $heading=is_array($title)?$title:array($title,'');
+ ?>
+ <div class="pti-page puc-page gb-native-close" data-puc-route="<?php echo esc_attr($slug);?>">
+ <section data-ua-stage="faq" class="pti-section psc-faq-section" aria-labelledby="gb-faq-title"><div class="pti-wrap pti-faq"><div><span class="pti-kicker">07 / BEFORE YOU START</span><h2 id="gb-faq-title">A few <em>practical questions.</em></h2></div><div>
+ <?php foreach($faq as $item):?><details><summary><?php echo esc_html($item[0]);?></summary><p><?php echo esc_html($item[1]);?></p></details><?php endforeach;?>
+ </div></div></section>
+ <?php if($hub):?><section data-ua-stage="cta" class="category-compact-cta category-hub-cta" aria-labelledby="gb-final-title"><div class="category-cta-inner"><div><h2 id="gb-final-title"><?php echo esc_html(implode(' ',$heading));?></h2><p><?php echo esc_html($lead);?></p></div><a class="category-cta-button" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($button);?> ↗</a></div></section>
+ <?php else:?><section data-ua-stage="cta" class="pti-final psc-final" aria-labelledby="gb-final-title"><div class="pti-wrap">
+ <?php ob_start();$has=mrseo_gb_lower_art($slug,4);$scene=ob_get_clean();if($has)echo '<div class="psc-final-art gb-native-final-art">'.$scene.'</div>';?>
+ <div><span class="pti-kicker">08 / FIRST STEP</span><h2 id="gb-final-title"><?php echo esc_html($heading[0]);?> <?php if(!empty($heading[1])):?><em><?php echo esc_html($heading[1]);?></em><?php endif;?></h2><p><?php echo esc_html($lead);?></p></div><a class="pti-pill" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($button);?> ↗</a></div></section><?php endif;?>
  </div>
  <?php
 }
