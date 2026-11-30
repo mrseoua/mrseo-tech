@@ -89,3 +89,25 @@
 .uws-page .uws-en-gb-sibling a:focus-visible{
  outline:2px solid var(--mrseo-brand-red);outline-offset:3px;border-radius:3px
 }
+
+/* The original UA scene geometry, now with UK copy. Only loaded on UK interiors. */
+html[lang="en-GB"] .gb-premium-art{width:100%;min-width:0;display:grid;place-items:center}
+html[lang="en-GB"] .gb-premium-art svg{width:100%;height:auto;max-height:430px;display:block}
+html[lang="en-GB"] .pl-svc-scene:has(.gb-premium-art),html[lang="en-GB"] .uws-demo:has(.gb-premium-art){background:linear-gradient(145deg,#faf6ef,#e9dfd0);border-color:#d8caba;color:#302e28;box-shadow:0 24px 50px #6f533624}
+html[lang="en-GB"] .pl-svc-scene:has(.gb-premium-art) .pl-svc-scene-head,html[lang="en-GB"] .pl-svc-scene:has(.gb-premium-art) .pl-svc-scene-end,html[lang="en-GB"] .uws-demo:has(.gb-premium-art) .uws-demo-top,html[lang="en-GB"] .uws-demo:has(.gb-premium-art) .uws-demo-foot{color:#5d5145}
+html[lang="en-GB"] .pl-svc-scene:has(.gb-premium-art) .pl-svc-scene-step{background:#fffaf3;color:#302e28;border-color:#d5c7b7}
+html[lang="en-GB"] .pl-svc--en-gb-compact .pl-svc-need-action strong{font-size:18px;line-height:1.55}
+html[lang="en-GB"] .pl-svc--en-gb-compact .pl-svc-need p{font-size:18px;line-height:1.6}
+html[lang="en-GB"] .gb-premium-art svg text{font-family:system-ui,sans-serif}
+@media(max-width:680px){html[lang="en-GB"] .gb-premium-art svg{max-height:320px}html[lang="en-GB"] .pl-svc--en-gb-compact .pl-svc-need-action strong{font-size:17px}}
+
+html[lang="en-GB"] .gb-motion-button{border:1px solid #c3b4a4;color:#453c34;background:#fffaf3;border-radius:999px;padding:7px 12px;font:600 12px system-ui;cursor:pointer;margin:4px 0}html[lang="en-GB"] .gb-motion-button:disabled{opacity:.55;cursor:default}
+
+html[lang="en-GB"] .gb-premium-art img{display:block;max-width:100%;width:100%;height:auto;max-height:430px;object-fit:contain;border-radius:16px}
+html[lang="en-GB"] .gb-motion-button:focus-visible{outline:2px solid var(--mrseo-brand-red);outline-offset:3px}
+
+/* UK commercial cluster links: genuine related services, not repeated full catalogues. */
+html[lang="en-GB"] .gb-service-crosslinks{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-block:24px;color:#514638;font-size:15px;line-height:1.5}
+html[lang="en-GB"] .gb-service-crosslinks>span{width:100%;font-weight:700;color:inherit}
+html[lang="en-GB"] .gb-service-crosslinks>a{display:inline-flex;align-items:center;gap:10px;border:1px solid #d8caba;background:#fffaf3;color:var(--mrseo-brand-red);padding:9px 14px;border-radius:9px;font-weight:650;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+html[lang="en-GB"] .gb-service-crosslinks>a:hover,html[lang="en-GB"] .gb-service-crosslinks>a:focus-visible{border-color:var(--mrseo-brand-red);outline-offset:3px}

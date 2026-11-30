@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 678
+EXPECTED_PAGES = 693
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -91,6 +91,9 @@ UK_NEW_SLUGS = (
     "store-conversion", "store-migration", "website-speed-security",
     "woocommerce-shopify-stores", "catalog-automation", "api-integrations",
     "web-applications", "ga4-conversions",
+    "wordpress-development", "business-automation", "crm-development",
+    "business-dashboards", "client-portals", "mobile-app-development", "pricing",
+    "technical-seo", "shopify-seo", "ai-search-optimization", "white-label-seo", "google-search-ads", "ai-agents", "chatbot-development", "payment-integration",
 )
 # Only genuine original Polish landing pages join their UA/RU/UK equivalents.
 PL_MATCHED = {
@@ -411,11 +414,13 @@ if __name__ == "__main__":
 
     ua_urls = [url for url, alts in sitemap.items() if alts.get('uk-UA') == url]
     assert len(ua_urls) == 42, ('UA sitemap count', len(ua_urls))
-    assert sitemap.get(HOST+'/pricing/') == {'uk-UA':HOST+'/pricing/'}
+    assert sitemap.get(HOST+'/pricing/') == {'uk-UA':HOST+'/pricing/', 'ru':HOST+'/ru/pricing/', 'en-GB':HOST+'/en/pricing/'}
     for slug in UA_EXTRA:
         if slug in RETIRED: continue
         url = HOST + '/' + slug + '/'
-        assert sitemap.get(url) == {'uk-UA': url}, ('Missing UA-only canonical', slug)
+        expected = {'uk-UA': url, 'ru': HOST + '/ru/' + slug + '/'}
+        if slug in UK_NEW_SLUGS: expected['en-GB'] = HOST + '/en/' + slug + '/'
+        assert sitemap.get(url) == expected, ('Missing genuine UA/RU/UK alternate', slug)
     SAMPLE[:] = sorted(path for path in set(SAMPLE) | {url[len(HOST):] for url in ua_urls} if path.strip('/') not in RETIRED)
     for slug,target in RETIRED.items():
         old=HOST+'/'+slug+'/'
@@ -509,6 +514,8 @@ if __name__ == "__main__":
                 for locale, code in FINAL_MARKETS.items():
                     expected[code] = HOST + "/" + locale + "/" + slug + "/"
         if slug in RETIRED: expected.pop("uk-UA",None)
+        if slug in {"technical-seo", "shopify-seo", "white-label-seo", "ai-search-optimization"}:
+            expected = {"en-GB": uk_url}
         if any(sitemap.get(href) != expected for href in expected.values()):
             fail(f"Unpaired real international service: {slug}")
 

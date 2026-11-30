@@ -3,6 +3,14 @@
 if(!defined('ABSPATH'))exit;
 $pl_slug=mrseo_slug();
 $pl_page=mrseo_uk_market_page($pl_slug);
+if($pl_slug==='web-development'&&mrseo_locale()==='en'){
+ $d=mrseo_dev_page('en');
+ $pl_page=array('kicker'=>'BESPOKE SOFTWARE DEVELOPMENT · UK','hero'=>array('Bespoke web development.','Build around your business.'),'lead'=>$d['lead'],'cta'=>'Discuss your project','intro'=>'Where do your systems slow you down?','introText'=>'We review existing workflows and agree the scope before building.','problems'=>array(),'outcomes'=>array(),'faq'=>array_slice($d['faq'],0,3),'risk'=>'The scope, integrations and acceptance criteria are agreed before implementation.','visual'=>array('WORKFLOW','INTEGRATION','VERIFICATION'));
+ foreach(array_slice($d['problems'],0,3) as $i=>$p)$pl_page['problems'][]=array($p[0],$p[1],$d['solutions'][$i][1]);
+ foreach(array_slice($d['outcomes'],0,3) as $out)$pl_page['outcomes'][]=array(is_array($out)?$out[0]:$out,is_array($out)?($out[1]??''): 'Defined and verified within the agreed scope.');
+}
+$gb_hub=mrseo_gb_hub_route();
+require_once get_template_directory().'/inc/en-gb-service-art.php';
 if(mrseo_locale()!=='en'||!$pl_page){status_header(404);include get_404_template();return;}
 get_header();
 $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','google-shopping'),true)?'commerce':(
@@ -13,6 +21,7 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
  $pl_slug==='wordpress-care'?'support':'web')))));
 ?>
 <div class="pl-svc pl-svc--en-gb-compact pl-svc--<?php echo esc_attr($pl_group);?> pl-svc-<?php echo esc_attr($pl_slug);?>" id="main-content">
+ <?php if($gb_hub){mrseo_gb_category_orbit($pl_slug);}else{?>
  <section class="pl-svc-hero" aria-labelledby="pl-title">
   <div class="intl-wrap pl-svc-hero-grid">
    <div class="pl-svc-hero-copy">
@@ -26,13 +35,14 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
    <div class="pl-svc-art">
     <div class="pl-svc-scene pl-svc-scene--<?php echo esc_attr($pl_slug); ?>" role="img" aria-label="<?php echo esc_attr(implode(' – ',$pl_page['visual']));?>">
      <div class="pl-svc-scene-head"><span class="pl-svc-light"></span><span>MRSEO.TECH / <?php echo esc_html($pl_page['kicker']);?></span><span aria-hidden="true">✳</span></div>
-     <div class="pl-svc-scene-mark" aria-hidden="true">
+     <?php if(!mrseo_gb_service_art($pl_slug)){?><div class="pl-svc-scene-mark" aria-hidden="true">
       <?php if($pl_group==='web'):?><div class="pl-svc-browser"><div><i></i><i></i><i></i></div><b></b><p></p><p></p><a></a></div>
       <?php elseif($pl_group==='commerce'):?><div class="pl-svc-shop"><i></i><i></i><i></i></div>
       <?php elseif($pl_group==='merchant'):?><div class="pl-svc-merchant"><span>!</span><span>✓</span><span>✓</span></div>
       <?php elseif($pl_group==='support'):?><div class="pl-svc-support"><i></i><i></i><i></i><i></i><i></i></div>
       <?php else:?><div class="pl-svc-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><?php endif;?>
      </div>
+     <?php }?>
      <div class="pl-svc-scene-steps">
       <?php foreach($pl_page['visual'] as $i=>$name):?>
        <div class="pl-svc-scene-step"><small><?php echo esc_html(sprintf('%02d',$i+1));?></small><strong><?php echo esc_html($name);?></strong></div>
@@ -44,6 +54,7 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
    </div>
   </div>
  </section>
+ <?php }?>
  <section class="pl-svc-needs" id="pl-needs" aria-labelledby="pl-needs-h">
   <div class="intl-wrap">
    <div class="pl-svc-section-head"><div><div class="intl-kicker">BUSINESS CHALLENGES</div><h2 id="pl-needs-h"><?php echo esc_html($pl_page['intro']);?></h2></div><p><?php echo esc_html($pl_page['introText']);?></p></div>
@@ -54,10 +65,14 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
    </div>
   </div>
  </section>
+ <?php if($gb_hub)mrseo_gb_category_catalog($pl_slug);?>
  <section class="pl-svc-outcomes" aria-labelledby="pl-outcomes-title"><div class="intl-wrap pl-svc-outcomes-grid">
   <div><div class="intl-kicker">WHAT YOU RECEIVE</div><h2 id="pl-outcomes-title">What you can <em>actually check.</em></h2><p><?php echo esc_html($pl_page['risk']); ?></p></div>
   <div class="pl-svc-outcome-list"><?php foreach($pl_page['outcomes'] as $i=>$item):?><div><span>0<?php echo esc_html($i+1);?></span><div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p></div></div><?php endforeach;?></div>
  </div>
+ <?php if(!empty($pl_page['related'])):?>
+ <nav class="intl-wrap gb-service-crosslinks" aria-label="Related services"><span>Related services</span><?php foreach($pl_page['related'] as $link):?><a href="<?php echo esc_url(mrseo_url($link[0],'en'));?>"><?php echo esc_html($link[1]);?> <b aria-hidden="true">↗</b></a><?php endforeach;?></nav>
+ <?php endif;?>
  <?php if($pl_slug==='analytics'):?>
  <p class="intl-wrap pl-svc-technical-link">Need to fix conversion events rather than interpret reports?
   <a href="<?php echo esc_url(mrseo_url('ga4-conversions','en'));?>">Explore GA4 conversion tracking <span aria-hidden="true">↗</span></a>
@@ -68,7 +83,7 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
   <div><div class="intl-kicker">COMMON QUESTIONS</div><h2 id="pl-faq-title">Before we work together.</h2></div>
   <div class="pl-svc-faq-items"><?php foreach($pl_page['faq'] as $row):?><details><summary><?php echo esc_html($row[0]);?> <span aria-hidden="true">+</span></summary><p><?php echo esc_html($row[1]);?></p></details><?php endforeach;?></div>
  </div></section>
- <section class="intl-final pl-svc-final"><div class="intl-wrap intl-final-grid">
+ <section class="intl-final pl-svc-final" data-ua-stage="cta"><div class="intl-wrap intl-final-grid">
   <div><div class="intl-kicker">MRSEO.TECH / NEXT STEP</div><h2>Tell us what you'd like to build or improve.</h2><p>A brief description and your current website (if any) are enough. We'll discuss scope, constraints and useful next steps before making a proposal.</p></div>
   <a class="intl-final-link" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($pl_page['cta']);?> ↗</a>
  </div></section>

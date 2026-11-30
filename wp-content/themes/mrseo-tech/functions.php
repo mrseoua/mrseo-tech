@@ -5,6 +5,8 @@ require_once get_template_directory() . '/inc/i18n-routing.php';
 require_once get_template_directory() . '/inc/ua-website-services.php';
 require_once get_template_directory() . '/inc/ru-website-services.php';
 require_once get_template_directory() . '/inc/en-gb-services.php';
+require_once get_template_directory() . '/inc/en-gb-premium-navigation.php';
+require_once get_template_directory() . '/inc/en-gb-interior-premium.php';
 require_once get_template_directory() . '/inc/ua-virtual-routes.php';
 require_once get_template_directory() . '/inc/ua-dev-new-routes.php';
 require_once get_template_directory() . '/inc/language-dropdown.php';
@@ -292,7 +294,8 @@ function mrseo_assets(){
  // British interior polish only; approved homepage Earth and all other locales untouched.
  if(mrseo_locale()==='en' && mrseo_slug()!=='' && mrseo_slug()!=='privacy'){
   wp_enqueue_style('mrseo-en-gb-interior',
-   get_template_directory_uri().'/assets/en-gb-interiors.css',array('mrseo-style'),'1.0.0');
+   get_template_directory_uri().'/assets/en-gb-interiors.css',array('mrseo-style'),'1.3.1');
+  wp_enqueue_script('mrseo-en-gb-service-motion',get_template_directory_uri().'/assets/en-gb-service-motion.js',array(),'1.1.0',true);
  }
  // Shared compact language dropdown, loaded after both header variants' styles.
  wp_enqueue_style('mrseo-language-dropdown',get_template_directory_uri().'/assets/language-dropdown.css',array('mrseo-style'),'1.0.2');
@@ -339,7 +342,7 @@ function mrseo_meta_description(){
    ((function_exists('mrseo_uk_market_route') && mrseo_uk_market_route())
     || (function_exists('mrseo_en_gb_route') && mrseo_en_gb_route())))return;
  if(mrseo_locale()==='en' && mrseo_slug()===''){
-  echo '<meta name="description" content="'.esc_attr('Website design, online shops, SEO, PPC and bespoke development for UK businesses. Build something new or improve your existing website with MrSeo.tech.').'">'."\n";
+  echo '<meta name="description" content="'.esc_attr('Digital marketing agency for UK businesses: SEO, Google Ads and PPC, ecommerce website design and bespoke web development. Find the right solution with MrSeo.tech.').'">'."\n";
   return;
  }
  if(!mrseo_valid_route())return;
@@ -382,7 +385,7 @@ function mrseo_meta_description(){
  }
  $slug=mrseo_slug();
  if(!in_array($slug,array('','seo','seo-audit','ecommerce-seo','service-websites','horoshop','google-ads','performance-max','analytics','about','contact','portfolio'),true))return;
- if($slug==='seo'){$desc=mrseo_t('SEO-просування сайтів у Google: усуваємо проблеми індексації, структури й пошукової видимості. Аудит, семантика, комерційні сторінки та аналітика.','SEO-продвижение сайтов в Google: исправляем проблемы индексации, структуры и видимости. Аудит, семантика, посадочные страницы и аналитика.','SEO services to improve technical accessibility, search intent coverage, website visibility and meaningful conversions.');}elseif($slug==='horoshop'){$desc=mrseo_t('SEO для Хорошоп: знаходимо причини слабкої видимості магазину, виправляємо проблеми категорій, фільтрів, індексації та товарного фіда.','SEO для Хорошоп: находим причины слабой видимости магазина, решаем проблемы категорий, фильтров, индексации и товарного фида.','Horoshop SEO: catalog architecture, indexing, product data and Google Ads.');}elseif($slug==='service-websites'){$desc=mrseo_t('Створення і SEO-просування сайтів послуг для отримання заявок: структура, комерційні сторінки, локальний пошук та аналітика.','Создание и SEO-продвижение сайтов услуг для заявок: структура, коммерческие страницы, локальный поиск и аналитика.','Service website development and SEO for lead generation, service landing pages and local search.');}elseif($slug==='about'){ $desc=mrseo_t('MrSeo.tech — невелика команда професіоналів із 10-річним досвідом у SEO, Google Ads, аналітиці та розробці сайтів. Допомагаємо бізнесу вирішувати конкретні задачі.','MrSeo.tech — небольшая команда профессионалов с 10-летним опытом в SEO, Google Ads, аналитике и разработке сайтов. Решаем задачи бизнеса без лишней сложности.','MrSeo.tech — a small team with 10 years of experience in SEO, Google Ads, analytics and website development. Clear solutions to real business challenges.'); }elseif($slug==='portfolio'){ $desc=mrseo_t('Досвід команди MrSeo.tech у SEO, Google Ads, створенні сайтів та веброзробці. Конфіденційність клієнтів і нерозголошення комерційних даних.','Опыт команды MrSeo.tech в SEO, Google Ads, создании сайтов и веб-разработке. Конфиденциальность клиентов и защита коммерческих данных.','MrSeo.tech portfolio — 148 projects across different industries.'); }elseif($slug===''){
+ if($slug==='seo'){$desc=mrseo_t('SEO-просування сайтів у Google: усуваємо проблеми індексації, структури й пошукової видимості. Аудит, семантика, комерційні сторінки та аналітика.','SEO-продвижение сайтов в Google: исправляем проблемы индексации, структуры и видимости. Аудит, семантика, посадочные страницы и аналитика.','SEO services to improve technical accessibility, search intent coverage, website visibility and meaningful conversions.');}elseif($slug==='horoshop'){$desc=mrseo_t('SEO для Хорошоп: знаходимо причини слабкої видимості магазину, виправляємо проблеми категорій, фільтрів, індексації та товарного фіда.','SEO для Хорошоп: находим причины слабой видимости магазина, решаем проблемы категорий, фильтров, индексации и товарного фида.','Horoshop SEO: catalog architecture, indexing, product data and Google Ads.');}elseif($slug==='service-websites'){$desc=mrseo_t('Створення і SEO-просування сайтів послуг для отримання заявок: структура, комерційні сторінки, локальний пошук та аналітика.','Создание и SEO-продвижение сайтов услуг для заявок: структура, коммерческие страницы, локальный поиск и аналитика.','Service website development and SEO for lead generation, service landing pages and local search.');}elseif($slug==='about'){ $desc=mrseo_t('MrSeo.tech — невелика команда професіоналів із 10-річним досвідом у SEO, Google Ads, аналітиці та розробці сайтів. Допомагаємо бізнесу вирішувати конкретні задачі.','MrSeo.tech — небольшая команда профессионалов с 10-летним опытом в SEO, Google Ads, аналитике и разработке сайтов. Решаем задачи бизнеса без лишней сложности.','MrSeo.tech — a small team with 10 years of experience in SEO, Google Ads, analytics and website development. Clear solutions to real business challenges.'); }elseif($slug==='portfolio'){ $desc=mrseo_t('Досвід команди MrSeo.tech у SEO, Google Ads, створенні сайтів та веброзробці. Конфіденційність клієнтів і нерозголошення комерційних даних.','Опыт команды MrSeo.tech в SEO, Google Ads, создании сайтов и веб-разработке. Конфиденциальность клиентов и защита коммерческих данных.','MrSeo.tech experience in SEO, PPC, ecommerce and website development, with client confidentiality and commercial data protection.'); }elseif($slug===''){
   $desc=mrseo_t('MrSeo.tech — SEO, реклама Google та аналітика для розвитку бізнесу. Зрозумілі рішення й прозорий підхід.','MrSeo.tech — SEO, реклама Google и аналитика для развития бизнеса. Понятные решения и прозрачный подход.','MrSeo.tech — SEO, Google Ads and actionable marketing analytics for growing businesses.');
  }else{
   $d=mrseo_translation($slug);$desc=$d[2];
@@ -401,7 +404,7 @@ add_action('wp_head','mrseo_meta_description',1);
 function mrseo_handle_contact($direct_ua=false) {
  $post_lang=sanitize_key(wp_unslash($_POST['mrseo_lang']??'uk'));
  $post_lang=in_array($post_lang,array('uk','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'),true)?$post_lang:'uk';
- if($direct_ua)$post_lang=mrseo_locale()==='ru'?'ru':'uk';
+ if($direct_ua)$post_lang=mrseo_locale();
  $redirect=mrseo_url('contact',$post_lang);
  $finish=static function($status)use($redirect,$post_lang,$direct_ua){
   if($direct_ua){
@@ -416,7 +419,7 @@ function mrseo_handle_contact($direct_ua=false) {
  };
  if ($_SERVER['REQUEST_METHOD']!=='POST' || !isset($_POST['mrseo_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['mrseo_nonce'])),'mrseo_contact_submit')) {return $finish('invalid');}
  if(!empty($_POST['contact_company_extra'])) {
-  if(in_array($post_lang,array('uk','ru'),true))return $finish('invalid');
+  if(in_array($post_lang,array('uk','ru','en'),true))return $finish('invalid');
   wp_safe_redirect($redirect);exit;
  }
  $name=mb_substr(sanitize_text_field(wp_unslash($_POST['contact_name']??'')),0,90);
@@ -432,11 +435,11 @@ function mrseo_handle_contact($direct_ua=false) {
  $mail_locale=in_array($post_lang,array('uk','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'),true)?strtoupper($post_lang):'UK';
  $body="Язык заявки: $mail_locale\nСтраница: $redirect\nИмя: $name\nEmail: $email\nСайт: $site\n\n$message";
  $subject='Заявка MrSeo.tech ['.$mail_locale.']';
- // Save first for UA only. A mail transport failure must not lose a real enquiry.
- $enquiry_id=in_array($post_lang,array('uk','ru'),true)?mrseo_store_ua_enquiry($body):0;
- if(in_array($post_lang,array('uk','ru'),true)&&!$enquiry_id){delete_transient($rate_key);return $finish('error');}
+ // Save first for UA, RU and UK. A mail transport failure must not lose a real enquiry.
+ $enquiry_id=in_array($post_lang,array('uk','ru','en'),true)?mrseo_store_ua_enquiry($body):0;
+ if(in_array($post_lang,array('uk','ru','en'),true)&&!$enquiry_id){delete_transient($rate_key);return $finish('error');}
  if($enquiry_id)$subject.=' '.get_the_title($enquiry_id);
- $recipient=in_array($post_lang,array('uk','ru'),true)?array('mrseo.com.ua@gmail.com','chessnok@ukr.net'):'hello@mrseo.tech';
+ $recipient=in_array($post_lang,array('uk','ru','en'),true)?array('mrseo.com.ua@gmail.com','chessnok@ukr.net'):'hello@mrseo.tech';
  try{$ok=wp_mail($recipient,$subject,$body,array('From: MrSeo.tech <hello@mrseo.tech>','Reply-To: '.$email));}
  catch(Throwable $e){$ok=false;}
  if($enquiry_id){
@@ -449,7 +452,7 @@ add_action('admin_post_nopriv_mrseo_contact','mrseo_handle_contact');
 add_action('admin_post_mrseo_contact','mrseo_handle_contact');
 // Direct frontend submission avoids hosting/security redirects of wp-admin/admin-post.php.
 add_action('template_redirect',static function(){
- if(!in_array(mrseo_locale(),array('uk','ru'),true)||mrseo_slug()!=='contact'||($_SERVER['REQUEST_METHOD']??'')!=='POST')return;
+ if(!in_array(mrseo_locale(),array('uk','ru','en'),true)||mrseo_slug()!=='contact'||($_SERVER['REQUEST_METHOD']??'')!=='POST')return;
  if(sanitize_key(wp_unslash($_POST['action']??''))!=='mrseo_contact')return;
  if(!defined('DONOTCACHEPAGE'))define('DONOTCACHEPAGE',true);
  nocache_headers();

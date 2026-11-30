@@ -5,7 +5,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
  $raw=<<<'MRSEO_GB_PART3'
 {
   "website-speed-security": {
-    "title": "Website Speed, Security and Accessibility",
+    "title": "Website Speed, Security & Accessibility UK",
     "kicker": "WEBSITE PERFORMANCE AND SECURITY",
     "scene": "speed-security",
     "headline": [
@@ -75,7 +75,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative website speed, security and accessibility workflow, not client performance data"
   },
   "woocommerce-shopify-stores": {
-    "title": "WooCommerce and Shopify Store Development",
+    "title": "Shopify & WooCommerce Development Agency UK",
     "kicker": "WOOCOMMERCE & SHOPIFY DEVELOPMENT",
     "scene": "shop-platforms",
     "headline": [
@@ -131,8 +131,8 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "ctaLead": "Share catalogue size, current system, fulfilment model and the features you require.",
     "related": [
       [
-        "online-shop-development",
-        "E-commerce website development"
+        "shopify-seo",
+        "Shopify SEO"
       ],
       [
         "store-migration",
@@ -145,7 +145,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative woocommerce and shopify store development workflow, not client performance data"
   },
   "catalog-automation": {
-    "title": "E-commerce Catalogue Automation",
+    "title": "Ecommerce Catalogue Automation UK",
     "kicker": "PRODUCT FEEDS & STOCK AUTOMATION",
     "scene": "catalog-automation",
     "headline": [
@@ -171,7 +171,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "benefits": [
       [
         "Map the catalogue data flow",
-        "Identify source fields, product IDs, variants and the systems that use them."
+        "Identify source fields, product IDs and variants. Prefer supported APIs or files; assess permitted collection of public data only where appropriate."
       ],
       [
         "Build controlled update rules",
@@ -185,8 +185,8 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "result": "A documented catalogue update process with tested product mapping and repeatable exception checks.",
     "faq": [
       [
-        "Can this work with multiple suppliers?",
-        "Potentially. We assess their export formats, identifiers and update schedules first."
+        "Can you synchronise several suppliers or collect public data?",
+        "Potentially. We assess APIs, permitted collection, source terms, identifiers, refresh schedules and applicable data protection requirements."
       ],
       [
         "Will automation solve every Merchant Center warning?",
@@ -215,7 +215,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative e-commerce catalogue automation workflow, not client performance data"
   },
   "api-integrations": {
-    "title": "API Integrations and Business Automation",
+    "title": "API Integration Services UK",
     "kicker": "BUSINESS SYSTEM INTEGRATIONS",
     "scene": "api-integrations",
     "headline": [
@@ -271,8 +271,8 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "ctaLead": "List the systems and an example record that currently needs manual transfer.",
     "related": [
       [
-        "web-development",
-        "Bespoke web development"
+        "payment-integration",
+        "Payment gateway integration"
       ],
       [
         "catalog-automation",
@@ -285,7 +285,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative api integrations and business automation workflow, not client performance data"
   },
   "web-applications": {
-    "title": "Bespoke Web Applications and MVP Development",
+    "title": "Bespoke Web Application Development UK",
     "kicker": "WEB APPLICATIONS & MVP",
     "scene": "web-applications",
     "headline": [
@@ -355,7 +355,7 @@ function mrseo_en_gb_part3(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative bespoke web applications and mvp development workflow, not client performance data"
   },
   "ga4-conversions": {
-    "title": "GA4 Conversion Tracking and Event Setup",
+    "title": "GA4 Setup & Conversion Tracking UK",
     "kicker": "GA4 · CONVERSION TRACKING",
     "scene": "ga4-conversions",
     "headline": [

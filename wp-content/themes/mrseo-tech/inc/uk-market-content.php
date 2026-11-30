@@ -6,7 +6,7 @@ function mrseo_uk_market_data(){
   $raw=<<<'MRSEO_UK_MARKET'
 {
   "website-design": {
-    "title": "Website Design & Development for UK Businesses | MrSeo.tech",
+    "title": "Web Design Agency & Website Design Services UK | MrSeo.tech",
     "desc": "Bespoke websites for UK businesses. Clear service pages, mobile-first design, reliable enquiry forms, WordPress when suitable, and SEO-ready foundations.",
     "kicker": "WEBSITE DESIGN · UNITED KINGDOM",
     "hero": [
@@ -106,7 +106,7 @@ function mrseo_uk_market_data(){
     "cta": "Discuss a new website"
   },
   "online-shop-development": {
-    "title": "Ecommerce Website Development for UK Shops | MrSeo.tech",
+    "title": "Ecommerce Web Design & Website Development UK | MrSeo.tech",
     "desc": "Ecommerce website design and development for UK retailers. Product catalogues, checkout, payments, delivery workflows, SEO and practical integrations.",
     "kicker": "ECOMMERCE WEBSITE DEVELOPMENT",
     "hero": [
@@ -206,7 +206,7 @@ function mrseo_uk_market_data(){
     "cta": "Plan an online shop"
   },
   "google-ads-audit": {
-    "title": "Google Ads Audit for UK Businesses | MrSeo.tech",
+    "title": "Google Ads Audit Services UK | MrSeo.tech",
     "desc": "Independent Google Ads audit for UK service firms and online shops. Review search terms, conversion tracking, campaign structure, wasted spend and practical next steps.",
     "kicker": "PPC · GOOGLE ADS AUDIT",
     "hero": [
@@ -306,7 +306,7 @@ function mrseo_uk_market_data(){
     "cta": "Request an Ads audit"
   },
   "merchant-center-help": {
-    "title": "Google Merchant Center Suspension & Product Disapprovals | MrSeo.tech",
+    "title": "Google Merchant Center Help & Product Feed Support UK | MrSeo.tech",
     "desc": "Help diagnosing Merchant Center suspensions, inaccurate feeds and disapproved products. We review UK retailer policies, product data and checkout issues.",
     "kicker": "GOOGLE MERCHANT CENTER SUPPORT",
     "hero": [
@@ -406,7 +406,7 @@ function mrseo_uk_market_data(){
     "cta": "Discuss a suspension"
   },
   "google-shopping": {
-    "title": "Google Shopping Management for UK Online Retailers | MrSeo.tech",
+    "title": "Google Shopping Agency & Management UK | MrSeo.tech",
     "desc": "Google Shopping support for UK online shops: Merchant Center, product feeds, conversion tracking, Shopping campaigns and Performance Max strategy.",
     "kicker": "GOOGLE SHOPPING · UK RETAIL",
     "hero": [
@@ -506,7 +506,7 @@ function mrseo_uk_market_data(){
     "cta": "Review Shopping ads"
   },
   "wordpress-care": {
-    "title": "WordPress Maintenance & Support for UK Businesses | MrSeo.tech",
+    "title": "WordPress Maintenance & Support UK | MrSeo.tech",
     "desc": "WordPress website maintenance: planned updates, backups, performance checks, technical troubleshooting and changes with agreed support scope.",
     "kicker": "WORDPRESS MAINTENANCE",
     "hero": [

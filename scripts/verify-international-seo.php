@@ -4,7 +4,7 @@
  * Load actual routing/data files and execute their registered wp_head callbacks.
  *
  * Assertions:
- * - all completed pages are represented exactly once (678 URLs)
+ * - all completed pages are represented exactly once (693 URLs)
  * - locale tags and self canonicals have no invented parent-page alternates
  * - reciprocal hreflang annotations are the same in sitemap and in HTML
  * - localized slugs with different spellings resolve in the language selector
@@ -72,13 +72,13 @@ function assert_seo($condition, $message) {
 $inventory = mrseo_i18n_inventory();
 $groups = mrseo_i18n_page_groups();
 $codes = mrseo_i18n_locale_codes();
-assert_seo(count($groups) === 60, 'Expected 60 active editorial equivalence groups');
-assert_seo(count($inventory) === 678, 'Expected 678 completed country-language URLs, got ' . count($inventory));
+assert_seo(count($groups) === 64, 'Expected 64 active editorial equivalence groups');
+assert_seo(count($inventory) === 693, 'Expected 693 completed country-language URLs, got ' . count($inventory));
 
 $expected = [
     'uk' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy','pricing'],mrseo_new_service_slugs(),mrseo_ua_website_slugs(),mrseo_ua_expansion_slugs(),array_keys(mrseo_ua_dev_new_pages()),array_map(static fn($key)=>'horoshop/'.$key,array_keys(mrseo_hs_pages()))),
     'ru' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy'],mrseo_new_service_slugs(),mrseo_ru_website_slugs(),mrseo_ru_parity_new_slugs()),
-    'en' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','privacy'], mrseo_uk_market_new_slugs(),mrseo_en_gb_slugs()),
+    'en' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','privacy','pricing'], mrseo_uk_market_new_slugs(),mrseo_en_gb_slugs()),
     'pl' => array_merge(mrseo_int_pages(), ['privacy'],mrseo_pl_service_slugs()),
     'de' => array_merge(mrseo_int_pages(),['privacy'],mrseo_de_service_slugs()),
     'fr' => array_merge(mrseo_eu_slugs(),mrseo_fr_service_slugs()),
@@ -126,7 +126,7 @@ foreach ($inventory as $entry) {
         $home_count++;
     }
 }
-assert_seo(count($seen) === 678 && $home_count === 20, 'Unexpected sitemap coverage or fallback');
+assert_seo(count($seen) === 693 && $home_count === 20, 'Unexpected sitemap coverage or fallback');
 foreach ($expected as $lang => $slugs) {
     foreach ($slugs as $slug) {
         $expected_url = mrseo_i18n_exact_url($lang, $slug);
@@ -288,7 +288,7 @@ foreach(mrseo_ua_website_slugs() as $slug){
 }
 
 // Sixteen actual new UK services: fifteen genuine UA/RU equivalents and one UK-specific offer.
-assert_seo(count(mrseo_en_gb_slugs())===16,'Expected 16 genuinely distinct new UK services');
+assert_seo(count(mrseo_en_gb_slugs())===30,'Expected 30 genuinely distinct new UK services');
 foreach(mrseo_en_gb_slugs() as $slug){
  $_SERVER['REQUEST_URI']='/en/'.$slug.'/';
  assert_seo(mrseo_en_gb_route(),'Missing UK WordPress page '.$slug);
@@ -403,14 +403,14 @@ foreach($exp as $slug=>$d){
  assert_seo(mrseo_ua_expansion_route(),'New UA route missing '.$slug);
  $entry=mrseo_i18n_current_entry();
  if(isset(mrseo_ua_retired_services()[$slug]))assert_seo($entry===null,'Archived service still in SEO registry '.$slug);
- else assert_seo($entry&&count($entry['alternates'])===(isset(mrseo_ru_expansion_data()[$slug])?2:1)&&$entry['canonical']==='https://mrseo.tech/'.$slug.'/','False alternate or canonical '.$slug);
+ else assert_seo($entry&&count($entry['alternates'])===(1+(isset(mrseo_ru_expansion_data()[$slug])?1:0)+(in_array($slug,mrseo_en_gb_slugs(),true)?1:0))&&$entry['canonical']==='https://mrseo.tech/'.$slug.'/','False alternate or canonical '.$slug);
  assert_seo(count($d['headline'])===2&&count($d['pains'])===3&&count($d['benefits'])===3&&count($d['faq'])===3&&count($d['tabs'])===3,'Incomplete new commercial copy '.$slug);
  foreach(mrseo_i18n_locale_codes() as $language=>$code){
   if($language==='uk')continue;
   $url=mrseo_url($slug,$language);
   assert_seo(isset($seen[$url]),'New UA service locale fallback not real '.$slug.' '.$language);
   $_SERVER['REQUEST_URI']='/'.$language.'/'.$slug.'/';
-  $translated=$language==='ru'&&isset(mrseo_ru_expansion_data()[$slug]);
+  $translated=($language==='ru'&&isset(mrseo_ru_expansion_data()[$slug]))||($language==='en'&&in_array($slug,mrseo_en_gb_slugs(),true));
   $foreign=mrseo_i18n_current_entry();
   assert_seo(!mrseo_ua_expansion_route()&&($translated?($foreign&&$foreign['slug']===$slug):$foreign===null),'Invalid foreign expansion route '.$language.'/'.$slug);
  }

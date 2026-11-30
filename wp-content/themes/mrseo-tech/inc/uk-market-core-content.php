@@ -6,7 +6,7 @@ function mrseo_uk_core_data(){
   $raw=<<<'MRSEO_UK_CORE'
 {
   "seo": {
-    "title": "SEO Services for UK Businesses | MrSeo.tech",
+    "title": "SEO Agency & SEO Services for UK Businesses | MrSeo.tech",
     "desc": "Technical SEO and organic search for UK firms: indexing, service pages, search intent and priorities for attracting relevant enquiries.",
     "kicker": "SEO SERVICES · UK",
     "hero": [
@@ -107,14 +107,14 @@ function mrseo_uk_core_data(){
     "introText": "If a key service page cannot appear in Google, we check that URL, its offer and how customers reach it before recommending extra content."
   },
   "seo-audit": {
-    "title": "Technical SEO Audit for UK Websites | MrSeo.tech",
+    "title": "SEO Audit Services UK | MrSeo.tech",
     "desc": "Technical SEO audit for UK websites: crawlability, indexation, canonical URLs, redirects and prioritised fixes with concrete examples.",
     "kicker": "TECHNICAL SEO AUDIT",
     "hero": [
       "Is Google overlooking key pages?",
       "Find the underlying cause."
     ],
-    "lead": "We check crawling, indexing, redirects and page templates, separating confirmed barriers from low-impact scanner warnings.",
+    "lead": "A standalone SEO audit checks crawling, indexing, redirects and page templates, separating confirmed barriers from low-impact scanner warnings. You receive a prioritised report; ongoing technical implementation is scoped separately.",
     "focus": "An audit should produce a plan, not a pile of alerts.",
     "problems": [
       [
@@ -188,14 +188,14 @@ function mrseo_uk_core_data(){
     "risk": "Not every audit warning explains poor rankings. We distinguish proof from hypotheses.",
     "related": [
       [
-        "seo",
-        "SEO services",
-        "Ongoing SEO support"
+        "technical-seo",
+        "Technical SEO implementation",
+        "Implement and verify agreed corrections"
       ],
       [
-        "ecommerce-seo",
-        "Ecommerce SEO",
-        "Shop catalogue architecture"
+        "seo",
+        "SEO agency",
+        "Plan wider organic search work"
       ]
     ],
     "visual": [
@@ -208,7 +208,7 @@ function mrseo_uk_core_data(){
     "introText": "We show precise affected URLs and the reason for each finding. The audit produces evidence and a fix list, not unrequested implementation."
   },
   "ecommerce-seo": {
-    "title": "Ecommerce SEO for UK Online Shops | MrSeo.tech",
+    "title": "Ecommerce SEO Agency for UK Online Shops | MrSeo.tech",
     "desc": "Ecommerce SEO for UK retailers: category structure, faceted navigation, indexation, product pages and valuable commercial searches.",
     "kicker": "ECOMMERCE SEO",
     "hero": [
@@ -289,9 +289,9 @@ function mrseo_uk_core_data(){
     "risk": "Search visibility and sales depend on demand, price and competition as well as technical SEO.",
     "related": [
       [
-        "online-shop-development",
-        "Ecommerce development",
-        "Improve the shop itself"
+        "shopify-seo",
+        "Shopify SEO",
+        "Specialist collection and product optimisation"
       ],
       [
         "google-shopping",
@@ -309,8 +309,8 @@ function mrseo_uk_core_data(){
     "introText": "We plan indexable categories and product pages around genuine buying searches, avoiding duplicate filter combinations that offer little value."
   },
   "google-ads": {
-    "title": "Google Ads Management & PPC Services UK | MrSeo.tech",
-    "desc": "Google Ads and PPC support for UK services and online shops: Search, Shopping, Performance Max, conversion quality and accountable advertising budgets.",
+    "title": "Google Ads Management & PPC Agency UK | MrSeo.tech",
+    "desc": "Google Ads management and PPC agency for UK services and online shops: paid search, Shopping, Performance Max, tracking quality and accountable budgets.",
     "kicker": "GOOGLE ADS · PPC",
     "hero": [
       "Paying for clicks.",
@@ -390,9 +390,9 @@ function mrseo_uk_core_data(){
     "risk": "We do not guarantee a particular cost per lead, ROAS or sales volume.",
     "related": [
       [
-        "google-ads-audit",
-        "Google Ads audit",
-        "Review existing campaigns"
+        "google-search-ads",
+        "Paid search management",
+        "Manage Google Search campaigns"
       ],
       [
         "analytics",
@@ -410,7 +410,7 @@ function mrseo_uk_core_data(){
     "introText": "Before changing bids, we check the searches behind clicks and whether tracked calls or form events represent genuine enquiries."
   },
   "performance-max": {
-    "title": "Performance Max Campaign Support UK | MrSeo.tech",
+    "title": "Performance Max Agency & Campaign Management UK | MrSeo.tech",
     "desc": "Performance Max reviews for UK retailers: Merchant Center feed quality, purchase measurement, product grouping and controlled campaign tests.",
     "kicker": "PERFORMANCE MAX",
     "hero": [
@@ -511,7 +511,7 @@ function mrseo_uk_core_data(){
     "introText": "We inspect product eligibility, purchase values and campaign structure before changing an automated bidding strategy."
   },
   "analytics": {
-    "title": "Marketing Analytics and Reporting for UK Businesses | MrSeo.tech",
+    "title": "Marketing Analytics & Reporting Services UK | MrSeo.tech",
     "desc": "Marketing analytics for UK businesses: connect advertising spend, useful enquiries and confirmed orders, with reporting limitations explained.",
     "kicker": "MARKETING ANALYTICS · UK",
     "hero": [
@@ -612,7 +612,7 @@ function mrseo_uk_core_data(){
     "introText": "Begin with the business question, then choose data that can answer it."
   },
   "service-websites": {
-    "title": "Websites for UK Service Businesses | MrSeo.tech",
+    "title": "Website Design for Service Businesses UK | MrSeo.tech",
     "desc": "New websites for UK service businesses: clear pages, mobile-first design, reliable enquiry forms and SEO-ready foundations.",
     "kicker": "SERVICE BUSINESS WEBSITE DESIGN",
     "hero": [

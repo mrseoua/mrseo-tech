@@ -52,7 +52,9 @@ get_header();
       <span class="uws-demo-dot"></span><strong>MRSEO / <?php echo esc_html($p['title']); ?></strong>
       <span class="uws-demo-signal">● ● ●</span>
      </div>
-     <?php if($kind==='local'): ?>
+     <?php if($en){require_once get_template_directory().'/inc/en-gb-service-art.php';}
+     if($en&&mrseo_gb_service_art(mrseo_slug())): ?>
+     <?php elseif($kind==='local'): ?>
       <div class="uws-demo-body uws-local" aria-hidden="true">
        <div class="uws-local-search">⌕ <span><?php echo esc_html($tr('Послуги поруч із вами','Услуги рядом с вами','Services near you')); ?></span><b>↗</b></div>
        <div class="uws-local-result">
@@ -121,6 +123,9 @@ get_header();
     <p class="uws-en-gb-sibling">Need a commercial reporting view instead of technical event fixes?
      <a href="<?php echo esc_url(mrseo_url('analytics','en')); ?>">Explore marketing analytics <span aria-hidden="true">↗</span></a>
     </p>
+    <?php endif;?>
+    <?php if($en&&!empty($p['related'])):?>
+    <nav class="gb-service-crosslinks" aria-label="Related services"><span>Related services</span><?php foreach($p['related'] as $link):?><a href="<?php echo esc_url(mrseo_url($link[0],'en'));?>"><?php echo esc_html($link[1]);?> <b aria-hidden="true">↗</b></a><?php endforeach;?></nav>
     <?php endif;?>
     <a class="ukseo-text-link" href="<?php echo esc_url(mrseo_url('contact')); ?>"><?php echo esc_html($tr('Обговорити рішення','Обсудить решение','Discuss the approach')); ?> <span aria-hidden="true">↗</span></a>
    </div>

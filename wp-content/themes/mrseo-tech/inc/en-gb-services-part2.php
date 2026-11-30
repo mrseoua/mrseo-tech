@@ -5,7 +5,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
  $raw=<<<'MRSEO_GB_PART2'
 {
   "service-business-seo": {
-    "title": "SEO for Service Businesses in the UK",
+    "title": "SEO for Small Businesses & Service Websites UK",
     "kicker": "SEO FOR EXISTING SERVICE WEBSITES",
     "scene": "service-seo",
     "headline": [
@@ -75,7 +75,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative process for seo for service businesses in the uk, not client performance data"
   },
   "international-seo": {
-    "title": "International SEO for UK Businesses",
+    "title": "International SEO Agency UK",
     "kicker": "INTERNATIONAL SEARCH OPTIMISATION",
     "scene": "international-seo",
     "headline": [
@@ -145,7 +145,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative process for international seo for uk businesses, not client performance data"
   },
   "local-google-ads": {
-    "title": "Google Ads for Local UK Businesses",
+    "title": "Local PPC Management & Google Ads UK",
     "kicker": "LOCAL GOOGLE ADS MANAGEMENT",
     "scene": "local-ads",
     "headline": [
@@ -215,7 +215,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative process for google ads for local uk businesses, not client performance data"
   },
   "store-conversion": {
-    "title": "E-commerce Conversion Optimisation",
+    "title": "Ecommerce Conversion Rate Optimisation UK",
     "kicker": "E-COMMERCE CONVERSION OPTIMISATION",
     "scene": "store-conversion",
     "headline": [
@@ -285,7 +285,7 @@ function mrseo_en_gb_part2(){static $data=null;if($data!==null)return $data;
     "scenelabel": "Illustrative process for e-commerce conversion optimisation, not client performance data"
   },
   "store-migration": {
-    "title": "Online Store Migration and Modernisation",
+    "title": "Ecommerce Website Migration UK",
     "kicker": "E-COMMERCE PLATFORM MIGRATION",
     "scene": "store-migration",
     "headline": [
