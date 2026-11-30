@@ -11,9 +11,15 @@ MRSEO_GB_NATIVE_DATA
 }
 function mrseo_gb_native_assets(){
  $uri=get_template_directory_uri();
- wp_enqueue_style('mrseo-gb-native-sequence',$uri.'/assets/en-gb-native-sequence.css',array('mrseo-en-gb-interior'),'1.0.1');
+ wp_enqueue_style('mrseo-gb-native-ua-base',$uri.'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
+ wp_enqueue_style('mrseo-gb-native-ua-commercial',$uri.'/assets/premium-ua-commercial.css',array('mrseo-gb-native-ua-base'),'1.0.0');
+ wp_enqueue_style('mrseo-gb-native-sequence',$uri.'/assets/en-gb-native-sequence.css',array('mrseo-en-gb-interior','mrseo-gb-native-ua-commercial'),'1.1.0');
+ // Reuse the actual Ukrainian source stylesheet. Scope the mirrored selectors to UK service interiors only.
+ $native=file_get_contents(get_template_directory().'/assets/ua-unified-style.css');
+ if(is_string($native))wp_add_inline_style('mrseo-gb-native-sequence',str_replace('html[lang="uk-UA"]','html[lang="en-GB"] .gb-native-sequence',$native));
 }
 function mrseo_gb_lower_art($slug,$index){
+ if($slug==='web-development'&&$index<3){echo '<div class="gb-lower-art" aria-hidden="true">';mrseo_gb_webdev_native_art(array('dev-sync','dev-crm','dev-module')[$index]);echo '</div>';return true;}
  static $groups=array();
  $map=array('merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance','online-shop-development'=>'online-store-development','website-design'=>'service-websites','woocommerce-shopify-stores'=>'online-store-development','technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo');
  $key=$map[$slug]??$slug;
@@ -61,3 +67,40 @@ function mrseo_gb_native_approach($slug){$data=mrseo_gb_native_data();?>
 function mrseo_gb_native_terms($detail=''){?>
  <section class="gb-native-band" data-ua-stage="terms" aria-labelledby="gb-terms-title"><div class="gb-native-band-grid"><div><span class="gb-stage-label">06 / WORKING TOGETHER</span><h2 id="gb-terms-title">Clear terms. <em>No surprises.</em></h2></div><div><p>We agree the work, cost, timescale and payment terms before starting. Extra work is discussed and quoted separately.</p><?php if($detail!==''):?><p><?php echo esc_html($detail);?></p><?php endif;?></div></div></section>
 <?php }
+
+function mrseo_gb_webdev_native_art($key){
+ static $art=array(
+ 'dev-sync'=>'<svg class="pti-lower-motion" data-pti-motion="dev-sync" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="17" y="18" width="60" height="56" rx="8" fill="#f7f0e5" stroke="#c9b59f" stroke-width="1.4"/><rect x="143" y="18" width="60" height="56" rx="8" fill="#e3e6d9" stroke="#c9b59f" stroke-width="1.4"/><path d="M30 34h33" stroke="#988a77" stroke-width="3.5" stroke-linecap="round"/><path d="M30 48h24" stroke="#988a77" stroke-width="3.5" stroke-linecap="round"/><path d="M155 34h33" stroke="#988a77" stroke-width="3.5" stroke-linecap="round"/><path d="M155 48h24" stroke="#988a77" stroke-width="3.5" stroke-linecap="round"/><path d="M78 37H142M142 56H78" stroke="#b49c82" stroke-width="2"/><circle r="3.8" fill="#fff6d8" stroke="#bc7755" stroke-width="1.4"><animateMotion path="M78 37H142" dur="3s" begin="0s" repeatCount="indefinite"/></circle><circle r="3.8" fill="#fff6d8" stroke="#bc7755" stroke-width="1.4"><animateMotion path="M142 56H78" dur="3.4s" begin=".8s" repeatCount="indefinite"/></circle></svg>',
+ 'dev-crm'=>'<svg class="pti-lower-motion" data-pti-motion="dev-crm" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="12" width="170" height="68" rx="8" fill="#e9ddcc" stroke="#c9b59f" stroke-width="1.4"/><g fill="#faf5ea" stroke="#c9b59f"><rect x="37" y="25" width="42" height="43" rx="5"/><rect x="89" y="25" width="42" height="43" rx="5"/><rect x="141" y="25" width="42" height="43" rx="5"/></g><rect x="43" y="35" width="30" height="12" rx="3" fill="#ad664e"><animate attributeName="x" values="43;95;147;43" keyTimes="0;.33;.7;1" dur="5s" repeatCount="indefinite"/></rect></svg>',
+ 'dev-module'=>'<svg class="pti-lower-motion" data-pti-motion="dev-module" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="#b59b80" stroke-width="1.5"><rect x="31" y="25" width="50" height="42" rx="8" fill="#f7f0e5" stroke="#c9b59f" stroke-width="1.4"/><rect x="85" y="25" width="50" height="42" rx="8" fill="#dcbda4" stroke="#c9b59f" stroke-width="1.4"/><rect x="139" y="25" width="50" height="42" rx="8" fill="#f7f0e5" stroke="#c9b59f" stroke-width="1.4"/></g><path d="M81 46H85M135 46H139" stroke="#9b7257" stroke-width="2"/><rect x="145" y="30" width="38" height="32" rx="5" fill="#9e523f"><animate attributeName="opacity" values=".15;.85;.15" dur="4.4s" repeatCount="indefinite"/></rect><path d="M164 37v18m-9-9h18" stroke="#fff5e5" stroke-width="2" stroke-linecap="round"/></svg>',
+ 'dev-plan'=>'<svg class="pti-lower-motion" data-pti-motion="dev-plan" viewBox="0 0 220 92" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="55" y="10" width="110" height="72" rx="9" fill="#f4e9d9" stroke="#bfa58b"/><path d="M76 30h67M76 46h67M76 62h54" stroke="#aa937a" stroke-width="3" stroke-linecap="round"/><path d="M65 29l4 4 8-9M65 45l4 4 8-9M65 61l4 4 8-9" fill="none" stroke="#6d7f64" stroke-width="2.5" stroke-dasharray="12" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="12;0;0;12" dur="5s" repeatCount="indefinite"/></path></svg>',
+ 'dev-delivery'=>'<svg class="pti-lower-motion" data-pti-motion="dev-delivery" viewBox="0 0 220 92" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="35" y="18" width="150" height="55" rx="9" fill="#3c443a" stroke="#bba189"/><path d="M50 28h119v34H50Z" fill="#e4d5c1"/><path d="M80 46l11 9 21-20" stroke="#60745e" stroke-width="3" fill="none"/><path d="M118 38h38M118 49h26" stroke="#a89178" stroke-width="3" stroke-linecap="round"/><rect x="49" y="27" width="121" height="36" rx="4" fill="none" stroke="#c38059" stroke-width="2"><animate attributeName="opacity" values=".1;1;.1" dur="4s" repeatCount="indefinite"/></rect></svg>',
+ 'dev-support'=>'<svg class="pti-lower-motion" data-pti-motion="dev-support" viewBox="0 0 220 92" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="110" cy="46" r="28" fill="#eadbc7" stroke="#b69c82" stroke-width="2"/><path d="M110 19a27 27 0 0 1 23 41M133 60l-1-12m1 12 12-4M110 73a27 27 0 0 1-23-41M87 32l1 12m-1-12-12 4" stroke="#a44e38" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M102 45l6 6 11-13" stroke="#61775e" stroke-width="3" fill="none"/><circle r="4" fill="#fff6d8" stroke="#b66c48" stroke-width="1.6"><animateMotion path="M110 19A27 27 0 1 1 109.99 19" dur="5s" repeatCount="indefinite"/></circle></svg>'
+ );echo $art[$key]??'';
+}
+
+/** Native Ukrainian commercial delivery component, with British market data only. */
+function mrseo_gb_native_work($slug,$work,$result,$heading,$hub=false,$outcomes=array()){
+ $reference=array('merchant-center-help'=>'merchant-center','wordpress-care'=>'website-maintenance','online-shop-development'=>'online-store-development','website-design'=>'service-websites','woocommerce-shopify-stores'=>'online-store-development','technical-seo'=>'seo-audit','shopify-seo'=>'ecommerce-seo')[$slug]??$slug;
+ $webdev=$slug==='web-development';
+ if($webdev){
+  $work=array(array('Less duplicated work','Staff no longer enter the same information twice when the connected systems support it.'),array('Clear business processes','Agree statuses, roles and responsibilities before development.'),array('Control errors','Test data exchanges, access permissions and the handling of failures.'));
+  $heading=array('Connect your tools.','Remove manual work.');
+ }
+ $heading=is_array($heading)?$heading:array(strip_tags($heading),'');
+ ob_start();$has=!$hub&&mrseo_gb_lower_art($slug,3);$scene=ob_get_clean();
+ ?>
+ <div class="pti-page puc-page gb-native-delivery" data-puc-route="<?php echo esc_attr($reference);?>"<?php if($webdev)echo ' data-pti-service="web-development"';?>>
+ <section data-ua-stage="work" class="pti-section pti-alt psc-delivery gb-native-work" aria-labelledby="gb-work-title">
+  <div class="pti-wrap <?php echo $webdev?'pti-story ct-text-only gb-native-work-text':('psc-story-grid'.($has?'':' category-text-work gb-native-work-text'));?>">
+   <?php if($has):?><div class="psc-story-visual gb-work-art"><?php echo $scene;?></div><?php endif;?>
+   <div class="psc-delivery-copy"><span class="pti-kicker">04 / THE WORK WE DO</span><h2 id="gb-work-title"><?php echo esc_html($heading[0]);?> <?php if(!empty($heading[1])):?><em><?php echo esc_html($heading[1]);?></em><?php endif;?></h2>
+    <div class="pti-steps"><?php foreach($work as $i=>$item):?><div class="pti-step"><b><?php echo esc_html(sprintf('%02d',$i+1));?></b><div><h3><?php echo esc_html($item[0]);?></h3><?php if(!empty($item[1])):?><p><?php echo esc_html($item[1]);?></p><?php endif;?></div></div><?php endforeach;?></div>
+    <?php if(!$webdev):?><div data-ua-stage="result" class="psc-result"><span class="pti-kicker">05 / WHAT YOUR BUSINESS RECEIVES</span><p><?php echo esc_html($result);?></p></div><?php endif;?>
+   </div>
+  </div>
+ </section>
+ <?php if($webdev):?><section class="pti-section" data-ua-stage="result"><div class="pti-wrap"><span class="pti-kicker">05 / RESULTS</span><h2>What your business receives</h2><div class="pti-grid"><?php foreach(array('dev-plan','dev-delivery','dev-support') as $i=>$sceneKey):?><article class="pti-card"><span class="pti-num"><?php echo esc_html(sprintf('%02d',$i+1));?></span><div class="pti-problem-visual pti-extra-visual"><?php mrseo_gb_webdev_native_art($sceneKey);?></div><h3><?php echo esc_html(array('A plan for the functions your business actually needs','Working software, a portal or integration within the agreed scope','Tested scenarios and clear arrangements for ongoing support')[$i]);?></h3></article><?php endforeach;?></div></div></section><?php endif;?>
+ </div>
+ <?php
+}
