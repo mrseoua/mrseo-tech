@@ -85,7 +85,16 @@ assert "mrseo_ru_website_data(mrseo_slug())" in shared and "mrseo_ua_website_dat
 existing_tpl=text("uk-market-landing.php")
 assert "pl-svc--en-gb-compact" in existing_tpl
 assert existing_tpl.count("<h1 ")==1
-assert all("pl-svc-"+x in existing_tpl for x in ("hero","needs","outcomes","faq","final"))
+assert "pl-svc-hero" in existing_tpl
+native=text("inc/en-gb-native-sequence.php")
+for helper in ("mrseo_gb_native_problems","mrseo_gb_native_work","mrseo_gb_native_close"):
+    assert helper+"(" in existing_tpl and helper+"(" in shared and "function "+helper+"(" in native
+for stage in ("problems","work","result","faq","cta"):
+    assert 'data-ua-stage="'+stage+'"' in native
+for component in ("pti-wrap","pti-step","pti-faq","psc-result","psc-final"):
+    assert component in native
+assert "assets/premium-ua-interiors.css" in native and "assets/premium-ua-commercial.css" in native and "assets/ua-unified-style.css" in native
+assert "Tested against the requirements agreed for your project." not in native
 assert not any("pl-svc-"+x in existing_tpl for x in ("example","process","limits","related"))
 assert "if($pl_slug==='analytics')" in existing_tpl
 assert "mrseo_url('ga4-conversions','en')" in existing_tpl
