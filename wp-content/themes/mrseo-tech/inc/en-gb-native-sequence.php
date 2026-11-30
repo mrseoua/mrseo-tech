@@ -17,6 +17,12 @@ function mrseo_gb_native_assets(){
  // Reuse the actual Ukrainian source stylesheet. Scope the mirrored selectors to UK service interiors only.
  $native=file_get_contents(get_template_directory().'/assets/ua-unified-style.css');
  if(is_string($native))wp_add_inline_style('mrseo-gb-native-sequence',str_replace('html[lang="uk-UA"]','html[lang="en-GB"] .gb-native-sequence',$native));
+ // The hub CTA is part of the Ukrainian category-tiles stylesheet, not unified-style.
+ $tiles=file(get_template_directory().'/assets/category-tiles.css');
+ if(is_array($tiles)){
+  $cta=implode('',array_filter($tiles,static function($line){return strpos($line,'html[lang="uk-UA"]')!==false&&strpos($line,'.category-hub-cta')!==false;}));
+  wp_add_inline_style('mrseo-gb-native-sequence',str_replace('html[lang="uk-UA"]','html[lang="en-GB"] .gb-native-sequence',$cta));
+ }
 }
 function mrseo_gb_lower_art($slug,$index){
  if($slug==='web-development'&&$index<3){echo '<div class="gb-lower-art" aria-hidden="true">';mrseo_gb_webdev_native_art(array('dev-sync','dev-crm','dev-module')[$index]);echo '</div>';return true;}
