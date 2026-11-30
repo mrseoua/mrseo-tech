@@ -65,3 +65,15 @@ html[lang="en-GB"] .gb-native-sequence .gb-catalog-native-art :is(svg,img){displ
 /* Preserve the UA final button's dark-on-light contrast against legacy UK button rules. */
 html[lang="en-GB"] .gb-native-sequence .gb-native-close .psc-final a.pti-pill{color:#252c26!important;background:#fffaf3!important;border-color:#fffaf3!important}
 html[lang="en-GB"] .gb-native-sequence .gb-native-close .psc-final a.pti-pill:hover{color:#252c26!important;background:#ead8c9!important;border-color:#ead8c9!important}
+
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-wrap{box-sizing:border-box}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .psc-hero-stage .gb-premium-art :is(svg,img){max-height:575px;width:100%;height:auto}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-pill:not(.pti-secondary){color:#fffaf3!important;background:#292e28!important;border-color:#292e28}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-secondary{color:#292e28!important;background:transparent!important}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-scene-controls .gb-motion-button{min-height:42px;margin:0}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .pti-tabs{display:flex;flex-wrap:wrap;gap:6px}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .gb-premium-art img{transition:transform .3s ease}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell [data-puc-phase="1"] .gb-premium-art img{transform:scale(1.025)}
+html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell [data-puc-phase="2"] .gb-premium-art img{transform:scale(.985)}
+@media(max-width:680px){html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .psc-hero-stage .gb-premium-art :is(svg,img){max-height:360px}}
+@media(prefers-reduced-motion:reduce){html[lang="en-GB"] .gb-native-sequence .gb-native-hero-shell .gb-premium-art *{transition:none!important;animation:none!important}}
