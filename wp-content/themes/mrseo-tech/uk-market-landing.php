@@ -57,14 +57,7 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
   </div>
  </section>
  <?php }?>
- <section data-ua-stage="problems" class="pl-svc-needs gb-native-problems" id="pl-needs" aria-labelledby="pl-needs-h">
-  <div class="intl-wrap">
-   <div class="pl-svc-section-head"><div><div class="intl-kicker">BUSINESS CHALLENGES</div><h2 id="pl-needs-h"><?php echo esc_html($pl_page['intro']);?></h2></div><p><?php echo esc_html($pl_page['introText']);?></p></div>
-   <div class="pl-svc-need-grid ua-paired-rows">
-    <?php mrseo_gb_paired_rows($pl_slug,$pl_page['problems'],array_column($pl_page['problems'],2),true);?>
-   </div>
-  </div>
- </section>
+ <?php mrseo_gb_native_problems($pl_slug,$pl_page['problems'],array_column($pl_page['problems'],2),$pl_page['intro'],$pl_page['introText'],'pl-needs');?>
  <?php mrseo_gb_native_approach($pl_slug);if($gb_hub)mrseo_gb_category_catalog($pl_slug);?>
  <?php mrseo_gb_native_work($pl_slug,$gb_hub?($pl_page['process']??$pl_page['outcomes']):$pl_page['outcomes'],mrseo_gb_native_data()['results'][$pl_slug],array('What we do','for your business.'),$gb_hub);?>
  <?php if(!empty($pl_page['related'])):?>
@@ -76,14 +69,6 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
  </p>
  <?php endif;?>
  <?php mrseo_gb_native_terms($pl_page['risk']);?>
- <section data-ua-stage="faq" class="pl-svc-faq" aria-labelledby="pl-faq-title"><div class="intl-wrap pl-svc-faq-grid">
-  <div><div class="intl-kicker">COMMON QUESTIONS</div><h2 id="pl-faq-title">Before we work together.</h2></div>
-  <div class="pl-svc-faq-items"><?php foreach($pl_page['faq'] as $row):?><details><summary><?php echo esc_html($row[0]);?> <span aria-hidden="true">+</span></summary><p><?php echo esc_html($row[1]);?></p></details><?php endforeach;?></div>
- </div></section>
- <section class="intl-final pl-svc-final" data-ua-stage="cta"><div class="intl-wrap intl-final-grid">
-  <?php if(!$gb_hub){ob_start();$has=mrseo_gb_lower_art($pl_slug,4);$scene=ob_get_clean();if($has)echo '<div class="gb-native-final-art">'.$scene.'</div>';}?>
-  <div><div class="intl-kicker">MRSEO.TECH / NEXT STEP</div><h2>Tell us what you'd like to build or improve.</h2><p>A brief description and your current website (if any) are enough. We'll discuss scope, constraints and useful next steps before making a proposal.</p></div>
-  <a class="intl-final-link" href="<?php echo esc_url(mrseo_url('contact','en'));?>"><?php echo esc_html($pl_page['cta']);?> ↗</a>
- </div></section>
+ <?php $gbFinal=array('seo'=>array('Need more customers from Google?','Send your website address. We will identify a useful starting point.'),'google-ads'=>array('Is advertising spending without clear results?','We will review your campaigns and identify priorities.'),'web-development'=>array('Need bespoke development?','Tell us what you need to build. We will propose a suitable solution.'),'ecommerce-seo'=>array('Need more relevant shop traffic?','Tell us about your catalogue and commercial priorities.'),'website-design'=>array('Need a new website?','Tell us about your business. We will discuss a suitable website format.'),'online-shop-development'=>array('Planning an online shop?','Tell us about your catalogue and fulfilment requirements.'),'service-websites'=>array('Need a better business website?','Tell us about your services and the enquiries you want to attract.'))[$pl_slug]??array('Tell us what you want to improve.','A brief description and your website address are enough to start.');mrseo_gb_native_close($pl_slug,$pl_page['faq'],$gbFinal[0],$gbFinal[1],$pl_page['cta'],$gb_hub);?>
 </div>
 <?php get_footer();?>
