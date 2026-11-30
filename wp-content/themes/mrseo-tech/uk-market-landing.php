@@ -66,12 +66,7 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
   </div>
  </section>
  <?php mrseo_gb_native_approach($pl_slug);if($gb_hub)mrseo_gb_category_catalog($pl_slug);?>
- <section data-ua-stage="work" class="pl-svc-outcomes gb-native-work" aria-labelledby="pl-outcomes-title"><div class="intl-wrap gb-native-work-grid">
-  <?php if(!$gb_hub){ob_start();$has=mrseo_gb_lower_art($pl_slug,3);$scene=ob_get_clean();if($has)echo '<div class="gb-work-art">'.$scene.'</div>';}?>
-  <div><div class="intl-kicker">04 / THE WORK WE DO</div><h2 id="pl-outcomes-title">What you get <em>from our work.</em></h2>
-  <div class="pl-svc-outcome-list"><?php foreach($pl_page['outcomes'] as $i=>$item):?><div><span>0<?php echo esc_html($i+1);?></span><div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p></div></div><?php endforeach;?></div>
-  <div class="gb-native-result" data-ua-stage="result"><span class="gb-stage-label">05 / WHAT YOUR BUSINESS RECEIVES</span><p><?php echo esc_html(mrseo_gb_native_data()['results'][$pl_slug]);?></p></div></div>
- </div>
+ <?php mrseo_gb_native_work($pl_slug,$gb_hub?($pl_page['process']??$pl_page['outcomes']):$pl_page['outcomes'],mrseo_gb_native_data()['results'][$pl_slug],array('What we do','for your business.'),$gb_hub);?>
  <?php if(!empty($pl_page['related'])):?>
  <nav class="intl-wrap gb-service-crosslinks" aria-label="Related services"><span>Related services</span><?php foreach($pl_page['related'] as $link):?><a href="<?php echo esc_url(mrseo_url($link[0],'en'));?>"><?php echo esc_html($link[1]);?> <b aria-hidden="true">↗</b></a><?php endforeach;?></nav>
  <?php endif;?>
@@ -80,7 +75,6 @@ $pl_group=in_array($pl_slug,array('ecommerce-seo','online-shop-development','goo
   <a href="<?php echo esc_url(mrseo_url('ga4-conversions','en'));?>">Explore GA4 conversion tracking <span aria-hidden="true">↗</span></a>
  </p>
  <?php endif;?>
- </section>
  <?php mrseo_gb_native_terms($pl_page['risk']);?>
  <section data-ua-stage="faq" class="pl-svc-faq" aria-labelledby="pl-faq-title"><div class="intl-wrap pl-svc-faq-grid">
   <div><div class="intl-kicker">COMMON QUESTIONS</div><h2 id="pl-faq-title">Before we work together.</h2></div>
