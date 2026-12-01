@@ -17,11 +17,18 @@ add_action('wp_enqueue_scripts',static function(){
 if($pti_slug==='seo'){
  add_action('wp_enqueue_scripts',static function(){
   wp_enqueue_style('mrseo-seo-mobile-pilot',get_template_directory_uri().'/assets/seo-mobile-pilot.css',array('mrseo-seo-hub'),'1.0.0','(max-width: 680px)');
-  $pl=mrseo_locale()==='pl';
-  wp_enqueue_script('mrseo-seo-mobile-pilot',get_template_directory_uri().'/assets/seo-mobile-pilot.js',array(),$pl?'1.0.1':'1.0.0',true);
-  if($pl){
+  if(mrseo_locale()==='pl'){
    $css=file_get_contents(get_template_directory().'/assets/seo-mobile-pilot.css');
    wp_add_inline_style('mrseo-seo-mobile-pilot',str_replace('html[lang="uk-UA"]','html[lang="pl"]',$css));
+   mrseo_pl_enqueue_native_script('mrseo-seo-mobile-pilot','seo-mobile-pilot.js',array(
+    'uk-UA'=>'pl',
+    'Допоможемо клієнтам знаходити ваш сайт у Google. Почнемо з перевірки сайту та пошукового попиту.'=>'Sprawdzamy, jak klienci szukają Twoich usług i które strony znajdują w Google.',
+    'Докладніше про SEO'=>'Więcej o pozycjonowaniu',
+    'Докладніше про етапи роботи +'=>'Zobacz etapy pracy +',
+    'Згорнути деталі −'=>'Zwiń etapy −',
+   ));
+  }else{
+   wp_enqueue_script('mrseo-seo-mobile-pilot',get_template_directory_uri().'/assets/seo-mobile-pilot.js',array(),'1.0.0',true);
   }
  },210);
 }

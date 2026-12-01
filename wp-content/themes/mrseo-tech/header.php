@@ -7,8 +7,10 @@
    <div class="nav-dropdown mrseo-catalog-dropdown"><button class="services-menu-toggle" type="button" aria-expanded="false" aria-controls="mrseo-services-menu"><?php echo $pl?'Usługi':'Послуги';?> <span class="services-menu-chevron" aria-hidden="true">⌄</span></button><div class="nav-submenu" id="mrseo-services-menu"><?php mrseo_ua_header_catalog();?></div></div>
 <?php if(!$pl):?>
    <a href="<?php echo esc_url(mrseo_url('pricing','uk'));?>"<?php if($slug==='pricing')echo ' aria-current="page"';?>>Вартість</a>
+   <a href="<?php echo esc_url(mrseo_url('portfolio','uk'));?>"<?php if($slug==='portfolio')echo ' aria-current="page"';?>>Наш досвід</a>
+<?php else:?>
+   <a href="<?php echo esc_url(mrseo_url('portfolio','pl'));?>"<?php if($slug==='portfolio')echo ' aria-current="page"';?>>Doświadczenie</a>
 <?php endif;?>
-   <a href="<?php echo esc_url(mrseo_url('portfolio',$current));?>"<?php if($slug==='portfolio')echo ' aria-current="page"';?>><?php echo $pl?'Doświadczenie':'Наш досвід';?></a>
    <a href="<?php echo esc_url(mrseo_url('about',$current));?>"><?php echo $pl?'O nas':'Про нас';?></a>
    <a href="<?php echo esc_url(mrseo_url('contact',$current));?>"><?php echo $pl?'Kontakt':'Контакти';?></a>
   </nav>

@@ -8,7 +8,8 @@ add_action('wp_enqueue_scripts',static function()use($pl){
  wp_enqueue_style('mrseo-home-six-services',get_template_directory_uri().'/assets/home-six-services.css',array('mrseo-home-uk-premium'),'1.3.0');
  wp_enqueue_script('mrseo-home-five-motion',get_template_directory_uri().'/assets/home-five-motion.js',array(),'1.1.0',true);
  wp_enqueue_style('mrseo-home-cinematic-polish',get_template_directory_uri().'/assets/home-cinematic-polish.css',array('mrseo-home-six-services'),'1.0.2');
- wp_enqueue_script('mrseo-home-uk-premium',get_template_directory_uri().'/assets/home-uk-premium.js',array(),$pl?'1.0.2':'1.0.1',true);
+ if($pl)mrseo_pl_enqueue_native_script('mrseo-home-uk-premium','home-uk-premium.js');
+ else wp_enqueue_script('mrseo-home-uk-premium',get_template_directory_uri().'/assets/home-uk-premium.js',array(),'1.0.1',true);
 
 },100);
 get_header();

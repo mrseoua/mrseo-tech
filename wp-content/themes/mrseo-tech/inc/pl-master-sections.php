@@ -76,11 +76,23 @@ function mrseo_pl_category_items($key){
  return $items;
 }
 
+/** Localize the original script for Polish pages without changing its source asset. */
+function mrseo_pl_enqueue_native_script($handle,$file,$labels=array()){
+ $source=file_get_contents(get_template_directory().'/assets/'.$file);
+ $labels+=array('Увімкнути рух'=>'Wznów animację','Призупинити рух'=>'Wstrzymaj animację');
+ wp_register_script($handle,false,array(),null,true);
+ wp_enqueue_script($handle);
+ wp_add_inline_script($handle,strtr($source,$labels));
+}
+
 function mrseo_pl_attach_native_styles($handle,$mobile=true){
  $files=array('ua-unified-style.css');
  if($mobile){
   $files[]='ua-mobile-compact.css';
-  wp_enqueue_script('mrseo-ua-mobile-compact',get_template_directory_uri().'/assets/ua-mobile-compact.js',array(),'1.0.1',true);
+  mrseo_pl_enqueue_native_script('mrseo-ua-mobile-compact','ua-mobile-compact.js',array(
+   'uk-UA'=>'pl',"'uk'"=>"'pl'",
+   'Згорнути −'=>'Zwiń −','Деталі проблеми'=>'Szczegóły problemu','Докладніше'=>'Czytaj więcej',
+  ));
  }
  foreach($files as $file){
   $css=file_get_contents(get_template_directory().'/assets/'.$file);

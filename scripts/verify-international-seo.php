@@ -356,6 +356,10 @@ foreach(array('catalog-automation','api-integrations','web-applications','ga4-co
    in_array($slug,mrseo_final_market_slugs('hr'),true)?array('hr-HR'=>'https://mrseo.tech/hr/'.$slug.'/'):array()),
    'Missing true international microservice match '.$slug);
 }
+$_SERVER['REQUEST_URI'] = '/ru/ga4-conversions/';
+assert_seo(mrseo_url('ga4-conversions','pl') === 'https://mrseo.tech/pl/ga4-conversions/' &&
+    mrseo_url('ga4-conversions','de') === 'https://mrseo.tech/de/analytics/',
+    'Polish GA4 requires an exact language switch and preserves the existing German analytics destination');
 // UK and Polish 'google-shopping' are real pages, not Google Ads fallbacks.
 $_SERVER['REQUEST_URI'] = '/en/google-shopping/';
 assert_seo(mrseo_url('google-shopping','en') === 'https://mrseo.tech/en/google-shopping/',

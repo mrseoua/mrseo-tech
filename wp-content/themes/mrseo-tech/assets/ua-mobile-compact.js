@@ -3,9 +3,7 @@
    Full original HTML stays available without JavaScript and on desktop. */
 (()=>{
  'use strict';
- const lang=document.documentElement.lang;
- if(!['uk-UA','pl'].includes(lang))return;
- const pl=lang==='pl';
+ if(document.documentElement.lang!=='uk-UA')return;
  const media=matchMedia('(max-width: 680px)');
  const records=[];
  let serial=0;
@@ -35,7 +33,7 @@
   btn.addEventListener('click',()=>{
    const open=btn.getAttribute('aria-expanded')!=='true';
    btn.setAttribute('aria-expanded',String(open));
-   btn.textContent=open?(pl?'Zwiń −':'Згорнути −'):label+' +';
+   btn.textContent=open?'Згорнути −':label+' +';
    p.hidden=!open;if(brief)brief.hidden=open;
   });
   records.push({p,btn,brief,id,hidden});
@@ -44,15 +42,15 @@
   if(records.length)return;
   // Keep each problem heading and its complete solution visible.
   const pains=document.querySelectorAll('[data-ua-stage="problems"] :is(.ua-paired-problem,.ua-api-problem,.local-ref-pain,.ads-problem-copy,.service-problem-copy)>p');
-  pains.forEach(p=>disclose(p,null,(pl?'Szczegóły problemu':'Деталі проблеми')));
+  pains.forEach(p=>disclose(p,null,'Деталі проблеми'));
   // Exact complete first sentence of a long service introduction, no generated claims.
   // Only collapse when the rest is substantial. Original text is one click away.
   const leads=document.querySelectorAll('[data-ua-stage="hero"] :is(.pti-hero-copy>.pti-lead,.pt-home-copy>.pt-home-lead,.hs-premium-lead)');
   leads.forEach(p=>{
    const text=p.textContent.trim();
    if(text.length<190||typeof Intl.Segmenter!=='function')return;
-   const first=Array.from(new Intl.Segmenter(pl?'pl':'uk',{granularity:'sentence'}).segment(text))[0]?.segment.trim();
-   if(first&&first.length>=35&&first.length<=125&&text.length-first.length>=100)disclose(p,first,(pl?'Czytaj więcej':'Докладніше'));
+   const first=Array.from(new Intl.Segmenter('uk',{granularity:'sentence'}).segment(text))[0]?.segment.trim();
+   if(first&&first.length>=35&&first.length<=125&&text.length-first.length>=100)disclose(p,first,'Докладніше');
   });
  }
  function restore(){

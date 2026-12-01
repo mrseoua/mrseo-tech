@@ -1,6 +1,6 @@
 <?php
 /**
- * Premium five-service homepage directory, UA only.
+ * Premium five-service homepage directory for Ukrainian and Polish pages.
  * Earth hero, global header/footer and non-home locales are intentionally unchanged.
  * Illustrations are HTML/CSS interface studies, not screenshots or real campaign statistics.
  */
@@ -14,16 +14,25 @@ $services = [
  ['key'=>'ads','number'=>'02','kicker'=>'GOOGLE ADS','name'=>'Google Ads','slug'=>'google-ads',
   'copy'=>mrseo_pl_editorial_text('Реклама витрачає бюджет, а результат незрозумілий? Зіставимо кампанії, товарні фіди й конверсії, щоб рішення спиралися на дані.'),
   'link'=>mrseo_pl_editorial_text('Про Google Ads')],
- ['key'=>'horoshop','number'=>'03','kicker'=>$pl?'SKLEPY':'HOROSHOP','name'=>mrseo_pl_editorial_text('Хорошоп'),'slug'=>$pl?'tworzenie-sklepow-internetowych':'horoshop',
+ ['key'=>'horoshop','number'=>'03','kicker'=>'HOROSHOP','name'=>'Хорошоп','slug'=>'horoshop',
   'copy'=>mrseo_pl_editorial_text('Магазин на Хорошоп потребує розвитку? Перевіримо фільтри, категорії, індексацію, фіди та налаштування реклами.'),
   'link'=>mrseo_pl_editorial_text('Про Хорошоп')],
- ['key'=>'sites','number'=>'04','kicker'=>'WEBSITES','name'=>mrseo_pl_editorial_text('Сайти'),'slug'=>$pl?'tworzenie-stron-internetowych':'service-websites',
+ ['key'=>'sites','number'=>'04','kicker'=>'WEBSITES','name'=>'Сайти','slug'=>'service-websites',
   'copy'=>mrseo_pl_editorial_text('Потрібен сайт, на якому легко обрати послугу й залишити заявку? Створюємо лендінги, корпоративні сайти та зрозумілі сторінки бізнесу.'),
   'link'=>mrseo_pl_editorial_text('Про сайти')],
- ['key'=>'dev','number'=>'05','kicker'=>'DEVELOPMENT','name'=>mrseo_pl_editorial_text('Веброзробка'),'slug'=>'web-development',
+ ['key'=>'dev','number'=>'05','kicker'=>'DEVELOPMENT','name'=>'Веброзробка','slug'=>'web-development',
   'copy'=>mrseo_pl_editorial_text('Роботу гальмують ручні дії й розрізнені системи? Розробляємо особисті кабінети, API-інтеграції, парсинг і бізнес-автоматизацію.'),
   'link'=>mrseo_pl_editorial_text('Про веброзробку')]
 ];
+if($pl){
+ $polish_hubs=array('horoshop'=>'tworzenie-sklepow-internetowych','sites'=>'tworzenie-stron-internetowych');
+ foreach($services as &$service){
+  $service['name']=mrseo_pl_editorial_text($service['name']);
+  $service['slug']=$polish_hubs[$service['key']]??$service['slug'];
+  if($service['key']==='horoshop')$service['kicker']='SKLEPY';
+ }
+ unset($service);
+}
 ?>
 <section class="hsix" id="pt-development" aria-labelledby="hsix-heading">
  <div class="hsix-shell">
@@ -95,7 +104,7 @@ $services = [
      <span class="hsix-cta-kicker"><span aria-hidden="true">↗</span> <?php echo esc_html(mrseo_pl_editorial_text('НЕ НАБІР ПОСЛУГ. РІШЕННЯ ВАШОЇ ЗАДАЧІ.'));?></span>
      <h3 id="hsix-cta-title"><?php echo esc_html(mrseo_pl_editorial_text('Є проблема?'));?><br><em><?php echo esc_html(mrseo_pl_editorial_text('Знайдемо рішення.'));?></em></h3>
      <p><?php echo esc_html(mrseo_pl_editorial_text('Мало заявок, реклама не працює, сайт не видно в Google чи потрібен новий продукт? Починаємо з причини, а не з продажу послуги.'));?></p>
-     <a href="<?php echo esc_url(mrseo_url('contact',$pl?'pl':'uk'));?>"><?php echo esc_html(mrseo_pl_editorial_text('Розповісти про задачу'));?> <span aria-hidden="true">↗</span></a>
+     <a href="<?php echo esc_url($pl?mrseo_url('contact','pl'):mrseo_url('contact','uk'));?>"><?php echo esc_html(mrseo_pl_editorial_text('Розповісти про задачу'));?> <span aria-hidden="true">↗</span></a>
     </div>
    </aside>
   </div>

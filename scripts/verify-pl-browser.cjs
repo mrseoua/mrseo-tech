@@ -198,12 +198,16 @@ async function checkInteractions(page, target, family, slug, width) {
     assert.equal(await tabs.nth(2).getAttribute('aria-pressed'), 'true', 'Third scene phase is active');
     assert.equal(await page.locator('[data-puc-index], [data-psc-index]').first().innerText(), '03 / 03');
   }
-  const pause = page.locator('.pt-rotate,.psc-hero-scene .psc-pause,.pue-pause').first();
+  const pauseSelector = '.pt-rotate,.psc-hero-scene .psc-pause,.pue-pause';
+  const pause = page.locator(pauseSelector).first();
   if (await pause.count()) {
-    await page.waitForFunction(() => document.querySelector('.pt-rotate,.psc-hero-scene .psc-pause,.pue-pause')?.disabled);
+    await page.waitForFunction((selector) => document.querySelector(selector)?.disabled, pauseSelector);
     assert.match(await pause.innerText(), /Wznów/);
     if (width === 390) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
+      // The media query event updates the disabled button asynchronously.
+      await page.waitForFunction((selector) => document.querySelector(selector)?.disabled === false, pauseSelector);
+      await page.keyboard.press('Tab');
       await pause.focus();
       await page.waitForFunction(() => {
         const focused = document.activeElement;

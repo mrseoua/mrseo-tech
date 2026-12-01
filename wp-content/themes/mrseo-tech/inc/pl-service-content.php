@@ -670,5 +670,6 @@ function mrseo_pl_service_parent($slug,$lang='en'){
  if($slug==='problemy-merchant-center')return in_array($lang,array('uk','ru'),true)?'merchant-center':'google-ads';
  if($slug==='google-shopping')return in_array($lang,array('uk','ru'),true)?'google-shopping':'google-ads';
  if($slug==='audyt-google-ads')return 'google-ads';
+ if($slug==='ga4-conversions')return 'analytics';
  return 'web-development';
 }

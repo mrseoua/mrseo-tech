@@ -28,7 +28,8 @@ add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_style('mrseo-psc',get_template_directory_uri().'/assets/premium-seo-cluster.css',array('mrseo-psc-base'),'3.0.0');
  wp_enqueue_style('mrseo-seo-home-system',get_template_directory_uri().'/assets/seo-home-system.css',array('mrseo-psc'),'1.0.0');
  if(in_array(mrseo_slug(),array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),true))wp_enqueue_style('mrseo-local-seo-reference',get_template_directory_uri().'/assets/local-seo-reference.css',array('mrseo-seo-home-system'),'1.0.4');
- wp_enqueue_script('mrseo-psc',get_template_directory_uri().'/assets/premium-seo-cluster.js',array(),mrseo_locale()==='pl'?'1.0.2':'1.0.1',true);
+ if(mrseo_locale()==='pl')mrseo_pl_enqueue_native_script('mrseo-psc','premium-seo-cluster.js');
+ else wp_enqueue_script('mrseo-psc',get_template_directory_uri().'/assets/premium-seo-cluster.js',array(),'1.0.1',true);
 },100);
 if($psc_pl)add_action('wp_enqueue_scripts',static function(){mrseo_pl_attach_native_styles('mrseo-psc');},999);
 $psc_draw=static function($id)use($psc_pl){
