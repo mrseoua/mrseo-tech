@@ -191,6 +191,25 @@ function checkPair(ours, reference, slug, family, scene, target) {
 async function checkInteractions(page, target, family, slug, width) {
   if (!['home', 'hub', 'seo', 'specialist', 'campaign', 'about', 'contact'].includes(family)) return;
   await page.goto(target, { waitUntil: 'domcontentloaded' });
+  if (['hub','seo','specialist','campaign'].includes(family)) {
+    const cta = page.locator('[data-ua-stage="cta"] a[href$="/pl/contact/"]').first();
+    await cta.scrollIntoViewIfNeeded();
+    const measureContrast = () => cta.evaluate((el) => {
+      const style = getComputedStyle(el);
+      const rgb = (value) => value.match(/[0-9.]+/g)?.map(Number) || [];
+      const luminance = (c) => c.slice(0,3).map(x=>x/255).map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4).reduce((sum,x,i)=>sum+x*[0.2126,0.7152,0.0722][i],0);
+      const fg=rgb(style.color), bg=rgb(style.backgroundColor);
+      const a=luminance(fg), b=luminance(bg);
+      return { label:el.innerText.trim(), fg:style.color, bg:style.backgroundColor,
+        opaque:bg.length===3||bg[3]===1, ratio:(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05) };
+    });
+    const check = (state) => { assert(state.label && state.opaque && state.ratio>=4.5, 'PL final CTA contrast: '+JSON.stringify(state)); };
+    check(await measureContrast());
+    await cta.hover();
+    await page.waitForTimeout(350);
+    check(await measureContrast());
+    await page.mouse.move(0,0);
+  }
   const tabs = page.locator('.psc-hero-scene [data-puc-tab], .psc-hero-scene [data-psc-tab]');
   if (await tabs.count()) {
     assert.equal(await tabs.count(), 3);
