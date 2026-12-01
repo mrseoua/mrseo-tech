@@ -1,0 +1,16 @@
+/* PL only: the shared base declares light pill text !important.
+   Dark final panels use ivory pills, so explicitly restore the native dark ink. */
+html[lang="pl"] .pti-page .psc-final:not(.category-compact-cta) a.pti-pill {
+  color: #252c26 !important;
+  background: #fffaf3 !important;
+  border-color: #fffaf3 !important;
+}
+html[lang="pl"] .pti-page .psc-final:not(.category-compact-cta) a.pti-pill:hover {
+  color: #252c26 !important;
+  background: #ead8c9 !important;
+  border-color: #ead8c9 !important;
+}
+html[lang="pl"] .pti-page .psc-final:not(.category-compact-cta) a.pti-pill:focus-visible {
+  outline: 2px solid #fffaf3;
+  outline-offset: 4px;
+}

@@ -119,3 +119,9 @@ add_action('wp_enqueue_scripts',static function(){
   wp_enqueue_style('mrseo-pl-editorial-finish',$uri.'/assets/ua-nondev-premium-finish.css',array('mrseo-pue'),'1.0.0');
  }
 },130);
+
+// Keep final ivory CTA labels readable despite the shared base !important rule.
+add_action('wp_enqueue_scripts',static function(){
+ if(!mrseo_pl_service_route())return;
+ wp_enqueue_style('mrseo-pl-final-cta-contrast',get_template_directory_uri().'/assets/pl-final-cta-contrast.css',array('mrseo-style'),'1.0.0');
+},1200);
