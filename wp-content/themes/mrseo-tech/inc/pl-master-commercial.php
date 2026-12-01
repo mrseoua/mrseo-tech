@@ -232,7 +232,7 @@ function mrseo_pl_master_copy($slug,$art){
 }
 MRSEO_PL_JSON
 ,true,512,JSON_THROW_ON_ERROR)[$slug];
- $parent=in_array($slug,array('audyt-google-ads','problemy-merchant-center'),true)?'google-ads':in_array($slug,array('catalog-automation','store-conversion','store-migration'),true)?'tworzenie-sklepow-internetowych':(in_array($slug,array('landing-pages','corporate-websites','website-redesign','opieka-wordpress'),true)?'tworzenie-stron-internetowych':'web-development');
+ $parent=in_array($slug,array('audyt-google-ads','problemy-merchant-center'),true)?'google-ads':(in_array($slug,array('catalog-automation','store-conversion','store-migration'),true)?'tworzenie-sklepow-internetowych':(in_array($slug,array('landing-pages','corporate-websites','website-redesign','opieka-wordpress'),true)?'tworzenie-stron-internetowych':'web-development'));
  $group=$parent==='google-ads'?'Google Ads':($parent==='tworzenie-sklepow-internetowych'?'Sklepy internetowe':($parent==='tworzenie-stron-internetowych'?'Strony internetowe':'Aplikacje i integracje'));
  $work=$p['process'];if(count($work)===4){$work[2][1].=' '.$work[3][0].': '.$work[3][1];array_pop($work);}
  $result=implode(' · ',array_column($p['outcomes'],0)).'.';
