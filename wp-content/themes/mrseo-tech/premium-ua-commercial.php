@@ -40,7 +40,7 @@ add_action('wp_enqueue_scripts',static function()use($psc_pl){
 if($psc_pl)add_action('wp_enqueue_scripts',static function(){
  foreach(array('ua-unified-style.css','ua-mobile-compact.css') as $file){
   $native=file_get_contents(get_template_directory().'/assets/'.$file);
-  if(is_string($native))wp_add_inline_style('mrseo-pl-native-commercial',str_replace('html[lang="uk-UA"]','html[lang="pl-PL"]',$native));
+  if(is_string($native))wp_add_inline_style('mrseo-pl-native-commercial',str_replace('html[lang="uk-UA"]','html[lang="pl"]',$native));
  }
 },999);
 get_header();
@@ -91,7 +91,7 @@ if($psc_ads_campaign){require get_template_directory().'/inc/premium-ads-campaig
    </div>
   </div>
  </section>
- <?php mrseo_ua_v2_approach($psc_slug,$psc_pl?$psc['approach']:null);?>
+ <?php if($psc_pl)mrseo_ua_v2_approach($psc_slug,$psc['approach']);else mrseo_ua_v2_approach($psc_slug);?>
  <?php $ua_v2_hubs=array('service-websites'=>'sites','analytics'=>'data','online-store-development'=>'commerce');if($psc_slug==='service-websites')mrseo_category_catalog('service-websites');elseif(isset($ua_v2_hubs[$psc_slug]))mrseo_ua_v2_catalog($ua_v2_hubs[$psc_slug]);?>
  <?php if(!empty($psc['plan'])):$plan=$psc['plan'];?>
  <section class="pti-section pti-alt puc-plan" aria-labelledby="puc-plan-title"><div class="pti-wrap psc-story-grid<?php if($psc_slug==='service-websites')echo ' category-text-work';?>">
@@ -113,7 +113,7 @@ if($psc_ads_campaign){require get_template_directory().'/inc/premium-ads-campaig
    </div>
   </div>
  </section>
- <?php mrseo_ua_v2_terms('', $psc_pl);?>
+ <?php if($psc_pl)mrseo_ua_v2_terms('',true);else mrseo_ua_v2_terms();?>
  <section data-ua-stage="faq" class="pti-section psc-faq-section"><div class="pti-wrap pti-faq">
   <div><span class="pti-kicker"><?php echo esc_html($psc_ui('07 / ПЕРЕД ПОЧАТКОМ','07 / PRZED ROZPOCZĘCIEM'));?></span><h2 id="<?php echo esc_attr($psc_faq_id);?>"><?php echo esc_html($psc['faqHeading']??'Коротко про важливе.');?></h2><?php if(!empty($psc['faqLead'])):?><p><?php echo esc_html($psc['faqLead']);?></p><?php endif;?></div>
   <div><?php foreach($psc['faq'] as $i=>$item):?><details><summary><?php echo esc_html($item[0]);?></summary><p><?php echo esc_html($item[1]);?></p></details><?php endforeach;?></div>
