@@ -1,128 +1,176 @@
-#!/usr/bin/env node
-// Full Germany-only browser regression: 25 distinct live WordPress routes.
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { chromium } = require('playwright');
-const fs=require('node:fs');
-const path=require('node:path');
-const assert=require('node:assert/strict');
-const ORIGIN=process.env.MRSEO_TEST_ORIGIN||'http://127.0.0.1:8080';
-const shard=Number(process.env.MRSEO_LOCALE_SHARD||0);
-const slugs=[
- "local-seo",
- "ecommerce-seo",
- "service-business-seo",
- "international-seo",
- "seo-audit",
- "google-ads",
- "google-shopping",
- "local-google-ads",
- "google-ads-audit",
- "merchant-center-help",
- "online-shop-development",
- "woocommerce-shopify-stores",
- "store-conversion",
- "catalog-automation",
- "store-migration",
- "website-design",
- "service-websites",
- "landing-pages",
- "corporate-websites",
- "website-redesign",
- "wordpress-care",
- "api-integrations",
- "website-speed-security",
- "web-development",
- "web-applications"
-];
-const shared=new Set(['ecommerce-seo','seo-audit','google-ads','web-development']);
-const custom=new Set(["local-seo","service-business-seo","international-seo","google-shopping","local-google-ads","google-ads-audit","merchant-center-help","online-shop-development","woocommerce-shopify-stores","store-conversion","catalog-automation","store-migration","website-design","service-websites","landing-pages","corporate-websites","website-redesign","wordpress-care","api-integrations","website-speed-security","web-applications"]);
-const selected=slugs.filter((_,i)=>i%4===shard);
-const shots=path.resolve('shots');fs.mkdirSync(shots,{recursive:true});
-const reports=[];
-async function run(){
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
- try{
-  for(const slug of selected){
-   for(const width of [360,390,1440]){
-    const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
-    const url=ORIGIN+'/de/'+slug+'/';
-    let response;
-    try{
-     response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
-     assert(response && response.status()===200,`HTTP ${response?.status()} ${url}`);
-     const result=await page.evaluate(()=>{
-       const body=document.body, root=document.documentElement;
-       return {
-        h1:document.querySelectorAll('h1').length,
-        h1Text:document.querySelector('h1')?.textContent?.trim()||'',
-        title:document.title,
-        canonical:document.querySelector('link[rel="canonical"]')?.href||'',
-        lang:root.lang,
-        robots:document.querySelector('meta[name="robots"]')?.content||'',
-        outer:Math.max(root.scrollWidth,body.scrollWidth),
-        inner:window.innerWidth,
-        problems:document.querySelectorAll('.pl-svc-need').length,
-        faq:document.querySelectorAll('.pl-svc-faq-items details').length,
-        scene:document.querySelectorAll('.pl-svc-scene').length,
-        uniqueScene:document.querySelectorAll('.pl-art').length,
-        sceneVariant:document.querySelector('.pl-art')?.className||'',
-        cta:document.querySelectorAll('.pl-svc-hero-actions .intl-button').length,
-        menus:[...document.querySelectorAll('a[href*="/de/"]')].map(a=>a.getAttribute('href'))
-       };
-     });
-     assert.equal(result.h1,1,`Invalid H1 count: ${url}`);
-     assert(result.h1Text.length>15,`Empty/short German H1: ${url}`);
-     assert(result.title.length>12,`Missing title: ${url}`);
-     assert(result.canonical.endsWith('/de/'+slug+'/'),`Missing self canonical: ${url}, got ${result.canonical}`);
-     assert(/de/i.test(result.lang),`Missing German document language: ${url}, got ${result.lang}`);
-     assert(/noindex/i.test(result.robots)||/noindex/i.test(response.headers()['x-robots-tag']||''),`Missing staging noindex: ${url}`);
-     assert(result.outer<=result.inner+5,`Horizontal overflow ${url}: ${result.outer} > ${result.inner}`);
-     if(!shared.has(slug)){
-       assert(result.problems===3,`Missing three client problems on ${url}`);
-       assert(result.faq>=3,`Missing three FAQs on ${url}`);
-       assert(result.scene===1,`Missing themed scene on ${url}`);
-       if(custom.has(slug))assert(result.uniqueScene===1,`Missing original service-specific visual on ${url}`);
-       assert(result.cta===1,`Missing contact CTA on ${url}`);
-     }
-     // Regression for the screenshot bug: the live DE mega-menu once rendered
-     // missing destinations as inert <span> nodes. Check the actual rendered DOM.
-     if(slug==='local-seo' && (width===1440 || width===390)){
-       const mega=page.locator('.mrseo-mega--trial').first();
-       assert(await mega.count()===1,`Missing premium DE mega-menu: ${url}`);
-       const rendered=await mega.evaluate(node=>({
-         links:[...node.querySelectorAll('.mrseo-mega-items a.mrseo-mega-item')].map(a=>({label:a.textContent.trim(),href:a.getAttribute('href')})),
-         placeholders:[...node.querySelectorAll('.mrseo-mega-item--planned')].map(a=>a.textContent.trim())
-       }));
-       assert.equal(rendered.placeholders.length,0,`DE menu has inert service labels: ${rendered.placeholders.join(', ')}`);
-       assert.equal(rendered.links.length,25,`DE mega-menu has ${rendered.links.length} working links rather than 25`);
-       const expected=slugs.map(s=>'/de/'+s+'/');
-       const destinations=rendered.links.map(item=>new URL(item.href,ORIGIN).pathname);
-       assert.equal(new Set(destinations).size,25,'German menu has duplicated destinations');
-       assert.deepEqual([...destinations].sort(),[...expected].sort(),'German menu destinations do not match the 25 completed pages');
-       if(width===1440){
-         // Click the real dropdown and then a previously inert item.
-         const toggle=page.locator('.services-menu-toggle').first();
-         await toggle.click();
-         const target=mega.locator('a.mrseo-mega-item[href$="/de/international-seo/"]');
-         assert(await target.isVisible(),'German mega menu link is not visible after opening Services');
-         await target.click();
-         await page.waitForURL(u=>u.pathname==='/de/international-seo/');
-         assert.equal(await page.locator('h1').count(),1,'Clicked German menu link did not open a proper page');
-         await page.goto(url,{waitUntil:'domcontentloaded'});
-       }
-     }
-     if(width===390 && ['local-seo','landing-pages','api-integrations','sklepy-woocommerce-shopify','store-migration','website-redesign','web-applications'].includes(slug)){
-       await page.screenshot({path:path.join(shots,`de-${slug}-390.jpg`),fullPage:true,type:'jpeg',quality:75});
-     }
-     if(width===1440 && ['local-seo','store-migration','web-applications'].includes(slug)){
-       await page.screenshot({path:path.join(shots,`de-${slug}-1440.jpg`),fullPage:true,type:'jpeg',quality:75});
-     }
-     reports.push({slug,width,status:response.status(),...result});
-    }catch(err){throw Error(`${url} width=${width}: ${err.message}`);}
-    finally{await page.close();}
-   }
-  }
- }finally{await browser.close();}
- fs.writeFileSync(path.join(shots,`de-diagnostics-${shard}.json`),JSON.stringify(reports,null,2));
- console.log(`German WordPress browser PASS: shard ${shard}: ${selected.length} URLs × 3 viewports. All 25 routes covered across 4 shards.`);
+
+const origin = (process.env.MRSEO_TEST_ORIGIN || 'http://127.0.0.1:8080').replace(/\/$/, '');
+const shard = Number(process.env.MRSEO_LOCALE_SHARD ?? 0);
+const shots = path.resolve(process.env.MRSEO_DE_SHOT_DIR || 'shots');
+const referenceMap = fs.readFileSync(path.join(__dirname, '../docs/market-design/de.md'), 'utf8');
+const routes = [...referenceMap.matchAll(/^\| (\/de\/[^ ]*) \| (\/[^ ]*) \|/gm)].map((row) => row.slice(1));
+const commercial = routes.slice(0, -5).map(([route]) => route);
+const hubs = new Set(['seo','google-ads','website-design','online-shop-development','web-development'].map(s => '/de/' + s + '/'));
+const widths = [360, 390, 1440];
+assert.equal(routes.length, 53);
+assert.equal(new Set(routes.map(([route]) => route)).size, routes.length);
+assert.equal(commercial.length, 48);
+assert([0,1,2,3].includes(shard));
+
+async function capture(page, route, name) {
+  const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
+  assert.equal(response?.status(), 200, route);
+  assert.equal(page.url(), origin + route, 'Unexpected redirect for ' + route);
+  await page.evaluate(() => document.fonts.ready);
+  const report = await page.evaluate(() => {
+    const main = document.querySelector('main');
+    const selectors = '.pt-ua-home, .pti-page, .about-page, .mx-experience, .mrseo-privacy-page, .contact-guide, .contact-brief';
+    const links = (selector) => [...document.querySelectorAll(selector)].map(a => a.pathname);
+    const values = [...main.querySelectorAll('svg text,[aria-label],[alt],[data-detail],[data-puc-caption]')].flatMap(el =>
+      [el.matches('text') ? el.textContent : '', ...['aria-label','alt','data-detail','data-puc-caption'].map(k => el.getAttribute(k) || '')]);
+    return {
+      lang: document.documentElement.lang, h1: document.querySelectorAll('h1').length,
+      title: document.title, heading: main.querySelector('h1')?.innerText,
+      descriptions: [...document.querySelectorAll('meta[name="description"]')].map(el => el.content),
+      canonical: [...document.querySelectorAll('link[rel=canonical]')].map(el => el.href),
+      robots: document.querySelector('meta[name=robots]')?.content,
+      alternates: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(el => [el.hreflang, el.href]),
+      overflow: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - innerWidth,
+      native: !!main.querySelector(selectors) || !!main.querySelector('form'),
+      foreignText: (main.innerText + ' ' + values.join(' ')).match(/\p{Script=Cyrillic}+/gu),
+      satellites: links('.pt-node[href]'), catalog: links('.category-tile a[href]'),
+      menu: links('[data-ua-mega] .mrseo-catalog-parent,[data-ua-mega] .mrseo-catalog-link'),
+      texture: main.querySelector('.pt-globe')?.dataset.earthSrc,
+      mainArt: main.querySelectorAll('.psc-hero-stage svg, .udv-premium-hero-image, .pt-globe canvas').length,
+      emptyTiles: [...main.querySelectorAll('.category-tile-art')].filter(el => !el.querySelector('svg,img')).length,
+      cta: main.querySelector('[data-ua-stage="cta"] a[href$="/contact/"]')?.pathname,
+      stages: [...main.querySelectorAll('[data-ua-stage]')].map(e => e.dataset.uaStage),
+    };
+  });
+  await page.screenshot({path:path.join(shots,name+'.jpg'),fullPage:true,type:'jpeg',quality:70,animations:'disabled',timeout:45000});
+  return {...report, robotsHeader:response.headers()['x-robots-tag']};
 }
-run().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
+
+async function checkContrast(page) {
+  const actions = page.locator('main :is(.pti-actions,.pt-home-actions) a:visible, main [data-ua-stage="cta"] a[href$="/de/contact/"]:visible');
+  const states = [];
+  for (const action of await actions.all()) {
+    await action.scrollIntoViewIfNeeded();
+    const sample = () => action.evaluate(el => {
+      const rgb = input => (input.match(/[0-9.]+/g) || []).map(Number);
+      const blend = (fg,bg) => fg.slice(0,3).map((value,i) => value * (fg[3] ?? 1) + bg[i] * (1-(fg[3] ?? 1)));
+      const level = ([r,g,b]) => [r,g,b].map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+        .reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+      const tree = [];
+      for (let n=el;n;n=n.parentElement) tree.push(rgb(getComputedStyle(n).backgroundColor));
+      const bg = tree.reverse().reduce((bottom,layer)=>blend(layer,bottom),[255,255,255]);
+      const fg = blend(rgb(getComputedStyle(el).color),bg);
+      const a=level(fg), b=level(bg);
+      return {label:el.innerText.trim(),ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+    });
+    await page.mouse.move(0,0);
+    const normal=await sample();
+    await action.hover();
+    await page.waitForTimeout(300);
+    const hover=await sample();
+    for(const state of [normal,hover]) assert(state.label&&state.ratio>=4.5, 'CTA contrast '+JSON.stringify(state));
+    states.push({label:normal.label,normal:normal.ratio,hover:hover.ratio});
+  }
+  return states;
+}
+
+async function testControls(page, route, width) {
+  if(hubs.has(route)){
+    await page.waitForFunction(() => document.querySelector('.category-home .pt-orbit')?.dataset.orbitMotion==='reduced',null,{timeout:7000});
+  }
+  const toggle = page.locator('.pt-rotate, .psc-hero-scene .psc-pause, .pue-pause, .udv-motion-toggle').first();
+  if(await toggle.count()){
+    await page.waitForFunction(() => document.querySelector('.pt-rotate, .psc-hero-scene .psc-pause, .pue-pause, .udv-motion-toggle')?.disabled, null,{timeout:7000});
+    if(width===390){
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await page.waitForFunction(() => document.querySelector('.pt-rotate, .psc-hero-scene .psc-pause, .pue-pause, .udv-motion-toggle')?.disabled===false, null,{timeout:7000});
+      await page.keyboard.press('Tab');
+      await toggle.focus();
+      const motion = page.locator('.psc-hero-stage svg.puc-motion, .psc-hero-stage svg.psc-motion').first();
+      if(await motion.count()){
+        await motion.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+        const time=await motion.evaluate(el=>el.getCurrentTime());
+        await page.waitForFunction(start => {
+          const svg=document.querySelector('.psc-hero-stage svg.puc-motion, .psc-hero-stage svg.psc-motion');
+          return !svg.animationsPaused()&&svg.getCurrentTime()>start+.04;
+        },time,{timeout:7000});
+      }
+      const initial=await toggle.getAttribute('aria-pressed');
+      await toggle.press('Space');
+      assert.notEqual(await toggle.getAttribute('aria-pressed'),initial,'Animation toggle did not change state');
+      if(await motion.count())assert(await motion.evaluate(el=>el.animationsPaused()));
+      await toggle.press('Space');
+      assert.equal(await toggle.getAttribute('aria-pressed'),initial,'Animation toggle did not restore state');
+    }
+  }
+  const tabs=page.locator('main :is([data-puc-tab],[data-psc-tab],[data-udv-stage])');
+  if(await tabs.count()){
+    await tabs.nth(2).press('Enter');
+    assert.equal(await tabs.nth(2).getAttribute('aria-pressed'),'true');
+  }
+  if(route==='/de/'&&width!==360){
+    if(width===390)await page.locator('header .menu-toggle').click();
+    await page.locator('header .services-menu-toggle').click();
+    await page.locator('[data-ua-mega] a[href$="/de/client-portals/"]').click();
+    await page.waitForURL(origin+'/de/client-portals/');
+  }
+}
+
+async function run() {
+  fs.mkdirSync(shots,{recursive:true});
+  const browser=await chromium.launch({headless:true,args:['--no-sandbox'],
+    ...(process.env.MRSEO_CHROMIUM?{executablePath:process.env.MRSEO_CHROMIUM}:{})});
+  const results=[], errors=[];
+  try {
+    for(const [route,reference] of routes.filter((_,i)=>i%4===shard)){
+      const name=route.slice(4,-1)||'home';
+      for(const width of widths){
+        const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+        const runtime=[];
+        page.on('pageerror',e=>runtime.push(e.message));
+        try {
+          const ours=await capture(page,route,'de-'+name+'-'+width);
+          const ua=await capture(page,reference,'de-ua-'+name+'-'+width);
+          assert.match(ours.lang,/^de(?:-|$)/i);
+          assert(ours.title&&ours.heading&&ours.h1===1&&ours.descriptions.length===1&&ours.descriptions[0]);
+          assert.deepEqual(ours.canonical,[origin+route]);
+          assert.deepEqual(ours.alternates.filter(([lang])=>lang==='de-DE'),[['de-DE',origin+route]]);
+          for(const text of [ours.robots,ours.robotsHeader]) assert(/noindex/i.test(text)&&/nofollow/i.test(text));
+          assert(ours.native&&ours.overflow<=3,'Native page geometry');
+          assert.equal(ours.foreignText,null,'Untranslated content: '+ours.foreignText?.join(' '));
+          assert.deepEqual([...new Set(ours.menu)].sort(),[...commercial].sort(),'Native German catalogue');
+          assert.equal(ours.menu.length,commercial.length);
+          if(commercial.includes(route)){
+            assert(ours.cta==='/de/contact/'&&ours.mainArt>0,'Contact link or Ukrainian hero art missing');
+            assert.equal(ours.emptyTiles,0);
+          }
+          if(hubs.has(route)) {
+            assert(ours.catalog.length>=4&&ours.texture===ua.texture);
+            assert.deepEqual(ours.satellites,ours.catalog);
+          }
+          if(route==='/de/')assert(ours.satellites.length===5&&ours.texture===ua.texture);
+          await page.goto(origin+route,{waitUntil:'domcontentloaded'});
+          const contrast=await checkContrast(page);
+          if(commercial.includes(route)) assert(contrast.length>0);
+          await testControls(page,route,width);
+          assert.deepEqual(runtime,[]);
+          results.push({route,reference,width,ours,ua,contrast});
+        } catch(error) {
+          const message=route+' '+width+'px '+error.message;
+          console.error(message);
+          errors.push(message);
+        } finally { await page.close(); }
+      }
+    }
+  } finally { await browser.close(); }
+  fs.writeFileSync(path.join(shots,'de-diagnostics-'+shard+'.json'),JSON.stringify({results,errors},null,2));
+  assert.deepEqual(errors,[]);
+  console.log('German native preview PASS: '+results.length+' pairs, shard '+shard);
+}
+run().catch(error=>{console.error(error);process.exitCode=1;});

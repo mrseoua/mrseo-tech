@@ -96,7 +96,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Verify all 25 German services and clickable DE menu in WordPress
+      - name: Verify 53 German pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}

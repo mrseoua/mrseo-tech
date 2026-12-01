@@ -1,6 +1,6 @@
 <?php
 if(!defined('ABSPATH'))exit;
-$pl=mrseo_locale()==='pl';
+$pl=in_array(mrseo_locale(),array('pl','de'),true);
 get_header();
 ?>
 <style id="mrseo-experience-style">
@@ -73,7 +73,7 @@ get_header();
  <div class="mx-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $svg;?></svg><h3><?php echo esc_html($label);?></h3></div>
  <?php endforeach;?>
  </div>
- <section class="mx-wrap mx-skills" aria-labelledby="mx-skills-title"><span class="mx-kicker"><?php echo esc_html(mrseo_pl_editorial_text('КОМПЕТЕНЦІЇ'));?></span><h2 id="mx-skills-title"><?php echo esc_html(mrseo_pl_editorial_text('Досвід, який працює на ваш бізнес.'));?></h2><p><?php echo esc_html(mrseo_pl_editorial_text('Працюємо з інтернет-магазинами, локальним бізнесом та компаніями, яким потрібні цифрові рішення.'));?></p><div class="mx-skills-grid"><?php foreach(array('seo'=>mrseo_pl_editorial_text('SEO-просування'),'google-ads'=>'Google Ads','horoshop'=>mrseo_pl_editorial_text('Інтернет-магазини на Хорошоп'),'service-websites'=>mrseo_pl_editorial_text('Створення сайтів'),'web-development'=>mrseo_pl_editorial_text('Веброзробка та автоматизація')) as $slug=>$label):?><a class="mx-skill" href="<?php echo esc_url(mrseo_url($pl?(array('horoshop'=>'tworzenie-sklepow-internetowych','service-websites'=>'tworzenie-stron-internetowych')[$slug]??$slug):$slug,$pl?'pl':'uk'));?>"><?php echo esc_html($label);?><span aria-hidden="true">↗</span></a><?php endforeach;?></div></section>
+ <section class="mx-wrap mx-skills" aria-labelledby="mx-skills-title"><span class="mx-kicker"><?php echo esc_html(mrseo_pl_editorial_text('КОМПЕТЕНЦІЇ'));?></span><h2 id="mx-skills-title"><?php echo esc_html(mrseo_pl_editorial_text('Досвід, який працює на ваш бізнес.'));?></h2><p><?php echo esc_html(mrseo_pl_editorial_text('Працюємо з інтернет-магазинами, локальним бізнесом та компаніями, яким потрібні цифрові рішення.'));?></p><div class="mx-skills-grid"><?php foreach(array('seo'=>mrseo_pl_editorial_text('SEO-просування'),'google-ads'=>'Google Ads','horoshop'=>mrseo_pl_editorial_text('Інтернет-магазини на Хорошоп'),'service-websites'=>mrseo_pl_editorial_text('Створення сайтів'),'web-development'=>mrseo_pl_editorial_text('Веброзробка та автоматизація')) as $slug=>$label):?><a class="mx-skill" href="<?php echo esc_url(mrseo_url($pl?(array('horoshop'=>'tworzenie-sklepow-internetowych','service-websites'=>'tworzenie-stron-internetowych')[$slug]??$slug):$slug,$pl?mrseo_locale():'uk'));?>"><?php echo esc_html($label);?><span aria-hidden="true">↗</span></a><?php endforeach;?></div></section>
  <section class="mx-wrap mx-cta"><h2><?php echo esc_html(mrseo_pl_editorial_text('Зосереджені на вашому бізнесі, а не на власній публічності.'));?></h2><a class="mx-button" href="<?php echo esc_url($pl?mrseo_url('contact','pl'):mrseo_url('contact','uk'));?>"><?php echo esc_html(mrseo_pl_editorial_text('Обговорити співпрацю ↗'));?></a></section>
 </div>
 <?php get_footer();?>

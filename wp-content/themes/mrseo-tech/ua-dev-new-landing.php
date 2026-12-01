@@ -1,12 +1,13 @@
 <?php
 /** Premium Ukrainian development landing, original page-specific technology scene. */
 if(!defined('ABSPATH'))exit;
+$de=mrseo_locale()==='de'&&mrseo_de_service_route()&&mrseo_slug()==='client-portals';
 $pl=mrseo_locale()==='pl'&&mrseo_slug()==='client-portals'&&mrseo_pl_service_route();
-$lang=$pl?'pl':'uk';
-$contact=$pl?mrseo_url('contact','pl'):mrseo_url('contact','uk');
-$ui=static fn($uk,$polish)=>esc_html($pl?$polish:$uk);
-if($pl){
- $copy=mrseo_pl_service_page();
+$lang=$de?'de':($pl?'pl':'uk');
+$contact=$de?mrseo_url('contact','de'):($pl?mrseo_url('contact','pl'):mrseo_url('contact','uk'));
+$ui=static fn($uk,$polish)=>esc_html($de?mrseo_de_text($uk):($pl?$polish:$uk));
+if($pl||$de){
+ $copy=$de?mrseo_de_service_page():mrseo_pl_service_page();
  $p=array(
   'title'=>rtrim($copy['hero'][0],'.'),'highlight'=>$copy['hero'][1],'h1'=>$copy['intro'],
   'intro'=>$copy['lead'],'tag'=>$copy['kicker'],'scene'=>'portal','problems'=>$copy['problems'],
@@ -19,6 +20,7 @@ if($pl){
   wp_enqueue_style('mrseo-pl-portal-commercial',$assets.'premium-ua-commercial.css',array('mrseo-pl-portal-base'),'1.0.0');
   wp_enqueue_style('mrseo-pl-portal-layout',$assets.'ua-dev-new-landings.css',array('mrseo-pl-portal-commercial'),'2.2.0');
   wp_enqueue_style('mrseo-pl-portal-art',$assets.'ua-dev-premium-images.css',array('mrseo-pl-portal-layout'),'1.1.0');
+  if(mrseo_locale()==='de'){mrseo_de_native_styles('mrseo-pl-portal-art',true);mrseo_de_enqueue_script('mrseo-de-portal-motion','ua-dev-premium-images.js');return;}
   mrseo_pl_attach_native_styles('mrseo-pl-portal-art');
   mrseo_pl_enqueue_native_script('mrseo-pl-portal-motion','ua-dev-premium-images.js',array('Рух вимкнено'=>'Animacja wyłączona'));
  },145);
@@ -27,12 +29,12 @@ if($pl){
 }
 require_once get_template_directory().'/inc/ua-dev-master-hero.php';
 require_once get_template_directory().'/inc/ua-problem-answers.php';
-$ua_dev_answers=$pl?array_column($p['problems'],2):mrseo_ua_dev_problem_answers(mrseo_slug());
+$ua_dev_answers=($pl||$de)?array_column($p['problems'],2):mrseo_ua_dev_problem_answers(mrseo_slug());
 $scene=$p['scene'];
-$hero_accent=$pl?$p['highlight']:(mrseo_udv_master_hero_accents()[$scene]??$p['highlight']);
+$hero_accent=($pl||$de)?$p['highlight']:(mrseo_udv_master_hero_accents()[$scene]??$p['highlight']);
 // Storyboard describes a real workflow, not fabricated client results.
 $motion_stages=array(
- 'portal'=>$pl?array('Logowanie','Dane klienta','Aktualizacja statusu'):array('Авторизація','Дані клієнта','Оновлення статусу'),
+ 'portal'=>$de?array('Anmeldung','Kundendaten','Status aktualisieren'):($pl?array('Logowanie','Dane klienta','Aktualizacja statusu'):array('Авторизація','Дані клієнта','Оновлення статусу')),
  'parsing'=>array('Джерело даних','Зіставлення полів','Оновлення каталогу'),
  'payment'=>array('Створення платежу','Підтвердження банку','Статус замовлення'),
  'mobile'=>array('Відкрити сервіс','Виконати дію','Отримати сповіщення'),
@@ -59,7 +61,7 @@ get_header();
    <div class="psc-hero-scene udv-visual-wrap" data-udv-scene="<?php echo esc_attr($scene);?>" data-udv-step="0">
     <div class="psc-hero-stage udv-visual">
      <div class="psc-stage-meta"><span><?php echo esc_html(implode(' · ',array_slice($motion_stages[$scene],0,3)));?></span><span>MRSEO / 01</span></div>
-     <?php if($pl)mrseo_udv_master_scene($scene,'Panel klienta z dostępem do dokumentów i statusu zamówienia.');else mrseo_udv_master_scene($scene);?>
+     <?php if($de)mrseo_udv_master_scene($scene,'Kundenportal mit Dokumenten und Bestellstatus.');elseif($pl)mrseo_udv_master_scene($scene,'Panel klienta z dostępem do dokumentów i statusu zamówienia.');else mrseo_udv_master_scene($scene);?>
     </div>
     <div class="pti-scene-controls udv-scene-controls">
      <div class="pti-tabs udv-storyboard" role="group" aria-label="<?php echo $ui('Етапи процесу','Etapy procesu');?>">
@@ -76,20 +78,20 @@ get_header();
  </section>
  <section data-ua-stage="problems" class="pti-section udv-section udv-section--problems" id="udv-problems" aria-labelledby="udv-problems-h">
   <div class="container"><div class="udv-heading"><span class="pti-kicker udv-eyebrow"><?php echo $ui('02 / ПРОБЛЕМА → РІШЕННЯ','02 / PROBLEM → ROZWIĄZANIE');?></span><h2 id="udv-problems-h"><?php echo esc_html($p['h1']);?></h2><p><?php echo $ui('Визначаємо, де саме бізнес втрачає час, дані або контроль над процесом.','Wybieramy najczęstsze sprawy i sprawdzamy, które informacje można udostępnić w portalu.');?></p></div>
-   <div class="udv-illustrated-grid"><div class="udv-problem-illustration"><?php if($pl)mrseo_udv_lower_art($scene,'problem',$p['problems'],true);else mrseo_udv_lower_art($scene,'problem',$p['problems']);?></div><div class="pti-grid udv-cards"><?php foreach($p['problems'] as $i=>$item):?><article class="pti-card udv-card ua-paired-row ua-paired-row--compact" data-ua-problem-pair><div class="ua-paired-problem"><span class="udv-count"><?php echo esc_html(sprintf('%02d',$i+1));?><?php echo $ui(' / ПРОБЛЕМА',' / PROBLEM');?></span><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p></div><div class="ua-paired-answer"><span><?php echo $ui('НАШЕ РІШЕННЯ','NASZE ROZWIĄZANIE');?></span><p><?php echo esc_html($ua_dev_answers[$i]);?></p></div></article><?php endforeach;?></div></div>
+   <div class="udv-illustrated-grid"><div class="udv-problem-illustration"><?php if($pl||$de)mrseo_udv_lower_art($scene,'problem',$p['problems'],true);else mrseo_udv_lower_art($scene,'problem',$p['problems']);?></div><div class="pti-grid udv-cards"><?php foreach($p['problems'] as $i=>$item):?><article class="pti-card udv-card ua-paired-row ua-paired-row--compact" data-ua-problem-pair><div class="ua-paired-problem"><span class="udv-count"><?php echo esc_html(sprintf('%02d',$i+1));?><?php echo $ui(' / ПРОБЛЕМА',' / PROBLEM');?></span><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p></div><div class="ua-paired-answer"><span><?php echo $ui('НАШЕ РІШЕННЯ','NASZE ROZWIĄZANIE');?></span><p><?php echo esc_html($ua_dev_answers[$i]);?></p></div></article><?php endforeach;?></div></div>
   </div>
  </section>
  <?php mrseo_ua_v2_approach(mrseo_slug());?>
  <section data-ua-stage="work" class="pti-section udv-section udv-section--solution" aria-labelledby="udv-solutions-h">
   <div class="container"><div class="udv-heading"><span class="pti-kicker udv-eyebrow"><?php echo $ui('04 / ЩО РОБИМО','04 / ZAKRES PRAC');?></span><h2 id="udv-solutions-h"><?php echo $ui('Що зробимо для вашого бізнесу','Jak zbudujemy portal');?></h2><p><?php echo $ui('Працюємо з конкретними сценаріями, доступами й перевіркою результату.','Sprawdzamy widoki klienta i pracownika na tych samych scenariuszach.');?></p></div>
-   <div class="udv-illustrated-grid udv-illustrated-grid--solution"><div class="udv-steps"><?php foreach($p['actions'] as $i=>$item):?><article class="udv-step"><span class="udv-count"><?php echo esc_html(sprintf('%02d',$i+1));?></span><div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p></div></article><?php endforeach;?></div><div class="udv-solution-illustration"><?php if($pl)mrseo_udv_lower_art($scene,'solution',$p['actions'],true);else mrseo_udv_lower_art($scene,'solution',$p['actions']);?></div></div>
+   <div class="udv-illustrated-grid udv-illustrated-grid--solution"><div class="udv-steps"><?php foreach($p['actions'] as $i=>$item):?><article class="udv-step"><span class="udv-count"><?php echo esc_html(sprintf('%02d',$i+1));?></span><div><h3><?php echo esc_html($item[0]);?></h3><p><?php echo esc_html($item[1]);?></p></div></article><?php endforeach;?></div><div class="udv-solution-illustration"><?php if($pl||$de)mrseo_udv_lower_art($scene,'solution',$p['actions'],true);else mrseo_udv_lower_art($scene,'solution',$p['actions']);?></div></div>
    <div data-ua-stage="result" class="udv-result"><span class="udv-eyebrow"><?php echo $ui('05 / КОНКРЕТНИЙ РЕЗУЛЬТАТ','05 / WYNIK');?></span><p><?php echo esc_html($p['result']);?></p></div>
   </div>
  </section>
- <?php mrseo_ua_v2_terms($pl?'Przed wdrożeniem ustalamy role, integracje i scenariusze odbioru.':'До розробки погоджуємо функції, інтеграції та критерії приймання.');?>
+ <?php mrseo_ua_v2_terms($de?'Rollen, Schnittstellen und Prüfszenarien vereinbaren wir vor der Umsetzung.':($pl?'Przed wdrożeniem ustalamy role, integracje i scenariusze odbioru.':'До розробки погоджуємо функції, інтеграції та критерії приймання.'));?>
  <section data-ua-stage="faq" class="pti-section udv-section udv-section--faq" aria-labelledby="udv-faq-h">
   <div class="container udv-faq-grid"><div class="udv-heading"><span class="pti-kicker udv-eyebrow"><?php echo $ui('07 / ПЕРЕД ПОЧАТКОМ','07 / PRZED WDROŻENIEM');?></span><h2 id="udv-faq-h"><?php echo $ui('Що варто знати','Najważniejsze pytania');?></h2><p><?php echo $ui('Без універсальних цін і обіцянок: обсяг залежить від ваших систем та вимог.','Zakres i wycenę ustalamy na podstawie ról, funkcji i integracji.');?></p></div><div class="udv-faq-list"><?php foreach($p['faq'] as $item):?><details><summary><?php echo esc_html($item[0]);?><span aria-hidden="true">+</span></summary><p><?php echo esc_html($item[1]);?></p></details><?php endforeach;?></div></div>
  </section>
- <section data-ua-stage="cta" class="pti-final udv-section udv-section--close" aria-labelledby="udv-close-h"><div class="container udv-close-grid"><div><span class="pti-kicker udv-eyebrow"><?php echo $ui('08 / ПЕРШИЙ КРОК','08 / PIERWSZY KROK');?></span><h2 id="udv-close-h"><?php echo $ui('Рішення має працювати. ','Co klient ma załatwić sam? ');?><em><?php echo $ui('А не просто виглядати технологічно.','Zacznijmy od najczęstszej sprawy.');?></em></h2><p><?php echo esc_html($p['cta']);?></p><a href="<?php echo esc_url($contact);?>" class="udv-cta udv-cta--light"><?php echo $ui('Обговорити проєкт ','Omów portal klienta ');?><span aria-hidden="true">↗</span></a></div><div class="udv-related"><strong><?php echo $ui('Пов’язані послуги','Powiązane usługi');?></strong><?php foreach($p['related'] as $item):?><a href="<?php echo esc_url(mrseo_url($item[0],$lang));?>"><?php echo esc_html($item[1]);?><span aria-hidden="true">↗</span></a><?php endforeach;?><a href="<?php echo esc_url(mrseo_url('web-development',$lang));?>"><?php echo $ui('Усі напрями веброзробки ','Wszystkie usługi web developmentu ');?><span aria-hidden="true">↗</span></a></div></div></section>
+ <section data-ua-stage="cta" class="pti-final udv-section udv-section--close" aria-labelledby="udv-close-h"><div class="container udv-close-grid"><div><span class="pti-kicker udv-eyebrow"><?php echo $ui('08 / ПЕРШИЙ КРОК','08 / PIERWSZY KROK');?></span><h2 id="udv-close-h"><?php echo $ui('Рішення має працювати. ','Co klient ma załatwić sam? ');?><em><?php echo $ui('А не просто виглядати технологічно.','Zacznijmy od najczęstszej sprawy.');?></em></h2><p><?php echo esc_html($p['cta']);?></p><a href="<?php echo esc_url($contact);?>" class="udv-cta udv-cta--light"><?php echo $ui('Обговорити проєкт ','Omów portal klienta ');?><span aria-hidden="true">↗</span></a></div><div class="udv-related"><strong><?php echo $ui('Пов’язані послуги','Powiązane usługi');?></strong><?php foreach($p['related'] as $item):?><a href="<?php echo esc_url(mrseo_url($item[0],$lang));?>"><?php echo esc_html($item[1]?:mrseo_de_service_label($item[0]));?><span aria-hidden="true">↗</span></a><?php endforeach;?><a href="<?php echo esc_url(mrseo_url('web-development',$lang));?>"><?php echo $ui('Усі напрями веброзробки ','Wszystkie usługi web developmentu ');?><span aria-hidden="true">↗</span></a></div></div></section>
 </main>
 <?php get_footer(); ?>

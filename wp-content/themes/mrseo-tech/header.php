@@ -1,22 +1,22 @@
-<?php if(!defined('ABSPATH'))exit;$current=mrseo_locale();$pl=$current==='pl';$slug=mrseo_slug();$is_eu_market=function_exists('mrseo_eu_markets')&&isset(mrseo_eu_markets()[$current]);if($current==='uk'||$pl)require_once get_template_directory().'/inc/ua-header-six.php';?><!doctype html><html lang="<?php echo esc_attr($is_eu_market?mrseo_eu_markets()[$current]:($current==='en'?'en-GB':($current==='uk'?'uk-UA':$current)));?>"><head><meta charset="<?php bloginfo('charset');?>"><meta name="viewport" content="width=device-width,initial-scale=1"><?php wp_head();?></head><body <?php if($is_eu_market){body_class(array('mrseo-eu','mrseo-eu-'.$current));}elseif(function_exists("mrseo_virtual_page") && mrseo_virtual_page()){echo 'class="mrseo-page mrseo-page-'.esc_attr(mrseo_slug()).(in_array($current,array('pl','de'),true)?' mrseo-international mrseo-locale-'.esc_attr($current):'').'"';}else{body_class();} ?> ><?php wp_body_open();?><?php if($current==='uk'||$pl):?>
+<?php if(!defined('ABSPATH'))exit;$current=mrseo_locale();$pl=$current==='pl';$de=$current==='de';$slug=mrseo_slug();$is_eu_market=function_exists('mrseo_eu_markets')&&isset(mrseo_eu_markets()[$current]);if($current==='uk'||$pl||$de)require_once get_template_directory().'/inc/ua-header-six.php';?><!doctype html><html lang="<?php echo esc_attr($is_eu_market?mrseo_eu_markets()[$current]:($current==='en'?'en-GB':($current==='uk'?'uk-UA':$current)));?>"><head><meta charset="<?php bloginfo('charset');?>"><meta name="viewport" content="width=device-width,initial-scale=1"><?php wp_head();?></head><body <?php if($is_eu_market){body_class(array('mrseo-eu','mrseo-eu-'.$current));}elseif(function_exists("mrseo_virtual_page") && mrseo_virtual_page()){echo 'class="mrseo-page mrseo-page-'.esc_attr(mrseo_slug()).(in_array($current,array('pl','de'),true)?' mrseo-international mrseo-locale-'.esc_attr($current):'').'"';}else{body_class();} ?> ><?php wp_body_open();?><?php if($current==='uk'||$pl||$de):?>
 <header class="site-header mrseo-ua-mega-header">
  <div class="container nav mrseo-catalog-nav">
   <a class="logo" href="<?php echo esc_url(mrseo_url());?>">MrSeo<b>.</b>tech</a>
-  <button class="menu-toggle" aria-label="<?php echo $pl?'Otwórz menu':'Відкрити меню';?>" aria-expanded="false" aria-controls="main-navigation">☰</button>
-  <nav class="nav-links" id="main-navigation" aria-label="<?php echo $pl?'Nawigacja główna':'Основна навігація';?>">
-   <div class="nav-dropdown mrseo-catalog-dropdown"><button class="services-menu-toggle" type="button" aria-expanded="false" aria-controls="mrseo-services-menu"><?php echo $pl?'Usługi':'Послуги';?> <span class="services-menu-chevron" aria-hidden="true">⌄</span></button><div class="nav-submenu" id="mrseo-services-menu"><?php mrseo_ua_header_catalog();?></div></div>
-<?php if(!$pl):?>
+  <button class="menu-toggle" aria-label="<?php echo $de?'Menü öffnen':($pl?'Otwórz menu':'Відкрити меню');?>" aria-expanded="false" aria-controls="main-navigation">☰</button>
+  <nav class="nav-links" id="main-navigation" aria-label="<?php echo $de?'Hauptnavigation':($pl?'Nawigacja główna':'Основна навігація');?>">
+   <div class="nav-dropdown mrseo-catalog-dropdown"><button class="services-menu-toggle" type="button" aria-expanded="false" aria-controls="mrseo-services-menu"><?php echo $de?'Leistungen':($pl?'Usługi':'Послуги');?> <span class="services-menu-chevron" aria-hidden="true">⌄</span></button><div class="nav-submenu" id="mrseo-services-menu"><?php mrseo_ua_header_catalog();?></div></div>
+<?php if(!$pl&&!$de):?>
    <a href="<?php echo esc_url(mrseo_url('pricing','uk'));?>"<?php if($slug==='pricing')echo ' aria-current="page"';?>>Вартість</a>
    <a href="<?php echo esc_url(mrseo_url('portfolio','uk'));?>"<?php if($slug==='portfolio')echo ' aria-current="page"';?>>Наш досвід</a>
 <?php else:?>
-   <a href="<?php echo esc_url(mrseo_url('portfolio','pl'));?>"<?php if($slug==='portfolio')echo ' aria-current="page"';?>>Doświadczenie</a>
+   <a href="<?php echo esc_url(mrseo_url('portfolio',$current));?>"<?php if($slug==='portfolio')echo ' aria-current="page"';?>><?php echo $de?'Erfahrung':'Doświadczenie';?></a>
 <?php endif;?>
-   <a href="<?php echo esc_url(mrseo_url('about',$current));?>"><?php echo $pl?'O nas':'Про нас';?></a>
-   <a href="<?php echo esc_url(mrseo_url('contact',$current));?>"><?php echo $pl?'Kontakt':'Контакти';?></a>
+   <a href="<?php echo esc_url(mrseo_url('about',$current));?>"><?php echo $de?'Über uns':($pl?'O nas':'Про нас');?></a>
+   <a href="<?php echo esc_url(mrseo_url('contact',$current));?>"><?php echo $de?'Kontakt':($pl?'Kontakt':'Контакти');?></a>
   </nav>
   <?php mrseo_render_header_contact();?>
   <?php mrseo_render_language_dropdown($slug,$current);?>
-  <a class="btn nav-cta" href="<?php echo esc_url(mrseo_url('contact',$current));?>"><?php echo $pl?'Omów projekt':'Обговорити проєкт';?> ↗</a>
+  <a class="btn nav-cta" href="<?php echo esc_url(mrseo_url('contact',$current));?>"><?php echo $de?'Projekt besprechen':($pl?'Omów projekt':'Обговорити проєкт');?> ↗</a>
  </div>
 </header>
 <?php elseif($current==='ru'):?>

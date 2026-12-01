@@ -150,7 +150,7 @@ function mrseo_privacy_copy($locale=null) {
     "form": "Dane z formularza wykorzystujemy do odpowiedzi. Szczegóły:"
   },
   "de": {
-    "title": "Datenschutzhinweise",
+    "title": "Datenschutz",
     "desc": "Wie MrSeo.tech die Angaben verarbeitet, die Sie über das Kontaktformular senden.",
     "lead": "Hier erfahren Sie, wie wir die Angaben aus geschäftlichen Anfragen zur Beantwortung verwenden.",
     "sections": [
