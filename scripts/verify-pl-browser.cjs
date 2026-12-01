@@ -196,7 +196,7 @@ async function checkInteractions(page, target, family, slug, width) {
     await cta.scrollIntoViewIfNeeded();
     const measureContrast = () => cta.evaluate((el) => {
       const style = getComputedStyle(el);
-      const rgb = (value) => value.match(/[\\d.]+/g)?.map(Number) || [];
+      const rgb = (value) => value.match(/[0-9.]+/g)?.map(Number) || [];
       const luminance = (c) => c.slice(0,3).map(x=>x/255).map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4).reduce((sum,x,i)=>sum+x*[0.2126,0.7152,0.0722][i],0);
       const fg=rgb(style.color), bg=rgb(style.backgroundColor);
       const a=luminance(fg), b=luminance(bg);
