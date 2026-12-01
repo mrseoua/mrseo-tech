@@ -118,28 +118,31 @@ function mrseo_ua_header_six($mobile=false){
 
 /* Flat full-width Ukrainian service catalogue, preserving the existing native URLs. */
 function mrseo_ua_header_catalog(){
- $groups=mrseo_ua_menu_groups();$current=mrseo_slug();
+ $pl=mrseo_locale()==='pl';
+ $groups=$pl?mrseo_pl_header_groups():mrseo_ua_menu_groups();$current=mrseo_slug();
  $names=array('seo'=>'SEO','ads'=>'Google Ads','horoshop'=>'Хорошоп','sites'=>'Сайти','dev'=>'Веброзробка');
  $icons=array('seo'=>'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>','ads'=>'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>','horoshop'=>'<path d="M4 8h16l1 13H3zM8 8V6a4 4 0 0 1 8 0v2"/>','sites'=>'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.1M10 6.5h.1"/>','dev'=>'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-5 18"/>');
+ if($pl)$names=mrseo_pl_header_labels();
  echo '<div class="mrseo-mega mrseo-mega--catalog" data-ua-mega="v4"><div class="mrseo-mega-grid mrseo-catalog-grid">';
  foreach($groups as $group){
   // Five primary SEO destinations; the parent /seo/ is a full overview. All legacy routes remain valid.
   $key=$group['key'];
   if(!isset($names[$key]))continue;
   echo '<section class="mrseo-catalog-group mrseo-catalog-group--'.esc_attr($key).'" data-catalog-group="'.esc_attr($key).'">';
-  echo '<h3><a class="mrseo-catalog-parent" href="'.esc_url(mrseo_url($group['parent'],'uk')).'"><svg class="mrseo-catalog-icon" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.$icons[$key].'</svg><span class="mrseo-catalog-title">'.esc_html($names[$key]).'</span><span class="mrseo-catalog-arrow" aria-hidden="true">↗</span></a></h3>';
+  echo '<h3><a class="mrseo-catalog-parent" href="'.esc_url(mrseo_url($group['parent'],$pl?'pl':'uk')).'"><svg class="mrseo-catalog-icon" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.$icons[$key].'</svg><span class="mrseo-catalog-title">'.esc_html($names[$key]).'</span><span class="mrseo-catalog-arrow" aria-hidden="true">↗</span></a></h3>';
   echo '<div class="mrseo-catalog-links">';
-  foreach(mrseo_ua_visible_menu_sections($key) as $section){
+  foreach(($pl?$group['sections']:mrseo_ua_visible_menu_sections($key)) as $section){
    echo '<section class="mrseo-catalog-subgroup"><h3>'.esc_html($section['title']).'</h3>';
    foreach($section['items'] as $service){
-    $active=$key!=='horoshop'&&$current===$service['slug'];
+    $active=($pl||$key!=='horoshop')&&$current===$service['slug'];
     echo '<a class="mrseo-mega-item mrseo-catalog-link" href="'.esc_url($service['url']).'"'.($active?' aria-current="page"':'').'>'.esc_html($service['label']).'</a>';
    }
    echo '</section>';
   }
   echo '</div></section>';
  }
- echo '</div><div class="mrseo-catalog-footer"><div><strong>Маєте нестандартну задачу?</strong><p>Розкажіть про неї — запропонуємо можливе рішення.</p></div><a href="'.esc_url(mrseo_url('contact','uk')).'">Обговорити проєкт ↗</a></div></div>';
+ if($pl)echo '</div><div class="mrseo-catalog-footer"><div><strong>Potrzebujesz innego zakresu?</strong><p>Opisz zadanie, które chcesz rozwiązać.</p></div><a href="'.esc_url(mrseo_url('contact','pl')).'">Omów projekt ↗</a></div></div>';
+ else echo '</div><div class="mrseo-catalog-footer"><div><strong>Маєте нестандартну задачу?</strong><p>Розкажіть про неї — запропонуємо можливе рішення.</p></div><a href="'.esc_url(mrseo_url('contact','uk')).'">Обговорити проєкт ↗</a></div></div>';
 }
 
 /* Single source for the actual visible compact menu and its category navigation. */

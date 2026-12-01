@@ -56,8 +56,8 @@ ref=(ROOT/"inc/local-seo-reference.php").read_text(encoding="utf8")
 css=(ROOT/"assets/local-seo-reference.css").read_text(encoding="utf8")
 assert "$psc_reference=$psc_slug==='local-seo'||$psc_ref_copy!==null;" in page and "inc/local-seo-reference.php" in page
 assert "data-service-reference=" in page and "local-seo-reference.css" in page
-assert ref.count('class="local-ref-answer"')==1 and len(re.findall(r"array\('0[123]','",ref))==3
-assert "mrseo_psc_art($id)" in ref and "class=\"local-reference-static\"" in ref
+assert ref.count('class="local-ref-answer"')==1 and len(re.findall(r"array\('0[123]',(?:'|mrseo_pl_services_text\(')",ref))==3
+assert "$psc_draw($id)" in ref and "mrseo_psc_art($id)" in page and "class=\"local-reference-static\"" in ref
 assert 'id="uws-solution"' in ref and "psc_problem_id" in ref
 assert "Скільки коштує локальне SEO?" in ref and "Коли можна очікувати зміни?" in ref
 assert ref.count("mrseo_url('contact')")==1 and "portfolio" not in ref

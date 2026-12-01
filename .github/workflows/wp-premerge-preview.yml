@@ -6,6 +6,7 @@ on:
     paths:
       - 'wp-content/themes/mrseo-tech/**'
       - 'scripts/verify-live-eu-responsive.cjs'
+      - 'scripts/verify-pl-browser.cjs'
       - '.github/workflows/wp-premerge-preview.yml'
 
 permissions:
@@ -159,7 +160,7 @@ jobs:
           MRSEO_AUDIT_QUICK: '1'
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-live-eu-responsive.cjs
-      - name: Check all 25 Polish services on 360/390/1440 responsive WordPress
+      - name: Compare all Polish pages with Ukrainian references at 360/390/1440
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
@@ -173,6 +174,7 @@ jobs:
             shots/eu-*.jpg
             shots/eu-diagnostics.json
             shots/pl-*.jpg
+            shots/pl-diagnostics-*.json
             shots/de-*.jpg
             shots/fr-*.jpg
             shots/it-*.jpg

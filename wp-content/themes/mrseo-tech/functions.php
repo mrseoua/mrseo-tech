@@ -65,10 +65,6 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-uk-market-base',get_template_directory_uri().'/assets/pl-services.css',array('mrseo-international'),'1.0.0');
   wp_enqueue_style('mrseo-uk-market',get_template_directory_uri().'/assets/uk-market.css',array('mrseo-uk-market-base'),'1.1.0');
  }
- if(function_exists('mrseo_pl_service_route') && mrseo_pl_service_route()){
-  wp_enqueue_style('mrseo-pl-services',get_template_directory_uri().'/assets/pl-services.css',array('mrseo-international'),'1.0.0');
-  wp_enqueue_style('mrseo-pl-unique-scenes',get_template_directory_uri().'/assets/pl-unique-scenes.css',array('mrseo-pl-services'),'1.0.0');
- }
  if(function_exists('mrseo_de_service_route') && mrseo_de_service_route()){
   wp_enqueue_style('mrseo-de-services-base',get_template_directory_uri().'/assets/pl-services.css',array('mrseo-international'),'1.0.0');
   wp_enqueue_style('mrseo-de-art-base',get_template_directory_uri().'/assets/pl-unique-scenes.css',array('mrseo-de-services-base'),'1.0.0');
@@ -231,7 +227,7 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-ua-four-service-visuals',
    get_template_directory_uri().'/assets/ua-four-service-visuals.css',array('mrseo-uk-rest'),'1.0.0');
  }
- if(in_array(mrseo_locale(),array('uk','ru'),true) && in_array(mrseo_slug(),array('about','portfolio','contact','web-development'),true)){
+ if(in_array(mrseo_locale(),array('uk','ru','pl'),true) && in_array(mrseo_slug(),array('about','portfolio','contact','web-development'),true)){
   $ua_polish_deps=mrseo_slug()==='about'?array('mrseo-about'):(mrseo_slug()==='web-development'?array('mrseo-development'):array('mrseo-style'));
   wp_enqueue_style('mrseo-uk-polish',get_template_directory_uri().'/assets/uk-interior-polish.css',$ua_polish_deps,'1.0.0');
  }
@@ -242,7 +238,7 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-ua-four-service-visuals',
    get_template_directory_uri().'/assets/ua-four-service-visuals.css',array($ua_final_base),'1.0.0');
  }
- if(mrseo_locale()==='uk' && in_array(mrseo_slug(),array('seo-audit','performance-max','about','portfolio','contact'),true)){
+ if((mrseo_locale()==='uk' && in_array(mrseo_slug(),array('seo-audit','performance-max','about','portfolio','contact'),true))||(mrseo_locale()==='pl' && in_array(mrseo_slug(),array('about','portfolio','contact'),true))){
   $ua_final_dep=in_array(mrseo_slug(),array('seo-audit','performance-max'),true)?
    'mrseo-ua-four-service-visuals':'mrseo-uk-polish';
   wp_enqueue_style('mrseo-ua-final-interiors',
@@ -300,7 +296,7 @@ function mrseo_assets(){
  // Shared compact language dropdown, loaded after both header variants' styles.
  wp_enqueue_style('mrseo-language-dropdown',get_template_directory_uri().'/assets/language-dropdown.css',array('mrseo-style'),'1.0.2');
  wp_enqueue_style('mrseo-services-menu-toggle',get_template_directory_uri().'/assets/services-menu-toggle.css',array('mrseo-style'),'2.6.0');
- if(mrseo_locale()==='uk'){
+ if(in_array(mrseo_locale(),array('uk','pl'),true)){
   wp_enqueue_style('mrseo-ua-simple-menu',get_template_directory_uri().'/assets/ua-simple-menu.css',array('mrseo-services-menu-toggle'),'1.1.0');
   wp_enqueue_style('mrseo-ua-catalog-header',get_template_directory_uri().'/assets/ua-catalog-header.css',array('mrseo-ua-simple-menu'),'4.0.1');
  }
@@ -308,7 +304,7 @@ function mrseo_assets(){
  // After theme/intl footer styles: fix the old .footer .container flex layout and normalize full-width footer.
  wp_enqueue_style('mrseo-footer-layout-premium',get_template_directory_uri().'/assets/footer-layout-premium.css',array('mrseo-footer-contact-channels'),'1.0.0');
  wp_enqueue_script('mrseo-ui',get_template_directory_uri().'/assets/site.js',array(),'3.7.5',true);
- wp_enqueue_style('mrseo-contact-ui',get_template_directory_uri().'/assets/contact-ui.css',array('mrseo-footer-layout-premium'),'1.0.5');
+ wp_enqueue_style('mrseo-contact-ui',get_template_directory_uri().'/assets/contact-ui.css',array('mrseo-footer-layout-premium'),mrseo_locale()==='pl'?'1.0.6':'1.0.5');
  wp_enqueue_script('mrseo-contact-ui',get_template_directory_uri().'/assets/contact-ui.js',array(),'1.0.0',true);
 }
 add_action('wp_enqueue_scripts','mrseo_assets');
@@ -332,6 +328,7 @@ add_action('wp_enqueue_scripts',static function(){
 },130);
 
 function mrseo_meta_description(){
+ if(mrseo_pl_service_route())return;
  // Real RU counterparts own their page-specific metadata; suppress generic fallback.
  if(mrseo_locale()==='ru'&&(mrseo_ru_dev_route()||mrseo_ru_price_route()||mrseo_ru_expansion_route()||mrseo_ru_hs_key()))return;
  $ruSemantic=mrseo_ru_semantic_current();
@@ -419,7 +416,7 @@ function mrseo_handle_contact($direct_ua=false) {
  };
  if ($_SERVER['REQUEST_METHOD']!=='POST' || !isset($_POST['mrseo_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['mrseo_nonce'])),'mrseo_contact_submit')) {return $finish('invalid');}
  if(!empty($_POST['contact_company_extra'])) {
-  if(in_array($post_lang,array('uk','ru','en'),true))return $finish('invalid');
+  if($direct_ua||in_array($post_lang,array('uk','ru','en'),true))return $finish('invalid');
   wp_safe_redirect($redirect);exit;
  }
  $name=mb_substr(sanitize_text_field(wp_unslash($_POST['contact_name']??'')),0,90);
@@ -452,7 +449,7 @@ add_action('admin_post_nopriv_mrseo_contact','mrseo_handle_contact');
 add_action('admin_post_mrseo_contact','mrseo_handle_contact');
 // Direct frontend submission avoids hosting/security redirects of wp-admin/admin-post.php.
 add_action('template_redirect',static function(){
- if(!in_array(mrseo_locale(),array('uk','ru','en'),true)||mrseo_slug()!=='contact'||($_SERVER['REQUEST_METHOD']??'')!=='POST')return;
+ if(!in_array(mrseo_locale(),array('uk','ru','en','pl'),true)||mrseo_slug()!=='contact'||($_SERVER['REQUEST_METHOD']??'')!=='POST')return;
  if(sanitize_key(wp_unslash($_POST['action']??''))!=='mrseo_contact')return;
  if(!defined('DONOTCACHEPAGE'))define('DONOTCACHEPAGE',true);
  nocache_headers();
