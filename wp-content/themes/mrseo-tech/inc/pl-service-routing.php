@@ -2,6 +2,9 @@
 if(!defined('ABSPATH'))exit;
 require_once __DIR__.'/pl-service-content.php';
 require_once __DIR__.'/pl-master-commercial.php';
+require_once __DIR__.'/pl-master-sections.php';
+require_once __DIR__.'/pl-services-text.php';
+require_once __DIR__.'/pl-editorial-text.php';
 /** Complete Poland-only landings. Other locales intentionally use their own existing pages. */
 function mrseo_pl_service_route(){
  if(mrseo_locale()!=='pl')return false;
@@ -16,7 +19,23 @@ add_action('init',function(){
 },11);
 add_filter('pre_handle_404',function($pre){return mrseo_pl_service_route()?true:$pre;},95);
 add_filter('template_include',function($template){
- return mrseo_pl_service_route()?get_template_directory().(mrseo_pl_master_route()?'/premium-ua-commercial.php':'/pl-service-landing.php'):$template;
+ if(mrseo_locale()!=='pl')return $template;
+ if(!mrseo_pl_service_route()){
+  if(!mrseo_valid_route())return $template;
+  $editorial=match(mrseo_slug()){
+   ''=>'home-uk-premium.php',
+   'about'=>'about-localized.php',
+   'contact'=>'contact-localized.php',
+   'portfolio'=>'experience-uk.php',
+   default=>null,
+  };
+  return $editorial?get_template_directory().'/'.$editorial:$template;
+ }
+ $slug=mrseo_slug();
+ if(mrseo_pl_master_route())$file='premium-ua-commercial.php';
+ elseif(in_array($slug,array('seo','google-ads','web-development'),true))$file='premium-ua-interior.php';
+ else $file='premium-seo-cluster.php';
+ return get_template_directory().'/'.$file;
 },110);
 add_filter('pre_get_document_title',function($title){
  $page=mrseo_pl_service_route()?mrseo_pl_service_page():null;
@@ -29,9 +48,9 @@ add_action('wp_head',function(){
  // One canonical and reciprocal hreflang set is rendered by international-seo.php.
 },3);
 add_action('init',function(){
- if(get_option('mrseo_pl_service_rules_v2')!=='ready'){
+ if(get_option('mrseo_pl_service_rules_v3')!=='ready'){
   flush_rewrite_rules(false);
-  update_option('mrseo_pl_service_rules_v2','ready',false);
+  update_option('mrseo_pl_service_rules_v3','ready',false);
  }
 },35);
 
@@ -85,3 +104,18 @@ function mrseo_render_pl_mega_menu($mobile=false){
  echo '</div><div class="mrseo-mega-bottom"><div class="mrseo-mega-bottom-copy"><strong>Potrzebujesz czegoś innego?</strong><p>Nowa strona, sklep, kampania czy problem techniczny? Opisz sytuację — dobierzemy odpowiedni zakres pracy.</p></div>';
  echo '<a class="mrseo-mega-contact" href="'.esc_url(mrseo_url('contact','pl')).'">Opisz swój projekt <span aria-hidden="true">↗</span></a></div></div>';
 }
+
+
+add_action('wp_enqueue_scripts',static function(){
+ if(mrseo_locale()!=='pl'||!in_array(mrseo_slug(),array('about','contact','portfolio','privacy'),true))return;
+ mrseo_pl_attach_native_styles('mrseo-style');
+},999);
+
+add_action('wp_enqueue_scripts',static function(){
+ if(mrseo_locale()!=='pl'||mrseo_slug()===''||!mrseo_i18n_current_entry())return;
+ $uri=get_template_directory_uri();
+ wp_enqueue_style('mrseo-pl-brand-accents',$uri.'/assets/ua-brand-accents.css',array('mrseo-style'),'1.0.2');
+ if(in_array(mrseo_slug(),array('about','contact'),true)){
+  wp_enqueue_style('mrseo-pl-editorial-finish',$uri.'/assets/ua-nondev-premium-finish.css',array('mrseo-pue'),'1.0.0');
+ }
+},130);

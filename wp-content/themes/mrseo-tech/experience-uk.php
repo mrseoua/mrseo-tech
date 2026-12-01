@@ -1,5 +1,6 @@
 <?php
 if(!defined('ABSPATH'))exit;
+$pl=mrseo_locale()==='pl';
 get_header();
 ?>
 <style id="mrseo-experience-style">
@@ -42,7 +43,7 @@ get_header();
 </style>
 <div class="mx-experience" data-experience="uk">
  <section class="mx-wrap mx-hero" aria-labelledby="mx-title">
-  <div><span class="mx-kicker">НАШ ДОСВІД / MRSEO.TECH</span><h1 id="mx-title">Ваш бізнес. Ваші дані. <em>Наша відповідальність.</em></h1><p class="mx-intro">Команда з 10-річним професійним досвідом у SEO, Google Ads, створенні сайтів та цифрових технологіях.</p></div>
+  <div><span class="mx-kicker"><?php echo esc_html(mrseo_pl_editorial_text('НАШ ДОСВІД / MRSEO.TECH'));?></span><h1 id="mx-title"><?php echo esc_html(mrseo_pl_editorial_text('Ваш бізнес. Ваші дані.'));?> <em><?php echo esc_html(mrseo_pl_editorial_text('Наша відповідальність.'));?></em></h1><p class="mx-intro"><?php echo esc_html(mrseo_pl_editorial_text('Команда з 10-річним професійним досвідом у SEO, Google Ads, створенні сайтів та цифрових технологіях.'));?></p></div>
   <div class="mx-art" aria-hidden="true">
    <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -66,13 +67,13 @@ get_header();
    </svg><span class="mx-art-label">MRSEO / CONFIDENTIALITY</span>
   </div>
  </section>
- <section class="mx-wrap mx-policy" aria-labelledby="mx-policy-title"><div><span class="mx-kicker">ПРОФЕСІЙНА ЕТИКА</span><h2 id="mx-policy-title">Довіра важливіша за публічність.</h2></div><div><p>Ми свідомо не публікуємо імена наших клієнтів, їхні фінансові показники, рекламні бюджети, стратегії просування та внутрішні бізнес-процеси.</p><p>Результати нашої роботи належать нашим клієнтам. Ми не використовуємо їхні комерційні дані для власної реклами.</p></div></section>
- <div class="mx-wrap mx-values" aria-label="Принципи роботи">
- <?php $values=array('Конфіденційність'=>'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/>','Захист інформації'=>'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>','Професійна етика'=>'<path d="M4 12 8 5l4 2 4-2 4 7-7 7-3-1-6-6zM9 10l3-3m-1 8 3 3"/>','Відповідальність'=>'<path d="M6 3h9l4 4v14H6zM15 3v5h4m-9 6 2 2 4-5"/>');foreach($values as $label=>$svg):?>
+ <section class="mx-wrap mx-policy" aria-labelledby="mx-policy-title"><div><span class="mx-kicker"><?php echo esc_html(mrseo_pl_editorial_text('ПРОФЕСІЙНА ЕТИКА'));?></span><h2 id="mx-policy-title"><?php echo esc_html(mrseo_pl_editorial_text('Довіра важливіша за публічність.'));?></h2></div><div><p><?php echo esc_html(mrseo_pl_editorial_text('Ми свідомо не публікуємо імена наших клієнтів, їхні фінансові показники, рекламні бюджети, стратегії просування та внутрішні бізнес-процеси.'));?></p><p><?php echo esc_html(mrseo_pl_editorial_text('Результати нашої роботи належать нашим клієнтам. Ми не використовуємо їхні комерційні дані для власної реклами.'));?></p></div></section>
+ <div class="mx-wrap mx-values" aria-label="<?php echo esc_attr(mrseo_pl_editorial_text('Принципи роботи'));?>">
+ <?php $values=array(mrseo_pl_editorial_text('Конфіденційність')=>'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/>',mrseo_pl_editorial_text('Захист інформації')=>'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',mrseo_pl_editorial_text('Професійна етика')=>'<path d="M4 12 8 5l4 2 4-2 4 7-7 7-3-1-6-6zM9 10l3-3m-1 8 3 3"/>',mrseo_pl_editorial_text('Відповідальність')=>'<path d="M6 3h9l4 4v14H6zM15 3v5h4m-9 6 2 2 4-5"/>');foreach($values as $label=>$svg):?>
  <div class="mx-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $svg;?></svg><h3><?php echo esc_html($label);?></h3></div>
  <?php endforeach;?>
  </div>
- <section class="mx-wrap mx-skills" aria-labelledby="mx-skills-title"><span class="mx-kicker">КОМПЕТЕНЦІЇ</span><h2 id="mx-skills-title">Досвід, який працює на ваш бізнес.</h2><p>Працюємо з інтернет-магазинами, локальним бізнесом та компаніями, яким потрібні цифрові рішення.</p><div class="mx-skills-grid"><?php foreach(array('seo'=>'SEO-просування','google-ads'=>'Google Ads','horoshop'=>'Інтернет-магазини на Хорошоп','service-websites'=>'Створення сайтів','web-development'=>'Веброзробка та автоматизація') as $slug=>$label):?><a class="mx-skill" href="<?php echo esc_url(mrseo_url($slug,'uk'));?>"><?php echo esc_html($label);?><span aria-hidden="true">↗</span></a><?php endforeach;?></div></section>
- <section class="mx-wrap mx-cta"><h2>Зосереджені на вашому бізнесі, а не на власній публічності.</h2><a class="mx-button" href="<?php echo esc_url(mrseo_url('contact','uk'));?>">Обговорити співпрацю ↗</a></section>
+ <section class="mx-wrap mx-skills" aria-labelledby="mx-skills-title"><span class="mx-kicker"><?php echo esc_html(mrseo_pl_editorial_text('КОМПЕТЕНЦІЇ'));?></span><h2 id="mx-skills-title"><?php echo esc_html(mrseo_pl_editorial_text('Досвід, який працює на ваш бізнес.'));?></h2><p><?php echo esc_html(mrseo_pl_editorial_text('Працюємо з інтернет-магазинами, локальним бізнесом та компаніями, яким потрібні цифрові рішення.'));?></p><div class="mx-skills-grid"><?php foreach(array('seo'=>mrseo_pl_editorial_text('SEO-просування'),'google-ads'=>'Google Ads','horoshop'=>mrseo_pl_editorial_text('Інтернет-магазини на Хорошоп'),'service-websites'=>mrseo_pl_editorial_text('Створення сайтів'),'web-development'=>mrseo_pl_editorial_text('Веброзробка та автоматизація')) as $slug=>$label):?><a class="mx-skill" href="<?php echo esc_url(mrseo_url($pl?(array('horoshop'=>'tworzenie-sklepow-internetowych','service-websites'=>'tworzenie-stron-internetowych')[$slug]??$slug):$slug,$pl?'pl':'uk'));?>"><?php echo esc_html($label);?><span aria-hidden="true">↗</span></a><?php endforeach;?></div></section>
+ <section class="mx-wrap mx-cta"><h2><?php echo esc_html(mrseo_pl_editorial_text('Зосереджені на вашому бізнесі, а не на власній публічності.'));?></h2><a class="mx-button" href="<?php echo esc_url($pl?mrseo_url('contact','pl'):mrseo_url('contact','uk'));?>"><?php echo esc_html(mrseo_pl_editorial_text('Обговорити співпрацю ↗'));?></a></section>
 </div>
 <?php get_footer();?>

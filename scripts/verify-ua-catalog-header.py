@@ -23,7 +23,7 @@ assert "background:#252b27" not in css and "background:linear-gradient(120deg,#f
 import subprocess,json
 source=(r/"inc/mega-menu-trial.php").read_text()
 groups=json.loads(source.split("<<<'MRSEO_UA_MENU_GROUPS'\n",1)[1].split("\nMRSEO_UA_MENU_GROUPS",1)[0])
-php='''define("ABSPATH",1); function mrseo_ua_menu_groups(){return json_decode(base64_decode($GLOBALS["g"]),true);} function mrseo_slug(){return "";} function esc_url($v){return $v;} function esc_html($v){return $v;} function esc_attr($v){return $v;} function mrseo_url($v="",$l="uk"){return "/".$v."/";} function mrseo_hs_url($v){return "/horoshop/".$v."/";} function home_url($v){return $v;} '''
+php='''define("ABSPATH",1); function mrseo_ua_menu_groups(){return json_decode(base64_decode($GLOBALS["g"]),true);} function mrseo_slug(){return "";} function mrseo_locale(){return "uk";} function esc_url($v){return $v;} function esc_html($v){return $v;} function esc_attr($v){return $v;} function mrseo_url($v="",$l="uk"){return "/".$v."/";} function mrseo_hs_url($v){return "/horoshop/".$v."/";} function home_url($v){return $v;} '''
 import base64,re
 from html.parser import HTMLParser
 class Links(HTMLParser):

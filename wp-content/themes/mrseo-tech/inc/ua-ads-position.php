@@ -3,6 +3,8 @@ if(!defined('ABSPATH'))exit;
 /** Ukrainian Ads positioning: one renderer, seven service-specific messages. */
 function mrseo_ads_position_copy($slug){
  if(mrseo_locale()==='pl'){
+  $copy=mrseo_pl_ads_position($slug);
+  if($copy)return $copy;
   return json_decode(<<<'MRSEO_PL_ADS_POSITION'
 {"google-ads-audit":{"hero":"Nie sprzedajemy drogiego audytu dla samego raportu PDF.","headline":["Nie kolejna prezentacja.","Konkretna odpowiedź, gdzie trafia budżet."],"items":[["Nie wymyślamy problemów, żeby sprzedać stałą obsługę.","Sprawdzamy koszty, konfigurację kampanii i wiarygodność konwersji."],["Nie zostawiamy Cię z wykresami bez wyjaśnienia.","Otrzymujesz wnioski i priorytety poprawek. Wdrożenie uzgadniamy oddzielnie."]],"close":"Jednorazowy audyt bez obowiązku zamawiania stałej obsługi."},"merchant-center":{"hero":"Nie sprzedajemy zbędnych zmian ani gwarancji odblokowania.","headline":["Nie płać za przypadkowe zmiany.","Najpierw ustalmy przyczynę odrzucenia."],"items":[["Nie naliczamy opłat za niepotrzebną przebudowę katalogu.","Sprawdzamy komunikaty Google, dane produktów, ceny, dostępność i zgodność strony."],["Nie gwarantujemy odblokowania konta.","Wyjaśniamy, co można poprawić, co zależy od Google i jaki zakres prac uzgadniamy."]],"close":"Osobną diagnostykę można zamówić bez obsługi kampanii reklamowych."}}
 MRSEO_PL_ADS_POSITION

@@ -85,4 +85,24 @@ Other existing PL routes (retain): service-business-seo, local-google-ads, corpo
 - tworzenie aplikacji mobilnych: Microsoft, Jotform and 4bsystems guide; mixed intent.
 - geo seo: educational/video/dictionary results. Do not equate broad term volume with sales demand.
 
-This is an initial market map, not a complete competitor-page content audit. Before market release complete remaining cluster SERP checks and competitor service/coverage review; apply the map to unique Polish metadata and copy, and verify no duplicate intent. Existing Polish content is not considered approved merely because it predates this work.
+This initial map records search demand, sampled result types and likely landing-page intent. The release decisions below add follow-up checks for candidate services and identify where the Polish pages address distinct tasks.
+
+## Release decisions — 2026-12-01
+
+Follow-up via Serpstat Google Poland (`g_pl`): `get_keywords_info` with missing-key reporting and `get_keyword_top` (up to four organic rows). Monthly query volumes refer to individual queries. Raw CPC and difficulty were not used to decide which services to launch.
+
+| Query | Monthly volume | SERP or delivery evidence | Decision |
+|---|---:|---|---|
+| wdrożenie ga4 | 70 | MBridge, Digitalk, Pikseo and Suasio all rank implementation pages. Existing GA4 delivery covers GTM, conversion events and validation. | ADD `/pl/ga4-conversions/`, separate from analytics reporting. |
+| dedykowany system crm | 70 | Komplus, General Informatics and Synergius rank dedicated CRM offers. The active Ukrainian service demonstrates the supported scope. | ADD `/pl/crm-development/`; position as bespoke software with roles and integrations. |
+| kampanie performance max | 50 | Google Help and guides from Widoczni, Cube Group and KS occupy the sampled top four. | MERGE into campaign formats on `/pl/google-ads/`. Shopping retains product ad and catalogue intent. |
+| tworzenie stron wordpress | 320 | DIY homepage, YouTube and Reddit in the sampled top four. | MERGE into the website creation hub. Maintain an independent WordPress care page for existing sites. |
+| automatyzacja procesów w firmie | 140 | Lets Automate, ERP View, Kozminski and Deviniti guides in top four. | MERGE the supported work into web development and API integration. |
+| white label seo | 30 | A vendor homepage, two Polish explainer articles and FatJoe guidance. | DEFER until a distinct delivery proposition for agencies is available. |
+| zabezpieczenie strony wordpress | 10 | Related to existing site performance/security work. | KEEP `/pl/website-speed-security/` for a scoped technical review and fixes. WordPress care remains recurring maintenance. |
+| pozycjonowanie stron usługowych / pozycjonowanie firm usługowych | unavailable | No usable volume row or sampled top for the first variant. | KEEP `/pl/service-business-seo/`, focused on service pages and enquiries. |
+| google ads dla firm lokalnych / kampanie google ads dla lokalnych firm | unavailable | No usable volume row or sampled top for the first variant. | KEEP `/pl/local-google-ads/`, focused on service area, calls and forms. |
+| tworzenie stron korporacyjnych / strony internetowe dla dużych firm | unavailable | No usable volume row or sampled top for the first variant. | KEEP `/pl/corporate-websites/`, focused on structured offers and content ownership. |
+| optymalizacja szybkości strony wordpress | unavailable | No usable volume row or organic top in the follow-up. | MERGE into the existing performance/security page. |
+
+Keep dedicated store creation and platform selection as distinct intents. The commerce hub covers requirements from catalogue to order, while the WooCommerce/Shopify page helps select and implement a supported platform. Continue to defer dedicated Shoper, Base and Allegro integration offers, mobile development, AI agents, chatbots and white-label work on the evidence available for this release.

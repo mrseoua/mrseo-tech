@@ -15,7 +15,16 @@ function mrseo_pl_master_references(){return json_decode(<<<'MRSEO_PL_JSON'
   "api-integrations": "api-integrations",
   "web-applications": "web-applications",
   "audyt-google-ads": "google-ads-audit",
-  "problemy-merchant-center": "merchant-center"
+  "problemy-merchant-center": "merchant-center",
+  "local-google-ads": "local-google-ads",
+  "google-shopping": "google-shopping",
+  "tworzenie-sklepow-internetowych": "online-store-development",
+  "sklepy-woocommerce-shopify": "online-store-development",
+  "tworzenie-stron-internetowych": "service-websites",
+  "service-websites": "local-business-websites",
+  "analytics": "analytics",
+  "ga4-conversions": "ga4-conversions",
+  "crm-development": "crm-development"
 }
 MRSEO_PL_JSON
 ,true,512,JSON_THROW_ON_ERROR);}
@@ -160,9 +169,17 @@ function mrseo_pl_master_labels(){static $map=null;return $map??($map=json_decod
 MRSEO_PL_JSON
 ,true,512,JSON_THROW_ON_ERROR));}
 function mrseo_pl_master_art($id){
- ob_start();mrseo_puc_art($id);$svg=ob_get_clean();
- $svg=preg_replace_callback('~<text\\b([^>]*)>(.*?)</text>~su',static function($m){return '<text'.$m[1].'>'.esc_html(mrseo_pl_master_labels()[$m[2]]??$m[2]).'</text>';},$svg);
- if(!$svg||preg_match('~\\p{Cyrillic}~u',$svg)){error_log('PL native art translation incomplete: '.$id);return;}
+ mrseo_pl_render_art('mrseo_puc_art',$id);
+}
+function mrseo_pl_render_art($renderer,$id){
+ ob_start();
+ $renderer($id);
+ $svg=ob_get_clean();
+ $labels=mrseo_pl_master_labels()+mrseo_pl_additional_art_labels();
+ $svg=preg_replace_callback('~<text\b([^>]*)>(.*?)</text>~su',static function($match)use($labels){
+  return '<text'.$match[1].'>'.esc_html($labels[$match[2]]??html_entity_decode($match[2],ENT_QUOTES,'UTF-8')).'</text>';
+ },$svg);
+ if(!$svg||preg_match('~\p{Cyrillic}~u',$svg)){error_log('PL native art translation incomplete: '.$id);return;}
  echo $svg;
 }
 function mrseo_pl_master_copy($slug,$art){
@@ -231,10 +248,25 @@ function mrseo_pl_master_copy($slug,$art){
   ]
 }
 MRSEO_PL_JSON
-,true,512,JSON_THROW_ON_ERROR)[$slug];
- $parent=in_array($slug,array('audyt-google-ads','problemy-merchant-center'),true)?'google-ads':(in_array($slug,array('catalog-automation','store-conversion','store-migration'),true)?'tworzenie-sklepow-internetowych':(in_array($slug,array('landing-pages','corporate-websites','website-redesign','opieka-wordpress'),true)?'tworzenie-stron-internetowych':'web-development'));
- $group=$parent==='google-ads'?'Google Ads':($parent==='tworzenie-sklepow-internetowych'?'Sklepy internetowe':($parent==='tworzenie-stron-internetowych'?'Strony internetowe':'Aplikacje i integracje'));
+,true,512,JSON_THROW_ON_ERROR)[$slug]??mrseo_pl_service_approach($slug);
+ $parent=match($slug){
+  'audyt-google-ads','problemy-merchant-center','local-google-ads','google-shopping'=>'google-ads',
+  'catalog-automation','store-conversion','store-migration','sklepy-woocommerce-shopify'=>'tworzenie-sklepow-internetowych',
+  'service-websites','landing-pages','corporate-websites','website-redesign','opieka-wordpress','website-speed-security'=>'tworzenie-stron-internetowych',
+  'ga4-conversions'=>'analytics',
+  'tworzenie-sklepow-internetowych','tworzenie-stron-internetowych','analytics'=>null,
+  default=>'web-development',
+ };
+ $group=match($parent){
+  'google-ads'=>'Google Ads',
+  'tworzenie-sklepow-internetowych'=>'Sklepy internetowe',
+  'tworzenie-stron-internetowych'=>'Strony internetowe',
+  'analytics'=>'Analityka internetowa',
+  null=>$p['kicker'],
+  default=>'Aplikacje i integracje',
+ };
+ $labels=mrseo_pl_master_labels()+mrseo_pl_additional_art_labels();
  $work=$p['process'];if(count($work)===4){$work[2][1].=' '.$work[3][0].': '.$work[3][1];array_pop($work);}
- $result=implode(' · ',array_column($p['outcomes'],0)).'.';
- return array('title'=>explode(' | ',$p['title'])[0],'group'=>$group,'parent'=>$parent,'kicker'=>$p['kicker'],'headline'=>$p['hero'],'lead'=>$p['lead'],'button'=>$p['cta'],'foot'=>$p['risk'],'label'=>mrseo_pl_master_labels()[$art['label']]??$p['kicker'],'tabs'=>array_map(static function($v,$i)use($p){return array(mrseo_pl_master_labels()[$v]??$v,$p['process'][$i][1]);},$art['phases'],array_keys($art['phases'])),'pains'=>$p['problems'],'problemHeading'=>$p['intro'],'problemLead'=>$p['introText'],'benefits'=>$work,'sectionTitle'=>'Co dokładnie <em>zrobimy?</em>','resultTitle'=>'Co otrzymuje Twoja firma','result'=>$result,'faq'=>$p['faq'],'faqHeading'=>'Najważniejsze pytania.','ctaTitle'=>$p['cta'].'.','ctaLead'=>$p['example'][1].' '.$p['example'][2],'related'=>$p['related'],'approach'=>array('heading'=>array_slice($approach,0,2),'body'=>$approach[2]));
+ $result=$p['outcomes'][0][1];
+ return array('title'=>explode(' | ',$p['title'])[0],'group'=>$group,'parent'=>$parent,'kicker'=>$p['kicker'],'headline'=>$p['hero'],'lead'=>$p['lead'],'button'=>$p['cta'],'foot'=>$p['risk'],'label'=>$labels[$art['label']]??$p['kicker'],'tabs'=>array_map(static function($v,$i)use($p,$labels){return array($labels[$v]??$v,$p['process'][$i][1]);},$art['phases'],array_keys($art['phases'])),'pains'=>$p['problems'],'problemHeading'=>$p['intro'],'problemLead'=>$p['introText'],'benefits'=>$work,'sectionTitle'=>'Co dokładnie <em>zrobimy?</em>','resultTitle'=>'Co otrzymuje Twoja firma','result'=>$result,'faq'=>$p['faq'],'faqHeading'=>'Najważniejsze pytania.','ctaTitle'=>$p['cta'].'.','ctaLead'=>$p['example'][1].' '.$p['example'][2],'related'=>$p['related'],'approach'=>array('heading'=>array_slice($approach,0,2),'body'=>$approach[2]),'plan'=>mrseo_pl_commercial_plan($slug));
 }

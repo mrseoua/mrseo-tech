@@ -103,25 +103,25 @@ function mrseo_render_ua_final_service($slug,$variant) {
 
 /** Ukrainian About page: complementary capabilities presented once, not more method text. */
 function mrseo_render_ua_about_visual() {
- if(mrseo_locale()!=='uk')return;
+ if(!in_array(mrseo_locale(),array('uk','pl'),true))return;
  ?>
  <section class="uaf-story uaf-story--about" aria-labelledby="uaf-about-heading">
   <div class="container">
-   <div class="uaf-heading"><div><span class="uaf-eyebrow">СПІЛЬНА РОБОТА НАД ОДНІЄЮ ЗАДАЧЕЮ</span><h2 id="uaf-about-heading">Сайт, реклама й аналітика. <em>Не окремо одне від одного.</em></h2></div>
-    <p>Рішення в одній сфері може впливати на іншу. Тому дивимося на задачу бізнесу цілісно.</p></div>
+   <div class="uaf-heading"><div><span class="uaf-eyebrow"><?php echo esc_html(mrseo_pl_editorial_text('СПІЛЬНА РОБОТА НАД ОДНІЄЮ ЗАДАЧЕЮ'));?></span><h2 id="uaf-about-heading"><?php echo esc_html(mrseo_pl_editorial_text('Сайт, реклама й аналітика.'));?> <em><?php echo esc_html(mrseo_pl_editorial_text('Не окремо одне від одного.'));?></em></h2></div>
+    <p><?php echo esc_html(mrseo_pl_editorial_text('Рішення в одній сфері може впливати на іншу. Тому дивимося на задачу бізнесу цілісно.'));?></p></div>
    <div class="uaf-capability-card">
-    <div class="uaf-network" role="img" aria-label="Візуальна схема: SEO, реклама, дані та розробка пов'язані з бізнесовою задачею"><?php if(function_exists('mrseo_pue_art'))mrseo_pue_art('about-network','pue-network-overlay');?>
-     <div class="uaf-network-center"><span>ВАША ЗАДАЧА</span><strong>Знайти рішення</strong></div>
+    <div class="uaf-network" role="img" aria-label="<?php echo esc_attr(mrseo_pl_editorial_text('Візуальна схема: SEO, реклама, дані та розробка пов\'язані з бізнесовою задачею'));?>"><?php if(function_exists('mrseo_pue_art'))mrseo_pue_art('about-network','pue-network-overlay');?>
+     <div class="uaf-network-center"><span><?php echo esc_html(mrseo_pl_editorial_text('ВАША ЗАДАЧА'));?></span><strong><?php echo esc_html(mrseo_pl_editorial_text('Знайти рішення'));?></strong></div>
      <div class="uaf-network-satellite uaf-network-satellite--seo">SEO</div>
      <div class="uaf-network-satellite uaf-network-satellite--ads">Google Ads</div>
-     <div class="uaf-network-satellite uaf-network-satellite--data">Аналітика</div>
-     <div class="uaf-network-satellite uaf-network-satellite--dev">Розробка</div>
+     <div class="uaf-network-satellite uaf-network-satellite--data"><?php echo esc_html(mrseo_pl_editorial_text('Аналітика'));?></div>
+     <div class="uaf-network-satellite uaf-network-satellite--dev"><?php echo esc_html(mrseo_pl_editorial_text('Розробка'));?></div>
     </div>
     <div class="uaf-capability-copy">
-     <span class="uaf-eyebrow">НАША ЛОГІКА</span>
-     <h3>Не продавати зайве. <em>Розв’язати головне.</em></h3>
-     <p>Якщо проблемі достатньо виправлення вимірювання, не пропонуємо новий сайт. Якщо реклама веде на незручну сторінку — починаємо з перевірки цього шляху.</p>
-     <a href="<?php echo esc_url(mrseo_url('contact'));?>">Обговорити вашу задачу <span aria-hidden="true">↗</span></a>
+     <span class="uaf-eyebrow"><?php echo esc_html(mrseo_pl_editorial_text('НАША ЛОГІКА'));?></span>
+     <h3><?php echo esc_html(mrseo_pl_editorial_text('Не продавати зайве.'));?> <em><?php echo esc_html(mrseo_pl_editorial_text('Розв’язати головне.'));?></em></h3>
+     <p><?php echo esc_html(mrseo_pl_editorial_text('Якщо проблемі достатньо виправлення вимірювання, не пропонуємо новий сайт. Якщо реклама веде на незручну сторінку — починаємо з перевірки цього шляху.'));?></p>
+     <a href="<?php echo esc_url(mrseo_url('contact'));?>"><?php echo esc_html(mrseo_pl_editorial_text('Обговорити вашу задачу'));?> <span aria-hidden="true">↗</span></a>
     </div>
    </div>
   </div>
@@ -149,15 +149,15 @@ function mrseo_render_ua_portfolio_visual() {
 
 /** Ukrainian contact: minimal help strip; must never change post form. */
 function mrseo_render_ua_contact_visual() {
- if(mrseo_locale()!=='uk')return;
+ if(!in_array(mrseo_locale(),array('uk','pl'),true))return;
  ?>
  <section class="uaf-contact-guide" aria-labelledby="uaf-contact-heading">
   <div class="container">
-   <div class="uaf-contact-guide-top"><span class="uaf-eyebrow">ПОЧАТИ ПРОСТО</span><h2 id="uaf-contact-heading">Не потрібне технічне завдання. <em>Достатньо описати проблему.</em></h2></div>
+   <div class="uaf-contact-guide-top"><span class="uaf-eyebrow"><?php echo esc_html(mrseo_pl_editorial_text('ПОЧАТИ ПРОСТО'));?></span><h2 id="uaf-contact-heading"><?php echo esc_html(mrseo_pl_editorial_text('Не потрібне технічне завдання.'));?> <em><?php echo esc_html(mrseo_pl_editorial_text('Достатньо описати проблему.'));?></em></h2></div>
    <ol class="uaf-contact-steps">
-    <li><span>01</span><div><?php if(function_exists('mrseo_pue_art'))mrseo_pue_art('contact-describe');?><strong>Опишіть ситуацію</strong><p>Що зараз не працює або що хочете створити.</p></div></li>
-    <li><span>02</span><div><?php if(function_exists('mrseo_pue_art'))mrseo_pue_art('contact-address');?><strong>Залиште контакт</strong><p>Можна додати адресу сайту, якщо він уже є.</p></div></li>
-    <li><span>03</span><div><?php if(function_exists('mrseo_pue_art'))mrseo_pue_art('contact-next');?><strong>Обговоримо наступний крок</strong><p>Уточнимо задачу й можливі способи її вирішення.</p></div></li>
+    <li><span>01</span><div><?php if(function_exists('mrseo_pue_art'))mrseo_pue_art('contact-describe');?><strong><?php echo esc_html(mrseo_pl_editorial_text('Опишіть ситуацію'));?></strong><p><?php echo esc_html(mrseo_pl_editorial_text('Що зараз не працює або що хочете створити.'));?></p></div></li>
+    <li><span>02</span><div><?php if(function_exists('mrseo_pue_art'))mrseo_pue_art('contact-address');?><strong><?php echo esc_html(mrseo_pl_editorial_text('Залиште контакт'));?></strong><p><?php echo esc_html(mrseo_pl_editorial_text('Можна додати адресу сайту, якщо він уже є.'));?></p></div></li>
+    <li><span>03</span><div><?php if(function_exists('mrseo_pue_art'))mrseo_pue_art('contact-next');?><strong><?php echo esc_html(mrseo_pl_editorial_text('Обговоримо наступний крок'));?></strong><p><?php echo esc_html(mrseo_pl_editorial_text('Уточнимо задачу й можливі способи її вирішення.'));?></p></div></li>
    </ol><?php if(function_exists('mrseo_pue_pause'))mrseo_pue_pause();?>
   </div>
  </section>

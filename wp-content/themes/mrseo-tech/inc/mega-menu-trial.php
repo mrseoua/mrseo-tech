@@ -94,10 +94,10 @@ function mrseo_trial_menu_translations() {
  },
  "pl":{
   "seo":["Pozycjonowanie SEO","Pomagamy klientom znaleźć Twoją firmę w Google.","SEO lokalne","SEO sklepów internetowych","SEO stron usługowych","SEO międzynarodowe","Audyt SEO"],
-  "ads":["Google Ads","Reklamy nastawione na realne zapytania klientów.","Reklamy w wyszukiwarce Google","Google Shopping i Performance Max","Google Ads dla lokalnych firm","Audyt Google Ads","Google Merchant Center"],
+  "ads":["Google Ads","Reklamy nastawione na realne zapytania klientów.","Reklamy w wyszukiwarce Google","Reklama produktowa Google Shopping","Google Ads dla lokalnych firm","Audyt Google Ads","Google Merchant Center"],
   "commerce":["Sklepy internetowe","Tworzenie, rozwój i automatyzacja sprzedaży.","Tworzenie sklepów internetowych","Sklepy WooCommerce i Shopify","Optymalizacja konwersji sklepu","Automatyzacja sklepu","Modernizacja i migracja sklepu"],
-  "sites":["Tworzenie stron","Strony budujące zaufanie i pozyskujące zapytania.","Strony dla lokalnych firm","Strony firm usługowych","Landing page do reklam","Strony firmowe","Redesign i modernizacja stron"],
-  "dev":["Web development","Rozwiązujemy problemy techniczne i automatyzujemy pracę.","Opieka i rozbudowa stron","Integracje i automatyzacja","Szybkość, bezpieczeństwo i dostępność","CRM i panele klientów","Aplikacje webowe i MVP"],
+  "sites":["Tworzenie stron","Strony budujące zaufanie i pozyskujące zapytania.","Tworzenie stron dla firm","Strony firm usługowych","Landing page do reklam","Strony firmowe","Redesign i modernizacja stron"],
+  "dev":["Web development","Rozwiązujemy problemy techniczne i automatyzujemy pracę.","Opieka i rozbudowa stron","Integracje i automatyzacja","Szybkość, bezpieczeństwo i dostępność","Aplikacje i systemy dla firm","Aplikacje webowe i MVP","Dedykowane systemy CRM"],
   "bottom":["Nie widzisz odpowiedniej usługi?","Opisz potrzebę lub problem — zaproponujemy rozwiązanie.","Porozmawiajmy o projekcie"]
  },
  "es":{
@@ -464,7 +464,7 @@ function mrseo_trial_menu_route_map($locale) {
   'ads'=>array('google-ads','google-shopping','local-google-ads','audyt-google-ads','problemy-merchant-center'),
   'commerce'=>array('tworzenie-sklepow-internetowych','sklepy-woocommerce-shopify','store-conversion','catalog-automation','store-migration'),
   'sites'=>array('tworzenie-stron-internetowych','service-websites','landing-pages','corporate-websites','website-redesign'),
-  'dev'=>array('opieka-wordpress','api-integrations','website-speed-security','web-development','web-applications')
+  'dev'=>array('opieka-wordpress','api-integrations','website-speed-security','web-development','web-applications','crm-development')
  );
  if($locale==='nl')return array(
    'seo'=>array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),

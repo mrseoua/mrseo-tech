@@ -1,35 +1,46 @@
-# Poland — UA design reference inventory (2026-12-01)
+# Poland — Ukrainian design references
 
-Actual Ukrainian route is the design master; map is not an hreflang assertion. Existing 25 menu routes plus SEO and analytics inventory, 27 distinct commercial routes. Twelve selected specialist routes now directly dispatch to `premium-ua-commercial.php`, the same PHP renderer as their UA counterparts, using localized data adapter `inc/pl-master-commercial.php` and actual UA SVG labels, styles and controls. No separate UK-derived layout. 72 SVGs checked statically for complete Polish text substitution. No visual parity claim until actual screenshots and geometry compared. The remaining families must be adapted using their actual UA PHP, not forced into this generic specialist renderer. Preserve main homepage Earth, 20 locales, existing URLs, noindex, contact and all existing UA behavior.
+The Polish release has 29 commercial pages and five homepage, editorial or legal pages. The active reference URLs below returned HTTP 200 in the isolated WordPress environment. Some formerly equivalent Ukrainian URLs now redirect. For those services, the Polish page retains the native Ukrainian specialist renderer and the archived service's own scene. The table also gives the active Ukrainian page used to compare visual treatment. Reference selection and SEO equivalence are independent.
 
-| PL URL | UA design URL | Template/family | Status |
-|---|---|---|---|
-| /pl/seo/ | /seo/ | native hub | Existing route, adapter not yet implemented |
-| /pl/ecommerce-seo/ | /ecommerce-seo/ | SEO reference sibling | Existing route, adapter not yet implemented |
-| /pl/local-seo/ | /local-seo/ | SEO reference | Existing route, adapter not yet implemented |
-| /pl/service-business-seo/ | /service-business-seo/ | SEO reference sibling | Existing route, adapter not yet implemented |
-| /pl/international-seo/ | /international-seo/ | SEO reference sibling | Existing route, adapter not yet implemented |
-| /pl/seo-audit/ | /seo-audit/ | SEO reference sibling | Existing route, adapter not yet implemented |
-| /pl/google-ads/ | /google-ads/ | native hub | Existing route, adapter not yet implemented |
-| /pl/google-shopping/ | /google-shopping/ | native paid campaign | Existing route, adapter not yet implemented |
-| /pl/local-google-ads/ | /local-google-ads/ | native paid campaign | Existing route, adapter not yet implemented |
-| /pl/audyt-google-ads/ | /google-ads-audit/ | native audit | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/problemy-merchant-center/ | /merchant-center/ | native merchant | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/tworzenie-sklepow-internetowych/ | /online-store-development/ | native commerce/catalog | Existing route, adapter not yet implemented |
-| /pl/sklepy-woocommerce-shopify/ | /online-store-development/ | native commerce, platform-specific copy | Existing route, adapter not yet implemented |
-| /pl/store-conversion/ | /store-conversion/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/catalog-automation/ | /catalog-automation/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/store-migration/ | /store-migration/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/tworzenie-stron-internetowych/ | /service-websites/ | native hub | Existing route, adapter not yet implemented |
-| /pl/service-websites/ | /local-business-websites/ | closest specialist, distinct from website hub | Existing route, adapter not yet implemented |
-| /pl/landing-pages/ | /landing-pages/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/corporate-websites/ | /corporate-websites/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/website-redesign/ | /website-redesign/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/opieka-wordpress/ | /website-maintenance/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/api-integrations/ | /api-integrations/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/website-speed-security/ | /website-speed-security/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/web-development/ | /web-development/ | native hub | Existing route, adapter not yet implemented |
-| /pl/web-applications/ | /web-applications/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |
-| /pl/analytics/ | /analytics/ | native analytics with plan/catalog | Existing route, adapter not yet implemented |
+| PL URL | Active UA reference | Native components and Polish adaptation |
+|---|---|---|
+| /pl/ | / | `home-uk-premium.php`, original Earth texture and animation, five Polish satellites, shared service cards with the shop catalogue in the commerce slot |
+| /pl/seo/ | /seo/ | `premium-ua-interior.php` and SEO hub, green planet, catalogue and mobile SEO disclosure |
+| /pl/ecommerce-seo/ | /ecommerce-seo/ | `premium-seo-cluster.php` and SEO reference sibling, categories and filters |
+| /pl/local-seo/ | /local-seo/ | `premium-seo-cluster.php` and local SEO reference, Maps and profile scene |
+| /pl/service-business-seo/ | /service-business-seo/ | SEO reference sibling, Polish service and contact intent |
+| /pl/international-seo/ | /international-seo/ | SEO reference sibling, local demand and mapped language addresses |
+| /pl/seo-audit/ | /seo-audit/ | SEO reference sibling, scanner and developer-ready audit findings |
+| /pl/google-ads/ | /google-ads/ | Native Ads hub, campaign planet, catalogue, actual costs and separate ad budget |
+| /pl/google-shopping/ | /google-shopping/ | `premium-ads-campaign-page.php`, product data, Shopping and purchase checks |
+| /pl/local-google-ads/ | /local-google-ads/ | Native paid-campaign page, Polish service area and enquiry measurement |
+| /pl/audyt-google-ads/ | /seo-audit/ | `premium-ua-commercial.php` and Ads positioning, archived `google-ads-audit` scene |
+| /pl/problemy-merchant-center/ | /google-shopping/ | Native specialist commercial renderer with archived `merchant-center` scene and Ads positioning |
+| /pl/tworzenie-sklepow-internetowych/ | /horoshop/ | Shared category orbit and shop planet, Polish shop catalogue followed by native commercial sequence |
+| /pl/sklepy-woocommerce-shopify/ | /landing-pages/ | Native specialist sequence, archived `online-store-development` artwork adapted to platform choice and checkout |
+| /pl/store-conversion/ | /landing-pages/ | Native specialist sequence, archived `store-conversion` purchase-path illustration |
+| /pl/catalog-automation/ | /business-automation/ | Native specialist sequence, archived `catalog-automation` supplier and SKU flow |
+| /pl/store-migration/ | /landing-pages/ | Native specialist sequence, archived `store-migration` data and address-map illustration |
+| /pl/tworzenie-stron-internetowych/ | /service-websites/ | Native websites hub, category planet, catalogue and site planning block |
+| /pl/service-websites/ | /local-business-websites/ | Native specialist sequence, mobile service and contact illustration |
+| /pl/landing-pages/ | /landing-pages/ | Native specialist sequence, ad → offer → form |
+| /pl/corporate-websites/ | /corporate-websites/ | Native specialist sequence, corporate offer and content ownership |
+| /pl/website-redesign/ | /corporate-websites/ | Native specialist sequence, archived `website-redesign` before/after scene |
+| /pl/opieka-wordpress/ | /corporate-websites/ | Native specialist sequence, archived `website-maintenance` backup and release steps |
+| /pl/api-integrations/ | /api-integrations/ | Native specialist sequence, Polish request and data exchange labels |
+| /pl/website-speed-security/ | /corporate-websites/ | Native specialist sequence, archived `website-speed-security` loading illustration |
+| /pl/web-development/ | /web-development/ | Native development hub, planet, service catalogue and three illustrated outcomes |
+| /pl/web-applications/ | /web-applications/ | Native specialist sequence, prototype, roles and delivery |
+| /pl/analytics/ | /business-dashboards/ | Native commercial sequence with archived `analytics` cross-source scene, plan and measurement catalogue |
+| /pl/ga4-conversions/ | /business-dashboards/ | Native specialist sequence with archived `ga4-conversions` event validation illustration |
+| /pl/crm-development/ | /crm-development/ | Native specialist sequence, queue, customer record and owner transitions |
+| /pl/about/ | /about/ | Native About template and editorial SVGs, Polish capability and work examples |
+| /pl/contact/ | /contact/ | Native contact guide, clickable briefs, direct Polish form and existing submission protections |
+| /pl/portfolio/ | /portfolio/ | Native Experience page, confidentiality illustration and Polish links |
+| /pl/privacy/ | /privacy/ | Native legal template, existing Polish legal copy and shared typography |
 
-For new commercial clusters in research/pl.md select the actual UA route/template first and establish real Polish intent/capability. Hubs retain their category planets, specialist pages use individual scenes. Include about/portfolio/contact/home parity separately; not part of this 27-route map. Do not release this partial market branch.
+Native style assets include `premium-ua-interiors.css`, `premium-ua-commercial.css`, `premium-ads-campaign.css`, `premium-seo-cluster.css`, `local-seo-reference.css`, `home-uk-premium.css`, `category-home.css`, `category-tiles.css` and `premium-ua-editorial.css`. Polish text and artwork labels are separate from the renderers. The Polish header shares the native five-column catalogue and exposes all 29 commercial destinations.
+
+## WordPress verification
+
+The four Playwright shards save 102 Polish and Ukrainian screenshot pairs across 360, 390 and 1440 px. For each pair the browser probes native artwork, layout, horizontal overflow, language and headings, and route-specific landmarks. It also tests the homepage headline height and Earth controls, category planet and inset CTA geometry, keyboard operation, SVG animation playback and reduced motion, navigation and the protected contact form. The Ukrainian URLs used by the screenshot tests follow the reference column above.

@@ -2,6 +2,7 @@
 if(!defined('ABSPATH'))exit;
 require_once __DIR__.'/pl-next-services.php';
 require_once __DIR__.'/pl-final-services.php';
+require_once __DIR__.'/pl-market-services.php';
 /** Polish-first original commercial landing content; country-specific without fake case claims. */
 function mrseo_pl_service_data(){
  static $pages=null;
@@ -634,7 +635,27 @@ function mrseo_pl_service_data(){
   }
 }
 MRSEO_PL_SERVICES;
-  $pages=array_merge(json_decode($json,true,512,JSON_THROW_ON_ERROR),mrseo_pl_next_service_data(),mrseo_pl_final_service_data());
+  $pages=array_merge(json_decode($json,true,512,JSON_THROW_ON_ERROR),mrseo_pl_next_service_data(),mrseo_pl_final_service_data(),mrseo_pl_market_service_data());
+  foreach(array('ecommerce-seo','seo-audit','google-ads','web-development') as $slug){
+   $original=mrseo_int_page('pl',$slug);
+   $pages[$slug]=array('title'=>$original['title'],'description'=>$original['description']);
+   if(!in_array($slug,array('ecommerce-seo','seo-audit'),true))continue;
+   $headline=explode(' <em>',str_replace('</em>','',$original['headline']));
+   $work=array_slice($original['verification'],0,3);
+   $pages[$slug]+=array(
+    'hero'=>$headline,'kicker'=>$original['eyebrow'],'lead'=>$original['lead'],
+    'cta'=>$slug==='seo-audit'?'Omów audyt SEO':'Omów pozycjonowanie sklepu',
+    'intro'=>$slug==='seo-audit'?'Próbka adresów, porównanie danych i lista usterek.':'Kategorie, filtry i karty towarów pod zapytania kupujących.',
+    'introText'=>$original['lead'],
+    'problems'=>array_map(static fn($problem,$action)=>array_merge($problem,array($action[1])),$original['problems'],$original['solutions']),
+    'process'=>$work,
+    'outcomes'=>array_map(static fn($outcome)=>array('',$outcome),$original['outcomes']),
+    'risk'=>$slug==='seo-audit'?'Audyt obejmuje diagnozę i plan naprawczy. Wdrożenie wyceniamy osobno.':'Zakres zmian zależy od platformy, rozmiaru katalogu i dostępu do konfiguracji.',
+    'example'=>$slug==='seo-audit'?array('','Jeśli po zmianach Google rzadziej pokazuje ważne strony, prześlij ich adresy.','Ustalimy zakres diagnozy i dostępy potrzebne do sprawdzenia problemu.','Do każdej istotnej usterki dołączamy przykład adresu i sposób ponownego sprawdzenia.'):array('','Prześlij adres sklepu i kategorię, którą chcesz rozwinąć.','Sprawdzimy, co jest potrzebne przed zaplanowaniem zmian.','Po wdrożeniu sprawdzamy, czy ważne adresy są dostępne i odpowiednio powiązane z katalogiem.'),
+    'faq'=>array_merge($original['faq'],$slug==='seo-audit'?array(array('Czy audyt obejmuje sklep po migracji?','Tak. Możemy porównać wcześniejsze i obecne adresy, przekierowania oraz dane o widoczności.')):array(array('Czy każdy filtr powinien być widoczny w Google?','Wybieramy kombinacje z potwierdzonym popytem i ofertą. Powtarzające się adresy analizujemy oddzielnie.'))),
+    'related'=>$slug==='seo-audit'?array(array('seo','Pozycjonowanie stron'),array('store-migration','Migracja sklepu')):array(array('seo-audit','Audyt SEO'),array('store-conversion','Optymalizacja zakupów'),array('google-shopping','Google Shopping')),
+   );
+  }
  }
  return $pages;
 }
