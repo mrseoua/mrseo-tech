@@ -13,6 +13,7 @@ const slugs=[
  'tworzenie-stron-internetowych','service-websites','landing-pages','corporate-websites','website-redesign',
  'opieka-wordpress','api-integrations','website-speed-security','web-development','web-applications'
 ];
+const nativeRefs={"catalog-automation":"catalog-automation","store-conversion":"store-conversion","store-migration":"store-migration","landing-pages":"landing-pages","corporate-websites":"corporate-websites","website-redesign":"website-redesign","opieka-wordpress":"website-maintenance","website-speed-security":"website-speed-security","api-integrations":"api-integrations","web-applications":"web-applications"};
 const shared=new Set(['ecommerce-seo','seo-audit','google-ads','web-development']);
 const custom=new Set(['local-seo','service-business-seo','landing-pages','catalog-automation','api-integrations','international-seo','local-google-ads','sklepy-woocommerce-shopify','store-conversion','store-migration','service-websites','corporate-websites','website-redesign','website-speed-security','web-applications']);
 const selected=slugs.filter((_,i)=>i%4===shard);
@@ -56,7 +57,16 @@ async function run(){
      assert(/pl/i.test(result.lang),`Missing Polish document language: ${url}, got ${result.lang}`);
      assert(/noindex/i.test(result.robots)||/noindex/i.test(response.headers()['x-robots-tag']||''),`Missing staging noindex: ${url}`);
      assert(result.outer<=result.inner+5,`Horizontal overflow ${url}: ${result.outer} > ${result.inner}`);
-     if(!shared.has(slug)){
+     if(Object.hasOwn(nativeRefs,slug)){
+       assert.equal(new URL(page.url()).pathname,'/pl/'+slug+'/');
+       const n=await page.locator('.pl-native-master').evaluate(e=>{
+         const wrap=e.querySelector('[data-ua-stage="work"] .pti-wrap'), rect=wrap.getBoundingClientRect(), step=e.querySelector('.pti-step'), scene=e.querySelector('.psc-hero-stage');
+         return {ref:e.dataset.pucRoute,stages:[...e.querySelectorAll('[data-ua-stage]')].map(x=>x.dataset.uaStage),pairs:e.querySelectorAll('.ua-paired-row .ua-paired-answer').length,work:e.querySelectorAll('.pti-step').length,faq:e.querySelectorAll('.pti-faq details').length,art:[...e.querySelectorAll('svg.puc-motion')].map(s=>({id:s.dataset.pucScene,motion:!!s.querySelector('animate,animateMotion,animateTransform'),width:s.getBoundingClientRect().width})),cyrillic:/\p{Script=Cyrillic}/u.test(e.innerText)||[...e.querySelectorAll('svg text')].some(s=>/\p{Script=Cyrillic}/u.test(s.textContent)),left:rect.left,right:rect.right,heading:parseFloat(getComputedStyle(step.querySelector('h3')).fontSize),body:parseFloat(getComputedStyle(step.querySelector('p')).fontSize),border:parseFloat(getComputedStyle(step).borderTopWidth),heroWidth:scene.getBoundingClientRect().width,cta:e.querySelector('.psc-final a.pti-pill')?.pathname,styles:!!document.querySelector('#mrseo-pl-native-base-css')&&!!document.querySelector('#mrseo-pl-native-commercial-css')};
+       });
+       assert.equal(n.ref,nativeRefs[slug]);assert.deepEqual(n.stages,['hero','problems','approach','work','result','terms','faq','cta']);assert.equal(n.pairs,3);assert.equal(n.work,3);assert(n.faq>=3);assert.equal(n.art.length,6);assert(n.art.every(x=>x.id.startsWith(n.ref+'-')&&x.motion&&x.width>40));assert(!n.cyrillic);assert(n.styles&&n.left>=15&&n.right<=width-15&&n.heroWidth>=240&&n.heading>=20&&n.body>=16&&n.border>=1,JSON.stringify(n));assert.equal(n.cta,'/pl/contact/');
+       const tabs=page.locator('.pl-native-master [data-puc-tab]');assert.equal(await tabs.count(),3);await tabs.nth(2).click();assert.equal(await tabs.nth(2).getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.pl-native-master [data-puc-index]').textContent(),'03 / 03');await tabs.nth(0).click();
+       await page.screenshot({path:path.join(shots,`pl-native-${slug}-${width}.jpg`),fullPage:true,type:'jpeg',quality:78,animations:'disabled',timeout:45000});
+     }else if(!shared.has(slug)){
        assert(result.problems===3,`Missing three client problems on ${url}`);
        assert(result.faq>=3,`Missing three FAQs on ${url}`);
        assert(result.scene===1,`Missing themed scene on ${url}`);
