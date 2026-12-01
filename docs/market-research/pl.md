@@ -106,3 +106,9 @@ Follow-up via Serpstat Google Poland (`g_pl`): `get_keywords_info` with missing-
 | optymalizacja szybkości strony wordpress | unavailable | No usable volume row or organic top in the follow-up. | MERGE into the existing performance/security page. |
 
 Keep dedicated store creation and platform selection as distinct intents. The commerce hub covers requirements from catalogue to order, while the WooCommerce/Shopify page helps select and implement a supported platform. Continue to defer dedicated Shoper, Base and Allegro integration offers, mobile development, AI agents, chatbots and white-label work on the evidence available for this release.
+
+## Web development expansion — 2026-12-01
+
+The owner supplied the follow-up Serpstat evidence in [issue #243](https://github.com/mrseoua/mrseo-tech/issues/243#issuecomment-7316889139). Add distinct offers for process automation, AI agents, chatbots, dashboard delivery and portal development. Dashboard work includes automated reporting and scheduled refresh. ERP remains part of API integrations. The existing web applications page covers custom software, SaaS and MVP work.
+
+The broad Polish query for a customer portal is navigational. The portal offer targets building B2B self-service for account-specific orders, documents and requests. Current Polish commercial pages for that scoped offer include [The2410](https://the2410.pl/pl/service/portal-klienta-b2b), [Tervaneo](https://tervaneo.pl/portal-b2b-na-zamowienie/) and [Oprogramuj](https://oprogramuj.pl/portal-klienta). The active Ukrainian portal service establishes delivery scope. CRM continues to serve the internal team.

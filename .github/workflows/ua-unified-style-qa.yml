@@ -106,10 +106,10 @@ jobs:
           assert ET.fromstring(b'\n'+raw).tag==root.tag
           rows=root.findall('s:url',ns)
           locs=[row.findtext('s:loc',namespaces=ns) for row in rows]
-          assert len(rows)==695 and len(set(locs))==695
+          assert len(rows)==700 and len(set(locs))==700
           assert {'http://127.0.0.1:8080/pl/ga4-conversions/','http://127.0.0.1:8080/pl/crm-development/'} <= set(locs)
           assert all(loc and row.findall('x:link',ns) for loc,row in zip(locs,rows))
-          print('PASS: raw UTF-8 sitemap, 695 unique URLs, hreflang links and whitespace tolerance')
+          print('PASS: raw UTF-8 sitemap, 700 unique URLs, hreflang links and whitespace tolerance')
           PY
       - name: Verify button-free category orbit and reduced motion
         env:

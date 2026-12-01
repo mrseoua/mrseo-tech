@@ -451,7 +451,7 @@ async function audit(browser,viewport,lang,slug){
   if(commercialTarget&&slug!=='service-websites'){
     if(lang==='uk'&&uaExpansionSlugs.includes(slug)){
      const meta=await page.evaluate(()=>({desc:[...document.querySelectorAll('meta[name="description"]')].map(x=>x.content),canonical:document.querySelector('link[rel="canonical"]')?.href,alternates:[...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(x=>x.hreflang),h1:document.querySelectorAll('h1').length}));
-     if(meta.desc.length!==1||!meta.desc[0]||meta.h1!==1||meta.canonical!==HOST+'/'+slug+'/'||JSON.stringify(meta.alternates)!==JSON.stringify(['uk-UA',...(translatedRuExpansion.has(slug)?['ru']:[]),...(translatedGbExpansion.has(slug)?['en-GB']:[]),...(slug==='crm-development'?['pl-PL']:[])]))item.errors.push('UA expansion SEO metadata regression '+JSON.stringify(meta));
+     if(meta.desc.length!==1||!meta.desc[0]||meta.h1!==1||meta.canonical!==HOST+'/'+slug+'/'||JSON.stringify(meta.alternates)!==JSON.stringify(['uk-UA',...(translatedRuExpansion.has(slug)?['ru']:[]),...(translatedGbExpansion.has(slug)?['en-GB']:[]),...(['crm-development','business-automation','ai-agents','chatbot-development'].includes(slug)?['pl-PL']:[])]))item.errors.push('UA expansion SEO metadata regression '+JSON.stringify(meta));
     }
     const hasPlan=['performance-max','analytics','service-websites'].includes(slug);
     if(commercial.route!==slug||!commercial.css||!commercial.hero||commercial.heroWidth<240||commercial.heroParts!==3||!commercial.geometry||
@@ -669,7 +669,7 @@ async function audit(browser,viewport,lang,slug){
     if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==(lang==='en'?39:31)||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==(lang==='en'?39:31)||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
       item.errors.push('Approved UA Premium home regression: '+JSON.stringify(c));
   }else if(lang==='pl'&&slug===''){
-    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||c.serviceMenuItems!==24||
+    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||c.serviceMenuItems!==29||
        c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone||!c.orbitStaticTexture||!c.uaPremiumControls||!c.uaPremiumResolution)
       item.errors.push('Polish premium homepage, service catalogue or Earth regression');
   }else if(c.uaPremiumHome||(c.uaPremiumStyles&&!((['uk','ru'].includes(lang)&&Object.hasOwn(categoryHubs,slug))||(lang==='en'&&Object.hasOwn(gbCategoryHubs,slug))||(lang==='pl'&&['seo','google-ads','web-development','tworzenie-stron-internetowych','tworzenie-sklepow-internetowych'].includes(slug)))))item.errors.push('UA premium homepage leaked into '+lang+'/'+slug);
@@ -829,7 +829,7 @@ async function audit(browser,viewport,lang,slug){
     const panel=page.locator('.mrseo-ua-mega-header .nav-submenu');
     if(!await panel.isVisible()||await services.getAttribute('aria-expanded')!=='true')item.errors.push('Native mobile catalogue cannot open');
     const box=await panel.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,vw:innerWidth,links:el.querySelectorAll('a.mrseo-catalog-link').length}});
-    if(box.left<-3||box.right>box.vw+3||box.width<200||box.links!==(lang==='pl'?24:31))item.errors.push('Native mobile catalogue geometry '+JSON.stringify(box));
+    if(box.left<-3||box.right>box.vw+3||box.width<200||box.links!==(lang==='pl'?29:31))item.errors.push('Native mobile catalogue geometry '+JSON.stringify(box));
    }else{
     const services=page.locator('header.site-header .services-menu-toggle');
     item.stage='open service menu';await services.click({timeout:4000});

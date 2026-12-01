@@ -906,13 +906,13 @@ return json_decode(<<<'MRSEO_PL_FINAL'
   },
   "web-applications": {
     "title": "Tworzenie aplikacji webowych i MVP | MrSeo.tech",
-    "description": "Projektujemy aplikacje webowe, portale i prototypy MVP dopasowane do realnego procesu firmy. Zaczynamy od najważniejszego scenariusza, uprawnień i.",
+    "description": "Tworzymy dedykowane oprogramowanie, aplikacje webowe i MVP dla firm. Ustalamy scenariusze, role i integracje, a gotowe funkcje sprawdzamy przed odbiorem.",
     "kicker": "APLIKACJE WEBOWE I MVP",
     "hero": [
       "Excel i ręczne procesy",
       "nie wystarczają już Twojemu zespołowi?"
     ],
-    "lead": "Projektujemy aplikacje webowe, portale i prototypy MVP dopasowane do realnego procesu firmy. Zaczynamy od najważniejszego scenariusza, uprawnień i integracji zamiast budować zbędne funkcje.",
+    "lead": "Tworzymy dedykowane oprogramowanie, aplikacje webowe i pierwsze wersje produktów SaaS. Zaczynamy od najważniejszego scenariusza użytkownika, uprawnień i integracji.",
     "intro": "Dobre MVP rozwiązuje jeden ważny problem i pozwala sprawdzić użyteczność.",
     "introText": "Dane się rozjeżdżają, a status pracy jest niejasny. Następnie ustalamy zakres niezbędnych zmian i sposób sprawdzenia rezultatów.",
     "problems": [

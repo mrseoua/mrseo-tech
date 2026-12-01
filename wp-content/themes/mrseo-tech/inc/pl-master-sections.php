@@ -18,6 +18,11 @@ function mrseo_pl_service_approach($slug){
   'tworzenie-stron-internetowych'=>array('Najpierw cel strony.','Potem układ i technologia.','Projektujemy widoki na podstawie oferty, pytań klientów oraz kontaktu w telefonie.'),
   'service-websites'=>array('Usługi muszą być czytelne.','Kontakt musi działać.','Sprawdzamy typowe pytania klientów, sposób kontaktu i informacje potrzebne przed wysłaniem zapytania.'),
   'web-development'=>array('Zaczynamy od procesu.','Kończymy na teście odbioru.','Spisujemy role, dane i scenariusze błędów, żeby zespół mógł sprawdzić działanie rozwiązania.'),
+  'business-automation'=>array('Proces zaczyna się od reguł.','Wyjątki mają właściciela.','Najpierw sprawdzamy powtarzalny obieg i moment, w którym człowiek musi podjąć decyzję.'),
+  'ai-agents'=>array('Jedno zadanie na start.','Każde działanie da się sprawdzić.','Uzgadniamy uprawnienia, zatwierdzanie zmian i próbkę spraw potrzebną do oceny jakości.'),
+  'chatbot-development'=>array('Rozmowa ma prowadzić do rozwiązania.','W razie potrzeby przejmuje ją pracownik.','Projektujemy odpowiedzi i przekazanie sprawy na podstawie rzeczywistych pytań klientów.'),
+  'business-dashboards'=>array('Najpierw definicje.','Potem raport i harmonogram.','Sprawdzamy, czy odświeżenie danych daje te same wyniki co uzgodnione źródło.'),
+  'client-portals'=>array('Klient załatwia sprawę sam.','Dostęp zależy od jego roli.','Ustalamy dane i czynności dostępne dla każdego konta, a izolację sprawdzamy na przykładzie dwóch firm.'),
   default=>array('Ustalamy zakres.','Sprawdzamy wynik.','Kolejność prac wynika z oceny dostępnych danych i ustalonych priorytetów.'),
  };
 }
@@ -49,9 +54,11 @@ function mrseo_pl_catalog_slugs($key){
   'seo'=>array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),
   'ads'=>array('google-shopping','local-google-ads','audyt-google-ads','problemy-merchant-center'),
   'sites'=>array('service-websites','landing-pages','corporate-websites','website-redesign','opieka-wordpress','website-speed-security'),
-  'dev'=>array('web-applications','crm-development','api-integrations'),
+  'dev'=>array_merge(mrseo_pl_catalog_slugs('dev-apps'),mrseo_pl_catalog_slugs('dev-automation'),array('analytics'),mrseo_pl_catalog_slugs('data')),
+  'dev-apps'=>array('web-applications','crm-development','client-portals'),
+  'dev-automation'=>array('business-automation','api-integrations','ai-agents','chatbot-development'),
   'commerce'=>array('sklepy-woocommerce-shopify','store-conversion','catalog-automation','store-migration'),
-  'data'=>array('ga4-conversions'),
+  'data'=>array('ga4-conversions','business-dashboards'),
   default=>array(),
  };
 }
@@ -62,7 +69,7 @@ function mrseo_pl_category_data($slug){
   'seo'=>array('POZYCJONOWANIE STRON','Pozycjonowanie stron.','Klienci muszą Cię znaleźć.','Zaczynamy od tego, jak klienci w Polsce szukają Twoich usług. Sprawdzamy widoczność strony w Google, wybieramy priorytety i prowadzimy uzgodnione prace.','Omów pozycjonowanie','SEO','Pozycjonowanie dopasowane do Twojej oferty','ukseo-services','seo','seo'),
   'google-ads'=>array('KAMPANIE GOOGLE ADS','Kampanie Google Ads.','Wiesz, za co płacisz.','Sprawdzamy, jakie zapytania i zamówienia przynosi reklama. Porządkujemy pomiar, dobieramy kampanie i oceniamy ich wynik na podstawie danych firmy.','Omów kampanie','Google Ads','Kampanie pod konkretny cel','ukads-services','ads','ads'),
   'service-websites'=>array('TWORZENIE STRON INTERNETOWYCH','Strony internetowe.','Klient wie, gdzie kliknąć.','Tworzymy strony firmowe i usługowe, na których klient szybko znajduje ofertę i może wysłać zapytanie z telefonu.','Omów nową stronę','Strony WWW','Dobierz rodzaj strony i zakres prac','category-services','sites','sites'),
-  'web-development'=>array('APLIKACJE I INTEGRACJE','Oprogramowanie dla firm.','Mniej ręcznej pracy.','Tworzymy aplikacje webowe, dedykowane systemy CRM i integracje. Zaczynamy od konkretnego procesu i ustalamy z zespołem, jak ma działać po wdrożeniu.','Omów projekt','Web Development','Rozwiązania pod proces Twojej firmy','dev-services','dev','dev'),
+  'web-development'=>array('APLIKACJE I INTEGRACJE','Oprogramowanie dla firm.','Mniej ręcznej pracy.','Tworzymy aplikacje webowe, systemy CRM, portale klienta i integracje. Automatyzujemy powtarzalne zadania i raporty oraz wdrażamy agentów AI i chatboty w uzgodnionym zakresie.','Omów projekt','Web Development','Rozwiązania pod proces Twojej firmy','dev-services','dev','dev'),
   default=>null,
  };
 }
@@ -283,6 +290,28 @@ function mrseo_pl_additional_art_labels(){
  "Структура та дублі": "Struktura i duplikaty",
  "Повторна перевірка": "Ponowna kontrola",
  "ВПЛИВ · РИЗИК · СКЛАДНІСТЬ": "WPŁYW · RYZYKO · NAKŁAD",
+ "Єдина картина": "Wspólny obraz",
+ "Агент": "Agent",
+ "Витрати": "Koszty",
+ "Відповідь": "Odpowiedź",
+ "Дані": "Dane",
+ "Дані для керівника": "Dane dla zespołu",
+ "Джерела": "Źródła",
+ "Динаміка": "Trend",
+ "Заявка": "Zgłoszenie",
+ "Звіт": "Raport",
+ "Звіт для керівника": "Raport dla zespołu",
+ "Канал": "Kanał",
+ "Метрики": "Wskaźniki",
+ "Модель звіту": "Model raportu",
+ "Оновлення": "Aktualizacja",
+ "Питання": "Pytanie",
+ "Погодження": "Akceptacja",
+ "Правила": "Reguły",
+ "Результат": "Wynik",
+ "Розрізнені дані": "Rozproszone dane",
+ "Рішення": "Decyzja",
+ "Рішення ↗": "Decyzja ↗",
  "Перевірка URL": "Kontrola URL"
 }
 MRSEO_PL_ART
@@ -295,7 +324,10 @@ function mrseo_pl_category_tile_art($slug){
  $seo=array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit');
  ob_start();
  echo '<div class="ct-premium-scene" data-ct-service="'.esc_attr($slug).'">';
- if(in_array($reference,$seo,true)){
+ if($slug==='client-portals'){
+  require_once __DIR__.'/ua-dev-master-hero.php';
+  echo '<img src="'.esc_url(mrseo_udv_art_url('portal')).'" alt="" width="1280" height="960" loading="lazy" decoding="async">';
+ }elseif(in_array($reference,$seo,true)){
   require_once __DIR__.'/premium-seo-cluster-art.php';
   mrseo_pl_render_art('mrseo_psc_art',mrseo_psc_scene_ids($reference)['hero']);
  }else{
@@ -318,7 +350,7 @@ function mrseo_pl_header_groups(){
   'ads'=>array('Reklama i audyt'=>'ads'),
   'horoshop'=>array('Sprzedaż online'=>'commerce'),
   'sites'=>array('Budowa i rozwój stron'=>'sites'),
-  'dev'=>array('Aplikacje i integracje'=>'dev','Analityka internetowa'=>'data'),
+  'dev'=>array('Aplikacje i systemy'=>'dev-apps','Automatyzacja i AI'=>'dev-automation','Analityka i raportowanie'=>'data'),
  );
  $groups=array();
  foreach($roots as $key=>$parent){

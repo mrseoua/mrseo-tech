@@ -1,6 +1,6 @@
 # Poland — Ukrainian design references
 
-The Polish release has 29 commercial pages and five homepage, editorial or legal pages. The active reference URLs below returned HTTP 200 in the isolated WordPress environment. Some formerly equivalent Ukrainian URLs now redirect. For those services, the Polish page retains the native Ukrainian specialist renderer and the archived service's own scene. The table also gives the active Ukrainian page used to compare visual treatment. Reference selection and SEO equivalence are independent.
+The Polish release has 34 commercial pages and five homepage, editorial or legal pages. The active reference URLs below returned HTTP 200 in the isolated WordPress environment. Some formerly equivalent Ukrainian URLs now redirect. For those services, the Polish page retains the native Ukrainian specialist renderer and the archived service's own scene. The table also gives the active Ukrainian page used to compare visual treatment. Reference selection and SEO equivalence are independent.
 
 | PL URL | Active UA reference | Native components and Polish adaptation |
 |---|---|---|
@@ -34,13 +34,18 @@ The Polish release has 29 commercial pages and five homepage, editorial or legal
 | /pl/analytics/ | /business-dashboards/ | Native commercial sequence with archived `analytics` cross-source scene, plan and measurement catalogue |
 | /pl/ga4-conversions/ | /business-dashboards/ | Native specialist sequence with archived `ga4-conversions` event validation illustration |
 | /pl/crm-development/ | /crm-development/ | Native specialist sequence, queue, customer record and owner transitions |
+| /pl/business-automation/ | /business-automation/ | Native process scene, rules, approvals and exception handling |
+| /pl/ai-agents/ | /ai-agents/ | Native data and approval scene, one bounded task with human review |
+| /pl/chatbot-development/ | /chatbot-development/ | Native conversation scene, approved answers and handoff to staff |
+| /pl/business-dashboards/ | /business-dashboards/ | Native dashboard scene, shared metrics and scheduled refresh |
+| /pl/client-portals/ | /client-portals/ | Native WebP portal artwork, storyboard, lower scenes and account roles |
 | /pl/about/ | /about/ | Native About template and editorial SVGs, Polish capability and work examples |
 | /pl/contact/ | /contact/ | Native contact guide, clickable briefs, direct Polish form and existing submission protections |
 | /pl/portfolio/ | /portfolio/ | Native Experience page, confidentiality illustration and Polish links |
 | /pl/privacy/ | /privacy/ | Native legal template, existing Polish legal copy and shared typography |
 
-Native style assets include `premium-ua-interiors.css`, `premium-ua-commercial.css`, `premium-ads-campaign.css`, `premium-seo-cluster.css`, `local-seo-reference.css`, `home-uk-premium.css`, `category-home.css`, `category-tiles.css` and `premium-ua-editorial.css`. Polish text and artwork labels are separate from the renderers. The Polish header shares the native five-column catalogue and exposes all 29 commercial destinations.
+Native style assets include `premium-ua-interiors.css`, `premium-ua-commercial.css`, `premium-ads-campaign.css`, `premium-seo-cluster.css`, `local-seo-reference.css`, `home-uk-premium.css`, `category-home.css`, `category-tiles.css` and `premium-ua-editorial.css`. Polish text and artwork labels are separate from the renderers. The Polish header shares the native five-column catalogue and exposes all 34 commercial destinations.
 
 ## WordPress verification
 
-The four Playwright shards save 102 Polish and Ukrainian screenshot pairs across 360, 390 and 1440 px. For each pair the browser probes native artwork, layout, horizontal overflow, language and headings, and route-specific landmarks. It also tests the homepage headline height and Earth controls, category planet and inset CTA geometry, keyboard operation, SVG animation playback and reduced motion, navigation and the protected contact form. The Ukrainian URLs used by the screenshot tests follow the reference column above.
+The four Playwright shards save 117 Polish and Ukrainian screenshot pairs across 360, 390 and 1440 px. For each pair the browser probes native artwork, layout, horizontal overflow, language and headings, and route-specific landmarks. It also tests the homepage headline height and Earth controls, category planet and inset CTA geometry, keyboard operation, SVG animation playback and reduced motion, navigation and the protected contact form. The Ukrainian URLs used by the screenshot tests follow the reference column above.

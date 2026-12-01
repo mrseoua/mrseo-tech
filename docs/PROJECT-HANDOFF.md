@@ -1377,3 +1377,9 @@ Use the PR checks and the four premerge preview artifacts for release evidence. 
 
 ### PL final CTA contrast hotfix — 2026-12-01
 Owner reported invisible text on ivory final CTA pills (example /pl/sklepy-woocommerce-shopify/). Root cause: shared premium-ua-interiors.css assigns ivory text with !important, overriding the dark text in the localized final-panel styles. Add a PL-only late stylesheet for final CTA pills, preserving the ivory/graphite palette, labels, URLs and all other languages. Add computed foreground/background WCAG contrast >=4.5:1 assertions on every commercial final contact CTA, including hover, at 360/390/1440. Prepare a separate hotfix PR; fresh browser checks and explicit publication approval required. Do not alter UA, RU, UK, homepage or indexing.
+
+### Polish web development expansion — 2026-12-01
+
+The expansion starts from merge 8a8afe3 and retains the Polish final CTA contrast fix. Five Polish routes share the active Ukrainian service renderers and bring the market to 39 pages and 34 commercial destinations. The Web Development header, home catalogue and category hub expose ten related services in the Applications and systems, Automation and AI, and Analytics and reporting groups. The new pages cover separate purchase intents, and the existing API integration and web application pages cover ERP and custom software respectively. The design map lists each reference. The international inventory is 700 canonicals and 64 reciprocal hreflang groups. The feature PR is the rollback unit after any approved release.
+
+Local WordPress and Playwright passed all four shards, with 117 Polish and Ukrainian screenshot pairs at 360, 390 and 1440 px. Final CTA labels meet 4.5:1 in both normal and hover states. The link crawl covered 654 distinct internal URLs and 2,996 link, fragment and alternate checks with zero reported issues. The draft remains for owner review.

@@ -405,14 +405,14 @@ return json_decode(<<<'MRSEO_PL_NEXT'
     "cta": "Omówmy katalog produktów"
   },
   "api-integrations": {
-    "title": "Integracje API, CRM i e-commerce | MrSeo.tech",
+    "title": "Integracje API, ERP i CRM dla firm | MrSeo.tech",
     "description": "Projektujemy połączenia sklepu, formularzy, CRM i systemów operacyjnych, aby dane trafiały do właściwego miejsca. Najpierw sprawdzamy dostęp i ograniczenia.",
     "kicker": "INTEGRACJE API I AUTOMATYZACJA",
     "hero": [
       "Systemy nie rozmawiają ze sobą.",
       "Dane giną między formularzem a CRM."
     ],
-    "lead": "Projektujemy połączenia sklepu, formularzy, CRM i systemów operacyjnych, aby dane trafiały do właściwego miejsca. Najpierw sprawdzamy dostęp i ograniczenia obu stron.",
+    "lead": "Łączymy sklep, formularze i CRM z systemem ERP lub innym narzędziem operacyjnym. Ustalamy, skąd pobierać zamówienia, stany i dokumenty oraz co zrobić, gdy synchronizacja się nie powiedzie.",
     "intro": "Integracja ma ograniczać ręczną pracę, nie tworzyć nowe błędy",
     "introText": "Integracja jest użyteczna tylko wtedy, gdy poprawnie radzi sobie z opóźnieniami, błędami i ponawianiem operacji.",
     "problems": [

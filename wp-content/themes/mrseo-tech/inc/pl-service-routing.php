@@ -32,7 +32,8 @@ add_filter('template_include',function($template){
   return $editorial?get_template_directory().'/'.$editorial:$template;
  }
  $slug=mrseo_slug();
- if(mrseo_pl_master_route())$file='premium-ua-commercial.php';
+ if($slug==='client-portals')$file='ua-dev-new-landing.php';
+ elseif(mrseo_pl_master_route())$file='premium-ua-commercial.php';
  elseif(in_array($slug,array('seo','google-ads','web-development'),true))$file='premium-ua-interior.php';
  else $file='premium-seo-cluster.php';
  return get_template_directory().'/'.$file;
@@ -48,9 +49,9 @@ add_action('wp_head',function(){
  // One canonical and reciprocal hreflang set is rendered by international-seo.php.
 },3);
 add_action('init',function(){
- if(get_option('mrseo_pl_service_rules_v3')!=='ready'){
+ if(get_option('mrseo_pl_service_rules_v4')!=='ready'){
   flush_rewrite_rules(false);
-  update_option('mrseo_pl_service_rules_v3','ready',false);
+  update_option('mrseo_pl_service_rules_v4','ready',false);
  }
 },35);
 

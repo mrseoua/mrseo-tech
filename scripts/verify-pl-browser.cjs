@@ -43,6 +43,11 @@ const routes = [
   ['ga4-conversions', 'specialist', 'business-dashboards', 'ga4-conversions'],
   ['analytics', 'specialist', 'business-dashboards', 'analytics'],
   ['seo', 'hub', 'seo'],
+  ['business-automation', 'specialist', 'business-automation', 'business-automation'],
+  ['ai-agents', 'specialist', 'ai-agents', 'ai-agents'],
+  ['chatbot-development', 'specialist', 'chatbot-development', 'chatbot-development'],
+  ['business-dashboards', 'specialist', 'business-dashboards', 'business-dashboards'],
+  ['client-portals', 'portal', 'client-portals'],
   ['', 'home', ''],
   ['about', 'about', 'about'],
   ['contact', 'contact', 'contact'],
@@ -50,7 +55,7 @@ const routes = [
   ['privacy', 'privacy', 'privacy'],
 ];
 
-const menuSlugs = routes.slice(0, 29).map(([slug]) => slug);
+const menuSlugs = routes.slice(0, routes.findIndex(([slug]) => slug === '')).map(([slug]) => slug);
 const commercialStages = ['hero', 'problems', 'approach', 'work', 'result', 'terms', 'faq', 'cta'];
 const hubStages = [...commercialStages.slice(0, 3), 'catalog', ...commercialStages.slice(3)];
 const roots = {
@@ -59,6 +64,7 @@ const roots = {
   seo: '.psc-page',
   specialist: '.puc-page',
   campaign: '.puc-page',
+  portal: '.udv-page',
   about: '.about-page',
   contact: 'main',
   portfolio: '.mx-experience',
@@ -115,6 +121,8 @@ async function capture(page, target, file, family) {
       texture: root.querySelector('.pt-globe')?.dataset.earthSrc,
       paths: root.querySelectorAll('.pt-orbit-lines path').length,
       tileArt: [...root.querySelectorAll('.category-tile-art')].map((e) => !!e.querySelector('svg, img')),
+      portalAsset: root.querySelector('.udv-premium-hero-image')?.getAttribute('src'),
+      portalDetails: root.querySelectorAll('[data-udv-lower] img.udv-premium-detail-image').length,
       form: root.querySelector('form#contact-form')?.getAttribute('action'),
     };
   });
@@ -153,6 +161,11 @@ function checkPair(ours, reference, slug, family, scene, target) {
     assert.deepEqual(ours.stages, hubStages);
     assert(ours.nativeGlobe && ours.satellites.length >= 3);
     assert.deepEqual(ours.satellites, ours.catalogue, 'Catalogue links match the satellites');
+    if (slug === 'web-development') {
+      const expected = ['web-applications','crm-development','client-portals','business-automation','api-integrations',
+        'ai-agents','chatbot-development','analytics','ga4-conversions','business-dashboards'].map((key) => '/pl/' + key + '/');
+      assert.deepEqual(ours.satellites, expected, 'Development satellites');
+    }
     assert(ours.tileArt.every(Boolean), 'Each catalogue card has artwork');
     assert.equal(ours.pairs, 3);
     assert.equal(ours.ctaPanel.background, reference.ctaPanel.background, 'Native category CTA colour');
@@ -174,7 +187,14 @@ function checkPair(ours, reference, slug, family, scene, target) {
       assert(ours.artwork.every(([id, width, motion]) => id.startsWith(scene + '-') && width > 40 && motion));
     }
   }
-  if (['hub', 'seo', 'specialist', 'campaign'].includes(family)) {
+  if (family === 'portal') {
+    assert.deepEqual(ours.stages, commercialStages);
+    assert.equal(ours.pairs, 3);
+    assert.equal(ours.faq, 3);
+    assert.equal(ours.portalAsset, reference.portalAsset);
+    assert.equal(ours.portalDetails, 2);
+  }
+  if (['hub', 'seo', 'specialist', 'campaign', 'portal'].includes(family)) {
     assert.equal(ours.contact, '/pl/contact/');
   }
   if (family === 'home') {
@@ -189,9 +209,9 @@ function checkPair(ours, reference, slug, family, scene, target) {
 }
 
 async function checkInteractions(page, target, family, slug, width) {
-  if (!['home', 'hub', 'seo', 'specialist', 'campaign', 'about', 'contact'].includes(family)) return;
+  if (!['home', 'hub', 'seo', 'specialist', 'campaign', 'portal', 'about', 'contact'].includes(family)) return;
   await page.goto(target, { waitUntil: 'domcontentloaded' });
-  if (['hub','seo','specialist','campaign'].includes(family)) {
+  if (['hub','seo','specialist','campaign','portal'].includes(family)) {
     const cta = page.locator('[data-ua-stage="cta"] a[href$="/pl/contact/"]').first();
     await cta.scrollIntoViewIfNeeded();
     const measureContrast = () => cta.evaluate((el) => {
@@ -209,6 +229,18 @@ async function checkInteractions(page, target, family, slug, width) {
     await page.waitForTimeout(350);
     check(await measureContrast());
     await page.mouse.move(0,0);
+  }
+  if (family === 'portal') {
+    const pause = page.locator('.udv-motion-toggle');
+    await page.waitForFunction(() => document.querySelector('.udv-motion-toggle')?.disabled === true);
+    await page.locator('.udv-story-step').nth(2).press('Enter');
+    assert.equal(await page.locator('[data-udv-index]').innerText(), '03 / 03');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.waitForFunction(() => document.querySelector('.udv-motion-toggle')?.disabled === false);
+    await pause.press('Space');
+    assert.equal(await pause.getAttribute('aria-pressed'), 'false');
+    await pause.press('Space');
+    assert.equal(await pause.getAttribute('aria-pressed'), 'true');
   }
   const tabs = page.locator('.psc-hero-scene [data-puc-tab], .psc-hero-scene [data-psc-tab]');
   if (await tabs.count()) {
