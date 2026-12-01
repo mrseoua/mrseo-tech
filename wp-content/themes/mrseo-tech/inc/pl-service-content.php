@@ -3,6 +3,7 @@ if(!defined('ABSPATH'))exit;
 require_once __DIR__.'/pl-next-services.php';
 require_once __DIR__.'/pl-final-services.php';
 require_once __DIR__.'/pl-market-services.php';
+require_once __DIR__.'/pl-development-services.php';
 /** Polish-first original commercial landing content; country-specific without fake case claims. */
 function mrseo_pl_service_data(){
  static $pages=null;
@@ -635,7 +636,7 @@ function mrseo_pl_service_data(){
   }
 }
 MRSEO_PL_SERVICES;
-  $pages=array_merge(json_decode($json,true,512,JSON_THROW_ON_ERROR),mrseo_pl_next_service_data(),mrseo_pl_final_service_data(),mrseo_pl_market_service_data());
+  $pages=array_merge(json_decode($json,true,512,JSON_THROW_ON_ERROR),mrseo_pl_next_service_data(),mrseo_pl_final_service_data(),mrseo_pl_market_service_data(),mrseo_pl_development_services());
   foreach(array('ecommerce-seo','seo-audit','google-ads','web-development') as $slug){
    $original=mrseo_int_page('pl',$slug);
    $pages[$slug]=array('title'=>$original['title'],'description'=>$original['description']);
@@ -670,6 +671,6 @@ function mrseo_pl_service_parent($slug,$lang='en'){
  if($slug==='problemy-merchant-center')return in_array($lang,array('uk','ru'),true)?'merchant-center':'google-ads';
  if($slug==='google-shopping')return in_array($lang,array('uk','ru'),true)?'google-shopping':'google-ads';
  if($slug==='audyt-google-ads')return 'google-ads';
- if($slug==='ga4-conversions')return 'analytics';
+ if(in_array($slug,array('ga4-conversions','business-dashboards'),true))return 'analytics';
  return 'web-development';
 }

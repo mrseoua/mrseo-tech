@@ -172,9 +172,13 @@ MRSEO_PL_TEXT
 /** The category cards link to the same destinations as the Polish service catalogue. */
 function mrseo_pl_home_subservice_groups($service){
  $key=$service['key']==='horoshop'?'commerce':$service['key'];
+ if($key==='dev'){
+  $groups=array_column(mrseo_pl_header_groups(),null,'key');
+  $group=$groups['dev'];
+  return array_merge(array(array('title'=>$service['name'],'items'=>array(array('url'=>mrseo_url($service['slug'],'pl'),'label'=>$service['name'])))),$group['sections']);
+ }
  $items=array(array('url'=>mrseo_url($service['slug'],'pl'),'label'=>$service['name']));
  foreach(mrseo_pl_category_items($key) as $item)$items[]=array('url'=>$item[1],'label'=>$item[0]);
- if($key==='dev')$items[]=array('url'=>mrseo_url('analytics','pl'),'label'=>'Analityka internetowa');
  return array(array('title'=>$service['name'],'items'=>$items));
 }
 

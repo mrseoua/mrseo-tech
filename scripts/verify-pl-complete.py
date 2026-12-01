@@ -73,13 +73,20 @@ for slug,page in market.items():
     assert not re.search(r"[\u0400-\u052f]",json.dumps(page,ensure_ascii=False)), slug
 
 native=extract("inc/pl-master-commercial.php","MRSEO_PL_JSON")
+development=extract("inc/pl-development-services.php","MRSEO_PL_DEV")
+assert set(development)=={"business-automation","ai-agents","chatbot-development","business-dashboards","client-portals"}
+assert len({page["title"] for page in [*data.values(), *market.values(), *development.values()]}) == len(data) + len(market) + len(development)
+for slug,page in development.items():
+    assert len(page["problems"])==len(page["process"])==len(page["faq"])==3, slug
+    assert all(target!=slug for target,_ in page["related"]), slug
+    assert not re.search(r"[\u0400-\u052f]",json.dumps(page,ensure_ascii=False)), slug
 assert set(native) | {"seo", "google-ads", "web-development", "local-seo", "ecommerce-seo",
-    "service-business-seo", "international-seo", "seo-audit"} == set(all_links) | {"seo", "analytics", "ga4-conversions"}
+    "service-business-seo", "international-seo", "seo-audit", "client-portals"} == set(all_links) | {"seo", "analytics", "ga4-conversions"} | set(development)
 routes=source("inc/pl-service-routing.php")
-for template in ("premium-ua-commercial.php","premium-ua-interior.php","premium-seo-cluster.php"):
+for template in ("premium-ua-commercial.php","premium-ua-interior.php","premium-seo-cluster.php","ua-dev-new-landing.php"):
     assert template in routes
 assert "pl-service-landing.php" not in routes
-assert "mrseo_pl_service_rules_v3" in routes
+assert "mrseo_pl_service_rules_v4" in routes
 assert "mrseo_pl_final_service_data()" in source("inc/pl-service-content.php")
 routing=source("inc/i18n-routing.php")
 assert "mrseo_i18n_matching_slug($lang,$slug,'pl')" in routing
@@ -90,4 +97,4 @@ assert "mrseo_pl_service_slugs" in seo
 functions=source("functions.php")
 assert "X-Robots-Tag: noindex, nofollow" in functions
 assert source("premium-ua-commercial.php").count("<h1 ") == 1
-print(f"PL complete PASS: {len(data)} original Polish landings = 26 menu links including 4 existing core and one new CRM route. Unique copy, SEO and noindex.")
+print("PL complete PASS: original Polish pages, five new development services, native renderers and noindex.")

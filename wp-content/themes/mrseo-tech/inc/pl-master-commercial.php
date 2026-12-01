@@ -24,7 +24,11 @@ function mrseo_pl_master_references(){return json_decode(<<<'MRSEO_PL_JSON'
   "service-websites": "local-business-websites",
   "analytics": "analytics",
   "ga4-conversions": "ga4-conversions",
-  "crm-development": "crm-development"
+  "crm-development": "crm-development",
+  "business-automation": "business-automation",
+  "ai-agents": "ai-agents",
+  "chatbot-development": "chatbot-development",
+  "business-dashboards": "business-dashboards"
 }
 MRSEO_PL_JSON
 ,true,512,JSON_THROW_ON_ERROR);}
@@ -253,7 +257,7 @@ MRSEO_PL_JSON
   'audyt-google-ads','problemy-merchant-center','local-google-ads','google-shopping'=>'google-ads',
   'catalog-automation','store-conversion','store-migration','sklepy-woocommerce-shopify'=>'tworzenie-sklepow-internetowych',
   'service-websites','landing-pages','corporate-websites','website-redesign','opieka-wordpress','website-speed-security'=>'tworzenie-stron-internetowych',
-  'ga4-conversions'=>'analytics',
+  'ga4-conversions','business-dashboards'=>'analytics',
   'tworzenie-sklepow-internetowych','tworzenie-stron-internetowych','analytics'=>null,
   default=>'web-development',
  };

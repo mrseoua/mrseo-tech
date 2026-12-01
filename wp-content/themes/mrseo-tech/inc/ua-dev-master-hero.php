@@ -40,14 +40,14 @@ function mrseo_udv_art_url($scene){
     if(!mrseo_udv_visual_config($scene))return '';
     return get_template_directory_uri().'/assets/ua-dev-premium-'.$scene.'.webp';
 }
-function mrseo_udv_master_scene($scene){
+function mrseo_udv_master_scene($scene,$alt=null){
     $config=mrseo_udv_visual_config($scene);
     if(!$config)return;
     $src=mrseo_udv_art_url($scene);
     ?>
     <div class="udv-premium-scene udv-premium-scene--<?php echo esc_attr($scene);?>" data-udv-premium-scene="<?php echo esc_attr($scene);?>">
       <img class="udv-premium-hero-image" src="<?php echo esc_url($src);?>"
-        alt="<?php echo esc_attr($config['alt']);?>" width="1280" height="960"
+        alt="<?php echo esc_attr($alt??$config['alt']);?>" width="1280" height="960"
         loading="eager" fetchpriority="high" decoding="async" />
       <div class="udv-premium-points" aria-hidden="true">
       <?php foreach($config['spots'] as $i=>$point):?>
@@ -59,12 +59,12 @@ function mrseo_udv_master_scene($scene){
     </div>
     <?php
 }
-function mrseo_udv_lower_art($scene,$variant,$items){
+function mrseo_udv_lower_art($scene,$variant,$items,$pl=false){
     $config=mrseo_udv_visual_config($scene);
     if(!$config)return;
     $is_problem=$variant==='problem';
-    $title=$is_problem?'ДЕ ВИНИКАЄ ПРОБЛЕМА':'ЯК ПРАЦЮЄ РІШЕННЯ';
-    $label=$is_problem?'ДІАГНОСТИКА':'РЕАЛІЗАЦІЯ';
+    $title=$is_problem?($pl?'GDZIE POJAWIA SIĘ PROBLEM':'ДЕ ВИНИКАЄ ПРОБЛЕМА'):($pl?'JAK DZIAŁA ROZWIĄZANIE':'ЯК ПРАЦЮЄ РІШЕННЯ');
+    $label=$is_problem?($pl?'DIAGNOZA':'ДІАГНОСТИКА'):($pl?'WDROŻENIE':'РЕАЛІЗАЦІЯ');
     $src=mrseo_udv_art_url($scene);
     ?>
     <figure class="udv-lower-graphic udv-lower-graphic--<?php echo esc_attr($scene.'-'.$variant);?>"
