@@ -1,6 +1,7 @@
 <?php
 if(!defined('ABSPATH'))exit;
 require_once __DIR__.'/pl-service-content.php';
+require_once __DIR__.'/pl-master-commercial.php';
 /** Complete Poland-only landings. Other locales intentionally use their own existing pages. */
 function mrseo_pl_service_route(){
  if(mrseo_locale()!=='pl')return false;
@@ -15,7 +16,7 @@ add_action('init',function(){
 },11);
 add_filter('pre_handle_404',function($pre){return mrseo_pl_service_route()?true:$pre;},95);
 add_filter('template_include',function($template){
- return mrseo_pl_service_route()?get_template_directory().'/pl-service-landing.php':$template;
+ return mrseo_pl_service_route()?get_template_directory().(mrseo_pl_master_route()?'/premium-ua-commercial.php':'/pl-service-landing.php'):$template;
 },110);
 add_filter('pre_get_document_title',function($title){
  $page=mrseo_pl_service_route()?mrseo_pl_service_page():null;
