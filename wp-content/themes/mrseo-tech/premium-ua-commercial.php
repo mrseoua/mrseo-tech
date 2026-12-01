@@ -1,5 +1,5 @@
 <?php
-/** Ukrainian-only commercial interiors; original route content, original WordPress chrome. */
+/** Shared native Ukrainian commercial interiors; selected PL routes supply localized data only. */
 if(!defined('ABSPATH'))exit;
 require_once get_template_directory().'/inc/premium-ua-commercial-routes.php';
 require_once get_template_directory().'/inc/premium-ua-commercial-copy.php';
@@ -77,7 +77,7 @@ if($psc_ads_campaign){require get_template_directory().'/inc/premium-ads-campaig
  
  <section data-ua-stage="problems" class="pti-section psc-problems" id="<?php echo esc_attr($psc_problem_id);?>" aria-labelledby="psc-problem-title">
   <div class="pti-wrap">
-   <div class="pti-section-head"><div><span class="pti-kicker"><?php echo esc_html($psc_ui('02<?php echo esc_html($psc_ui(' / ПРОБЛЕМА',' / PROBLEM'));?> → РІШЕННЯ','02 / PROBLEM → ROZWIĄZANIE'));?></span><h2 id="psc-problem-title"><?php echo esc_html($psc['problemHeading']);?></h2></div><p><?php echo esc_html($psc['problemLead']);?></p></div>
+   <div class="pti-section-head"><div><span class="pti-kicker"><?php echo esc_html($psc_ui('02 / ПРОБЛЕМА → РІШЕННЯ','02 / PROBLEM → ROZWIĄZANIE'));?></span><h2 id="psc-problem-title"><?php echo esc_html($psc['problemHeading']);?></h2></div><p><?php echo esc_html($psc['problemLead']);?></p></div>
    <div class="pti-grid psc-problem-grid ua-paired-rows">
    <?php foreach($psc['pains'] as $i=>$problem):$answer=$psc_pl?($problem[2]??''):mrseo_ua_problem_answer($psc_slug,$i,$problem);?>
     <article class="pti-card psc-problem-card ua-paired-row" data-ua-problem-pair>
