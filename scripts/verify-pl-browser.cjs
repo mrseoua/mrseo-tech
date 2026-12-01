@@ -13,7 +13,7 @@ const slugs=[
  'tworzenie-stron-internetowych','service-websites','landing-pages','corporate-websites','website-redesign',
  'opieka-wordpress','api-integrations','website-speed-security','web-development','web-applications'
 ];
-const nativeRefs={"catalog-automation":"catalog-automation","store-conversion":"store-conversion","store-migration":"store-migration","landing-pages":"landing-pages","corporate-websites":"corporate-websites","website-redesign":"website-redesign","opieka-wordpress":"website-maintenance","website-speed-security":"website-speed-security","api-integrations":"api-integrations","web-applications":"web-applications"};
+const nativeRefs={"catalog-automation":"catalog-automation","store-conversion":"store-conversion","store-migration":"store-migration","landing-pages":"landing-pages","corporate-websites":"corporate-websites","website-redesign":"website-redesign","opieka-wordpress":"website-maintenance","website-speed-security":"website-speed-security","api-integrations":"api-integrations","web-applications":"web-applications","audyt-google-ads":"google-ads-audit","problemy-merchant-center":"merchant-center"};
 const shared=new Set(['ecommerce-seo','seo-audit','google-ads','web-development']);
 const custom=new Set(['local-seo','service-business-seo','landing-pages','catalog-automation','api-integrations','international-seo','local-google-ads','sklepy-woocommerce-shopify','store-conversion','store-migration','service-websites','corporate-websites','website-redesign','website-speed-security','web-applications']);
 const selected=slugs.filter((_,i)=>i%4===shard);

@@ -436,7 +436,7 @@ async function audit(browser,viewport,lang,slug){
   const editorialTarget=(lang==='uk'&&premiumEditorialSlugs.includes(slug))||(lang==='ru'&&['about','contact','horoshop'].includes(slug));
   const gbEditorialTarget=lang==='en'&&['about','contact'].includes(slug);
   const commercial=c.premiumCommercial,ed=c.premiumEditorial;
-  const plMasterRef=lang==='pl'?({"catalog-automation":"catalog-automation","store-conversion":"store-conversion","store-migration":"store-migration","landing-pages":"landing-pages","corporate-websites":"corporate-websites","website-redesign":"website-redesign","opieka-wordpress":"website-maintenance","website-speed-security":"website-speed-security","api-integrations":"api-integrations","web-applications":"web-applications"})[slug]:null;
+  const plMasterRef=lang==='pl'?({"catalog-automation":"catalog-automation","store-conversion":"store-conversion","store-migration":"store-migration","landing-pages":"landing-pages","corporate-websites":"corporate-websites","website-redesign":"website-redesign","opieka-wordpress":"website-maintenance","website-speed-security":"website-speed-security","api-integrations":"api-integrations","web-applications":"web-applications","audyt-google-ads":"google-ads-audit","problemy-merchant-center":"merchant-center"})[slug]:null;
   if(plMasterRef){
     if(commercial.route!==plMasterRef||!commercial.css||!commercial.hero||!commercial.geometry||!commercial.animations||JSON.stringify(commercial.families)!==JSON.stringify(premiumCommercialFamilies[plMasterRef])||commercial.tabs!==3||commercial.pause!==2||commercial.problems!==3||commercial.delivery!==3||commercial.faq<3||!commercial.result||!commercial.final) item.errors.push('Polish native UA commercial regression: '+JSON.stringify(commercial));
   }

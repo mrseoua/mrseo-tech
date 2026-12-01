@@ -1,6 +1,6 @@
 # Poland — UA design reference inventory (2026-12-01)
 
-Actual Ukrainian route is the design master; map is not an hreflang assertion. Existing 25 menu routes plus SEO and analytics inventory, 27 distinct commercial routes. Ten selected specialist routes now directly dispatch to `premium-ua-commercial.php`, the same PHP renderer as their UA counterparts, using localized data adapter `inc/pl-master-commercial.php` and actual UA SVG labels, styles and controls. No separate UK-derived layout. 60 SVGs checked statically for complete Polish text substitution. No visual parity claim until actual screenshots and geometry compared. The remaining families must be adapted using their actual UA PHP, not forced into this generic specialist renderer. Preserve main homepage Earth, 20 locales, existing URLs, noindex, contact and all existing UA behavior.
+Actual Ukrainian route is the design master; map is not an hreflang assertion. Existing 25 menu routes plus SEO and analytics inventory, 27 distinct commercial routes. Twelve selected specialist routes now directly dispatch to `premium-ua-commercial.php`, the same PHP renderer as their UA counterparts, using localized data adapter `inc/pl-master-commercial.php` and actual UA SVG labels, styles and controls. No separate UK-derived layout. 72 SVGs checked statically for complete Polish text substitution. No visual parity claim until actual screenshots and geometry compared. The remaining families must be adapted using their actual UA PHP, not forced into this generic specialist renderer. Preserve main homepage Earth, 20 locales, existing URLs, noindex, contact and all existing UA behavior.
 
 | PL URL | UA design URL | Template/family | Status |
 |---|---|---|---|
@@ -13,8 +13,8 @@ Actual Ukrainian route is the design master; map is not an hreflang assertion. E
 | /pl/google-ads/ | /google-ads/ | native hub | Existing route, adapter not yet implemented |
 | /pl/google-shopping/ | /google-shopping/ | native paid campaign | Existing route, adapter not yet implemented |
 | /pl/local-google-ads/ | /local-google-ads/ | native paid campaign | Existing route, adapter not yet implemented |
-| /pl/audyt-google-ads/ | /google-ads-audit/ | native audit | Existing route, adapter not yet implemented |
-| /pl/problemy-merchant-center/ | /merchant-center/ | native merchant | Existing route, adapter not yet implemented |
+| /pl/audyt-google-ads/ | /google-ads-audit/ | native audit | Shared renderer implemented; fresh browser and paired visual QA required |
+| /pl/problemy-merchant-center/ | /merchant-center/ | native merchant | Shared renderer implemented; fresh browser and paired visual QA required |
 | /pl/tworzenie-sklepow-internetowych/ | /online-store-development/ | native commerce/catalog | Existing route, adapter not yet implemented |
 | /pl/sklepy-woocommerce-shopify/ | /online-store-development/ | native commerce, platform-specific copy | Existing route, adapter not yet implemented |
 | /pl/store-conversion/ | /store-conversion/ | shared commercial | Shared renderer implemented; fresh browser and paired visual QA required |

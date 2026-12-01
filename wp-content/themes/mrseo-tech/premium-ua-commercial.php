@@ -28,6 +28,7 @@ add_action('wp_enqueue_scripts',static function()use($psc_pl){
   $uri=get_template_directory_uri();
   wp_enqueue_style('mrseo-pl-native-base',$uri.'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
   wp_enqueue_style('mrseo-pl-native-commercial',$uri.'/assets/premium-ua-commercial.css',array('mrseo-pl-native-base'),'1.0.0');
+  if(mrseo_ads_position_copy(mrseo_pl_master_references()[mrseo_slug()]))wp_enqueue_style('mrseo-pl-ads-position',$uri.'/assets/ua-ads-position.css',array('mrseo-pl-native-commercial'),'1.0.0');
   wp_enqueue_script('mrseo-pl-native-motion',$uri.'/assets/premium-ua-commercial.js',array(),'1.1.1',true);
   return;
  }
@@ -91,7 +92,7 @@ if($psc_ads_campaign){require get_template_directory().'/inc/premium-ads-campaig
    </div>
   </div>
  </section>
- <?php if($psc_pl)mrseo_ua_v2_approach($psc_slug,$psc['approach']);else mrseo_ua_v2_approach($psc_slug);?>
+ <?php if($psc_pl){if(mrseo_ads_position_copy($psc_slug))mrseo_ads_position_render($psc_slug);else mrseo_ua_v2_approach($psc_slug,$psc['approach']);}else mrseo_ua_v2_approach($psc_slug);?>
  <?php $ua_v2_hubs=array('service-websites'=>'sites','analytics'=>'data','online-store-development'=>'commerce');if($psc_slug==='service-websites')mrseo_category_catalog('service-websites');elseif(isset($ua_v2_hubs[$psc_slug]))mrseo_ua_v2_catalog($ua_v2_hubs[$psc_slug]);?>
  <?php if(!empty($psc['plan'])):$plan=$psc['plan'];?>
  <section class="pti-section pti-alt puc-plan" aria-labelledby="puc-plan-title"><div class="pti-wrap psc-story-grid<?php if($psc_slug==='service-websites')echo ' category-text-work';?>">

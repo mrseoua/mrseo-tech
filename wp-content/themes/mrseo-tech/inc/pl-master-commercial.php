@@ -13,7 +13,9 @@ function mrseo_pl_master_references(){return json_decode(<<<'MRSEO_PL_JSON'
   "opieka-wordpress": "website-maintenance",
   "website-speed-security": "website-speed-security",
   "api-integrations": "api-integrations",
-  "web-applications": "web-applications"
+  "web-applications": "web-applications",
+  "audyt-google-ads": "google-ads-audit",
+  "problemy-merchant-center": "merchant-center"
 }
 MRSEO_PL_JSON
 ,true,512,JSON_THROW_ON_ERROR);}
@@ -130,7 +132,30 @@ function mrseo_pl_master_labels(){static $map=null;return $map??($map=json_decod
   "Редизайн сайту": "Redesign strony",
   "Підтримка сайту": "Opieka nad stroną",
   "Швидкість і захист": "Szybkość i ochrona",
-  "Обмін між системами": "Wymiana danych"
+  "Обмін між системами": "Wymiana danych",
+  "Аудит Google Ads": "Audyt Google Ads",
+  "Кампанії": "Kampanie",
+  "Пріоритет": "Priorytet",
+  "Звіт": "Raport",
+  "ВИТРАТИ · КОНВЕРСІЇ · РІШЕННЯ": "KOSZTY · KONWERSJE · DECYZJE",
+  "Витрати": "Koszty",
+  "Ризик змін": "Ryzyko zmian",
+  "Конверсії": "Konwersje",
+  "План": "Plan",
+  "План аудиту реклами": "Plan audytu reklam",
+  "Звіт і пріоритет": "Raport i priorytet",
+  "ФІД": "FEED",
+  "Ціна": "Cena",
+  "Наявність": "Dostępność",
+  "Назва": "Nazwa",
+  "ПЕРЕВІРКА ЯКОСТІ ТОВАРНИХ ДАНИХ": "KONTROLA DANYCH PRODUKTÓW",
+  "Атрибути": "Atrybuty",
+  "Усунення відхилень": "Korekta odrzuceń",
+  "Фід": "Feed",
+  "Товари": "Produkty",
+  "Перевірений фід": "Sprawdzony feed",
+  "Перевірка акаунта": "Kontrola konta",
+  "Діагностика Merchant": "Diagnostyka Merchant"
 }
 MRSEO_PL_JSON
 ,true,512,JSON_THROW_ON_ERROR));}
@@ -193,12 +218,22 @@ function mrseo_pl_master_copy($slug,$art){
     "Najpierw zadanie.",
     "Potem aplikacja.",
     "Projektujemy role i scenariusze pracy pod rzeczywiste potrzeby użytkowników."
+  ],
+  "audyt-google-ads": [
+    "Najpierw fakty.",
+    "Potem decyzja.",
+    "Oddzielamy błędy pomiaru od problemów kampanii i wskazujemy kolejność działań."
+  ],
+  "problemy-merchant-center": [
+    "Najpierw przyczyna.",
+    "Potem poprawki.",
+    "Weryfikujemy komunikaty Google i faktyczną zgodność sklepu z wymaganiami."
   ]
 }
 MRSEO_PL_JSON
 ,true,512,JSON_THROW_ON_ERROR)[$slug];
- $parent=in_array($slug,array('catalog-automation','store-conversion','store-migration'),true)?'tworzenie-sklepow-internetowych':(in_array($slug,array('landing-pages','corporate-websites','website-redesign','opieka-wordpress'),true)?'tworzenie-stron-internetowych':'web-development');
- $group=$parent==='tworzenie-sklepow-internetowych'?'Sklepy internetowe':($parent==='tworzenie-stron-internetowych'?'Strony internetowe':'Aplikacje i integracje');
+ $parent=in_array($slug,array('audyt-google-ads','problemy-merchant-center'),true)?'google-ads':in_array($slug,array('catalog-automation','store-conversion','store-migration'),true)?'tworzenie-sklepow-internetowych':(in_array($slug,array('landing-pages','corporate-websites','website-redesign','opieka-wordpress'),true)?'tworzenie-stron-internetowych':'web-development');
+ $group=$parent==='google-ads'?'Google Ads':($parent==='tworzenie-sklepow-internetowych'?'Sklepy internetowe':($parent==='tworzenie-stron-internetowych'?'Strony internetowe':'Aplikacje i integracje'));
  $work=$p['process'];if(count($work)===4){$work[2][1].=' '.$work[3][0].': '.$work[3][1];array_pop($work);}
  $result=implode(' · ',array_column($p['outcomes'],0)).'.';
  return array('title'=>explode(' | ',$p['title'])[0],'group'=>$group,'parent'=>$parent,'kicker'=>$p['kicker'],'headline'=>$p['hero'],'lead'=>$p['lead'],'button'=>$p['cta'],'foot'=>$p['risk'],'label'=>mrseo_pl_master_labels()[$art['label']]??$p['kicker'],'tabs'=>array_map(static function($v,$i)use($p){return array(mrseo_pl_master_labels()[$v]??$v,$p['process'][$i][1]);},$art['phases'],array_keys($art['phases'])),'pains'=>$p['problems'],'problemHeading'=>$p['intro'],'problemLead'=>$p['introText'],'benefits'=>$work,'sectionTitle'=>'Co dokładnie <em>zrobimy?</em>','resultTitle'=>'Co otrzymuje Twoja firma','result'=>$result,'faq'=>$p['faq'],'faqHeading'=>'Najważniejsze pytania.','ctaTitle'=>$p['cta'].'.','ctaLead'=>$p['example'][1].' '.$p['example'][2],'related'=>$p['related'],'approach'=>array('heading'=>array_slice($approach,0,2),'body'=>$approach[2]));
