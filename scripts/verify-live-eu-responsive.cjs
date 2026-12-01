@@ -436,6 +436,10 @@ async function audit(browser,viewport,lang,slug){
   const editorialTarget=(lang==='uk'&&premiumEditorialSlugs.includes(slug))||(lang==='ru'&&['about','contact','horoshop'].includes(slug));
   const gbEditorialTarget=lang==='en'&&['about','contact'].includes(slug);
   const commercial=c.premiumCommercial,ed=c.premiumEditorial;
+  const plMasterRef=lang==='pl'?({"catalog-automation":"catalog-automation","store-conversion":"store-conversion","store-migration":"store-migration","landing-pages":"landing-pages","corporate-websites":"corporate-websites","website-redesign":"website-redesign","opieka-wordpress":"website-maintenance","website-speed-security":"website-speed-security","api-integrations":"api-integrations","web-applications":"web-applications"})[slug]:null;
+  if(plMasterRef){
+    if(commercial.route!==plMasterRef||!commercial.css||!commercial.hero||!commercial.geometry||!commercial.animations||JSON.stringify(commercial.families)!==JSON.stringify(premiumCommercialFamilies[plMasterRef])||commercial.tabs!==3||commercial.pause!==2||commercial.problems!==3||commercial.delivery!==3||commercial.faq<3||!commercial.result||!commercial.final) item.errors.push('Polish native UA commercial regression: '+JSON.stringify(commercial));
+  }
   if(commercialTarget&&slug!=='service-websites'){
     if(lang==='uk'&&uaExpansionSlugs.includes(slug)){
      const meta=await page.evaluate(()=>({desc:[...document.querySelectorAll('meta[name="description"]')].map(x=>x.content),canonical:document.querySelector('link[rel="canonical"]')?.href,alternates:[...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(x=>x.hreflang),h1:document.querySelectorAll('h1').length}));
@@ -477,7 +481,7 @@ async function audit(browser,viewport,lang,slug){
       await page.emulateMedia({reducedMotion:'no-preference'});
       await page.evaluate(()=>window.scrollTo(0,0));
     }
-  }else if(!commercialTarget&&(commercial.route||commercial.css))item.errors.push('UA commercial redesign leaked to '+lang+'/'+slug);
+  }else if(!commercialTarget&&!plMasterRef&&(commercial.route||commercial.css))item.errors.push('UA commercial redesign leaked to '+lang+'/'+slug);
   if(editorialTarget&&!['portfolio','horoshop'].includes(slug)){
     if(ed.route!==slug||!ed.css||JSON.stringify(ed.families)!==JSON.stringify(premiumEditorialFamilies[slug])||!ed.geometry||!ed.animations||ed.pause!==(slug==='privacy'?0:1)||(slug==='privacy'&&!ed.privacy)||(slug==='contact'&&!ed.contactForm)||(slug==='horoshop'&&ed.partner!==2)||(slug==='about'&&ed.experience!=='10')||(slug==='portfolio'&&ed.portfolioCards<5))
       item.errors.push('UA editorial native content or motion missing: '+JSON.stringify(ed));
@@ -535,7 +539,7 @@ async function audit(browser,viewport,lang,slug){
   const premiumTarget=lang==='uk'&&['seo','google-ads','web-development'].includes(slug);
   const pi=c.premiumInterior;
   const ruHub=lang==='ru'&&Object.hasOwn(categoryHubs,slug);
-   if(!premiumTarget&&!clusterTarget&&!commercialTarget&&!ruHub&&(pi.route||pi.style))item.errors.push('Premium UA interior leaked onto '+lang+'/'+slug);
+   if(!premiumTarget&&!clusterTarget&&!commercialTarget&&!ruHub&&!plMasterRef&&(pi.route||pi.style))item.errors.push('Premium UA interior leaked onto '+lang+'/'+slug);
   // Current approved five category hubs use orbit navigation, not retired stage illustrations.
   if((lang==='uk'||lang==='ru')&&Object.hasOwn(categoryHubs,slug)){
    const [group,count]=categoryHubs[slug];
