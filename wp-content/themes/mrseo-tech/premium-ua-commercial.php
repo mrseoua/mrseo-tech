@@ -38,8 +38,10 @@ add_action('wp_enqueue_scripts',static function()use($psc_pl){
  if(mrseo_ads_position_copy(mrseo_slug()))wp_enqueue_style('mrseo-ua-ads-position',get_template_directory_uri().'/assets/ua-ads-position.css',array(in_array(mrseo_slug(),mrseo_puc_ads_campaign_slugs(),true)?'mrseo-puc-ads-campaign':'mrseo-puc'),'1.0.0');
 },100);
 if($psc_pl)add_action('wp_enqueue_scripts',static function(){
- $native=file_get_contents(get_template_directory().'/assets/ua-unified-style.css');
- if(is_string($native))wp_add_inline_style('mrseo-pl-native-commercial',str_replace('html[lang="uk-UA"]','html[lang="pl-PL"]',$native));
+ foreach(array('ua-unified-style.css','ua-mobile-compact.css') as $file){
+  $native=file_get_contents(get_template_directory().'/assets/'.$file);
+  if(is_string($native))wp_add_inline_style('mrseo-pl-native-commercial',str_replace('html[lang="uk-UA"]','html[lang="pl-PL"]',$native));
+ }
 },999);
 get_header();
 if($psc_ads_campaign){require get_template_directory().'/inc/premium-ads-campaign-page.php';get_footer();return;}
