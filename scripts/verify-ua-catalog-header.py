@@ -36,7 +36,7 @@ class Links(HTMLParser):
  def handle_endtag(self,tag):
   if tag=="a" and self.current:
    self.links.append(self.current);self.current=None
-code='$g="'+base64.b64encode(json.dumps(groups).encode()).decode()+'";'+php+'require '+json.dumps(str(r/"inc/ua-header-six.php"))+';ob_start();mrseo_ua_header_six(false);$a=ob_get_clean();ob_start();mrseo_ua_header_catalog();$b=ob_get_clean();echo json_encode([$a,$b]);'
+code='$g="'+base64.b64encode(json.dumps(groups).encode()).decode()+'";'+php+'require '+json.dumps(str(r/"inc/ua-header-six.php"))+';require '+json.dumps(str(r/"inc/native-market-components.php"))+';ob_start();mrseo_ua_header_six(false);$a=ob_get_clean();ob_start();mrseo_ua_header_catalog();$b=ob_get_clean();echo json_encode([$a,$b]);'
 old_html,new_html=json.loads(subprocess.check_output(["php","-r",code],text=True))
 a,b=Links(),Links();a.feed(old_html);b.feed(new_html)
 clean=lambda x:(x[0],x[1].replace("↗","").strip())

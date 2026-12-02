@@ -179,7 +179,7 @@ function mrseo_pl_render_art($renderer,$id,$overrides=array()){
  ob_start();
  $renderer($id);
  $svg=ob_get_clean();
- $labels=$overrides+(mrseo_locale()==='de'?mrseo_de_labels():mrseo_pl_master_labels()+mrseo_pl_additional_art_labels());
+ $labels=$overrides+(mrseo_native_market()?mrseo_native_labels():mrseo_pl_master_labels()+mrseo_pl_additional_art_labels());
  $svg=preg_replace_callback('~<text\b([^>]*)>(.*?)</text>~su',static function($match)use($labels){
   return '<text'.$match[1].'>'.esc_html($labels[$match[2]]??html_entity_decode($match[2],ENT_QUOTES,'UTF-8')).'</text>';
  },$svg);

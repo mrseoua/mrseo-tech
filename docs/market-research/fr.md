@@ -95,3 +95,7 @@ These are competitors, not MRSEO credentials, prices, or results. Never copy the
 
 ## Localized content
 Natural professional French, vous. Concrete client problems, specific checks, scoped deliverables, no invented local office, references, credentials, prices or guaranteed results. Separate ad budget from fee. Explain consent/RGPD implementation only within confirmed scope; do not promise legal compliance. Sector pages have genuinely different needs and copy, not city doorway clones. Medical/regulated professions: factual content approved by client, no outcome claims. Keep real contact/company details and existing privacy policy facts. Localize every visible label (SVG, animation controls, aria, menus, form, footer). No generic translated duplicates. Preserve existing URLs, choose true equivalents for hreflang only.
+
+## French release scope
+
+All 49 mapped commercial intents have dedicated pages or an existing dedicated service page. Separate platform services cover Shopify and WooCommerce development, plus Shopify and WordPress SEO. The six sector website pages address the enquiry, booking, listing or information needs specific to each profession. SaaS, ERP and reporting are covered within their mapped implementation scopes. Standalone candidates remain open pending evidence of separate buying intent and the team’s ability to deliver the proposed scope.

@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 require_once __DIR__.'/home-service-sublinks.php';
-$pl=mrseo_locale()==='pl';$de=mrseo_locale()==='de';
+$pl=mrseo_locale()==='pl';$native=mrseo_native_market();
 $services = [
  ['key'=>'seo','number'=>'01','kicker'=>'SEARCH','name'=>'SEO','slug'=>'seo',
   'copy'=>mrseo_pl_editorial_text('Сайт є, але Google показує конкурентів? Перевіримо структуру, індексацію та сторінки послуг, щоб прибрати перешкоди для органічного пошуку.'),
@@ -24,8 +24,8 @@ $services = [
   'copy'=>mrseo_pl_editorial_text('Роботу гальмують ручні дії й розрізнені системи? Розробляємо особисті кабінети, API-інтеграції, парсинг і бізнес-автоматизацію.'),
   'link'=>mrseo_pl_editorial_text('Про веброзробку')]
 ];
-if($de){
- $groups=mrseo_de_native_groups();
+if($native){
+ $groups=mrseo_native_groups();
  foreach($services as &$service){
   [$service['slug'],$service['name']]=$groups[$service['key']];
   $service['kicker']=$service['name'];
@@ -76,7 +76,7 @@ if($pl){
        <div class="hsix-products"><div><span class="hsix-product-shoe">◕</span><i></i><small></small></div><div><span class="hsix-product-headphones">◉</span><i></i><small></small></div><div><span class="hsix-product-bag">▣</span><i></i><small></small></div></div>
        <div class="hsix-sales"><span><?php echo esc_html(mrseo_pl_editorial_text('Замовлення'));?></span><div class="hsix-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       <?php elseif($key==='horoshop'):?>
-       <div class="hsix-shop-screen"><div class="hsix-shop-sidebar"><?php if($pl||$de):?><span class="hsix-shop-logo"><?php mrseo_category_icon(1);?></span><?php else:?><img class="hsix-shop-logo" src="<?php echo esc_url(get_template_directory_uri().'/assets/horoshop-wordmark.svg');?>" alt="" width="86" height="22" decoding="async"><?php endif;?><i></i><i></i><i></i><i></i></div><div class="hsix-shop-list"><strong><?php echo esc_html(mrseo_pl_editorial_text('Каталог магазину'));?></strong><div><i class="hsix-folder"></i><span><?php echo esc_html(mrseo_pl_editorial_text('Категорії'));?></span><b>✓</b></div><div><i class="hsix-folder"></i><span><?php echo esc_html(mrseo_pl_editorial_text('Товари'));?></span><b>✓</b></div><div><i class="hsix-folder"></i><span><?php echo esc_html(mrseo_pl_editorial_text('Фільтри'));?></span><b>✓</b></div><div><i class="hsix-gear">✦</i><span><?php echo esc_html(mrseo_pl_editorial_text('SEO-налаштування'));?></span><b>✓</b></div></div></div>
+       <div class="hsix-shop-screen"><div class="hsix-shop-sidebar"><?php if($pl||$native):?><span class="hsix-shop-logo"><?php mrseo_category_icon(1);?></span><?php else:?><img class="hsix-shop-logo" src="<?php echo esc_url(get_template_directory_uri().'/assets/horoshop-wordmark.svg');?>" alt="" width="86" height="22" decoding="async"><?php endif;?><i></i><i></i><i></i><i></i></div><div class="hsix-shop-list"><strong><?php echo esc_html(mrseo_pl_editorial_text('Каталог магазину'));?></strong><div><i class="hsix-folder"></i><span><?php echo esc_html(mrseo_pl_editorial_text('Категорії'));?></span><b>✓</b></div><div><i class="hsix-folder"></i><span><?php echo esc_html(mrseo_pl_editorial_text('Товари'));?></span><b>✓</b></div><div><i class="hsix-folder"></i><span><?php echo esc_html(mrseo_pl_editorial_text('Фільтри'));?></span><b>✓</b></div><div><i class="hsix-gear">✦</i><span><?php echo esc_html(mrseo_pl_editorial_text('SEO-налаштування'));?></span><b>✓</b></div></div></div>
       <?php elseif($key==='dev'):?>
        <div class="hsix-dev-screen"><div class="hsix-code"><span>01&nbsp; <b>const</b> project = {</span><span>02&nbsp; &nbsp; crm: <em>true</em>,</span><span>03&nbsp; &nbsp; api: <em>'connected'</em>,</span><span>04&nbsp; &nbsp; payment: <em>true</em>,</span><span>05&nbsp; &nbsp; workflows: [</span><span>06&nbsp; &nbsp; &nbsp; <em>'automation'</em></span><span>07&nbsp; &nbsp; ]</span><span>08&nbsp; }</span></div><div class="hsix-dev-panel"><i></i><div><span><?php echo esc_html(mrseo_pl_editorial_text('Кабінет'));?></span><b></b></div><div><span>CRM / API</span><b></b></div><div><span><?php echo esc_html(mrseo_pl_editorial_text('Платежі'));?></span><b></b></div></div></div>
       <?php else:?>
@@ -86,7 +86,7 @@ if($pl){
     </div>
     <div class="hsix-card-footer">
      <p><?php echo esc_html($service['copy']);?></p>
-     <?php $subgroups=$de?mrseo_de_home_subgroups($key):($pl?mrseo_pl_home_subservice_groups($service):mrseo_home_subservice_groups($key)); ?>
+     <?php $subgroups=$native?mrseo_native_home_subgroups($key):($pl?mrseo_pl_home_subservice_groups($service):mrseo_home_subservice_groups($key)); ?>
      <details class="hsix-subservices" name="hsix-subservices">
       <summary aria-label="<?php echo esc_attr(mrseo_pl_editorial_text('Показати підпослуги: ').$service['name']);?>"><span><?php echo esc_html(mrseo_pl_editorial_text('Переглянути послуги'));?></span><span class="hsix-sub-chevron" aria-hidden="true">⌄</span></summary>
       <div class="hsix-subpanel">
@@ -112,7 +112,7 @@ if($pl){
      <span class="hsix-cta-kicker"><span aria-hidden="true">↗</span> <?php echo esc_html(mrseo_pl_editorial_text('НЕ НАБІР ПОСЛУГ. РІШЕННЯ ВАШОЇ ЗАДАЧІ.'));?></span>
      <h3 id="hsix-cta-title"><?php echo esc_html(mrseo_pl_editorial_text('Є проблема?'));?><br><em><?php echo esc_html(mrseo_pl_editorial_text('Знайдемо рішення.'));?></em></h3>
      <p><?php echo esc_html(mrseo_pl_editorial_text('Мало заявок, реклама не працює, сайт не видно в Google чи потрібен новий продукт? Починаємо з причини, а не з продажу послуги.'));?></p>
-     <a href="<?php echo esc_url($de?mrseo_url('contact','de'):($pl?mrseo_url('contact','pl'):mrseo_url('contact','uk')));?>"><?php echo esc_html(mrseo_pl_editorial_text('Розповісти про задачу'));?> <span aria-hidden="true">↗</span></a>
+     <a href="<?php echo esc_url($native?mrseo_url('contact',mrseo_locale()):($pl?mrseo_url('contact','pl'):mrseo_url('contact','uk')));?>"><?php echo esc_html(mrseo_pl_editorial_text('Розповісти про задачу'));?> <span aria-hidden="true">↗</span></a>
     </div>
    </aside>
   </div>

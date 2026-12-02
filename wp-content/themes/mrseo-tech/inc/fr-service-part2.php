@@ -9,7 +9,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "MIGRATION DE BOUTIQUE EN LIGNE",
     "hero": [
       "Vous changez de plateforme.",
-      "Comment garder vos produits et vos liens ?"
+      "Comment garder vos produits et vos liens ?"
     ],
     "lead": "Nous préparons le transfert des références, variantes et intégrations, ainsi que les redirections 301 des adresses importantes pour les clients et Google.",
     "intro": "Les anciens liens mènent vers des erreurs 404 — Des variantes disparaissent à l'import",
@@ -109,7 +109,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "SITES WEB POUR PRESTATAIRES DE SERVICES",
     "hero": [
       "Vos prestations sont utiles.",
-      "Votre site aide-t-il à les comprendre ?"
+      "Votre site aide-t-il à les comprendre ?"
     ],
     "lead": "Nous construisons des pages claires par service, avec informations utiles, éléments de confiance vérifiables et moyens de contact accessibles sur mobile.",
     "intro": "Toutes les offres se ressemblent — Les réponses essentielles manquent",
@@ -209,7 +209,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "LANDING PAGES POUR GOOGLE ADS",
     "hero": [
       "Vos campagnes obtiennent des clics.",
-      "Mais les formulaires restent vides ?"
+      "Mais les formulaires restent vides ?"
     ],
     "lead": "Nous créons une page d'atterrissage cohérente avec la promesse de l'annonce, la prestation présentée et une action claire pour l'internaute.",
     "intro": "L'annonce renvoie vers une page trop générale — Le formulaire décourage",
@@ -309,7 +309,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "SITES INSTITUTIONNELS ET CORPORATE",
     "hero": [
       "Votre entreprise évolue.",
-      "Votre site reflète-t-il encore vos activités ?"
+      "Votre site reflète-t-il encore vos activités ?"
     ],
     "lead": "Nous structurons offres, équipes, publics et contenus institutionnels pour que clients, partenaires et candidats trouvent la bonne information.",
     "intro": "La navigation mélange plusieurs publics — Actualiser une page est compliqué",
@@ -409,7 +409,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "REFONTE DE SITE INTERNET",
     "hero": [
       "Votre site paraît dépassé.",
-      "Que faut-il réellement moderniser ?"
+      "Que faut-il réellement moderniser ?"
     ],
     "lead": "Nous repensons la lisibilité, la navigation et le parcours de contact en préservant les pages utiles, les URL stratégiques et le suivi des conversions.",
     "intro": "La version mobile est difficile à lire — Des pages SEO disparaissent lors du redesign",
@@ -509,7 +509,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "MAINTENANCE ET ÉVOLUTION WORDPRESS",
     "hero": [
       "Les mises à jour s'accumulent.",
-      "Qui vérifie que le site fonctionne encore ?"
+      "Qui vérifie que le site fonctionne encore ?"
     ],
     "lead": "Nous organisons mises à jour, sauvegardes, accès et contrôles fonctionnels pour limiter les interruptions et les régressions WordPress.",
     "intro": "Une extension casse l'affichage — Personne ne sait restaurer la sauvegarde",
@@ -609,7 +609,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "INTÉGRATIONS API ET CRM",
     "hero": [
       "Vos équipes recopient les mêmes données.",
-      "Et si les outils communiquaient enfin ?"
+      "Et si les outils communiquaient enfin ?"
     ],
     "lead": "Nous relions formulaires, boutique, CRM et systèmes métier avec une attention particulière aux identifiants, permissions, erreurs et doublons.",
     "intro": "Les prospects n'arrivent pas dans le CRM — Une commande apparaît deux fois",
@@ -709,7 +709,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "PERFORMANCE ET SÉCURITÉ DE SITE WEB",
     "hero": [
       "Votre site met du temps à charger.",
-      "Et ses mises à jour vous inquiètent ?"
+      "Et ses mises à jour vous inquiètent ?"
     ],
     "lead": "Nous identifions les ressources bloquantes, les décalages d'affichage, les droits d'accès et les risques de maintenance avant toute optimisation.",
     "intro": "Le premier écran apparaît tard — La mise en page bouge au chargement",
@@ -809,7 +809,7 @@ function mrseo_fr_service_part2(){return json_decode(<<<'MRSEO_FR_P2'
     "kicker": "APPLICATIONS WEB ET MVP",
     "hero": [
       "Votre activité dépasse les tableurs.",
-      "Une application pourrait-elle simplifier le travail ?"
+      "Une application pourrait-elle simplifier le travail ?"
     ],
     "lead": "Nous concevons des applications métier et espaces clients à partir d'un processus concret, avec des rôles précis et un premier périmètre MVP maîtrisé.",
     "intro": "Les équipes travaillent sur des versions différentes — Les clients réclament l'état de leur dossier",

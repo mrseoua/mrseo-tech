@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Require all 25 French service destinations and 19 original FR page narratives."""
+"""Validate French service inventory and native Ukrainian renderer bindings."""
 from pathlib import Path
-import json,re
+import json,re,subprocess
 root=Path(__file__).resolve().parents[1]/"wp-content/themes/mrseo-tech"
 def read(path):return (root/path).read_text(encoding="utf-8")
 def load(path,marker):
@@ -32,41 +32,32 @@ for slug,page in data.items():
     titles.append(page["title"]);leads.append(page["lead"]);descriptions.append(page["description"])
 assert len(set(titles))==len(set(leads))==len(set(descriptions))==19,"Duplicated FR SEO content"
 
-menu=read("inc/mega-menu-trial.php")
-m=re.search(r"if\(\$locale==='fr'\)return array\((.*?)\n \);",menu,re.S)
-assert m,"French menu missing"
-links=[]
-for pillar in ("seo","ads","commerce","sites","dev"):
-    x=re.search(r"'"+pillar+r"'=>array\(([^)]*)\)",m.group(1))
-    assert x,pillar
-    group=re.findall(r"'([^']+)'",x.group(1))
-    assert len(group)==5,(pillar,group)
-    links.extend(group)
-assert len(links)==len(set(links))==25,("Missing or duplicate French menu destination",links)
-shared={"ecommerce-seo","seo-audit","google-ads","web-development","website-design","online-shop-development"}
-assert set(links)-set(data)==shared,("French pages not completed",set(links)-set(data))
-assert set(data)<=set(links),("Orphaned French pages",set(data)-set(links))
-assert "null" not in m.group(1) and "horoshop" not in m.group(1)
-
-scenes=load("inc/fr-service-art.php","MRSEO_FR_ART")
-assert set(scenes)==set(data) and len({x["variant"] for x in scenes.values()})==19
-assert all(x["nodes"]==data[k]["visual"] for k,x in scenes.items())
+fixture = """<?php
+define('ABSPATH', true);
+require 'inc/fr-service-content.php';
+require 'inc/fr-native-components.php';
+require 'inc/native-market-components.php';
+function mrseo_locale(){return 'fr';}
+function mrseo_i18n_exact_url($language,$slug){return '/'.$language.'/'.$slug.'/';}
+echo json_encode(array(mrseo_fr_service_data(),mrseo_native_header_groups()),JSON_UNESCAPED_UNICODE);
+"""
+pages,groups=json.loads(subprocess.run(["php"],input=fixture,cwd=root,text=True,capture_output=True,check=True).stdout)
+expected=re.findall(r"^\| /fr/([^/ ]+)/ \|",(root.parents[2]/"docs/market-design/fr.md").read_text(),re.M)[:-4]
+assert len(pages)==49 and set(pages)==set(expected)
+destinations=[group["parent"] for group in groups]+[item["slug"] for group in groups for section in group["sections"] for item in section["items"]]
+assert len(groups)==5 and len(destinations)==len(set(destinations))==49 and set(destinations)==set(pages)
+assert len({tuple(page["hero"]) for page in pages.values()})==49
+for field in ("title","description","lead"):
+    assert len({page[field] for page in pages.values()})==49, field
+for slug,page in pages.items():
+    assert len(page["faq"])==3 and len(page["problems"])==3 and len(page["process"])>=3, slug
+    assert all(item[0] in pages and item[0]!=slug for item in page["related"]), slug
+    assert re.search("[.!?]$",page["description"]), (slug,page["description"])
 routing=read("inc/fr-service-routing.php")
-assert "mrseo_fr_service_rules_v1" in routing
-assert "mrseo_fr_service_slugs()" in routing
-assert "mrseo_fr_service_route()?" in routing
-template=read("fr-service-landing.php")
-assert template.count('<h1 ')==1
-assert "mrseo_fr_render_unique_scene($pl_slug)" in template
-assert 'pl-svc-scene-steps' not in template, 'Duplicated hero stages must not reappear under the scene'
-assert "mrseo_url('contact','fr')" in template
-assert 'class="pl-svc fr-svc' in template
-assert "EXEMPLE" in read("inc/fr-service-part1.php")
-assert "Ścieżka" not in template
-assert "require_once get_template_directory() . '/inc/fr-service-routing.php'" in read("functions.php")
-assert "wp_enqueue_style('mrseo-fr-services'" in read("functions.php")
-assert "prefers-reduced-motion:reduce" in read("assets/fr-services.css")
+for template in ("premium-seo-cluster.php","premium-ua-commercial.php","premium-ua-interior.php","ua-dev-new-landing.php","home-uk-premium.php"):
+    assert template in routing
+assert "mrseo_fr_service_rules_v2" in routing
+assert "fr-service-landing.php" not in routing
 assert "X-Robots-Tag: noindex, nofollow" in read("functions.php")
-seo=read("inc/international-seo.php")
-assert "mrseo_fr_service_slugs" in seo
-print("French QA PASS: 19 original French landings, 6 existing service pages, 25 menu anchors, 19 distinct scenes and strict noindex.")
+assert "mrseo_fr_service_slugs" in read("inc/international-seo.php")
+print("France QA PASS: 49 unique commercial destinations, five native catalogue groups and strict noindex.")

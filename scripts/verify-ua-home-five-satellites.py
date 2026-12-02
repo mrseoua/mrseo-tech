@@ -19,8 +19,10 @@ function esc_html($v){return esc_attr($v);}
 function esc_url($v){return $v;}
 function mrseo_url($slug){return '/'.$slug.'/';}
 function get_template_directory_uri(){return '/theme';}
+require 'inc/native-market-components.php';
 require 'inc/pl-editorial-text.php';
 $pl=false;
+$native=false;
 ?>"""+orbit,text=True,capture_output=True,check=True).stdout
 nodes=re.findall(r'<a class="pt-node n(\d)(?: is-active)?" href="/([^/]+)/" data-title="([^"]+)"',rendered)
 expected=[('0','seo','SEO'),('1','google-ads','Google Ads'),('2','horoshop','Хорошоп'),('3','service-websites','Сайти'),('4','web-development','Веброзробка')]
@@ -37,6 +39,6 @@ assert "nodes.map(n=>" in script and "nodes.forEach((n,i)=>" in script
 assert 'prefers-reduced-motion' in css
 assert '.pt-orbit>.pt-node.n4' in css
 assert "uaHome?'.pt-node':'.lab-node'" in browser
-assert "['uk','ru','en','pl','de'].includes(lang)?c.satellites!==5" in browser
+assert "['uk','ru','en','pl','de','fr'].includes(lang)?c.satellites!==5" in browser
 assert "document.querySelectorAll('.pt-ua-home .pt-orbit-lines path').length===5" in browser
 print('PASS: UA Earth has exactly 5 linked category satellites, correct orbital step, 5 connectors, and mobile/reduced-motion guards')

@@ -29,6 +29,7 @@ function wp_parse_url($s,$part){return parse_url($s,$part);}
 function esc_html($s){return htmlspecialchars($s,ENT_QUOTES,'UTF-8');}
 function esc_attr($s){return esc_html($s);}
 function esc_url($s){return esc_html($s);}
+require 'inc/native-market-components.php';
 require 'inc/mega-menu-trial.php';
 require 'inc/ua-ads-position.php';
 require 'inc/category-orbit.php';

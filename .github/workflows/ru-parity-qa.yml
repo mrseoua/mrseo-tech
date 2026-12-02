@@ -87,7 +87,7 @@ jobs:
             sleep 2
           done
           test -s /tmp/preview-fr.html
-          grep -q 'orbit-lab' /tmp/preview-fr.html
+          grep -q 'pt-ua-home' /tmp/preview-fr.html
       - name: Install Chromium and Playwright
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1

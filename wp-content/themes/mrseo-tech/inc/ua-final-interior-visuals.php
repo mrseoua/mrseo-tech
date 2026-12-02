@@ -103,7 +103,7 @@ function mrseo_render_ua_final_service($slug,$variant) {
 
 /** Ukrainian About page: complementary capabilities presented once, not more method text. */
 function mrseo_render_ua_about_visual() {
- if(!in_array(mrseo_locale(),array('uk','pl','de'),true))return;
+ if(!in_array(mrseo_locale(),array('uk','pl','de','fr'),true))return;
  ?>
  <section class="uaf-story uaf-story--about" aria-labelledby="uaf-about-heading">
   <div class="container">
@@ -149,7 +149,7 @@ function mrseo_render_ua_portfolio_visual() {
 
 /** Ukrainian contact: minimal help strip; must never change post form. */
 function mrseo_render_ua_contact_visual() {
- if(!in_array(mrseo_locale(),array('uk','pl','de'),true))return;
+ if(!in_array(mrseo_locale(),array('uk','pl','de','fr'),true))return;
  ?>
  <section class="uaf-contact-guide" aria-labelledby="uaf-contact-heading">
   <div class="container">

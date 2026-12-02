@@ -100,6 +100,9 @@ const measure=page=>page.evaluate(()=>{
   assert.equal(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),false,'German mobile contact should use the native compact bar');
   assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'German messenger action missing');
   await b.goto(origin+'/fr/',{waitUntil:'load'});
+  assert.equal(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),false,'French mobile contact should use the native compact bar');
+  assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'French messenger action missing');
+  await b.goto(origin+'/it/',{waitUntil:'load'});
   assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),'Other foreign locale phone action unexpectedly removed');
  }finally{await browser.close();}
  const failed=results.filter(r=>r.errors.length);
