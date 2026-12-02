@@ -1,20 +1,23 @@
 <?php
 /** Native Ukrainian SEO cluster; five unique visual stories, shared accessible controls. */
 if(!defined('ABSPATH'))exit;
-$psc_slug=mrseo_slug();
+$psc_actual_slug=mrseo_slug();
+$psc_de=mrseo_locale()==='de'&&mrseo_de_service_route();
+$psc_slug=$psc_de?mrseo_de_seo_scene($psc_actual_slug):$psc_actual_slug;
 $psc_pl=mrseo_locale()==='pl'&&mrseo_pl_service_route();
-if((mrseo_locale()!=='uk'&&!$psc_pl)||!in_array($psc_slug,array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),true)){status_header(404);include get_404_template();return;}
+if((mrseo_locale()!=='uk'&&!$psc_pl&&!$psc_de)||!in_array($psc_slug,array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),true)){status_header(404);include get_404_template();return;}
 require_once get_template_directory().'/inc/premium-seo-cluster-copy.php';
 require_once get_template_directory().'/inc/premium-seo-cluster-art.php';
-$psc=$psc_pl?mrseo_pl_seo_copy($psc_slug):mrseo_psc_copy($psc_slug);
+$psc=$psc_de?null:($psc_pl?mrseo_pl_seo_copy($psc_slug):mrseo_psc_copy($psc_slug));
 $psc_art=mrseo_psc_scene_ids($psc_slug);
+if($psc_de)$psc=mrseo_de_master_copy($psc_actual_slug,array('label'=>mrseo_de_service_label($psc_actual_slug),'phases'=>array('Analyse','Planung','Kontrolle')));
 if(!$psc||!$psc_art){status_header(404);include get_404_template();return;}
 $psc_audit=$psc_slug==='seo-audit';
 $psc_shop=$psc_slug==='ecommerce-seo';
 require_once get_template_directory().'/inc/seo-reference-content.php';
-$psc_ref_copy=$psc_pl&&$psc_slug!=='local-seo'?mrseo_pl_seo_reference($psc_slug):mrseo_seo_reference_content($psc_slug);
+$psc_ref_copy=$psc_de?mrseo_de_seo_reference($psc_actual_slug):($psc_pl&&$psc_slug!=='local-seo'?mrseo_pl_seo_reference($psc_slug):mrseo_seo_reference_content($psc_slug));
 $psc_reference=$psc_slug==='local-seo'||$psc_ref_copy!==null;
-if($psc_slug==='local-seo'){$psc['kicker']=mrseo_pl_services_text('ЛОКАЛЬНЕ SEO · GOOGLE MAPS');$psc['button']=mrseo_pl_services_text('Обговорити просування');$psc['foot']=mrseo_pl_services_text('Для бізнесу, який працює в конкретному місті або районі.');}
+if($psc_slug==='local-seo'&&!$psc_de){$psc['kicker']=mrseo_pl_services_text('ЛОКАЛЬНЕ SEO · GOOGLE MAPS');$psc['button']=mrseo_pl_services_text('Обговорити просування');$psc['foot']=mrseo_pl_services_text('Для бізнесу, який працює в конкретному місті або районі.');}
 elseif($psc_ref_copy){foreach(array('kicker','button','foot') as $field)$psc[$field]=$psc_ref_copy[$field];}
 $psc_problem_id=$psc['problemId']??'uws-pains';
 $psc_delivery_id=$psc['deliveryId']??'uws-solution-title';
@@ -28,12 +31,15 @@ add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_style('mrseo-psc',get_template_directory_uri().'/assets/premium-seo-cluster.css',array('mrseo-psc-base'),'3.0.0');
  wp_enqueue_style('mrseo-seo-home-system',get_template_directory_uri().'/assets/seo-home-system.css',array('mrseo-psc'),'1.0.0');
  if(in_array(mrseo_slug(),array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),true))wp_enqueue_style('mrseo-local-seo-reference',get_template_directory_uri().'/assets/local-seo-reference.css',array('mrseo-seo-home-system'),'1.0.4');
- if(mrseo_locale()==='pl')mrseo_pl_enqueue_native_script('mrseo-psc','premium-seo-cluster.js');
+ if(mrseo_locale()==='de')mrseo_de_enqueue_script('mrseo-psc','premium-seo-cluster.js');
+ elseif(mrseo_locale()==='pl')mrseo_pl_enqueue_native_script('mrseo-psc','premium-seo-cluster.js');
  else wp_enqueue_script('mrseo-psc',get_template_directory_uri().'/assets/premium-seo-cluster.js',array(),'1.0.1',true);
 },100);
+if($psc_de)add_action('wp_enqueue_scripts',static function(){mrseo_de_native_styles('mrseo-psc',true);},999);
 if($psc_pl)add_action('wp_enqueue_scripts',static function(){mrseo_pl_attach_native_styles('mrseo-psc');},999);
-$psc_draw=static function($id)use($psc_pl){
- if($psc_pl)mrseo_pl_render_art('mrseo_psc_art',$id);else mrseo_psc_art($id);
+$psc_draw=static function($id)use($psc_pl,$psc_de,$psc_actual_slug){
+ if($psc_de)mrseo_pl_render_art('mrseo_psc_art',$id,mrseo_de_art_labels($psc_actual_slug));
+ elseif($psc_pl)mrseo_pl_render_art('mrseo_psc_art',$id);else mrseo_psc_art($id);
 };
 get_header();
 ?>

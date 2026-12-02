@@ -65,6 +65,7 @@ function mrseo_udv_lower_art($scene,$variant,$items,$pl=false){
     $is_problem=$variant==='problem';
     $title=$is_problem?($pl?'GDZIE POJAWIA SIĘ PROBLEM':'ДЕ ВИНИКАЄ ПРОБЛЕМА'):($pl?'JAK DZIAŁA ROZWIĄZANIE':'ЯК ПРАЦЮЄ РІШЕННЯ');
     $label=$is_problem?($pl?'DIAGNOZA':'ДІАГНОСТИКА'):($pl?'WDROŻENIE':'РЕАЛІЗАЦІЯ');
+    if($pl&&mrseo_locale()==='de'){$title=$is_problem?'WO DAS PROBLEM ENTSTEHT':'WIE DIE LÖSUNG FUNKTIONIERT';$label=$is_problem?'ANALYSE':'UMSETZUNG';}
     $src=mrseo_udv_art_url($scene);
     ?>
     <figure class="udv-lower-graphic udv-lower-graphic--<?php echo esc_attr($scene.'-'.$variant);?>"
