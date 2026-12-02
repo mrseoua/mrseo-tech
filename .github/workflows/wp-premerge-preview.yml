@@ -91,7 +91,7 @@ jobs:
             sleep 2
           done
           test -s /tmp/preview-fr.html
-          grep -q 'orbit-lab' /tmp/preview-fr.html
+          grep -q 'pt-ua-home' /tmp/preview-fr.html
       - name: Install Chromium and Playwright
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
@@ -101,7 +101,7 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-de-browser.cjs
-      - name: Verify 25 French services, clickable menu and responsive WordPress
+      - name: Verify 54 French pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}

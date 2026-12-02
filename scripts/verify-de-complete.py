@@ -36,8 +36,10 @@ fixture = """<?php
 define('ABSPATH', true);
 require 'inc/de-service-content.php';
 require 'inc/de-native-components.php';
+require 'inc/native-market-components.php';
+function mrseo_locale(){return 'de';}
 function mrseo_i18n_exact_url($language,$slug){return '/'.$language.'/'.$slug.'/';}
-echo json_encode(array(mrseo_de_service_data(),mrseo_de_header_groups()),JSON_UNESCAPED_UNICODE);
+echo json_encode(array(mrseo_de_service_data(),mrseo_native_header_groups()),JSON_UNESCAPED_UNICODE);
 """
 pages,groups=json.loads(subprocess.run(["php"],input=fixture,cwd=root,text=True,capture_output=True,check=True).stdout)
 expected=re.findall(r"^\| /de/([^/ ]+)/ \|",(root.parents[2]/"docs/market-design/de.md").read_text(),re.M)[:48]

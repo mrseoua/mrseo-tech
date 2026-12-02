@@ -8,8 +8,8 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "description": "Nous examinons les recherches de proximité, votre fiche d'établissement Google et les pages de services qui permettent de passer d’une recherche locale à une ",
     "kicker": "RÉFÉRENCEMENT LOCAL",
     "hero": [
-      "Votre entreprise est proche.",
-      "Pourquoi vos clients ne la trouvent-ils pas ?"
+      "Vos clients sont proches.",
+      "Vous trouvent-ils sur Google ?"
     ],
     "lead": "Nous examinons les recherches de proximité, votre fiche d'établissement Google et les pages de services qui permettent de passer d’une recherche locale à une prise de contact.",
     "intro": "Vous êtes absent des recherches locales — La fiche établissement est incohérente",
@@ -109,7 +109,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "kicker": "SEO POUR LES ENTREPRISES DE SERVICES",
     "hero": [
       "Vous proposez plusieurs prestations.",
-      "Mais Google n'en montre qu'une ?"
+      "Mais Google n'en montre qu'une ?"
     ],
     "lead": "Nous distinguons les intentions de recherche de vos clients pour organiser des pages utiles, limiter la concurrence interne et faciliter les demandes de devis.",
     "intro": "Toutes les prestations sont sur une page — Le trafic ne produit pas de demandes",
@@ -209,7 +209,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "kicker": "RÉFÉRENCEMENT INTERNATIONAL",
     "hero": [
       "Votre site existe en plusieurs langues.",
-      "Atteint-il les bons marchés ?"
+      "Atteint-il les bons marchés ?"
     ],
     "lead": "Nous comparons la demande réelle dans chaque pays, les versions de pages et les règles techniques : URL, canonical et hreflang réciproques.",
     "intro": "La mauvaise langue ressort dans Google — La traduction ne génère pas de trafic",
@@ -309,7 +309,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "kicker": "PUBLICITÉ GOOGLE SHOPPING",
     "hero": [
       "Vos produits sont disponibles.",
-      "Pourquoi n'apparaissent-ils pas dans Shopping ?"
+      "Pourquoi n'apparaissent-ils pas dans Shopping ?"
     ],
     "lead": "Nous analysons les données produits, Merchant Center, les pages d'atterrissage et les campagnes Shopping pour isoler les causes des refus ou d'un trafic peu qualifié.",
     "intro": "Des produits sont refusés — Le budget part sur des produits inadaptés",
@@ -409,7 +409,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "kicker": "GOOGLE ADS POUR LES ENTREPRISES LOCALES",
     "hero": [
       "Vos annonces génèrent des clics.",
-      "Mais proviennent-ils de votre secteur ?"
+      "Mais proviennent-ils de votre secteur ?"
     ],
     "lead": "Nous limitons les dépenses inutiles en alignant les zones ciblées, les recherches et les contacts réellement qualifiés pour vos services locaux.",
     "intro": "Les clics viennent de trop loin — Le téléphone ne sonne pas",
@@ -509,7 +509,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "kicker": "AUDIT DE COMPTE GOOGLE ADS",
     "hero": [
       "Votre budget se dépense.",
-      "Savez-vous ce qu'il rapporte réellement ?"
+      "Savez-vous ce qu'il rapporte réellement ?"
     ],
     "lead": "Nous contrôlons le paramétrage des campagnes, les termes de recherche, les objectifs de conversion et la répartition des dépenses pour produire des priorités vérifiables.",
     "intro": "Des requêtes non pertinentes consomment le budget — Les conversions semblent surestimées",
@@ -609,7 +609,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "kicker": "RÉSOUDRE LES PROBLÈMES MERCHANT CENTER",
     "hero": [
       "Vos fiches produit sont refusées.",
-      "Quelle donnée bloque leur diffusion ?"
+      "Quelle donnée bloque leur diffusion ?"
     ],
     "lead": "Nous examinons les diagnostics Merchant Center, les flux et les pages produit pour isoler les erreurs d'attributs, de disponibilité et de cohérence commerciale.",
     "intro": "Des références restent refusées — La disponibilité est incohérente",
@@ -708,7 +708,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "description": "Nous comparons les coûts réels, les variantes, les moyens de paiement, la maintenance et les intégrations pour retenir une plateforme adaptée au fonctionnemen",
     "kicker": "BOUTIQUES WOOCOMMERCE ET SHOPIFY",
     "hero": [
-      "WooCommerce ou Shopify ?",
+      "WooCommerce ou Shopify ?",
       "Choisissez selon votre activité, pas la mode."
     ],
     "lead": "Nous comparons les coûts réels, les variantes, les moyens de paiement, la maintenance et les intégrations pour retenir une plateforme adaptée au fonctionnement de votre boutique.",
@@ -809,7 +809,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "kicker": "OPTIMISATION DES CONVERSIONS E-COMMERCE",
     "hero": [
       "Vos clients ajoutent au panier.",
-      "Pourquoi abandonnent-ils la commande ?"
+      "Pourquoi abandonnent-ils la commande ?"
     ],
     "lead": "Nous inspectons les filtres, fiches produit, frais de livraison et étapes de paiement pour identifier les obstacles à une commande réellement finalisée.",
     "intro": "Trouver le bon produit est compliqué — Les frais apparaissent trop tard",
@@ -909,7 +909,7 @@ function mrseo_fr_service_part1(){return json_decode(<<<'MRSEO_FR_P1'
     "kicker": "AUTOMATISATION DU CATALOGUE PRODUITS",
     "hero": [
       "Prix et stocks changent sans cesse.",
-      "Pourquoi les recopier à la main ?"
+      "Pourquoi les recopier à la main ?"
     ],
     "lead": "Nous organisons la synchronisation des données fournisseurs, du catalogue et des stocks avec des règles explicites de validation et de reprise en cas d'erreur.",
     "intro": "Deux systèmes affichent des stocks différents — Les prix sont saisis plusieurs fois",

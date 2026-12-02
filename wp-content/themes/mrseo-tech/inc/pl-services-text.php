@@ -3,7 +3,7 @@ if(!defined('ABSPATH'))exit;
 
 /** Localized labels and editorial text for the shared Ukrainian markup. */
 function mrseo_pl_services_text($source){
- if(mrseo_locale()==='de')return mrseo_de_text($source);
+ if(mrseo_native_market())return mrseo_native_text($source);
  if(mrseo_locale()!=='pl')return $source;
  static $labels=null;
  if($labels===null)$labels=json_decode(<<<'MRSEO_PL_TEXT'

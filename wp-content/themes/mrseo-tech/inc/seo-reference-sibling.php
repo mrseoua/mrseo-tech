@@ -44,7 +44,7 @@ $local_work=$psc_ref_copy['work'];
 </section>
 <section data-ua-stage="faq" class="pti-section psc-faq-section local-ref-faq">
  <div class="pti-wrap pti-faq"><div><span class="pti-kicker"><?php echo esc_html(mrseo_pl_services_text('07 / ПЕРЕД ПОЧАТКОМ'));?></span><h2 id="<?php echo esc_attr($psc_faq_id);?>"><?php echo esc_html(mrseo_pl_services_text('Коротко про'));?> <em><?php echo esc_html(mrseo_pl_services_text('важливе.'));?></em></h2></div>
- <div><?php foreach($psc['faq'] as $i=>$item):?><details><summary><?php echo esc_html($item[0]);?></summary><p><?php echo esc_html($item[1]);?><?php if(!$psc_pl&&!$psc_de&&$psc_shop&&$i===2):?> <a href="<?php echo esc_url(mrseo_url('horoshop'));?>">Детальніше про Хорошоп ↗</a><?php endif;?></p></details><?php endforeach;?>
+ <div><?php foreach($psc['faq'] as $i=>$item):?><details><summary><?php echo esc_html($item[0]);?></summary><p><?php echo esc_html($item[1]);?><?php if(!$psc_pl&&!$psc_native&&$psc_shop&&$i===2):?> <a href="<?php echo esc_url(mrseo_url('horoshop'));?>">Детальніше про Хорошоп ↗</a><?php endif;?></p></details><?php endforeach;?>
  <?php foreach($psc_ref_copy['faq'] as $item):?><details><summary><?php echo esc_html($item[0]);?></summary><p><?php echo esc_html($item[1]);?></p></details><?php endforeach;?></div>
  </div>
 </section>
@@ -53,6 +53,6 @@ $local_work=$psc_ref_copy['work'];
   <div><span class="pti-kicker"><?php echo esc_html(mrseo_pl_services_text('08 / ПЕРШИЙ КРОК'));?></span><h2 id="<?php echo esc_attr($psc_final_id);?>"><?php $psc_head($psc['ctaTitle']);?></h2><p><?php echo esc_html($psc['ctaLead']);?></p></div>
   <div class="local-ref-final-action"><a class="pti-pill" href="<?php echo esc_url(mrseo_url('contact'));?>"><?php echo esc_html($psc_ref_copy['button']);?> ↗</a><p><?php echo esc_html(mrseo_pl_services_text('Умови погоджуємо до початку робіт.'));?></p></div>
  </div>
- <nav class="psc-seo-related" aria-label="<?php echo esc_attr(mrseo_pl_services_text('Суміжні SEO-послуги'));?>"><?php foreach($psc_ref_copy['links'] as $related):?><a href="<?php echo esc_url(mrseo_url($related[0],$psc_de?'de':($psc_pl?'pl':'uk')));?>"><?php echo esc_html($related[1]);?> ↗</a><?php endforeach;?></nav>
+ <nav class="psc-seo-related" aria-label="<?php echo esc_attr(mrseo_pl_services_text('Суміжні SEO-послуги'));?>"><?php foreach($psc_ref_copy['links'] as $related):?><a href="<?php echo esc_url(mrseo_url($related[0],$psc_native?mrseo_locale():($psc_pl?'pl':'uk')));?>"><?php echo esc_html($related[1]);?> ↗</a><?php endforeach;?></nav>
  </div>
 </section>

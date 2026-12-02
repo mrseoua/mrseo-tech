@@ -9,6 +9,7 @@ function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/'
 require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
+ if($lang==='fr'&&function_exists('mrseo_fr_service_page')&&mrseo_fr_service_page($slug))return mrseo_i18n_exact_url('fr',$slug);
  if($lang==='de'&&function_exists('mrseo_de_service_page')&&mrseo_de_service_page($slug))return mrseo_i18n_exact_url('de',$slug);
  if($lang==='uk')$slug=mrseo_ua_active_service_slug($slug);
  if($lang==='pl'&&function_exists('mrseo_pl_service_page')&&mrseo_pl_service_page($slug))return mrseo_i18n_exact_url('pl',$slug);
@@ -80,11 +81,6 @@ function mrseo_url($slug='',$lang=null){
     && in_array($slug,mrseo_it_service_slugs(),true)
     && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))
   return mrseo_i18n_exact_url('it',$slug);
- // A completed French service must remain its actual URL, never the generic EU fallback.
- if($lang==='fr' && function_exists('mrseo_fr_service_slugs')
-    && in_array($slug,mrseo_fr_service_slugs(),true)
-    && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))
-  return mrseo_i18n_exact_url('fr',$slug);
  // A completed German service must never be downgraded to a generic fallback.
  if($lang==='de' && mrseo_locale()==='de'
     && function_exists('mrseo_de_service_slugs')

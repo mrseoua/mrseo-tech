@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 721
+EXPECTED_PAGES = 743
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -127,27 +127,58 @@ FR_MATCHED = {
     'api-integrations',
     'web-applications',
 }
-FR_ALL_NEW = {
+FR_COMMERCIAL = {
+    'seo',
     'local-seo',
+    'ecommerce-seo',
     'service-business-seo',
     'international-seo',
+    'seo-audit',
+    'seo-consulting',
+    'technical-seo',
+    'seo-relaunch',
+    'shopify-seo',
+    'wordpress-seo',
+    'google-ads',
     'google-shopping',
     'local-google-ads',
     'google-ads-audit',
     'merchant-center-help',
+    'performance-max',
+    'online-shop-development',
     'woocommerce-shopify-stores',
+    'shopify-development',
+    'woocommerce-development',
     'store-conversion',
     'catalog-automation',
     'store-migration',
+    'website-design',
     'service-websites',
     'landing-pages',
     'corporate-websites',
     'website-redesign',
     'wordpress-care',
-    'api-integrations',
     'website-speed-security',
+    'wordpress-development',
+    'websites-for-trades',
+    'websites-for-lawyers',
+    'websites-for-dentists',
+    'websites-for-accountants',
+    'websites-for-restaurants',
+    'websites-for-real-estate',
+    'web-development',
     'web-applications',
+    'api-integrations',
+    'business-automation',
+    'ai-agents',
+    'chatbot-development',
+    'crm-development',
+    'client-portals',
+    'business-dashboards',
+    'analytics',
+    'ga4-conversions',
 }
+
 IT_MATCHED = {
     'local-seo',
     'service-business-seo',
@@ -527,10 +558,12 @@ if __name__ == "__main__":
         url = HOST + "/pl/" + slug + "/"
         if url not in sitemap or sitemap[url].get("pl-PL") != url:
             fail(f"Missing real Polish canonical: {slug}")
-    for slug in FR_ALL_NEW:
+    for slug in FR_COMMERCIAL:
         url = HOST + "/fr/" + slug + "/"
         if url not in sitemap or sitemap[url].get("fr-FR") != url:
             fail(f"Missing French canonical: {slug}")
+    if sum(url.startswith(HOST + "/fr/") for url in sitemap) != 54:
+        fail("Incorrect French sitemap coverage")
     for slug in IT_ALL_NEW:
         url = HOST + "/it/" + slug + "/"
         if url not in sitemap or sitemap[url].get("it-IT") != url:

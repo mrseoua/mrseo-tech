@@ -2,7 +2,7 @@
 if(!defined('ABSPATH'))exit;
 /** Ukrainian Ads positioning: one renderer, seven service-specific messages. */
 function mrseo_ads_position_copy($slug){
- if(mrseo_locale()==='de')return mrseo_de_ads_position($slug);
+ if(mrseo_native_market())return mrseo_native_ads_position($slug);
  if(mrseo_locale()==='pl'){
   $copy=mrseo_pl_ads_position($slug);
   if($copy)return $copy;
@@ -33,7 +33,7 @@ function mrseo_ads_position_render($slug){
  <section data-ua-stage="approach" class="mrseo-ads-position<?php echo $hub?' mrseo-ads-position-hub':'';?>" id="mrseo-ads-approach" aria-labelledby="mrseo-ads-position-title">
   <div class="pti-wrap mrseo-ads-position-wrap">
    <div class="mrseo-ads-position-intro">
-    <span class="mrseo-ads-position-kicker"><?php echo mrseo_locale()==='de'?'03 / UNSER ANSATZ':(mrseo_locale()==='pl'?'03 / PRACUJEMY INACZEJ':'03 / МИ ПРАЦЮЄМО ІНАКШЕ');?></span>
+    <span class="mrseo-ads-position-kicker"><?php echo mrseo_native_market()?mrseo_native_local('03 / UNSER ANSATZ','03 / NOTRE APPROCHE'):(mrseo_locale()==='pl'?'03 / PRACUJEMY INACZEJ':'03 / МИ ПРАЦЮЄМО ІНАКШЕ');?></span>
     <h2 id="mrseo-ads-position-title"><?php echo esc_html($copy['headline'][0]);?> <em><?php echo esc_html($copy['headline'][1]);?></em></h2>
    </div>
    <div class="mrseo-ads-position-items">

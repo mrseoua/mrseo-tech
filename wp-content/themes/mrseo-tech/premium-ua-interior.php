@@ -1,7 +1,7 @@
 <?php
 if(!defined('ABSPATH'))exit;
 $pti_slug=mrseo_slug();
-if((mrseo_locale()!=='uk'&&!mrseo_pl_service_route()&&!mrseo_de_service_route())||!in_array($pti_slug,array('seo','google-ads','web-development'),true)){status_header(404);include get_404_template();return;}
+if((mrseo_locale()!=='uk'&&!mrseo_pl_service_route()&&!mrseo_native_service_route())||!in_array($pti_slug,array('seo','google-ads','web-development'),true)){status_header(404);include get_404_template();return;}
 if($pti_slug==='google-ads')require_once get_template_directory().'/inc/ua-ads-position.php';
 add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_style('mrseo-premium-ua-interiors',get_template_directory_uri().'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
@@ -32,7 +32,7 @@ if($pti_slug==='seo'){
   }
  },210);
 }
-if(mrseo_locale()==='de')add_action('wp_enqueue_scripts',static function(){mrseo_de_native_styles('mrseo-premium-ua-interiors',true);},999);
+if(mrseo_native_market())add_action('wp_enqueue_scripts',static function(){mrseo_native_styles('mrseo-premium-ua-interiors',true);},999);
 if(mrseo_locale()==='pl')add_action('wp_enqueue_scripts',static function(){
  mrseo_pl_attach_native_styles('mrseo-premium-ua-interiors',mrseo_slug()!=='seo');
 },999);

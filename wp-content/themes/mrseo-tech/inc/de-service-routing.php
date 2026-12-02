@@ -27,7 +27,7 @@ add_filter('template_include',function($template){
  $file=match(true){
   in_array($slug,array('seo','google-ads','web-development'),true)=>'premium-ua-interior.php',
   $slug==='client-portals'=>'ua-dev-new-landing.php',
-  mrseo_de_seo_scene($slug)!==null=>'premium-seo-cluster.php',
+  mrseo_native_seo_scene($slug)!==null=>'premium-seo-cluster.php',
   default=>'premium-ua-commercial.php',
  };
  return get_template_directory().'/'.$file;
@@ -53,7 +53,7 @@ add_action('wp_enqueue_scripts',static function(){
  if(mrseo_locale()!=='de')return;
  $uri=get_template_directory_uri().'/assets/';
  if(in_array(mrseo_slug(),array('about','contact','portfolio','privacy'),true)){
-  mrseo_de_native_styles('mrseo-style',false);
+  mrseo_native_styles('mrseo-style',false);
  }
  if(in_array(mrseo_slug(),array('about','contact'),true)){
   wp_enqueue_style('mrseo-de-editorial-finish',$uri.'ua-nondev-premium-finish.css',array('mrseo-pue'),'1.0.0');

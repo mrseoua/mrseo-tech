@@ -71,8 +71,8 @@ function mrseo_render_language_dropdown($slug = null, $current = null, $placemen
     echo '<div class="mrseo-language-options" role="group" aria-label="' . esc_attr($switch_label) . '">';
     foreach ($languages as $lang => $label) {
         $is_current = $lang === $current;
-        $url = $current === 'de' && mrseo_de_service_route()
-            ? mrseo_de_language_destination($slug,$lang) : mrseo_url($slug,$lang);
+        $url = mrseo_native_service_route()
+            ? mrseo_native_language_destination($slug,$lang) : mrseo_url($slug,$lang);
         echo '<a href="' . esc_url($url) . '"' . ($is_current ? ' aria-current="page"' : '') . ' lang="' . esc_attr($lang) . '">';
         echo '<span class="mrseo-language-option-code">' . esc_html($label['short']) . '</span>';
         echo '<span class="mrseo-language-option-name">' . esc_html($label['name']) . '</span>';
