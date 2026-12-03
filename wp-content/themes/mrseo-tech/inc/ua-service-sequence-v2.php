@@ -40,13 +40,13 @@ function mrseo_ua_v2_result($detail){
  <?php
 }
 function mrseo_ua_v2_catalog($key,$nested=false){
- if(in_array(mrseo_locale(),array('pl','de','fr','it','es'),true)){
+ if(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl'),true)){
   $native=mrseo_native_market();
   $items=$native?mrseo_native_category_items($key):mrseo_pl_category_items($key);
   unset($items[mrseo_slug()]);
   if(!$items)return;
-  if(!$nested)echo '<section class="ua-v2-catalog" data-ua-stage="catalog"><div class="ua-v2-wrap"><span class="ua-v2-label">'.($native?mrseo_native_local('LEISTUNGEN','SERVICES','SERVIZI','SERVICIOS'):'ZAKRES USŁUG').'</span><h2>'.($native?mrseo_native_local('Passende Leistungen','Services associés','Servizi correlati','Servicios relacionados'):'Wybierz potrzebną usługę.').'</h2>';
-  echo '<div class="ua-v2-catalog-groups"><div class="ua-v2-catalog-group"><h3>'.esc_html($native?($key==='data'?mrseo_native_local('Webanalyse und Messung','Analyse web et mesure','Web analytics e misurazione','Analítica web y medición'):mrseo_native_local('Onlineshops','Boutiques en ligne','Negozi online','Tiendas online')):($key==='data'?'Analityka i pomiar':'Sklepy internetowe')).'</h3><div class="ua-v2-catalog-links">';
+  if(!$nested)echo '<section class="ua-v2-catalog" data-ua-stage="catalog"><div class="ua-v2-wrap"><span class="ua-v2-label">'.($native?mrseo_native_local('LEISTUNGEN','SERVICES','SERVIZI','SERVICIOS','DIENSTEN'):'ZAKRES USŁUG').'</span><h2>'.($native?mrseo_native_local('Passende Leistungen','Services associés','Servizi correlati','Servicios relacionados','Gerelateerde diensten'):'Wybierz potrzebną usługę.').'</h2>';
+  echo '<div class="ua-v2-catalog-groups"><div class="ua-v2-catalog-group"><h3>'.esc_html($native?($key==='data'?mrseo_native_local('Webanalyse und Messung','Analyse web et mesure','Web analytics e misurazione','Analítica web y medición','Webanalyse en metingen'):mrseo_native_local('Onlineshops','Boutiques en ligne','Negozi online','Tiendas online','Webshops')):($key==='data'?'Analityka i pomiar':'Sklepy internetowe')).'</h3><div class="ua-v2-catalog-links">';
   foreach($items as $item)echo '<a href="'.esc_url($item[1]).'">'.esc_html($item[0]).' <span aria-hidden="true">↗</span></a>';
   echo '</div></div></div>';
   if(!$nested)echo '</div></section>';

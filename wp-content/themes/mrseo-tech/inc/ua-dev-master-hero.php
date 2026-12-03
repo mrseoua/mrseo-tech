@@ -65,7 +65,7 @@ function mrseo_udv_lower_art($scene,$variant,$items,$pl=false){
     $is_problem=$variant==='problem';
     $title=$is_problem?($pl?'GDZIE POJAWIA SIĘ PROBLEM':'ДЕ ВИНИКАЄ ПРОБЛЕМА'):($pl?'JAK DZIAŁA ROZWIĄZANIE':'ЯК ПРАЦЮЄ РІШЕННЯ');
     $label=$is_problem?($pl?'DIAGNOZA':'ДІАГНОСТИКА'):($pl?'WDROŻENIE':'РЕАЛІЗАЦІЯ');
-    if($pl&&mrseo_native_market()){$title=$is_problem?mrseo_native_local('WO DAS PROBLEM ENTSTEHT','D’OÙ VIENT LE PROBLÈME','DA DOVE NASCE IL PROBLEMA','DÓNDE EMPIEZA EL PROBLEMA'):mrseo_native_local('WIE DIE LÖSUNG FUNKTIONIERT','COMMENT FONCTIONNE LA SOLUTION','COME FUNZIONA LA SOLUZIONE','CÓMO FUNCIONA LA SOLUCIÓN');$label=$is_problem?'ANALYSE':mrseo_native_local('UMSETZUNG','MISE EN ŒUVRE','IMPLEMENTAZIONE','IMPLANTACIÓN');}
+    if($pl&&mrseo_native_market()){$title=$is_problem?mrseo_native_local('WO DAS PROBLEM ENTSTEHT','D’OÙ VIENT LE PROBLÈME','DA DOVE NASCE IL PROBLEMA','DÓNDE EMPIEZA EL PROBLEMA','WAAR HET PROBLEEM BEGINT'):mrseo_native_local('WIE DIE LÖSUNG FUNKTIONIERT','COMMENT FONCTIONNE LA SOLUTION','COME FUNZIONA LA SOLUZIONE','CÓMO FUNCIONA LA SOLUCIÓN','ZO WERKT DE OPLOSSING');$label=$is_problem?'ANALYSE':mrseo_native_local('UMSETZUNG','MISE EN ŒUVRE','IMPLEMENTAZIONE','IMPLANTACIÓN','UITVOERING');}
     $src=mrseo_udv_art_url($scene);
     ?>
     <figure class="udv-lower-graphic udv-lower-graphic--<?php echo esc_attr($scene.'-'.$variant);?>"

@@ -4,8 +4,8 @@ if(!defined('ABSPATH'))exit;
 function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
 {
   "store-migration": {
-    "title": "Migratie van webshops | MrSeo.tech",
-    "description": "Bij een webshopmigratie brengen we producten, URL's, categorieën, content en bestelprocessen zorgvuldig over. Redirects en controles voorkomen dat een nieuw ontwerp oude.",
+    "title": "Webshop migreren | MrSeo.tech",
+    "description": "We plannen de verhuizing van je webshop, testen gegevensoverdracht en controleren waar oude productadressen naartoe gaan.",
     "kicker": "MIGRATIE VAN WEBSHOPS",
     "hero": [
       "Je wilt van platform wisselen.",
@@ -101,15 +101,15 @@ function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek migratie van webshops"
+    "cta": "Bespreek je webshopmigratie"
   },
   "service-websites": {
-    "title": "Websites voor dienstverleners | MrSeo.tech",
-    "description": "We maken websites waarop bezoekers snel begrijpen welke dienst past, wat de volgende stap kost of inhoudt en hoe een aanvraag wordt ingediend. Geen lege sjablonen zonder.",
+    "title": "Websites voor mkb en dienstverleners | MrSeo.tech",
+    "description": "We maken websites voor mkb en dienstverleners met een duidelijke uitleg per dienst en een contactroute die werkt op mobiel.",
     "kicker": "WEBSITES VOOR DIENSTVERLENERS",
     "hero": [
-      "Je diensten zijn waardevol.",
-      "Laat je website dat ook zien?"
+      "Een website voor dienstverleners.",
+      "Leid aanvragen naar het juiste team."
     ],
     "lead": "We maken websites waarop bezoekers snel begrijpen welke dienst past, wat de volgende stap kost of inhoudt en hoe een aanvraag wordt ingediend. Geen lege sjablonen zonder duidelijke klantreis.",
     "intro": "Waarom vraagt de bezoeker niets aan?",
@@ -201,11 +201,11 @@ function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek websites voor dienstverleners"
+    "cta": "Bespreek je dienstenwebsite"
   },
   "landing-pages": {
-    "title": "Landingspagina's voor advertenties | MrSeo.tech",
-    "description": "We bouwen doelgerichte landingspagina's die aansluiten op één aanbod, advertentietekst en gewenste actie. Bezoekers hoeven niet door een volledig menu te zoeken om hun.",
+    "title": "Landingspagina laten maken | MrSeo.tech",
+    "description": "We maken landingspagina’s rond één aanbod, de bijbehorende advertentie en een duidelijke aanpak om aanvragen te meten.",
     "kicker": "LANDINGSPAGINA'S VOOR ADVERTENTIES",
     "hero": [
       "Je advertentie belooft iets.",
@@ -301,10 +301,10 @@ function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek landingspagina's voor advertenties"
+    "cta": "Bespreek je landingspagina"
   },
   "corporate-websites": {
-    "title": "Zakelijke en corporate websites | MrSeo.tech",
+    "title": "Zakelijke website laten maken | MrSeo.tech",
     "description": "We ontwerpen zakelijke websites met duidelijke informatie voor klanten, partners en kandidaten. Structuur, toegankelijkheid en beheer worden afgestemd op echte interne processen.",
     "kicker": "ZAKELIJKE EN CORPORATE WEBSITES",
     "hero": [
@@ -401,11 +401,11 @@ function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek zakelijke en corporate websites"
+    "cta": "Bespreek je zakelijke website"
   },
   "website-redesign": {
-    "title": "Website redesign en modernisering | MrSeo.tech",
-    "description": "We vernieuwen vormgeving en gebruikersroutes zonder waardevolle content en vindbaarheid achteloos weg te gooien. Eerst onderzoeken we welke onderdelen niet meer werken,.",
+    "title": "Website vernieuwen | MrSeo.tech",
+    "description": "We vernieuwen vormgeving, leesbaarheid en navigatie. Belangrijke pagina-adressen, formulieren en metingen krijgen een controle vóór livegang.",
     "kicker": "WEBSITE REDESIGN EN MODERNISERING",
     "hero": [
       "Je website is verouderd.",
@@ -501,15 +501,15 @@ function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek website redesign en modernisering"
+    "cta": "Bespreek je redesign"
   },
   "wordpress-care": {
-    "title": "WordPress onderhoud en ondersteuning | MrSeo.tech",
-    "description": "Updates, back-ups en beveiliging zijn pas betrouwbaar wanneer herstel en de belangrijke functies gecontroleerd zijn. We plannen onderhoud, beperken risico's en.",
+    "title": "WordPress-onderhoud uitbesteden | MrSeo.tech",
+    "description": "We plannen WordPress-updates, controleren back-ups en testen belangrijke functies. Je krijgt inzicht in onderhoud en herstel.",
     "kicker": "WORDPRESS ONDERHOUD EN ONDERSTEUNING",
     "hero": [
-      "WordPress vraagt onderhoud.",
-      "Wie controleert de gevolgen?"
+      "WordPress-onderhoud.",
+      "Controleer updates én herstel."
     ],
     "lead": "Updates, back-ups en beveiliging zijn pas betrouwbaar wanneer herstel en de belangrijke functies gecontroleerd zijn. We plannen onderhoud, beperken risico's en documenteren wat gewijzigd is.",
     "intro": "Wat gebeurt er als een update misloopt?",
@@ -601,15 +601,15 @@ function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek wordpress onderhoud en ondersteuning"
+    "cta": "Bespreek je WordPress-onderhoud"
   },
   "api-integrations": {
-    "title": "API-koppelingen en automatisering | MrSeo.tech",
-    "description": "We verbinden webshop, CRM, boekhouding en andere systemen via beschikbare API's. Met heldere datamapping, autorisatie en foutafhandeling wordt informatie op de juiste.",
+    "title": "API-koppeling laten maken | MrSeo.tech",
+    "description": "We koppelen systemen via beschikbare API’s. We testen welke velden worden uitgewisseld, welke rechten nodig zijn en hoe fouten worden afgehandeld.",
     "kicker": "API-KOPPELINGEN EN AUTOMATISERING",
     "hero": [
-      "Je systemen praten niet.",
-      "Je team vult alles dubbel in."
+      "API-koppelingen laten maken.",
+      "Voer gegevens één keer in."
     ],
     "lead": "We verbinden webshop, CRM, boekhouding en andere systemen via beschikbare API's. Met heldere datamapping, autorisatie en foutafhandeling wordt informatie op de juiste plek vastgelegd.",
     "intro": "Waar breekt de overdracht tussen systemen?",
@@ -701,11 +701,11 @@ function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek api-koppelingen en automatisering"
+    "cta": "Bespreek je API-koppeling"
   },
   "website-speed-security": {
-    "title": "Website snelheid en beveiliging | MrSeo.tech",
-    "description": "We zoeken de oorzaken van lange laadtijden en technische veiligheidsrisico's. Met meetbare aanpassingen aan assets, caching en configuratie voorkomen we cosmetische.",
+    "title": "Website versnellen en beveiligen | MrSeo.tech",
+    "description": "We sporen trage onderdelen en technische veiligheidsrisico’s op, voeren afgesproken correcties uit en toetsen de getroffen pagina’s.",
     "kicker": "WEBSITE SNELHEID EN BEVEILIGING",
     "hero": [
       "Je website voelt traag.",
@@ -801,7 +801,7 @@ function mrseo_nl_service_part2(){return json_decode(<<<'MRSEO_NL_P2'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek website snelheid en beveiliging"
+    "cta": "Bespreek snelheid en beveiliging"
   },
   "web-applications": {
     "title": "Webapplicaties en klantportalen | MrSeo.tech",

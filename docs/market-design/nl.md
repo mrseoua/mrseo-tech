@@ -1,5 +1,5 @@
 # Netherlands — strict Ukrainian master references
-Baseline fa02f1b818ae7eb79a905b9b5a093c06844be029. Use active Ukrainian PHP/CSS/JS and existing shared DE/FR/IT/ES native-market adapter. Each reference is proposed from the verified Spanish/Italian maps or closest actual UA sector page; confirm active renderer in isolated WP. Record archived art separately. Design mapping does not mean hreflang equivalence.
+Baseline `fa02f1b818ae7eb79a905b9b5a093c06844be029`. The Dutch market uses the shared native-market adapter around the active Ukrainian PHP, CSS, motion and artwork. The active comparison URL is listed for each route. Regional hreflang follows equivalent service intent in the international registry.
 
 | NL route | Active UA reference | Renderer | Decision |
 |---|---|---|---|
@@ -59,4 +59,4 @@ Baseline fa02f1b818ae7eb79a905b9b5a093c06844be029. Use active Ukrainian PHP/CSS/
 | /nl/portfolio/ | /portfolio/ | Native Experience | Preserve |
 | /nl/privacy/ | /privacy/ | Native legal page | Preserve |
 
-Five original category planets, full menus and catalogues, original motion and artwork; all visible SVG and accessibility labels Dutch. No unscoped CSS or global source edits changing other locales. Preserve all 19 other locales and UA homepage; Horoshop UA/RU only. Reuse ES release gate: all paired screenshots 360/390/1440, full computed CTA contrast >=4.5:1 normal/hover, keyboard, reduced motion, no clipping/overflow/blank art, all link/fragment/alternate checks, real menu and satellite click, mobile bar, form acceptance/rejection with local mail stub, unique H1/Title/Description, self canonical, genuine reciprocal hreflang, sitemap, both robots directives in meta AND header. Compare all non-NL canonicals to baseline except new reciprocal links and fixture values. Syntax and inventory first, four local browser shards, single bundled implementation PR, all six CI checks. No merge until owner explicit approval. Deployment must be verified separately. Record exact per-route UA reference, evidence, rollback path, update handoff.
+The original category planets cover SEO, Google Ads, webshops, website creation and webdevelopment. The development catalogue includes analytics and reporting. White-label SEO uses the Ukrainian service SEO scene with Dutch labels for agency, advice and delivery. The zzp page uses the Ukrainian local-business scene with project and quote labels. The release gate pairs all 55 routes and their Ukrainian references at 360, 390 and 1440 px.
