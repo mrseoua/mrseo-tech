@@ -113,10 +113,10 @@ async function audit(browser,viewport,lang,slug){
    const uaContactForm=document.querySelector('form#contact-form');
    // A named input 'action' shadows HTMLFormElement.action; inspect the actual attribute instead.
    const uaContactTarget=uaContactForm?new URL(uaContactForm.getAttribute('action')||location.href,location.href):null;
-   const uaContactValid=!!uaContactForm&&uaContactForm.getAttribute('method')?.toLowerCase()==='post'&&uaContactTarget?.origin===location.origin&&uaContactTarget.pathname===(['fr','it','es'].includes(lang)?'/wp-admin/admin-post.php':lang==='uk'?'/contact/':'/'+lang+'/contact/')&&
+   const uaContactValid=!!uaContactForm&&uaContactForm.getAttribute('method')?.toLowerCase()==='post'&&uaContactTarget?.origin===location.origin&&uaContactTarget.pathname===(['fr','it','es','nl'].includes(lang)?'/wp-admin/admin-post.php':lang==='uk'?'/contact/':'/'+lang+'/contact/')&&
     !!uaContactForm.querySelector('input[name="action"][value="mrseo_contact"]')&&uaContactForm.querySelector('input[name="mrseo_lang"]')?.value===lang&&
     !!uaContactForm.querySelector('input[name="mrseo_nonce"]')&&!!uaContactForm.querySelector('textarea[name="contact_message"]')&&!!uaContactForm.querySelector('.mrseo-privacy-notice');
-   const uaHome=['uk','ru','en','pl','de','fr','it','es'].includes(lang)&&slug==='';
+   const uaHome=['uk','ru','en','pl','de','fr','it','es','nl'].includes(lang)&&slug==='';
    const node=slug===''?document.querySelector(uaHome?'.pt-ua-home .pt-orbit':'.orbit-lab .lab-visual'):document.querySelector('.eu-orbit-scene');
    const earth=slug===''?node?.querySelector(uaHome?'.pt-globe':'.lab-core'):node?.querySelector('.eu-earth-core');
    const links=[...document.querySelectorAll('header.site-header .mrseo-language-options a')].map(a=>({href:a.href,lang:a.lang}));
@@ -129,7 +129,7 @@ async function audit(browser,viewport,lang,slug){
     internalWidth:document.documentElement.scrollWidth,
     clientWidth:document.documentElement.clientWidth,
     viewport:innerWidth,
-    hero:!!document.querySelector(slug===''?(uaHome?'.pt-ua-home .pt-home':'.orbit-lab .lab-shell'):(coreShard||['fr','it','es'].includes(lang))?'.pti-page .pti-hero,.ukseo-hero,.special-hero,.about-hero,.portfolio-hero,.mx-hero,.category-home .pt-home,.seo-hero,.intl-hero,.dev-hero,.pl-svc-hero,.inner-hero,.sp-hero':'.eu-hero'),
+    hero:!!document.querySelector(slug===''?(uaHome?'.pt-ua-home .pt-home':'.orbit-lab .lab-shell'):(coreShard||['fr','it','es','nl'].includes(lang))?'.pti-page .pti-hero,.ukseo-hero,.special-hero,.about-hero,.portfolio-hero,.mx-hero,.category-home .pt-home,.seo-hero,.intl-hero,.dev-hero,.pl-svc-hero,.inner-hero,.sp-hero':'.eu-hero'),
     sharedHeader:!!document.querySelector('header.site-header .nav-dropdown .services-menu-toggle'),
     sharedFooter:!!document.querySelector('footer.mrseo-footer'),
     footerLabels:[...document.querySelectorAll('footer.mrseo-footer .mrseo-footer-col a')].map(a=>a.textContent.trim()),
@@ -438,12 +438,12 @@ async function audit(browser,viewport,lang,slug){
   const commercialTarget=(lang==='uk'&&premiumCommercialSlugs.includes(slug))||(lang==='ru'&&['service-websites','local-business-websites','landing-pages','corporate-websites','web-applications','api-integrations','business-dashboards','performance-max','google-shopping','local-google-ads','google-search-ads'].includes(slug));
   const editorialTarget=(lang==='uk'&&premiumEditorialSlugs.includes(slug))||(lang==='ru'&&['about','contact','horoshop'].includes(slug));
   const gbEditorialTarget=lang==='en'&&['about','contact'].includes(slug);
-  const nativeEditorialTarget=['de','fr','it','es'].includes(lang)&&['about','contact','privacy'].includes(slug);
-  const nativeHub=['de','fr','it','es'].includes(lang)&&['seo','google-ads','web-development','website-design','online-shop-development'].includes(slug);
+  const nativeEditorialTarget=['de','fr','it','es','nl'].includes(lang)&&['about','contact','privacy'].includes(slug);
+  const nativeHub=['de','fr','it','es','nl'].includes(lang)&&['seo','google-ads','web-development','website-design','online-shop-development'].includes(slug);
   const plEditorialTarget=lang==='pl'&&['about','contact','privacy'].includes(slug);
   const plHub=lang==='pl'&&['seo','google-ads','web-development','tworzenie-stron-internetowych','tworzenie-sklepow-internetowych'].includes(slug);
   const commercial=c.premiumCommercial,ed=c.premiumEditorial;
-  const localizedNativeService=['fr','it','es'].includes(lang)&&!!(commercial.route||await page.locator('.psc-page, .udv-page').count());
+  const localizedNativeService=['fr','it','es','nl'].includes(lang)&&!!(commercial.route||await page.locator('.psc-page, .udv-page').count());
   const plMasterRef=lang==='pl'?({"tworzenie-stron-internetowych":"service-websites","tworzenie-sklepow-internetowych":"online-store-development","catalog-automation":"catalog-automation","store-conversion":"store-conversion","store-migration":"store-migration","landing-pages":"landing-pages","corporate-websites":"corporate-websites","website-redesign":"website-redesign","opieka-wordpress":"website-maintenance","website-speed-security":"website-speed-security","api-integrations":"api-integrations","web-applications":"web-applications","audyt-google-ads":"google-ads-audit","problemy-merchant-center":"merchant-center"})[slug]:null;
   if(plHub||nativeHub){
     if(!c.uaPremiumStyles||!await page.locator('.category-home .pt-globe canvas').count()||!await page.locator('.category-catalog .category-tile').count())
@@ -455,7 +455,7 @@ async function audit(browser,viewport,lang,slug){
   if(commercialTarget&&slug!=='service-websites'){
     if(lang==='uk'&&uaExpansionSlugs.includes(slug)){
      const meta=await page.evaluate(()=>({desc:[...document.querySelectorAll('meta[name="description"]')].map(x=>x.content),canonical:document.querySelector('link[rel="canonical"]')?.href,alternates:[...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(x=>x.hreflang),h1:document.querySelectorAll('h1').length}));
-     if(meta.desc.length!==1||!meta.desc[0]||meta.h1!==1||meta.canonical!==HOST+'/'+slug+'/'||JSON.stringify(meta.alternates)!==JSON.stringify(['uk-UA',...(translatedRuExpansion.has(slug)?['ru']:[]),...(translatedGbExpansion.has(slug)?['en-GB']:[]),...(['crm-development','business-automation','ai-agents','chatbot-development'].includes(slug)?['pl-PL']:[]),...(['wordpress-development','crm-development','business-automation','ai-agents','chatbot-development'].includes(slug)?['de-DE','fr-FR','it-IT','es-ES']:[])]))item.errors.push('UA expansion SEO metadata regression '+JSON.stringify(meta));
+     if(meta.desc.length!==1||!meta.desc[0]||meta.h1!==1||meta.canonical!==HOST+'/'+slug+'/'||JSON.stringify(meta.alternates)!==JSON.stringify(['uk-UA',...(translatedRuExpansion.has(slug)?['ru']:[]),...(translatedGbExpansion.has(slug)?['en-GB']:[]),...(['crm-development','business-automation','ai-agents','chatbot-development'].includes(slug)?['pl-PL']:[]),...(['wordpress-development','crm-development','business-automation','ai-agents','chatbot-development'].includes(slug)?['de-DE','fr-FR','it-IT','es-ES','nl-NL']:[])]))item.errors.push('UA expansion SEO metadata regression '+JSON.stringify(meta));
     }
     const hasPlan=['performance-max','analytics','service-websites'].includes(slug);
     if(commercial.route!==slug||!commercial.css||!commercial.hero||commercial.heroWidth<240||commercial.heroParts!==3||!commercial.geometry||
@@ -551,7 +551,7 @@ async function audit(browser,viewport,lang,slug){
        await page.evaluate(()=>window.scrollTo(0,0));
       }
     }
-  }else if(!['fr','it','es'].includes(lang)&&(cluster.route||cluster.css))item.errors.push('UA premium SEO cluster leaked to '+lang+'/'+slug);
+  }else if(!['fr','it','es','nl'].includes(lang)&&(cluster.route||cluster.css))item.errors.push('UA premium SEO cluster leaked to '+lang+'/'+slug);
   const premiumTarget=lang==='uk'&&['seo','google-ads','web-development'].includes(slug);
   const pi=c.premiumInterior;
   const ruHub=lang==='ru'&&Object.hasOwn(categoryHubs,slug);
@@ -652,7 +652,7 @@ async function audit(browser,viewport,lang,slug){
     item.errors.push('RU compact CSS leaked to '+lang);
   if(!c.privacyLink)item.errors.push('Privacy link missing');
   if(slug!=='privacy'&&!c.hero)item.errors.push('Hero missing');
-  if(slug===''&&(!c.orbitMaster||!c.core||(['uk','ru','en','pl','de','fr','it','es'].includes(lang)?c.satellites!==5:coreShard?(c.satellites<6||c.satellites>8):(c.satellites!==7))||!c.coreDimensions?.w))item.errors.push('Shared orbit master/satellites missing');
+  if(slug===''&&(!c.orbitMaster||!c.core||(['uk','ru','en','pl','de','fr','it','es','nl'].includes(lang)?c.satellites!==5:coreShard?(c.satellites<6||c.satellites>8):(c.satellites!==7))||!c.coreDimensions?.w))item.errors.push('Shared orbit master/satellites missing');
   if(slug===''&&!c.orbitCanvas&&!c.orbitStaticTexture)item.errors.push('No real 3D globe or Earth texture fallback');
   if(slug===''){
     // Regression guard: all 20 locale homepages must physically reach both
@@ -662,18 +662,18 @@ async function audit(browser,viewport,lang,slug){
       item.errors.push('Homepage has visible side gutters: '+JSON.stringify(edge)+' viewport='+c.viewport);
     const panel=c.heroPanel;
     if(!panel||!['transparent','rgba(0, 0, 0, 0)'].includes(panel.background)||
-       panel.radius!=='0px'||panel.shadow!=='none'||(!['uk','ru','en','pl','de','fr','it','es'].includes(lang)&&panel.overflow!=='visible'))
+       panel.radius!=='0px'||panel.shadow!=='none'||(!['uk','ru','en','pl','de','fr','it','es','nl'].includes(lang)&&panel.overflow!=='visible'))
       item.errors.push('Homepage has inherited dark rounded 1700px panel: '+JSON.stringify(panel));
   }
   if(slug===''&&(!c.orbitStylesheet||!c.sharedHomepageVisual))item.errors.push('Not using the exact approved shared 3D homepage visual');
   if(slug===''&&!coreShard&&c.legacyEuStylesheet)item.errors.push('EU landing stylesheet leaked onto unified homepage');
-  if(slug!==''&&!coreShard&&!['fr','it','es'].includes(lang)&&slug!=='privacy'&&!c.legacyEuStylesheet)item.errors.push('EU interior page styling missing');
-  if(slug===''&&!['uk','ru','en','pl','de','fr','it','es'].includes(lang)&&!c.clientBand)item.errors.push('Homepage public client band missing');
+  if(slug!==''&&!coreShard&&!['fr','it','es','nl'].includes(lang)&&slug!=='privacy'&&!c.legacyEuStylesheet)item.errors.push('EU interior page styling missing');
+  if(slug===''&&!['uk','ru','en','pl','de','fr','it','es','nl'].includes(lang)&&!c.clientBand)item.errors.push('Homepage public client band missing');
   if(['uk','ru','en'].includes(lang)&&slug===''){
     if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==(lang==='en'?39:31)||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==(lang==='en'?39:31)||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
       item.errors.push('Approved UA Premium home regression: '+JSON.stringify(c));
-  }else if(['pl','de','fr','it','es'].includes(lang)&&slug===''){
-    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||c.serviceMenuItems!==(({de:43,fr:44,it:46,es:49,pl:29}[lang]))||
+  }else if(['pl','de','fr','it','es','nl'].includes(lang)&&slug===''){
+    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||c.serviceMenuItems!==(({de:43,fr:44,it:46,es:49,nl:45,pl:29}[lang]))||
        c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone||!c.orbitStaticTexture||!c.uaPremiumControls||!c.uaPremiumResolution)
       item.errors.push('Localized premium homepage, service catalogue or Earth regression');
   }else if(c.uaPremiumHome||(!nativeHub&&c.uaPremiumStyles&&!((['uk','ru'].includes(lang)&&Object.hasOwn(categoryHubs,slug))||(lang==='en'&&Object.hasOwn(gbCategoryHubs,slug))||(lang==='pl'&&['seo','google-ads','web-development','tworzenie-stron-internetowych','tworzenie-sklepow-internetowych'].includes(slug)))))item.errors.push('UA premium homepage leaked into '+lang+'/'+slug);
@@ -682,12 +682,12 @@ async function audit(browser,viewport,lang,slug){
     const hub=await page.evaluate(group=>{const root=document.querySelector('.category-home'),catalog=document.querySelector('.category-catalog'),menu=document.querySelector('[data-en-gb-mega] [data-catalog-group="'+group+'"]');const links=(el,sel)=>[...el?.querySelectorAll(sel)||[]].map(a=>new URL(a.href).pathname).sort();return {planet:!!root?.querySelector('.pt-globe img'),canvas:!!root?.querySelector('.pt-globe canvas'),engine:!!document.querySelector('script[src*="category-orbit-engine.js"]'),css:!!document.querySelector('link[href*="ru-category-home.css"]'),nodes:links(root,'.pt-node[href]'),tiles:links(catalog,'.category-tile a[href]'),menu:links(menu,'.mrseo-catalog-link[href]'),partner:!!root?.querySelector('.category-partner')};},group);
     if(!c.uaPremiumStyles||!hub.planet||!hub.canvas||!hub.engine||!hub.css||hub.partner||hub.nodes.length!==count||new Set(hub.nodes).size!==count||!hub.nodes.every(p=>p.startsWith('/en/'))||JSON.stringify(hub.nodes)!==JSON.stringify(hub.tiles)||JSON.stringify(hub.nodes)!==JSON.stringify(hub.menu))item.errors.push('UK category orbit/menu parity '+JSON.stringify(hub));
   }
-  if(!coreShard&&!['fr','it','es'].includes(lang)&&['seo','google-ads','web-development'].includes(slug)&&c.marketOffers!==3)item.errors.push('Market offer cards '+c.marketOffers);
+  if(!coreShard&&!['fr','it','es','nl'].includes(lang)&&['seo','google-ads','web-development'].includes(slug)&&c.marketOffers!==3)item.errors.push('Market offer cards '+c.marketOffers);
   if(!coreShard&&sceneSlugs.includes(slug)){
-    const hasScene=['fr','it','es'].includes(lang)?(nativeHub||localizedNativeService)&&!!await page.locator('main .psc-hero-stage svg, main .pt-globe canvas, main .udv-premium-hero-image').count():c.bespokeHeroArt&&c.bespokeHeroStyles;
+    const hasScene=['fr','it','es','nl'].includes(lang)?(nativeHub||localizedNativeService)&&!!await page.locator('main .psc-hero-stage svg, main .pt-globe canvas, main .udv-premium-hero-image').count():c.bespokeHeroArt&&c.bespokeHeroStyles;
     if(!hasScene)item.errors.push('Service-specific illustration or stylesheet missing: '+slug);
   }
-  if(slug==='portfolio'&&(['uk','ru','en','pl','de','fr','it','es'].includes(lang)?c.portfolioCards!==0:c.portfolioCards<5))item.errors.push('Portfolio disclosure regression '+c.portfolioCards);
+  if(slug==='portfolio'&&(['uk','ru','en','pl','de','fr','it','es','nl'].includes(lang)?c.portfolioCards!==0:c.portfolioCards<5))item.errors.push('Portfolio disclosure regression '+c.portfolioCards);
   if(lang==='uk'&&uaFinalSlugs.includes(slug)&&slug!=='portfolio'&&!clusterTarget&&!commercialTarget){
     const v=c.uaFinalScenes;
     const services=['seo-audit','performance-max'].includes(slug);
@@ -696,7 +696,7 @@ async function audit(browser,viewport,lang,slug){
       item.errors.push('UA final interiors missing/inaccessible/out of viewport: '+JSON.stringify(v));
   }
   if(gbEditorialTarget&&(!c.uaFinalScenes.stylesheet||!c.uaFinalScenes.formIntact))item.errors.push('UK final interior stylesheet or form regression');
-  if(lang!=='uk'&&!gbEditorialTarget&&!plEditorialTarget&&!nativeEditorialTarget&&!(['pl','de','fr','it','es'].includes(lang)&&slug==='portfolio')&&!(lang==='ru'&&['about','contact','seo-audit','performance-max'].includes(slug))&&!c.uaFinalScenes.noLeak)
+  if(lang!=='uk'&&!gbEditorialTarget&&!plEditorialTarget&&!nativeEditorialTarget&&!(['pl','de','fr','it','es','nl'].includes(lang)&&slug==='portfolio')&&!(lang==='ru'&&['about','contact','seo-audit','performance-max'].includes(slug))&&!c.uaFinalScenes.noLeak)
     item.errors.push('UA final interior assets or content leaked into '+lang);
   if(lang==='uk'&&['analytics','service-websites'].includes(slug)&&!commercialTarget){
     const v=c.uaFourScenes;
@@ -719,15 +719,15 @@ async function audit(browser,viewport,lang,slug){
    if(!pricing.section||!pricing.text||pricing.answers!==3||!pricing.result||!pricing.css)item.errors.push('Google Ads approved pricing/work structure '+JSON.stringify(pricing));
   }
   if(lang==='pl'&&slug==='google-ads'&&(!c.uaAdsPricing.heading||!c.uaAdsPricing.pricesCorrect))item.errors.push('Polish Ads scope or pricing');
-  if(!(['uk','ru','pl','de','fr','it','es'].includes(lang)&&slug==='google-ads')&&!c.uaAdsPricing.noLeak)
+  if(!(['uk','ru','pl','de','fr','it','es','nl'].includes(lang)&&slug==='google-ads')&&!c.uaAdsPricing.noLeak)
     item.errors.push('Ukrainian Google Ads pricing leaked onto other pages');
   if(lang==='uk'&&slug==='ecommerce-seo'){
     const lab=await page.locator('#ukcommerce-lab .local-ref-work-card').count();
     if(lab!==3||c.uaFourScenes.count!==0||c.uaFourScenes.style)
       item.errors.push('Compact ecommerce work groups or redundant scenes failed: groups='+lab);
   }
-  if(!coreShard&&slug==='contact'&&(['fr','it','es'].includes(lang)?!c.uaContactValid:(c.form!==lang||!c.nonce)))item.errors.push('Contact form language or nonce missing');
-  if(!coreShard&&!['fr','it','es'].includes(lang)&&slug==='contact'&&(!c.contactHeroForm||!c.contactPrivacyNotice||c.contactDecorativeScene))
+  if(!coreShard&&slug==='contact'&&(['fr','it','es','nl'].includes(lang)?!c.uaContactValid:(c.form!==lang||!c.nonce)))item.errors.push('Contact form language or nonce missing');
+  if(!coreShard&&!['fr','it','es','nl'].includes(lang)&&slug==='contact'&&(!c.contactHeroForm||!c.contactPrivacyNotice||c.contactDecorativeScene))
     item.errors.push('Shared first-screen contact form/privacy notice or absent decorative scene regression');
   if(slug!=='privacy'&&!c.portfolio)item.errors.push('Proof/portfolio link missing');
   if((lang==='uk'&&['seo','google-ads','web-development',...premiumSeoSlugs,...premiumCommercialSlugs,...premiumEditorialSlugs,...uaFourSlugs,...uaFinalSlugs,'local-seo','landing-pages','store-conversion','website-speed-security'].includes(slug)) || (lang==='ru'&&ruNewSlugs.includes(slug)) || (lang==='en'&&enGbNewSlugs.includes(slug)) || (viewport.name==='wide'&&slug==='') || viewport.name==='mobile' || (viewport.name==='narrow'&&['','contact'].includes(slug))){
@@ -831,12 +831,12 @@ async function audit(browser,viewport,lang,slug){
    await menu.click({timeout:4000});
    if(await menu.getAttribute('aria-expanded')!=='true')
       item.errors.push('Global mobile menu cannot open');
-   if(['uk','pl','de','fr','it','es'].includes(lang)){
+   if(['uk','pl','de','fr','it','es','nl'].includes(lang)){
     const services=page.locator('.mrseo-ua-mega-header .services-menu-toggle');await services.click({timeout:4000});
     const panel=page.locator('.mrseo-ua-mega-header .nav-submenu');
     if(!await panel.isVisible()||await services.getAttribute('aria-expanded')!=='true')item.errors.push('Native mobile catalogue cannot open');
     const box=await panel.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,vw:innerWidth,links:el.querySelectorAll('a.mrseo-catalog-link').length}});
-    if(box.left<-3||box.right>box.vw+3||box.width<200||box.links!==(({de:43,fr:44,it:46,es:49,pl:29,uk:31}[lang])))item.errors.push('Native mobile catalogue geometry '+JSON.stringify(box));
+    if(box.left<-3||box.right>box.vw+3||box.width<200||box.links!==(({de:43,fr:44,it:46,es:49,nl:45,pl:29,uk:31}[lang])))item.errors.push('Native mobile catalogue geometry '+JSON.stringify(box));
    }else{
     const services=page.locator('header.site-header .services-menu-toggle');
     item.stage='open service menu';await services.click({timeout:4000});
@@ -889,7 +889,7 @@ async function audit(browser,viewport,lang,slug){
   for(const lang of locales){
    const browser=await chromium.launch(launchOptions);
    try{
-    const selectedSlugs=coreShard&&lang==='uk'?allUaPremiumSlugs:(coreShard&&lang==='ru'?[...new Set([...slugs,...ruPilotSlugs,...ruNewSlugs])]:(coreShard&&lang==='en'?[...new Set([...slugs,...enGbExisting,...enGbNewSlugs,'about','portfolio','contact'])]:(coreShard&&lang==='pl'?[...slugs,'tworzenie-stron-internetowych']:(quick&&!coreShard&&['fr','it','es'].includes(lang)?['','seo',...sceneSlugs.filter(x=>x!=='seo'),'contact','privacy']:slugs))));
+    const selectedSlugs=coreShard&&lang==='uk'?allUaPremiumSlugs:(coreShard&&lang==='ru'?[...new Set([...slugs,...ruPilotSlugs,...ruNewSlugs])]:(coreShard&&lang==='en'?[...new Set([...slugs,...enGbExisting,...enGbNewSlugs,'about','portfolio','contact'])]:(coreShard&&lang==='pl'?[...slugs,'tworzenie-stron-internetowych']:(quick&&!coreShard&&['fr','it','es','nl'].includes(lang)?['','seo',...sceneSlugs.filter(x=>x!=='seo'),'contact','privacy']:slugs))));
     for(const slug of selectedSlugs){
      if(lang==='uk'&&Object.hasOwn(retiredUA,slug))continue;
      if(viewport.name==='wide'&&slug!==''&&!(lang==='uk'&&['seo','google-ads','web-development',...premiumSeoSlugs,...premiumCommercialSlugs,...premiumEditorialSlugs,...uaFourSlugs,...uaFinalSlugs,'local-seo','landing-pages','store-conversion','website-speed-security'].includes(slug))&&!(lang==='ru'&&['seo','google-ads','analytics','service-websites','horoshop','landing-pages','google-ads-audit','website-maintenance'].includes(slug))&&!(lang==='en'&&['seo','analytics','service-websites','website-design','landing-pages','store-conversion','api-integrations'].includes(slug)))continue;

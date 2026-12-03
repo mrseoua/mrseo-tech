@@ -34,7 +34,7 @@ $scene=$p['scene'];
 $hero_accent=($pl||$native)?$p['highlight']:(mrseo_udv_master_hero_accents()[$scene]??$p['highlight']);
 // Storyboard describes a real workflow, not fabricated client results.
 $motion_stages=array(
- 'portal'=>$native?mrseo_native_local(array('Anmeldung','Kundendaten','Status aktualisieren'),array('Connexion','Données client','Mise à jour du dossier'),array('Accesso','Dati cliente','Aggiorna lo stato'),array('Acceso','Datos del cliente','Actualizar estado')):($pl?array('Logowanie','Dane klienta','Aktualizacja statusu'):array('Авторизація','Дані клієнта','Оновлення статусу')),
+ 'portal'=>$native?mrseo_native_local(array('Anmeldung','Kundendaten','Status aktualisieren'),array('Connexion','Données client','Mise à jour du dossier'),array('Accesso','Dati cliente','Aggiorna lo stato'),array('Acceso','Datos del cliente','Actualizar estado'),array('Inloggen','Klantgegevens','Status bijwerken')):($pl?array('Logowanie','Dane klienta','Aktualizacja statusu'):array('Авторизація','Дані клієнта','Оновлення статусу')),
  'parsing'=>array('Джерело даних','Зіставлення полів','Оновлення каталогу'),
  'payment'=>array('Створення платежу','Підтвердження банку','Статус замовлення'),
  'mobile'=>array('Відкрити сервіс','Виконати дію','Отримати сповіщення'),
@@ -61,7 +61,7 @@ get_header();
    <div class="psc-hero-scene udv-visual-wrap" data-udv-scene="<?php echo esc_attr($scene);?>" data-udv-step="0">
     <div class="psc-hero-stage udv-visual">
      <div class="psc-stage-meta"><span><?php echo esc_html(implode(' · ',array_slice($motion_stages[$scene],0,3)));?></span><span>MRSEO / 01</span></div>
-     <?php if($native)mrseo_udv_master_scene($scene,mrseo_native_local('Kundenportal mit Dokumenten und Bestellstatus.','Portail client avec documents et état des commandes.','Portale clienti con documenti e stato degli ordini.','Portal de clientes con documentos y estado de los pedidos.'));elseif($pl)mrseo_udv_master_scene($scene,'Panel klienta z dostępem do dokumentów i statusu zamówienia.');else mrseo_udv_master_scene($scene);?>
+     <?php if($native)mrseo_udv_master_scene($scene,mrseo_native_local('Kundenportal mit Dokumenten und Bestellstatus.','Portail client avec documents et état des commandes.','Portale clienti con documenti e stato degli ordini.','Portal de clientes con documentos y estado de los pedidos.','Klantenportaal met documenten en bestelstatus.'));elseif($pl)mrseo_udv_master_scene($scene,'Panel klienta z dostępem do dokumentów i statusu zamówienia.');else mrseo_udv_master_scene($scene);?>
     </div>
     <div class="pti-scene-controls udv-scene-controls">
      <div class="pti-tabs udv-storyboard" role="group" aria-label="<?php echo $ui('Етапи процесу','Etapy procesu');?>">
@@ -88,7 +88,7 @@ get_header();
    <div data-ua-stage="result" class="udv-result"><span class="udv-eyebrow"><?php echo $ui('05 / КОНКРЕТНИЙ РЕЗУЛЬТАТ','05 / WYNIK');?></span><p><?php echo esc_html($p['result']);?></p></div>
   </div>
  </section>
- <?php mrseo_ua_v2_terms($native?mrseo_native_local('Rollen, Schnittstellen und Prüfszenarien vereinbaren wir vor der Umsetzung.','Nous convenons des rôles, des interfaces et des tests avant le développement.','Concordiamo ruoli, integrazioni e test prima dello sviluppo.','Acordamos los roles, las integraciones y las pruebas antes del desarrollo.'):($pl?'Przed wdrożeniem ustalamy role, integracje i scenariusze odbioru.':'До розробки погоджуємо функції, інтеграції та критерії приймання.'));?>
+ <?php mrseo_ua_v2_terms($native?mrseo_native_local('Rollen, Schnittstellen und Prüfszenarien vereinbaren wir vor der Umsetzung.','Nous convenons des rôles, des interfaces et des tests avant le développement.','Concordiamo ruoli, integrazioni e test prima dello sviluppo.','Acordamos los roles, las integraciones y las pruebas antes del desarrollo.','We spreken rollen, koppelingen en tests af voordat we gaan bouwen.'):($pl?'Przed wdrożeniem ustalamy role, integracje i scenariusze odbioru.':'До розробки погоджуємо функції, інтеграції та критерії приймання.'));?>
  <section data-ua-stage="faq" class="pti-section udv-section udv-section--faq" aria-labelledby="udv-faq-h">
   <div class="container udv-faq-grid"><div class="udv-heading"><span class="pti-kicker udv-eyebrow"><?php echo $ui('07 / ПЕРЕД ПОЧАТКОМ','07 / PRZED WDROŻENIEM');?></span><h2 id="udv-faq-h"><?php echo $ui('Що варто знати','Najważniejsze pytania');?></h2><p><?php echo $ui('Без універсальних цін і обіцянок: обсяг залежить від ваших систем та вимог.','Zakres i wycenę ustalamy na podstawie ról, funkcji i integracji.');?></p></div><div class="udv-faq-list"><?php foreach($p['faq'] as $item):?><details><summary><?php echo esc_html($item[0]);?><span aria-hidden="true">+</span></summary><p><?php echo esc_html($item[1]);?></p></details><?php endforeach;?></div></div>
  </section>

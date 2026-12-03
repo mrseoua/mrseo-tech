@@ -4,8 +4,8 @@ if(!defined('ABSPATH'))exit;
 function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
 {
   "local-seo": {
-    "title": "Lokale SEO voor bedrijven | MrSeo.tech",
-    "description": "Lokale zoekopdrachten leveren pas aanvragen op als je diensten, vestigingsgebied en bedrijfsinformatie op elkaar aansluiten. We onderzoeken waar de route naar een.",
+    "title": "Lokale SEO en Google Maps | MrSeo.tech",
+    "description": "We verbeteren je lokale vindbaarheid in Google en Maps met actuele bedrijfsgegevens, dienstenpagina’s en geteste contactroutes.",
     "kicker": "LOKALE SEO VOOR BEDRIJVEN",
     "hero": [
       "Klanten zoeken in de buurt.",
@@ -101,11 +101,11 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek lokale seo voor bedrijven"
+    "cta": "Bespreek je lokale vindbaarheid"
   },
   "service-business-seo": {
-    "title": "SEO voor dienstverleners | MrSeo.tech",
-    "description": "Dienstverleners verliezen kansen wanneer tarieven, werkwijze en antwoorden op klantvragen verstopt zitten. We koppelen zoekintentie aan een duidelijke dienstpagina en.",
+    "title": "SEO voor mkb en dienstverleners | MrSeo.tech",
+    "description": "We koppelen zoekvragen aan duidelijke dienstenpagina’s voor het mkb en verbeteren de weg van informatie naar een passende aanvraag.",
     "kicker": "SEO VOOR DIENSTVERLENERS",
     "hero": [
       "Je hebt een goede dienst.",
@@ -201,11 +201,11 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek seo voor dienstverleners"
+    "cta": "Bespreek SEO voor je diensten"
   },
   "international-seo": {
     "title": "Internationale SEO | MrSeo.tech",
-    "description": "Een vertaalde pagina is nog geen internationale strategie. We controleren per land zoektaal, landingspagina's, canonical en hreflang, zodat de juiste versie aan de.",
+    "description": "We controleren zoektaal, landingspagina’s en taalverwijzingen per markt zodat bezoekers de juiste versie van je website vinden.",
     "kicker": "INTERNATIONALE SEO",
     "hero": [
       "Je website spreekt meer talen.",
@@ -301,15 +301,15 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek internationale seo"
+    "cta": "Bespreek je internationale SEO"
   },
   "google-shopping": {
-    "title": "Google Shopping en Performance Max | MrSeo.tech",
+    "title": "Google Shopping uitbesteden | MrSeo.tech",
     "description": "We koppelen Merchant Center, productfeed, campagnes en aankoopmeting. Zo ontdekken we welke productgroepen budget gebruiken zonder dat de gegevens of verkooproute betrouwbaar zijn.",
-    "kicker": "GOOGLE SHOPPING EN PERFORMANCE MAX",
+    "kicker": "PRODUCTADVERTENTIES IN GOOGLE SHOPPING",
     "hero": [
-      "Je producten staan online.",
-      "Maar verkopen de advertenties?"
+      "Google Shopping uitbesteden.",
+      "Van productfeed naar aankoop."
     ],
     "lead": "We koppelen Merchant Center, productfeed, campagnes en aankoopmeting. Zo ontdekken we welke productgroepen budget gebruiken zonder dat de gegevens of verkooproute betrouwbaar zijn.",
     "intro": "Waar verliest Shopping zijn grip op de catalogus?",
@@ -396,12 +396,12 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ],
       [
-        "catalog-automation",
-        "Webshop- en catalogusautomatisering",
-        "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
+        "performance-max",
+        "Performance Max uitbesteden",
+        "Campagnebeheer"
       ]
     ],
-    "cta": "Bespreek google shopping en performance max"
+    "cta": "Bespreek je Shopping-campagnes"
   },
   "local-google-ads": {
     "title": "Google Ads voor lokale bedrijven | MrSeo.tech",
@@ -501,11 +501,11 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek google ads voor lokale bedrijven"
+    "cta": "Bespreek je lokale campagnes"
   },
   "google-ads-audit": {
     "title": "Google Ads-audit | MrSeo.tech",
-    "description": "Een audit legt verspild budget, onduidelijke conversiedoelen en problemen in campagnes bloot. We leveren bevindingen met prioriteit; wijzigingen zijn een afzonderlijk.",
+    "description": "We onderzoeken campagnekosten, zoektermen en conversiedoelen. Je krijgt een lijst met bevindingen en prioriteiten voor je account.",
     "kicker": "GOOGLE ADS-AUDIT",
     "hero": [
       "Je betaalt voor advertenties.",
@@ -601,10 +601,10 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek google ads-audit"
+    "cta": "Bespreek je Google Ads-audit"
   },
   "merchant-center-help": {
-    "title": "Google Merchant Center oplossen | MrSeo.tech",
+    "title": "Hulp bij Google Merchant Center | MrSeo.tech",
     "description": "We achterhalen waarom producten, prijzen of accountinstellingen niet aan Merchant Center-eisen voldoen. Daarna maken we een controleerbare herstelvolgorde voor feed en webshop.",
     "kicker": "GOOGLE MERCHANT CENTER OPLOSSEN",
     "hero": [
@@ -701,111 +701,111 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek google merchant center oplossen"
+    "cta": "Bespreek je Merchant Center-probleem"
   },
   "woocommerce-shopify-stores": {
-    "title": "Webshops met WooCommerce en Shopify | MrSeo.tech",
-    "description": "We helpen bij de bouw en verbetering van WooCommerce- en Shopify-webshops, met aandacht voor productvarianten, betalingen, verzendregels en de klantreis tot aan de order.",
-    "kicker": "WEBSHOPS MET WOOCOMMERCE EN SHOPIFY",
+    "title": "Shopify of WooCommerce kiezen | MrSeo.tech",
+    "description": "We vergelijken Shopify en WooCommerce op beheer, betaalmiddelen, varianten en koppelingen en leggen vast welk platform bij je webshop past.",
+    "kicker": "PLATFORMKEUZE VOOR JE WEBSHOP",
     "hero": [
-      "Een webshop moet verkopen.",
-      "Niet alleen mooi ogen."
+      "Shopify of WooCommerce?",
+      "Kies wat bij je winkel past."
     ],
-    "lead": "We helpen bij de bouw en verbetering van WooCommerce- en Shopify-webshops, met aandacht voor productvarianten, betalingen, verzendregels en de klantreis tot aan de order.",
-    "intro": "Waar loopt de bestelling vast?",
-    "introText": "Een productpagina, winkelwagen en betaalstap moeten als één betrouwbaar proces werken.",
+    "lead": "We vergelijken Shopify en WooCommerce aan de hand van je productvarianten, betaalmethoden, beheer en koppelingen. Je krijgt een onderbouwde platformkeuze met aandachtspunten voor de bouw.",
+    "intro": "Welke keuze kan je team straks beheren?",
+    "introText": "We toetsen beide platforms aan voorbeelden uit je assortiment en dagelijkse werkwijze.",
     "problems": [
       [
-        "Moeilijke productkeuze",
-        "Varianten, filters en voorraadinformatie zijn onduidelijk.",
-        "We toetsen de productstructuur en koopknoppen."
+        "Dagelijks beheer",
+        "De shop moet productwijzigingen en retouren zonder extra werk kunnen verwerken.",
+        "We vergelijken hoe je team dezelfde taken op beide platforms uitvoert."
       ],
       [
-        "Fouten bij betalen",
-        "Verzendkosten of betaalmethoden werken niet zoals verwacht.",
-        "We lopen checkout en betaalstatus met testorders na."
+        "Betalingen en verzending",
+        "Een provider of bezorgoptie werkt op het ene platform anders.",
+        "We toetsen de vereiste betaalmethoden, regio’s en verzendregels per platform."
       ],
       [
-        "Gebrekkige integratie",
-        "Bestellingen bereiken de administratie of CRM niet correct.",
-        "We controleren koppelingen, statussen en foutafhandeling."
+        "Koppelingen en onderhoud",
+        "Een extra plugin of app kan nieuwe kosten en beheertaken opleveren.",
+        "We brengen benodigde koppelingen, licenties, hosting en onderhoud in kaart."
       ]
     ],
     "process": [
       [
-        "Probleem afbakenen",
-        "We bespreken de concrete situatie en bepalen wat voor webshops met woocommerce en shopify wel en niet binnen de opdracht valt."
+        "Inventarisatie",
+        "We verzamelen je eisen en kiezen representatieve producten en orders."
       ],
       [
-        "Bronnen controleren",
-        "We toetsen de relevante pagina's, instellingen en gegevens aan de oorzaken die op deze pagina zijn beschreven."
+        "Vergelijking",
+        "We toetsen die scenario’s aan de mogelijkheden van Shopify en WooCommerce."
       ],
       [
-        "Aanpak prioriteren",
-        "Je krijgt een haalbaar voorstel met een volgorde van werkzaamheden, afhankelijkheden en een afgesproken scope."
+        "Kostenoverzicht",
+        "We zetten eenmalige en terugkerende kostenposten naast elkaar."
       ],
       [
-        "Oplevering toetsen",
-        "We controleren de afgesproken uitkomsten met voorbeelden of tests en leggen eventuele beperkingen vast."
+        "Besluit",
+        "We bespreken de uitkomst en leggen de openstaande punten voor de bouw vast."
       ]
     ],
     "outcomes": [
       [
-        "Shoparchitectuur",
-        "Een technisch en functioneel plan voor catalogus en checkout."
+        "Onderbouwde platformkeuze",
+        "Een vergelijking van Shopify en WooCommerce met één voorstel dat past bij je werkproces."
       ],
       [
-        "Geteste aankoopstroom",
-        "Documentatie van relevante testorders en betaalstappen."
+        "Koppelingen en kosten",
+        "Een overzicht van noodzakelijke apps, plugins, providers en terugkerende kosten."
       ],
       [
-        "Beheer- en overdrachtsplan",
-        "Duidelijke afspraken over rollen, updates en koppelingen."
+        "Bouwcriteria",
+        "De belangrijkste risico’s en voorwaarden om een bouwvoorstel te beoordelen."
       ]
     ],
     "faq": [
       [
-        "Welke keuze is beter: WooCommerce of Shopify?",
-        "Dat hangt af van beheerwensen, integraties, totale kosten en noodzakelijke maatwerkfuncties."
+        "Waarop baseren jullie het advies?",
+        "Op beheer, gewenste betaalmethoden, verzending, koppelingen en de kostenposten die bij jouw winkel horen."
       ],
       [
-        "Wat is de eerste stap voor webshops met woocommerce en shopify?",
-        "We beginnen met de concrete vraag en de bestaande situatie. Pas na de controle spreken we een aanpak en werkzaamheden af."
+        "Kunnen we vooraf een voorbeeld toetsen?",
+        "Ja, we bespreken een representatieve productgroep en lopen de gewenste bestel- en beheerstappen langs."
       ],
       [
-        "Hoe zien we of het werk is uitgevoerd?",
-        "We gebruiken controleerbare resultaten, waaronder shoparchitectuur en beheer- en overdrachtsplan."
+        "Is de bouw bij dit advies inbegrepen?",
+        "De platformkeuze levert uitgangspunten op. De bouw krijgt een eigen voorstel."
       ]
     ],
     "example": [
       "VOORBEELDSITUATIE",
-      "Een fashionwinkel verkoopt maten die na betaling niet in het ordersysteem verschijnen.",
-      "We onderzoeken variantmapping, webhooks en orderstatussen.",
-      "Na een afgesproken aanpassing worden nieuwe testorders van begin tot eind gevolgd."
+      "Een winkel met productvarianten moet kiezen welk platform het team zelf kan beheren.",
+      "We vergelijken op dezelfde producten, bestellingen en dagelijkse taken.",
+      "Een onderbouwde platformkeuze en aandachtspunten voor de bouw."
     ],
     "visual": [
       "PLATFORM",
       "MANDJE",
       "ORDER"
     ],
-    "risk": "Licenties, platformkosten, betaalprovider en externe apps vallen buiten de ontwikkelvergoeding tenzij anders afgesproken.",
+    "risk": "We spreken af welke systemen en scenario’s we vergelijken voordat we beginnen.",
     "related": [
       [
-        "store-conversion",
-        "Conversieoptimalisatie voor webshops",
-        "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
+        "shopify-development",
+        "Shopify-webshop laten maken",
+        "Webshop bouwen"
       ],
       [
-        "catalog-automation",
-        "Webshop- en catalogusautomatisering",
-        "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
+        "woocommerce-development",
+        "WooCommerce-webshop laten maken",
+        "Webshop bouwen"
       ]
     ],
-    "cta": "Bespreek webshops met woocommerce en shopify"
+    "cta": "Bespreek je platformkeuze"
   },
   "store-conversion": {
     "title": "Conversieoptimalisatie voor webshops | MrSeo.tech",
-    "description": "We zoeken frictie tussen productselectie en betaling. Verbeteringen baseren we op bruikbare gegevens, gebruikerstesten en controleerbare veranderingen, niet op.",
+    "description": "We onderzoeken waar kopers afhaken en stellen toetsbare wijzigingen voor aan productweergave, winkelmand en betaalproces.",
     "kicker": "CONVERSIEOPTIMALISATIE VOOR WEBSHOPS",
     "hero": [
       "Bezoekers bekijken producten.",
@@ -901,11 +901,11 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek conversieoptimalisatie voor webshops"
+    "cta": "Bespreek de aankooproute"
   },
   "catalog-automation": {
-    "title": "Webshop- en catalogusautomatisering | MrSeo.tech",
-    "description": "We automatiseren productgegevens, voorraad, prijzen en exports tussen systemen. Elke koppeling krijgt duidelijke mapping, foutmeldingen en controle op de uiteindelijke.",
+    "title": "Productcatalogus en voorraad automatiseren | MrSeo.tech",
+    "description": "We automatiseren productgegevens, voorraad en prijzen tussen leverancier, webshop en beheer. Fouten blijven zichtbaar voor je team.",
     "kicker": "WEBSHOP- EN CATALOGUSAUTOMATISERING",
     "hero": [
       "Je catalogus verandert dagelijks.",
@@ -1001,7 +1001,7 @@ function mrseo_nl_service_part1(){return json_decode(<<<'MRSEO_NL_P1'
         "Bekijk hoe deze dienst een ander onderdeel van hetzelfde traject versterkt."
       ]
     ],
-    "cta": "Bespreek webshop- en catalogusautomatisering"
+    "cta": "Bespreek je productgegevens"
   }
 }
 MRSEO_NL_P1

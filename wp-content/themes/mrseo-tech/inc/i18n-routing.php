@@ -9,6 +9,7 @@ function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/'
 require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
+ if($lang==='nl'&&function_exists('mrseo_nl_service_page')&&mrseo_nl_service_page($slug))return mrseo_i18n_exact_url('nl',$slug);
  if($lang==='es'&&function_exists('mrseo_es_service_page')&&mrseo_es_service_page($slug))return mrseo_i18n_exact_url('es',$slug);
  if($lang==='it'&&function_exists('mrseo_it_service_page')&&mrseo_it_service_page($slug))return mrseo_i18n_exact_url('it',$slug);
  if($lang==='fr'&&function_exists('mrseo_fr_service_page')&&mrseo_fr_service_page($slug))return mrseo_i18n_exact_url('fr',$slug);
@@ -39,11 +40,6 @@ function mrseo_url($slug='',$lang=null){
  if($lang==='ru' && function_exists('mrseo_ru_website_slugs')
      && in_array($slug,mrseo_ru_website_slugs(),true))
   return mrseo_i18n_exact_url('ru',$slug);
- // Completed Dutch services must keep exact URL paths.
- if($lang==='nl' && function_exists('mrseo_nl_service_slugs')
-    && in_array($slug,mrseo_nl_service_slugs(),true)
-    && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))
-  return mrseo_i18n_exact_url('nl',$slug);
  // Completed Romanian services must keep exact URL paths.
  if($lang==='ro' && function_exists('mrseo_ro_service_slugs')
     && in_array($slug,mrseo_ro_service_slugs(),true)
