@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 743
+EXPECTED_PAGES = 767
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -195,26 +195,58 @@ IT_MATCHED = {
     'api-integrations',
     'web-applications',
 }
-IT_ALL_NEW = {
+IT_COMMERCIAL = {
+    'seo',
     'local-seo',
+    'ecommerce-seo',
     'service-business-seo',
     'international-seo',
+    'seo-audit',
+    'seo-consulting',
+    'technical-seo',
+    'seo-relaunch',
+    'shopify-seo',
+    'wordpress-seo',
+    'google-ads',
     'google-shopping',
     'local-google-ads',
     'google-ads-audit',
     'merchant-center-help',
+    'performance-max',
+    'online-shop-development',
     'woocommerce-shopify-stores',
+    'shopify-development',
+    'woocommerce-development',
     'store-conversion',
     'catalog-automation',
     'store-migration',
+    'website-design',
     'service-websites',
     'landing-pages',
     'corporate-websites',
     'website-redesign',
     'wordpress-care',
-    'api-integrations',
     'website-speed-security',
+    'wordpress-development',
+    'websites-for-hotels',
+    'websites-for-lawyers',
+    'websites-for-doctors',
+    'websites-for-dentists',
+    'websites-for-accountants',
+    'websites-for-restaurants',
+    'websites-for-real-estate',
+    'web-development',
+    'custom-software',
     'web-applications',
+    'api-integrations',
+    'business-automation',
+    'ai-agents',
+    'chatbot-development',
+    'crm-development',
+    'client-portals',
+    'business-dashboards',
+    'analytics',
+    'ga4-conversions',
 }
 ES_MATCHED = {
     'local-seo',
@@ -564,10 +596,12 @@ if __name__ == "__main__":
             fail(f"Missing French canonical: {slug}")
     if sum(url.startswith(HOST + "/fr/") for url in sitemap) != 54:
         fail("Incorrect French sitemap coverage")
-    for slug in IT_ALL_NEW:
+    for slug in IT_COMMERCIAL:
         url = HOST + "/it/" + slug + "/"
         if url not in sitemap or sitemap[url].get("it-IT") != url:
             fail(f"Missing Italian canonical: {slug}")
+    if sum(url.startswith(HOST + "/it/") for url in sitemap) != 56:
+        fail("Incorrect Italian sitemap coverage")
     for slug in ES_ALL_NEW:
         url = HOST + "/es/" + slug + "/"
         if url not in sitemap or sitemap[url].get("es-ES") != url:

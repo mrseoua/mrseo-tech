@@ -65,7 +65,7 @@ function mrseo_udv_lower_art($scene,$variant,$items,$pl=false){
     $is_problem=$variant==='problem';
     $title=$is_problem?($pl?'GDZIE POJAWIA SIĘ PROBLEM':'ДЕ ВИНИКАЄ ПРОБЛЕМА'):($pl?'JAK DZIAŁA ROZWIĄZANIE':'ЯК ПРАЦЮЄ РІШЕННЯ');
     $label=$is_problem?($pl?'DIAGNOZA':'ДІАГНОСТИКА'):($pl?'WDROŻENIE':'РЕАЛІЗАЦІЯ');
-    if($pl&&mrseo_native_market()){$title=$is_problem?mrseo_native_local('WO DAS PROBLEM ENTSTEHT','D’OÙ VIENT LE PROBLÈME'):mrseo_native_local('WIE DIE LÖSUNG FUNKTIONIERT','COMMENT FONCTIONNE LA SOLUTION');$label=$is_problem?'ANALYSE':mrseo_native_local('UMSETZUNG','MISE EN ŒUVRE');}
+    if($pl&&mrseo_native_market()){$title=$is_problem?mrseo_native_local('WO DAS PROBLEM ENTSTEHT','D’OÙ VIENT LE PROBLÈME','DA DOVE NASCE IL PROBLEMA'):mrseo_native_local('WIE DIE LÖSUNG FUNKTIONIERT','COMMENT FONCTIONNE LA SOLUTION','COME FUNZIONA LA SOLUZIONE');$label=$is_problem?'ANALYSE':mrseo_native_local('UMSETZUNG','MISE EN ŒUVRE','IMPLEMENTAZIONE');}
     $src=mrseo_udv_art_url($scene);
     ?>
     <figure class="udv-lower-graphic udv-lower-graphic--<?php echo esc_attr($scene.'-'.$variant);?>"
