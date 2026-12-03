@@ -106,6 +106,9 @@ const measure=page=>page.evaluate(()=>{
   assert.equal(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),false,'Italian mobile contact should use the native compact bar');
   assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'Italian messenger action missing');
   await b.goto(origin+'/es/',{waitUntil:'load'});
+  assert.equal(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),false,'Spanish mobile contact should use the native compact bar');
+  assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'Spanish messenger action missing');
+  await b.goto(origin+'/nl/',{waitUntil:'load'});
   assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),'Other foreign locale phone action unexpectedly removed');
  }finally{await browser.close();}
  const failed=results.filter(r=>r.errors.length);

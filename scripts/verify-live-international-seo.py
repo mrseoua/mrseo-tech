@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 767
+EXPECTED_PAGES = 794
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -284,6 +284,35 @@ ES_ALL_NEW = {
     'api-integrations',
     'website-speed-security',
     'web-applications',
+}
+ES_NATIVE_ADDITIONS = {
+    'ai-agents',
+    'business-automation',
+    'business-dashboards',
+    'chatbot-development',
+    'client-portals',
+    'crm-development',
+    'custom-software',
+    'ga4-conversions',
+    'performance-max',
+    'seo-consulting',
+    'seo-for-dentists',
+    'seo-for-hotels',
+    'seo-for-lawyers',
+    'seo-for-real-estate',
+    'seo-for-restaurants',
+    'seo-relaunch',
+    'shopify-development',
+    'shopify-seo',
+    'technical-seo',
+    'websites-for-dentists',
+    'websites-for-hotels',
+    'websites-for-lawyers',
+    'websites-for-real-estate',
+    'websites-for-restaurants',
+    'woocommerce-development',
+    'wordpress-development',
+    'wordpress-seo',
 }
 NL_MATCHED = set(ES_MATCHED)
 NL_ALL_NEW = set(ES_ALL_NEW)
@@ -602,7 +631,7 @@ if __name__ == "__main__":
             fail(f"Missing Italian canonical: {slug}")
     if sum(url.startswith(HOST + "/it/") for url in sitemap) != 56:
         fail("Incorrect Italian sitemap coverage")
-    for slug in ES_ALL_NEW:
+    for slug in ES_ALL_NEW | ES_NATIVE_ADDITIONS:
         url = HOST + "/es/" + slug + "/"
         if url not in sitemap or sitemap[url].get("es-ES") != url:
             fail(f"Missing Spanish canonical: {slug}")

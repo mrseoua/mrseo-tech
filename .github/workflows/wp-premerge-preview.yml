@@ -8,6 +8,8 @@ on:
       - 'scripts/verify-live-eu-responsive.cjs'
       - 'scripts/verify-pl-browser.cjs'
       - 'scripts/verify-it-browser.cjs'
+      - 'scripts/verify-es-browser.cjs'
+      - 'docs/market-design/es.md'
       - 'scripts/verify-native-market-browser.cjs'
       - 'docs/market-design/it.md'
       - '.github/workflows/wp-premerge-preview.yml'
@@ -114,7 +116,7 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-it-browser.cjs
-      - name: Verify 25 Spanish services, real menu clicks, forms and styling in WordPress
+      - name: Verify 59 Spanish pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
@@ -182,6 +184,7 @@ jobs:
             shots/fr-*.jpg
             shots/it-*.jpg
             shots/es-*.jpg
+            shots/es-diagnostics-*.json
             shots/nl-*.jpg
             shots/ro-*.jpg
             shots/cs-*.jpg
@@ -198,6 +201,7 @@ jobs:
             shots/de-diagnostics-*.json
             shots/fr-diagnostics-*.json
             shots/it-diagnostics-*.json
+            shots/es-diagnostics-*.json
             shots/es-diagnostics-*.json
             shots/nl-diagnostics-*.json
             shots/ro-diagnostics-*.json
