@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Original Italian editorial and 25-service navigation regression checks."""
+"""Require original Italian editorial content and the complete native catalogue."""
 from pathlib import Path
-import json,re
+import json,re,subprocess
 root=Path(__file__).resolve().parents[1]/"wp-content/themes/mrseo-tech"
 def read(path):return (root/path).read_text(encoding="utf-8")
 def load(path,marker):
@@ -46,41 +46,32 @@ assert existing_it["pages"]["contact"]["lead"].count("Non inviare")==1
 assert "inviata" in existing_it["ui"][12]
 assert "collaboriamo" in existing_it["ui"][16].lower()
 
-menu=read("inc/mega-menu-trial.php")
-m=re.search(r"if\(\$locale==='it'\)return array\((.*?)\n \);",menu,re.S)
-assert m,"Missing Italian menu destinations"
-links=[]
-for pillar in ("seo","ads","commerce","sites","dev"):
-    x=re.search(r"'"+pillar+r"'=>array\(([^)]*)\)",m.group(1))
-    assert x,pillar
-    group=re.findall(r"'([^']+)'",x.group(1))
-    assert len(group)==5,(pillar,group)
-    links.extend(group)
-assert len(links)==len(set(links))==25,"25 unique working Italian menu destinations required"
-shared={"ecommerce-seo","seo-audit","google-ads","web-development","website-design","online-shop-development"}
-assert set(links)-set(pages)==shared,("Missing service",set(links)-set(pages))
-assert set(pages)<=set(links),("Orphaned service",set(pages)-set(links))
-assert "null" not in m.group(1) and "horoshop" not in m.group(1)
-nav_match=re.search(r"<<<'MRSEO_TRIAL_NAV_JSON'\n([\s\S]*?)\nMRSEO_TRIAL_NAV_JSON;",menu)
-assert nav_match,"Missing Italian mega-menu translations"
-nav=json.loads(nav_match.group(1))
-assert "it" in nav and all(len(nav["it"][x])==7 for x in ("seo","ads","commerce","sites","dev"))
-scenes=load("inc/it-service-art.php","MRSEO_IT_ART")
-assert set(scenes)==set(pages) and len({x["variant"] for x in scenes.values()})==19
-assert all(x["nodes"]==pages[k]["visual"] for k,x in scenes.items())
-template=read("it-service-landing.php")
-assert template.count("<h1 ")==1
-assert "mrseo_it_render_unique_scene($pl_slug)" in template
-assert "mrseo_url('contact','it')" in template
-assert 'class="pl-svc it-svc' in template
-assert "pl-svc-scene-steps" not in template
-assert "EXEMPIO" not in template and "ESEMPIO" in template
-assert "if(mrseo_locale()!=='it'" in template
-assert "mrseo_it_service_rules_v1" in read("inc/it-service-routing.php")
-assert "require_once get_template_directory() . '/inc/it-service-routing.php'" in read("functions.php")
-assert "wp_enqueue_style('mrseo-it-services'" in read("functions.php")
-assert "function_exists('mrseo_it_service_route') && mrseo_it_service_route()" in read("functions.php")
-assert "prefers-reduced-motion:reduce" in read("assets/it-services.css")
+fixture = """<?php
+define('ABSPATH', true);
+require 'inc/it-service-content.php';
+require 'inc/it-native-components.php';
+require 'inc/native-market-components.php';
+function mrseo_locale(){return 'it';}
+function mrseo_i18n_exact_url($language,$slug){return '/'.$language.'/'.$slug.'/';}
+echo json_encode(array(mrseo_it_service_data(),mrseo_native_header_groups()),JSON_UNESCAPED_UNICODE);
+"""
+pages,groups=json.loads(subprocess.run(["php"],input=fixture,cwd=root,text=True,capture_output=True,check=True).stdout)
+expected=re.findall(r"^\| /it/([^/ ]+)/ \|",(root.parents[2]/"docs/market-design/it.md").read_text(),re.M)[:-4]
+assert len(pages)==51 and set(pages)==set(expected)
+destinations=[group["parent"] for group in groups]+[item["slug"] for group in groups for section in group["sections"] for item in section["items"]]
+assert len(groups)==5 and len(destinations)==len(set(destinations))==51 and set(destinations)==set(pages)
+assert len({tuple(page["hero"]) for page in pages.values()})==51
+for field in ("title","description","lead"):
+    assert len({page[field] for page in pages.values()})==51, field
+for slug,page in pages.items():
+    assert len(page["faq"])==3 and len(page["problems"])==3 and len(page["process"])>=3, slug
+    assert all(item[0] in pages and item[0]!=slug for item in page["related"]), slug
+    assert re.search("[.!?]$",page["description"]), (slug,page["description"])
+routing=read("inc/it-service-routing.php")
+for template in ("premium-seo-cluster.php","premium-ua-commercial.php","premium-ua-interior.php","ua-dev-new-landing.php","home-uk-premium.php"):
+    assert template in routing
+assert "mrseo_it_service_rules_v2" in routing
+assert "it-service-landing.php" not in routing
 assert "X-Robots-Tag: noindex, nofollow" in read("functions.php")
 assert "mrseo_it_service_slugs" in read("inc/international-seo.php")
-print("Italy complete PASS: 19 original landings + six existing = 25 real menu services, 19 scenes, preserved robots")
+print("Italy QA PASS: 51 unique commercial destinations, five native catalogue groups and strict noindex.")

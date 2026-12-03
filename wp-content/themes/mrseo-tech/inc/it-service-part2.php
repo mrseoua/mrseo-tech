@@ -804,96 +804,96 @@ function mrseo_it_service_part2(){return json_decode(<<<'MRSEO_IT_P2'
     "cta": "Analizziamo prestazioni e rischi"
   },
   "web-applications": {
-    "title": "Applicazioni web, portali e MVP | MrSeo.tech",
-    "description": "Realizziamo applicazioni web e portali clienti partendo da un processo concreto, con ruoli, autorizzazioni e un primo MVP limitato alle funzioni indispensabili.",
-    "kicker": "APPLICAZIONI WEB, PORTALI E MVP",
+    "title": "Sviluppo di applicazioni web, SaaS e MVP | MrSeo.tech",
+    "description": "Progettiamo applicazioni web, SaaS e MVP intorno al primo percorso utile. Verifichiamo accessi, azioni ed errori prima del rilascio.",
+    "kicker": "APPLICAZIONI WEB, SAAS E MVP",
     "hero": [
-      "I fogli di calcolo non bastano più.",
-      "Serve uno strumento per la tua attività?"
+      "Sviluppo di applicazioni web.",
+      "Porta online una prima versione utile."
     ],
-    "lead": "Realizziamo applicazioni web e portali clienti partendo da un processo concreto, con ruoli, autorizzazioni e un primo MVP limitato alle funzioni indispensabili.",
-    "intro": "Ogni reparto usa dati diversi — I clienti chiedono sempre aggiornamenti",
-    "introText": "Fogli e messaggi raccontano stati contraddittori. Progettiamo un flusso unico con responsabilità chiare.",
+    "lead": "Progettiamo il primo percorso di un prodotto web e lo proviamo con utenti rappresentativi. Per un SaaS definiamo account, ruoli e condizioni di accesso prima di estendere il prodotto.",
+    "intro": "Trasforma l’idea in un primo rilascio verificabile",
+    "introText": "Selezioniamo il percorso che dimostra il valore del prodotto e descriviamo quando il test può considerarsi riuscito.",
     "problems": [
       [
-        "Ogni reparto usa dati diversi",
-        "Fogli e messaggi raccontano stati contraddittori.",
-        "Progettiamo un flusso unico con responsabilità chiare."
+        "Funzioni senza priorità",
+        "La lista cresce e il team non riesce a provare l’idea con utenti veri.",
+        "Selezioniamo le azioni essenziali e le proviamo in un prototipo."
       ],
       [
-        "I clienti chiedono sempre aggiornamenti",
-        "Manca un'area per vedere stati e documenti.",
-        "Definiamo viste e permessi per un portale clienti."
+        "Account con esigenze diverse",
+        "Un SaaS deve separare dati e permessi di più organizzazioni.",
+        "Definiamo ambienti, ruoli e casi di accesso da collaudare."
       ],
       [
-        "Il progetto cresce senza arrivare online",
-        "Nuove funzioni vengono aggiunte senza priorità.",
-        "Separiamo l'MVP dalle evoluzioni future."
+        "Percorsi incompleti",
+        "Il prodotto funziona nel caso ideale e si blocca su dati mancanti o accessi scaduti.",
+        "Testiamo stati vuoti, errori, conferme e recupero prima del rilascio."
       ]
     ],
     "process": [
       [
-        "Descrivere utenti e processo",
-        "Progettiamo un flusso unico con responsabilità chiare."
+        "Definire il primo percorso",
+        "Scegliamo un’attività utile e fissiamo condizioni e misure del test."
       ],
       [
-        "Definire dati, ruoli e MVP",
-        "Definiamo viste e permessi per un portale clienti."
+        "Costruire il prodotto iniziale",
+        "Implementiamo schermate, dati e accessi entro il perimetro concordato."
       ],
       [
-        "Sviluppare il percorso essenziale",
-        "Separiamo l'MVP dalle evoluzioni future."
+        "Collaudare la versione",
+        "Verifichiamo il flusso con profili rappresentativi e documentiamo i miglioramenti."
       ],
       [
-        "Testare accessi ed errori",
-        "Al termine verifichiamo l'esito in un percorso reale di prova."
+        "Preparare l’evoluzione",
+        "Raccogliamo evidenze del test e definiamo cosa affrontare dopo."
       ]
     ],
     "outcomes": [
       [
-        "Perimetro del primo rilascio",
-        "Progettiamo un flusso unico con responsabilità chiare."
+        "Un MVP pronto per il collaudo",
+        "Una prima versione utilizzabile con il percorso principale, accessi verificati e risultati dei test disponibili."
       ],
       [
-        "Flusso utente funzionante",
-        "Definiamo viste e permessi per un portale clienti."
+        "Ruoli e stati documentati",
+        "Chi gestisce il prodotto sa come vengono trattati i diversi profili."
       ],
       [
-        "Piano delle evoluzioni",
-        "Separiamo l'MVP dalle evoluzioni future."
+        "Passi successivi motivati",
+        "Le evoluzioni sono ordinate in base a ciò che emerge dai test."
       ]
     ],
     "example": [
       "ESEMPIO DI SITUAZIONE",
-      "Fogli e messaggi raccontano stati contraddittori.",
-      "Progettiamo un flusso unico con responsabilità chiare.",
-      "Il risultato viene verificato in una prova concordata: non è un caso cliente dichiarato."
+      "Un team vuole verificare se la gestione delle iscrizioni funziona da browser.",
+      "Realizziamo creazione account, iscrizione e conferma come primo percorso.",
+      "La prova verifica anche cosa succede con accesso scaduto o dati incompleti."
     ],
     "faq": [
       [
         "Si può partire con poche funzioni?",
-        "Sì, se risolvono il problema principale."
+        "Sì. Scegliamo il percorso principale e concordiamo i criteri per valutarlo."
       ],
       [
-        "Potrai integrare il CRM in seguito?",
-        "Secondo le API e i permessi disponibili."
+        "Si possono collegare strumenti esterni in seguito?",
+        "Sì, quando API, dati e permessi permettono lo scambio richiesto."
       ],
       [
-        "Garantite una scalabilità illimitata?",
-        "No, l'architettura va dimensionata su necessità verificabili."
+        "Come si valuta la capacità dell’applicazione?",
+        "Prima concordiamo utenti attesi e operazioni da simulare. Dimensioniamo il prodotto sui requisiti verificabili."
       ]
     ],
-    "risk": "Le condizioni di verifica e i limiti del lavoro sono concordati in anticipo. No, l'architettura va dimensionata su necessità verificabili.",
+    "risk": "Concordiamo perimetro, scenari di prova e responsabilità di gestione prima dello sviluppo.",
     "related": [
       [
         "api-integrations",
-        "Integrazioni API e CRM",
-        "Scopri il servizio e i prossimi interventi possibili."
+        "Integrazioni API",
+        "Valuta i dati scambiati con altri strumenti."
       ],
       [
-        "web-development",
-        "Sviluppo web",
-        "Scopri il servizio e i prossimi interventi possibili."
+        "custom-software",
+        "Software gestionale su misura",
+        "Per modernizzare un processo interno e i suoi archivi."
       ]
     ],
     "visual": [

@@ -7,6 +7,9 @@ on:
       - 'wp-content/themes/mrseo-tech/**'
       - 'scripts/verify-live-eu-responsive.cjs'
       - 'scripts/verify-pl-browser.cjs'
+      - 'scripts/verify-it-browser.cjs'
+      - 'scripts/verify-native-market-browser.cjs'
+      - 'docs/market-design/it.md'
       - '.github/workflows/wp-premerge-preview.yml'
 
 permissions:
@@ -106,7 +109,7 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-fr-browser.cjs
-      - name: Check 25 Italian services and clickable menu at three screen widths
+      - name: Verify 56 Italian pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}

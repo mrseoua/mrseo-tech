@@ -10,7 +10,7 @@ require_once get_template_directory().'/inc/premium-seo-cluster-copy.php';
 require_once get_template_directory().'/inc/premium-seo-cluster-art.php';
 $psc=$psc_native?null:($psc_pl?mrseo_pl_seo_copy($psc_slug):mrseo_psc_copy($psc_slug));
 $psc_art=mrseo_psc_scene_ids($psc_slug);
-if($psc_native)$psc=mrseo_native_master_copy($psc_actual_slug,array('label'=>mrseo_native_service_label($psc_actual_slug),'phases'=>mrseo_native_local(array('Analyse','Planung','Kontrolle'),array('Analyse','Plan','Contrôle'))));
+if($psc_native)$psc=mrseo_native_master_copy($psc_actual_slug,array('label'=>mrseo_native_service_label($psc_actual_slug),'phases'=>mrseo_native_local(array('Analyse','Planung','Kontrolle'),array('Analyse','Plan','Contrôle'),array('Analisi','Piano','Verifica'))));
 if(!$psc||!$psc_art){status_header(404);include get_404_template();return;}
 $psc_audit=$psc_slug==='seo-audit';
 $psc_shop=$psc_slug==='ecommerce-seo';
