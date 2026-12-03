@@ -5,13 +5,13 @@ function mrseo_es_service_part1(){return json_decode(<<<'MRSEO_ES_P1'
 {
   "local-seo": {
     "title": "SEO local para empresas | MrSeo.tech",
-    "description": "Revisamos las búsquedas de tu zona, tu Perfil de Empresa en Google y las páginas de servicios para que una consulta local pueda terminar en una llamada o una solicitud re",
+    "description": "Revisamos búsquedas de tu zona, la ficha de Google y las páginas de servicio para facilitar las llamadas y consultas.",
     "kicker": "SEO LOCAL PARA EMPRESAS",
     "hero": [
       "Tu negocio está cerca.",
       "¿Por qué no te encuentran?"
     ],
-    "lead": "Revisamos las búsquedas de tu zona, tu Perfil de Empresa en Google y las páginas de servicios para que una consulta local pueda terminar en una llamada o una solicitud real.",
+    "lead": "Revisamos búsquedas de tu zona, la ficha de Google y las páginas de servicio para facilitar las llamadas y consultas.al.",
     "intro": "¿Qué frena tu visibilidad en Google Maps?",
     "introText": "Tu web no explica bien qué ofreces y en qué zonas prestas servicio. Comparamos búsquedas con localidades y servicios que realmente atiendes.",
     "problems": [
@@ -305,13 +305,13 @@ function mrseo_es_service_part1(){return json_decode(<<<'MRSEO_ES_P1'
   },
   "google-shopping": {
     "title": "Google Shopping para tiendas online | MrSeo.tech",
-    "description": "Revisamos Merchant Center, el feed de productos, las campañas y el servicio de comparación de precios (CSS) asociado para detectar rechazos, datos incoherentes y gasto po",
+    "description": "Revisamos Merchant Center, el catálogo, las campañas y el servicio de comparación de precios (CSS) para localizar rechazos y gasto poco útil.",
     "kicker": "GOOGLE SHOPPING PARA TIENDAS ONLINE",
     "hero": [
       "Tus productos están en la tienda.",
       "¿Por qué no salen en Shopping?"
     ],
-    "lead": "Revisamos Merchant Center, el feed de productos, las campañas y el servicio de comparación de precios (CSS) asociado para detectar rechazos, datos incoherentes y gasto poco útil en España.",
+    "lead": "Revisamos Merchant Center, el catálogo, las campañas y el servicio de comparación de precios (CSS) para localizar rechazos y gasto poco útil.co útil en España.",
     "intro": "¿Qué impide anunciar tus productos?",
     "introText": "Algunos atributos del feed incumplen los requisitos de publicación. Agrupamos los motivos de rechazo por ID de producto.",
     "problems": [
@@ -905,13 +905,13 @@ function mrseo_es_service_part1(){return json_decode(<<<'MRSEO_ES_P1'
   },
   "catalog-automation": {
     "title": "Automatización del catálogo de productos | MrSeo.tech",
-    "description": "Conectamos datos de proveedores, ERP y tienda mediante reglas controladas para precios, stock y referencias SKU, incluyendo detección de errores y pruebas antes de import",
+    "description": "Conectamos proveedores, ERP y tienda con reglas de precios, existencias y referencias. Probamos el intercambio y sus errores antes de importar.",
     "kicker": "AUTOMATIZACIÓN DEL CATÁLOGO DE PRODUCTOS",
     "hero": [
       "Cambian precios y existencias.",
       "¿Sigues actualizándolos a mano?"
     ],
-    "lead": "Conectamos datos de proveedores, ERP y tienda mediante reglas controladas para precios, stock y referencias SKU, incluyendo detección de errores y pruebas antes de importar.",
+    "lead": "Conectamos proveedores, ERP y tienda con reglas de precios, existencias y referencias. Probamos el intercambio y sus errores antes de importar.ar.",
     "intro": "¿Qué tareas del catálogo generan errores?",
     "introText": "Tienda y proveedor actualizan con frecuencias diferentes. Definimos la fuente fiable y cuándo sincronizar.",
     "problems": [

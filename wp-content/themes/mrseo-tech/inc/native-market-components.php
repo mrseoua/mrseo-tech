@@ -3,27 +3,27 @@ if(!defined('ABSPATH'))exit;
 
 /** Locale adapters for markets sharing the native Ukrainian commercial templates. */
 function mrseo_native_market(){
- return in_array(mrseo_locale(),array('de','fr','it'),true);
+ return in_array(mrseo_locale(),array('de','fr','it','es'),true);
 }
 
-function mrseo_native_local($german,$french,$italian){
- return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,default=>$german};
+function mrseo_native_local($german,$french,$italian,$spanish){
+ return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,'es'=>$spanish,default=>$german};
 }
 
 function mrseo_native_service_route(){
- return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route();
+ return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route();
 }
 
 function mrseo_native_service_page($slug=null){
- return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),default=>mrseo_de_service_page($slug)};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),'es'=>mrseo_es_service_page($slug),default=>mrseo_de_service_page($slug)};
 }
 
 function mrseo_native_groups(){
- return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),default=>mrseo_de_native_groups()};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),'es'=>mrseo_es_native_groups(),default=>mrseo_de_native_groups()};
 }
 
 function mrseo_native_labels(){
- return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),default=>mrseo_de_labels()};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),'es'=>mrseo_es_native_labels(),default=>mrseo_de_labels()};
 }
 
 function mrseo_native_text($source){
@@ -34,12 +34,12 @@ function mrseo_native_text($source){
 }
 
 function mrseo_native_art_labels($slug){
- return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),default=>mrseo_de_art_labels($slug)};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),'es'=>mrseo_es_art_labels($slug),default=>mrseo_de_art_labels($slug)};
 }
 
 function mrseo_native_service_label($slug){
  $page=mrseo_native_service_page($slug);
- return $page?explode(' | ',$page['title'])[0]:mrseo_native_local('Kontakt','Contact','Contatti');
+ return $page?explode(' | ',$page['title'])[0]:mrseo_native_local('Kontakt','Contact','Contatti','Contacto');
 }
 
 function mrseo_native_header_groups(){
@@ -58,11 +58,11 @@ function mrseo_native_header_groups(){
 
 function mrseo_native_category_data($slug){
  $config=match($slug){
-  'seo'=>array('seo','seo',mrseo_locale().'-seo-services','SEO',mrseo_native_local('SEO-Leistungen','Prestations SEO','Servizi SEO')),
-  'google-ads'=>array('ads','ads',mrseo_locale().'-ads-services','Google Ads',mrseo_native_local('Kampagnen und Werbedaten','Campagnes et données publicitaires','Campagne e dati pubblicitari')),
-  'online-store-development'=>array('horoshop','shop',mrseo_locale().'-shop-services',mrseo_native_local('Onlineshops','Boutiques en ligne','Negozi online'),mrseo_native_local('Leistungen für Onlineshops','Services pour les boutiques en ligne','Servizi per e-commerce')),
-  'service-websites'=>array('sites','sites',mrseo_locale().'-site-services',mrseo_native_local('Websites','Sites internet','Siti web'),mrseo_native_local('Leistungen für Ihre Website','Services pour votre site internet','Servizi per il tuo sito web')),
-  'web-development'=>array('dev','dev',mrseo_locale().'-dev-services',mrseo_native_local('Webentwicklung','Développement web','Sviluppo web'),mrseo_native_local('Anwendungen, Automatisierung und Analyse','Applications, automatisation et analyse','Applicazioni, automazione e analisi')),
+  'seo'=>array('seo','seo',mrseo_locale().'-seo-services','SEO',mrseo_native_local('SEO-Leistungen','Prestations SEO','Servizi SEO','Servicios SEO')),
+  'google-ads'=>array('ads','ads',mrseo_locale().'-ads-services','Google Ads',mrseo_native_local('Kampagnen und Werbedaten','Campagnes et données publicitaires','Campagne e dati pubblicitari','Campañas y datos publicitarios')),
+  'online-store-development'=>array('horoshop','shop',mrseo_locale().'-shop-services',mrseo_native_local('Onlineshops','Boutiques en ligne','Negozi online','Tiendas online'),mrseo_native_local('Leistungen für Onlineshops','Services pour les boutiques en ligne','Servizi per e-commerce','Servicios para comercio electrónico')),
+  'service-websites'=>array('sites','sites',mrseo_locale().'-site-services',mrseo_native_local('Websites','Sites internet','Siti web','Diseño web'),mrseo_native_local('Leistungen für Ihre Website','Services pour votre site internet','Servizi per il tuo sito web','Servicios para tu web')),
+  'web-development'=>array('dev','dev',mrseo_locale().'-dev-services',mrseo_native_local('Webentwicklung','Développement web','Sviluppo web','Desarrollo web'),mrseo_native_local('Anwendungen, Automatisierung und Analyse','Applications, automatisation et analyse','Applicazioni, automazione e analisi','Aplicaciones, automatización y analítica')),
   default=>null,
  };
  if(!$config)return null;
@@ -97,7 +97,8 @@ function mrseo_native_master_references(){
 function mrseo_native_seo_scene($slug){
  return match($slug){
   'seo-consulting','technical-seo'=>'seo-audit','shopify-seo','wordpress-seo'=>'ecommerce-seo',
-  'seo-for-doctors','seo-for-trades'=>'service-business-seo',
+  'seo-for-doctors','seo-for-trades','seo-for-lawyers','seo-for-dentists','seo-for-real-estate','seo-for-hotels'=>'service-business-seo',
+  'seo-for-restaurants'=>'local-seo',
   'seo-audit','local-seo','ecommerce-seo','service-business-seo','international-seo'=>$slug,
   default=>null,
  };
@@ -119,25 +120,25 @@ function mrseo_native_master_copy($slug,$art){
   'label'=>mrseo_native_text($art['label']),
   'tabs'=>array_map(static fn($tab,$step)=>array(mrseo_native_text($tab),$step[1]),$art['phases'],$work),
   'pains'=>$p['problems'],'problemHeading'=>$p['intro'],'problemLead'=>$p['introText'],'benefits'=>$work,
-  'sectionTitle'=>mrseo_native_local('So gehen wir <em>vor.</em>','Notre façon de <em>travailler.</em>','Come <em>lavoriamo.</em>'),'resultTitle'=>$p['outcomes'][0][0],'result'=>$p['outcomes'][0][1],
-  'faq'=>$p['faq'],'faqHeading'=>mrseo_native_local('Häufige Fragen','Questions fréquentes','Domande frequenti'),'ctaTitle'=>$p['cta'],'ctaLead'=>$p['example'][2],
+  'sectionTitle'=>mrseo_native_local('So gehen wir <em>vor.</em>','Notre façon de <em>travailler.</em>','Come <em>lavoriamo.</em>','Cómo <em>trabajamos.</em>'),'resultTitle'=>$p['outcomes'][0][0],'result'=>$p['outcomes'][0][1],
+  'faq'=>$p['faq'],'faqHeading'=>mrseo_native_local('Häufige Fragen','Questions fréquentes','Domande frequenti','Preguntas frecuentes'),'ctaTitle'=>$p['cta'],'ctaLead'=>$p['example'][2],
   'related'=>$related,'approach'=>mrseo_native_approach($slug),'plan'=>null,
- );
+ )+(mrseo_locale()==='es'&&isset(mrseo_es_legacy_service_data()[$slug])?array('problemId'=>'pl-needs'):array());
 }
 
 function mrseo_native_approach($slug){
  $p=mrseo_native_service_page($slug);
- return array('heading'=>array($p['intro'],mrseo_native_local('Unser Ansatz','Notre approche','Il nostro approccio')), 'body'=>$p['process'][0][1]);
+ return array('heading'=>array($p['intro'],mrseo_native_local('Unser Ansatz','Notre approche','Il nostro approccio','Cómo trabajamos')), 'body'=>$p['process'][0][1]);
 }
 
 function mrseo_native_seo_reference($slug){
  $p=mrseo_native_service_page($slug);
  return array('kicker'=>$p['kicker'],'button'=>$p['cta'],'foot'=>$p['risk'],
   'problemTitle'=>esc_html($p['intro']),'problemLead'=>$p['introText'],'problems'=>$p['problems'],
-  'workTitle'=>mrseo_native_local('So gehen wir vor','Les étapes de notre intervention','Le fasi del lavoro'),'workLead'=>$p['lead'],'work'=>array_slice($p['process'],0,3),
+  'workTitle'=>mrseo_native_local('So gehen wir vor','Les étapes de notre intervention','Le fasi del lavoro','Fases del trabajo'),'workLead'=>$p['lead'],'work'=>array_slice($p['process'],0,3),
   'resultTitle'=>$p['outcomes'][0][0],'result'=>$p['outcomes'][0][1],
   'metrics'=>array_column($p['outcomes'],1),'note'=>$p['example'][2],
-  'terms'=>array(array(mrseo_native_local('Abstimmung','Périmètre','Ambito'),$p['risk'])),'termsNote'=>$p['risk'],'faq'=>$p['faq'],
+  'terms'=>array(array(mrseo_native_local('Abstimmung','Périmètre','Ambito','Alcance'),$p['risk'])),'termsNote'=>$p['risk'],'faq'=>$p['faq'],
   'links'=>array_map(static fn($link)=>array($link[0],$link[1]?:mrseo_native_service_label($link[0])),$p['related'])
  );
 }
@@ -156,7 +157,7 @@ function mrseo_native_enqueue_script($handle,$file,$labels=array()){
 }
 
 function mrseo_native_styles($handle,$mobile){
- $html_lang=mrseo_native_local('de','fr-FR','it-IT');
+ $html_lang=mrseo_native_local('de','fr-FR','it-IT','es-ES');
  foreach($mobile?array('ua-unified-style.css','ua-mobile-compact.css'):array('ua-unified-style.css') as $file){
   $css=file_get_contents(get_template_directory().'/assets/'.$file);
   wp_add_inline_style($handle,str_replace('html[lang="uk-UA"]','html[lang="'.$html_lang.'"]',$css));
@@ -209,9 +210,9 @@ function mrseo_native_tile_art($slug){
 function mrseo_native_ads_position($slug){
  if(!in_array($slug,array('google-ads','google-shopping','local-google-ads','google-ads-audit','merchant-center','performance-max'),true))return null;
  $p=mrseo_native_service_page($slug==='merchant-center'?'merchant-center-help':$slug);
- return array('hero'=>mrseo_native_local('Wir gleichen Kampagnensignale mit dem tatsächlichen Geschäftsergebnis ab.','Nous vérifions que les chiffres des campagnes correspondent aux actions qui comptent pour votre entreprise.','Confrontiamo i dati delle campagne con le richieste e gli acquisti effettivi.'),
-  'headline'=>array(mrseo_native_local('Ziele vor Einstellungen.','Partir de vos objectifs.','Partiamo dai tuoi obiettivi.'),mrseo_native_local('Ergebnisse nachvollziehbar machen.','Savoir ce que les campagnes apportent.','Verifichiamo cosa portano le campagne.')),
-  'items'=>array_slice($p['process'],0,3),'close'=>mrseo_native_local('Werbebudget und Betreuung werden getrennt vereinbart.','Le budget publicitaire et les honoraires de gestion sont définis séparément.','Budget pubblicitario e compenso di gestione sono concordati separatamente.'));
+ return array('hero'=>mrseo_native_local('Wir gleichen Kampagnensignale mit dem tatsächlichen Geschäftsergebnis ab.','Nous vérifions que les chiffres des campagnes correspondent aux actions qui comptent pour votre entreprise.','Confrontiamo i dati delle campagne con le richieste e gli acquisti effettivi.','Contrastamos las cifras de las campañas con las consultas y compras reales.'),
+  'headline'=>array(mrseo_native_local('Ziele vor Einstellungen.','Partir de vos objectifs.','Partiamo dai tuoi obiettivi.','Partimos de tus objetivos.'),mrseo_native_local('Ergebnisse nachvollziehbar machen.','Savoir ce que les campagnes apportent.','Verifichiamo cosa portano le campagne.','Comprobamos qué aportan las campañas.')),
+  'items'=>array_slice($p['process'],0,3),'close'=>mrseo_native_local('Werbebudget und Betreuung werden getrennt vereinbart.','Le budget publicitaire et les honoraires de gestion sont définis séparément.','Budget pubblicitario e compenso di gestione sono concordati separatamente.','Acordamos por separado el presupuesto publicitario y los honorarios de gestión.'));
 }
 
 /** Service-specific vocabulary on the corresponding original Ukrainian scene. */

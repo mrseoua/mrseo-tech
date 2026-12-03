@@ -10,7 +10,7 @@ require_once get_template_directory().'/inc/premium-seo-cluster-copy.php';
 require_once get_template_directory().'/inc/premium-seo-cluster-art.php';
 $psc=$psc_native?null:($psc_pl?mrseo_pl_seo_copy($psc_slug):mrseo_psc_copy($psc_slug));
 $psc_art=mrseo_psc_scene_ids($psc_slug);
-if($psc_native)$psc=mrseo_native_master_copy($psc_actual_slug,array('label'=>mrseo_native_service_label($psc_actual_slug),'phases'=>mrseo_native_local(array('Analyse','Planung','Kontrolle'),array('Analyse','Plan','Contrôle'),array('Analisi','Piano','Verifica'))));
+if($psc_native)$psc=mrseo_native_master_copy($psc_actual_slug,array('label'=>mrseo_native_service_label($psc_actual_slug),'phases'=>mrseo_native_local(array('Analyse','Planung','Kontrolle'),array('Analyse','Plan','Contrôle'),array('Analisi','Piano','Verifica'),array('Análisis','Plan','Comprobación'))));
 if(!$psc||!$psc_art){status_header(404);include get_404_template();return;}
 $psc_audit=$psc_slug==='seo-audit';
 $psc_shop=$psc_slug==='ecommerce-seo';
@@ -30,7 +30,7 @@ add_action('wp_enqueue_scripts',static function(){
  wp_enqueue_style('mrseo-psc-base',get_template_directory_uri().'/assets/premium-ua-interiors.css',array('mrseo-style'),'1.1.1');
  wp_enqueue_style('mrseo-psc',get_template_directory_uri().'/assets/premium-seo-cluster.css',array('mrseo-psc-base'),'3.0.0');
  wp_enqueue_style('mrseo-seo-home-system',get_template_directory_uri().'/assets/seo-home-system.css',array('mrseo-psc'),'1.0.0');
- if(in_array(mrseo_slug(),array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit'),true))wp_enqueue_style('mrseo-local-seo-reference',get_template_directory_uri().'/assets/local-seo-reference.css',array('mrseo-seo-home-system'),'1.0.4');
+ if(in_array(mrseo_slug(),array('local-seo','ecommerce-seo','service-business-seo','international-seo','seo-audit','seo-for-restaurants'),true))wp_enqueue_style('mrseo-local-seo-reference',get_template_directory_uri().'/assets/local-seo-reference.css',array('mrseo-seo-home-system'),'1.0.4');
  if(mrseo_native_market())mrseo_native_enqueue_script('mrseo-psc','premium-seo-cluster.js');
  elseif(mrseo_locale()==='pl')mrseo_pl_enqueue_native_script('mrseo-psc','premium-seo-cluster.js');
  else wp_enqueue_script('mrseo-psc',get_template_directory_uri().'/assets/premium-seo-cluster.js',array(),'1.0.1',true);

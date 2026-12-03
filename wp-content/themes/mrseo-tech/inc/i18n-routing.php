@@ -9,6 +9,7 @@ function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/'
 require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
+ if($lang==='es'&&function_exists('mrseo_es_service_page')&&mrseo_es_service_page($slug))return mrseo_i18n_exact_url('es',$slug);
  if($lang==='it'&&function_exists('mrseo_it_service_page')&&mrseo_it_service_page($slug))return mrseo_i18n_exact_url('it',$slug);
  if($lang==='fr'&&function_exists('mrseo_fr_service_page')&&mrseo_fr_service_page($slug))return mrseo_i18n_exact_url('fr',$slug);
  if($lang==='de'&&function_exists('mrseo_de_service_page')&&mrseo_de_service_page($slug))return mrseo_i18n_exact_url('de',$slug);
@@ -72,11 +73,6 @@ function mrseo_url($slug='',$lang=null){
  if(function_exists('mrseo_final_market_slugs') && in_array($slug,mrseo_final_market_slugs($lang),true)
     && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))
   return mrseo_i18n_exact_url($lang,$slug);
- // Completed Spanish service URLs must never be silently redirected to an EU parent.
- if($lang==='es' && function_exists('mrseo_es_service_slugs')
-    && in_array($slug,mrseo_es_service_slugs(),true)
-    && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))
-  return mrseo_i18n_exact_url('es',$slug);
  // Complete Italian service URLs must not fall back to generic EU parent pages.
  if($lang==='it' && function_exists('mrseo_it_service_slugs')
     && in_array($slug,mrseo_it_service_slugs(),true)

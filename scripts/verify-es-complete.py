@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Spain market release gates: original commercial copy, actual service links and safety."""
 from pathlib import Path
-import json,re
+import json,re,subprocess
 root=Path(__file__).resolve().parents[1]/"wp-content/themes/mrseo-tech"
 def read(path):return (root/path).read_text(encoding="utf-8")
 def load(path,marker):
@@ -37,49 +37,34 @@ assert "En España" in pages["google-shopping"]["faq"][0][0]
 assert "CSS" in pages["google-shopping"]["faq"][0][1]
 assert "Google Shopping" in pages["google-shopping"]["faq"][0][1]
 assert "aprobar" not in pages["merchant-center-help"]["cta"].lower()
-menu=read("inc/mega-menu-trial.php")
-m=re.search(r"if\(\$locale==='es'\)return array\((.*?)\n \);",menu,re.S)
-assert m,"Spanish mega-menu route map missing"
-links=[]
-for pillar in ("seo","ads","commerce","sites","dev"):
-    x=re.search(r"'"+pillar+r"'=>array\(([^)]*)\)",m.group(1))
-    assert x,pillar
-    group=re.findall(r"'([^']+)'",x.group(1))
-    assert len(group)==5,(pillar,group)
-    links.extend(group)
-assert len(links)==len(set(links))==25,("Duplicate or missing Spanish menu entries",links)
-shared={"ecommerce-seo","seo-audit","google-ads","web-development","website-design","online-shop-development"}
-assert set(links)-set(pages)==shared,("Spanish services not completed",set(links)-set(pages))
-assert set(pages)<=set(links),("Orphaned Spanish services",set(pages)-set(links))
-assert "null" not in m.group(1) and "horoshop" not in m.group(1)
-nav_match=re.search(r"<<<'MRSEO_TRIAL_NAV_JSON'\n([\s\S]*?)\nMRSEO_TRIAL_NAV_JSON;",menu)
-assert nav_match,"Menu native translations missing"
-nav=json.loads(nav_match.group(1))
-assert "es" in nav and all(len(nav["es"][k])==7 for k in ("seo","ads","commerce","sites","dev"))
-assert len(nav["es"]["bottom"])==3 and "¿" in nav["es"]["bottom"][0]
-scenes=load("inc/es-service-art.php","MRSEO_ES_ART")
-assert len(scenes)==19 and set(scenes)==set(pages)
-assert len({v["variant"] for v in scenes.values()})==19
-assert all(v["nodes"]==pages[k]["visual"] for k,v in scenes.items())
-template=read("es-service-landing.php")
-assert template.count("<h1 ")==1
-assert "mrseo_es_render_unique_scene($pl_slug)" in template
-assert "mrseo_url('contact','es')" in template
-assert 'class="pl-svc es-svc' in template
-assert "pl-svc-scene-steps" not in template
-assert "if(mrseo_locale()!=='es'" in template
-assert "EJEMPLO / PROCESO" in template
-assert "mrseo_es_service_rules_v1" in read("inc/es-service-routing.php")
-assert "require_once get_template_directory() . '/inc/es-service-routing.php'" in read("functions.php")
-assert "wp_enqueue_style('mrseo-es-services'" in read("functions.php")
-assert "function_exists('mrseo_es_service_route') && mrseo_es_service_route()" in read("functions.php")
-assert "prefers-reduced-motion:reduce" in read("assets/es-services.css")
-assert "mrseo-es-hero-contact" in read("functions.php")
-assert "IntersectionObserver" in read("assets/es-service-hero-contact.js")
-assert "mrseo-es-scene-visible" in read("assets/es-services.css")
+fixture = """<?php
+define('ABSPATH', true);
+require 'inc/es-service-content.php';
+require 'inc/es-native-components.php';
+require 'inc/native-market-components.php';
+function mrseo_locale(){return 'es';}
+function mrseo_i18n_exact_url($language,$slug){return '/'.$language.'/'.$slug.'/';}
+echo json_encode(array(mrseo_es_service_data(),mrseo_native_header_groups()),JSON_UNESCAPED_UNICODE);
+"""
+legacy=pages
+pages,groups=json.loads(subprocess.run(["php"],input=fixture,cwd=root,text=True,capture_output=True,check=True).stdout)
+rows=re.findall(r"^\| (/es/[^ ]*) \| (/[^ ]*) \|", (root.parents[2]/"docs/market-design/es.md").read_text(),re.M)
+expected={route[4:-1] for route,_ in rows[:-5]}
+assert len(rows)==59 and len(pages)==54 and set(pages)==expected
+assert set(legacy)<=expected
+destinations=[group["parent"] for group in groups]+[item["slug"] for group in groups for section in group["sections"] for item in section["items"]]
+assert len(groups)==5 and len(destinations)==len(set(destinations))==54 and set(destinations)==expected
+assert len({tuple(page["hero"]) for page in pages.values()})==54
+for field in ("title","description","lead"):
+    assert len({page[field] for page in pages.values()})==54, field
+for slug,page in pages.items():
+    assert len(page["faq"])==3 and len(page["problems"])==3 and len(page["process"])>=3, slug
+    assert all(item[0] in pages and item[0]!=slug for item in page["related"]), (slug,page["related"])
+    assert len(page["description"])<=195 and re.search("[.!?]$",page["description"]), (slug,page["description"])
+routing=read("inc/es-service-routing.php")
+for template in ("premium-seo-cluster.php","premium-ua-commercial.php","premium-ua-interior.php","ua-dev-new-landing.php","home-uk-premium.php"):
+    assert template in routing
+assert "mrseo_es_service_rules_v2" in routing
 assert "X-Robots-Tag: noindex, nofollow" in read("functions.php")
 assert "mrseo_es_service_slugs" in read("inc/international-seo.php")
-existing_es=load("inc/eu-content.php","MRSEO_EU_JSON")["es"]
-assert existing_es["code"]=="es-ES" and existing_es["nav"][0]=="Servicios"
-assert "No compartas contraseñas" in existing_es["pages"]["contact"]["lead"]
-print("Spain content PASS: 19 original services + six existing routes = 25 linked menu items, 19 scenes, CSS and noindex")
+print("Spain QA PASS: 54 unique commercial destinations, five native catalogue groups and strict noindex.")

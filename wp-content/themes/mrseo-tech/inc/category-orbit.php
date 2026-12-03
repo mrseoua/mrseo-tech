@@ -16,9 +16,9 @@ add_action('wp_enqueue_scripts',function(){
  wp_enqueue_style('mrseo-category-home-engine',get_template_directory_uri().'/assets/home-uk-premium.css',array('mrseo-style'),'1.0.1');
  wp_enqueue_style('mrseo-category-home-layout',get_template_directory_uri().'/assets/category-home.css',array('mrseo-category-home-engine'),'2.4.3');
  wp_enqueue_style('mrseo-category-tiles',get_template_directory_uri().'/assets/category-tiles.css',array('mrseo-category-home-layout'),'2.0.2');
- if(in_array(mrseo_locale(),array('pl','de','fr','it'),true)){
+ if(in_array(mrseo_locale(),array('pl','de','fr','it','es'),true)){
   $tiles=file_get_contents(get_template_directory().'/assets/category-tiles.css');
-  wp_add_inline_style('mrseo-category-tiles',str_replace('html[lang="uk-UA"]','html[lang="'.(mrseo_native_market()?mrseo_native_local('de','fr-FR','it-IT'):mrseo_locale()).'"]',$tiles));
+  wp_add_inline_style('mrseo-category-tiles',str_replace('html[lang="uk-UA"]','html[lang="'.(mrseo_native_market()?mrseo_native_local('de','fr-FR','it-IT','es-ES'):mrseo_locale()).'"]',$tiles));
  }
  wp_enqueue_script('mrseo-category-home-engine',get_template_directory_uri().'/assets/category-orbit-engine.js',array(),'1.2.0',true);
 },150);

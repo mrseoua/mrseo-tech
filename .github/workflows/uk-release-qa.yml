@@ -34,7 +34,7 @@ jobs:
         run: python3 scripts/verify-fr-complete.py
       - name: Italian commercial landings and 25 real menu links
         run: python3 scripts/verify-it-complete.py
-      - name: Spanish commercial landings and 25 real menu links
+      - name: Spanish commercial landings and 54 real menu destinations
         run: python3 scripts/verify-es-complete.py
       - name: Dutch commercial landings and 25 real menu links
         run: python3 scripts/verify-nl-complete.py

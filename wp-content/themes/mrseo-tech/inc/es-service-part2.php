@@ -605,13 +605,13 @@ function mrseo_es_service_part2(){return json_decode(<<<'MRSEO_ES_P2'
   },
   "api-integrations": {
     "title": "Integraciones API, CRM y automatización | MrSeo.tech",
-    "description": "Conectamos formularios, tiendas y sistemas CRM con reglas para identificadores, permisos, errores y duplicados; comprobamos que cada dato llegue donde corresponde.",
+    "description": "Conectamos formularios, tiendas y sistemas CRM con reglas para identificadores, permisos, errores y duplicados. Comprobamos que cada dato llegue donde corresponde.",
     "kicker": "INTEGRACIONES API, CRM Y AUTOMATIZACIÓN",
     "hero": [
       "Copias los mismos datos varias veces.",
       "¿Por qué tus herramientas no se conectan?"
     ],
-    "lead": "Conectamos formularios, tiendas y sistemas CRM con reglas para identificadores, permisos, errores y duplicados; comprobamos que cada dato llegue donde corresponde.",
+    "lead": "Conectamos formularios, tiendas y sistemas CRM con reglas para identificadores, permisos, errores y duplicados. Comprobamos que cada dato llegue donde corresponde.",
     "intro": "¿Dónde se pierden datos entre herramientas?",
     "introText": "El formulario funciona pero la API falla al transmitir. Seguimos los registros y códigos de error.",
     "problems": [
