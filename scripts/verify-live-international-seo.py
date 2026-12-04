@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 870
+EXPECTED_PAGES = 888
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -343,9 +343,9 @@ NL_NATIVE_ADDITIONS = {
 }
 RO_MATCHED = set(NL_MATCHED)
 RO_ALL_NEW = set(NL_ALL_NEW)
-CS_MATCHED = set(RO_MATCHED)
+CS_MATCHED = RO_MATCHED | {'ga4-conversions', 'business-dashboards'}
 CS_ALL_NEW = set(RO_ALL_NEW)
-PT_MATCHED = set(CS_MATCHED)
+PT_MATCHED = set(RO_MATCHED)
 PT_ALL_NEW = set(CS_ALL_NEW)
 SV_MATCHED = set(PT_MATCHED) | {'ga4-conversions', 'business-dashboards'}
 SV_ALL_NEW = set(PT_ALL_NEW)
@@ -412,6 +412,12 @@ FI_NATIVE_ADDITIONS = {
     'wordpress-seo',
 }
 FI_MATCHED = DA_MATCHED
+CS_NATIVE_ADDITIONS = {
+    'seo-consulting', 'technical-seo', 'seo-relaunch', 'shopify-seo', 'wordpress-seo',
+    'white-label-seo', 'performance-max', 'shopify-development', 'woocommerce-development',
+    'wordpress-development', 'websites-for-trades', 'custom-software', 'business-automation',
+    'ai-agents', 'crm-development', 'client-portals', 'business-dashboards', 'ga4-conversions',
+}
 FINAL_MARKETS = {"hu":"hu-HU","sk":"sk-SK","el":"el-GR","bg":"bg-BG","hr":"hr-HR"}
 DE_ALL_NEW = {
     "local-seo", "service-business-seo", "international-seo",
@@ -441,6 +447,8 @@ def native_service_alternates(slug):
         locales["da-DK"] = "da"
     if slug in FI_NATIVE_ADDITIONS:
         locales["fi-FI"] = "fi"
+    if slug in CS_NATIVE_ADDITIONS:
+        locales["cs-CZ"] = "cs"
     return {code: f"{HOST}/{locale}/{slug}/" for code, locale in locales.items()}
 
 
@@ -763,7 +771,7 @@ if __name__ == "__main__":
         if url not in sitemap or sitemap[url].get("ro-RO") != url:
             fail(f"Missing Romanian canonical: {slug}")
 
-    for slug in CS_ALL_NEW:
+    for slug in CS_ALL_NEW | CS_NATIVE_ADDITIONS:
         url = HOST + "/cs/" + slug + "/"
         if url not in sitemap or sitemap[url].get("cs-CZ") != url:
             fail(f"Missing Czech canonical: {slug}")

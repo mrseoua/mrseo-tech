@@ -71,23 +71,23 @@
 /* Compact mobile contact uses one message action. Telephone stays in the footer and contact page.
    Keep this shared rule independent of the compact service-page stylesheet. */
 @media(max-width:700px){
- :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"]) .mrseo-header-phone,
- :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"]) .mrseo-mobile-contact-bar>.mrseo-mobile-call{display:none}
- :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"]) .mrseo-mobile-contact-bar{
+ :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"],html[lang="cs-CZ"]) .mrseo-header-phone,
+ :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"],html[lang="cs-CZ"]) .mrseo-mobile-contact-bar>.mrseo-mobile-call{display:none}
+ :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"],html[lang="cs-CZ"]) .mrseo-mobile-contact-bar{
   box-sizing:border-box;left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;
   width:min(144px,calc(100% - 32px));max-width:calc(100% - 32px);padding:0;gap:0;
   background:transparent;border:0;border-radius:999px;box-shadow:none
  }
- :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"]) .mrseo-mobile-contact-bar>.mrseo-contact-popover{box-sizing:border-box;flex:1 1 100%;min-width:0;width:100%;margin:0}
- :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"]) .mrseo-mobile-contact-bar .mrseo-contact-popover>summary{
+ :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"],html[lang="cs-CZ"]) .mrseo-mobile-contact-bar>.mrseo-contact-popover{box-sizing:border-box;flex:1 1 100%;min-width:0;width:100%;margin:0}
+ :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"],html[lang="cs-CZ"]) .mrseo-mobile-contact-bar .mrseo-contact-popover>summary{
   box-sizing:border-box;display:flex;align-items:center;justify-content:center;
   width:100%;min-height:48px;margin:0;padding:10px 14px;gap:8px;
   border-radius:999px;font-size:14px;line-height:1.25;white-space:nowrap;
   color:#fff;background:#292f2a;border:1px solid #292f2a;box-shadow:0 8px 26px #14251b30
  }
- :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"]) .mrseo-mobile-contact-bar .mrseo-contact-popover[open]>summary,
- :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"]) .mrseo-mobile-contact-bar .mrseo-contact-popover>summary:hover{background:#414840;border-color:#414840}
- :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"]) .mrseo-mobile-contact-bar .mrseo-contact-ui-panel{
+ :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"],html[lang="cs-CZ"]) .mrseo-mobile-contact-bar .mrseo-contact-popover[open]>summary,
+ :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"],html[lang="cs-CZ"]) .mrseo-mobile-contact-bar .mrseo-contact-popover>summary:hover{background:#414840;border-color:#414840}
+ :is(html[lang="uk-UA"],html[lang="ru"],html[lang="pl"],html[lang="de"],html[lang="fr-FR"],html[lang="it-IT"],html[lang="es-ES"],html[lang="nl-NL"],html[lang="sv-SE"],html[lang="da-DK"],html[lang="fi-FI"],html[lang="cs-CZ"]) .mrseo-mobile-contact-bar .mrseo-contact-ui-panel{
   box-sizing:border-box;left:auto;right:0;top:auto;bottom:calc(100% + 12px);
   width:min(305px,calc(100vw - max(16px,env(safe-area-inset-right,0px)) - 16px));
   max-height:calc(100vh - 100px - env(safe-area-inset-bottom,0px));overflow-y:auto

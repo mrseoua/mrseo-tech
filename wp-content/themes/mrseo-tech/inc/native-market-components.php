@@ -3,27 +3,27 @@ if(!defined('ABSPATH'))exit;
 
 /** Locale adapters for markets sharing the native Ukrainian commercial templates. */
 function mrseo_native_market(){
- return in_array(mrseo_locale(),array('de','fr','it','es','nl','sv','da','fi'),true);
+ return in_array(mrseo_locale(),array('de','fr','it','es','nl','sv','da','fi','cs'),true);
 }
 
 function mrseo_native_local($german,$french,$italian,$spanish,$dutch,$swedish,$danish,$finnish){
- return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,'es'=>$spanish,'nl'=>$dutch,'sv'=>$swedish,'da'=>$danish,'fi'=>$finnish,default=>$german};
+ return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,'es'=>$spanish,'nl'=>$dutch,'sv'=>$swedish,'da'=>$danish,'fi'=>$finnish,'cs'=>mrseo_cs_native_interface($german),default=>$german};
 }
 
 function mrseo_native_service_route(){
- return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route()||mrseo_nl_service_route()||mrseo_sv_service_route()||mrseo_da_service_route()||mrseo_fi_service_route();
+ return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route()||mrseo_nl_service_route()||mrseo_sv_service_route()||mrseo_da_service_route()||mrseo_fi_service_route()||mrseo_cs_service_route();
 }
 
 function mrseo_native_service_page($slug=null){
- return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),'es'=>mrseo_es_service_page($slug),'nl'=>mrseo_nl_service_page($slug),'sv'=>mrseo_sv_service_page($slug),'da'=>mrseo_da_service_page($slug),'fi'=>mrseo_fi_service_page($slug),default=>mrseo_de_service_page($slug)};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),'es'=>mrseo_es_service_page($slug),'nl'=>mrseo_nl_service_page($slug),'sv'=>mrseo_sv_service_page($slug),'da'=>mrseo_da_service_page($slug),'fi'=>mrseo_fi_service_page($slug),'cs'=>mrseo_cs_service_page($slug),default=>mrseo_de_service_page($slug)};
 }
 
 function mrseo_native_groups(){
- return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),'es'=>mrseo_es_native_groups(),'nl'=>mrseo_nl_native_groups(),'sv'=>mrseo_sv_native_groups(),'da'=>mrseo_da_native_groups(),'fi'=>mrseo_fi_native_groups(),default=>mrseo_de_native_groups()};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),'es'=>mrseo_es_native_groups(),'nl'=>mrseo_nl_native_groups(),'sv'=>mrseo_sv_native_groups(),'da'=>mrseo_da_native_groups(),'fi'=>mrseo_fi_native_groups(),'cs'=>mrseo_cs_native_groups(),default=>mrseo_de_native_groups()};
 }
 
 function mrseo_native_labels(){
- return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),'es'=>mrseo_es_native_labels(),'nl'=>mrseo_nl_native_labels(),'sv'=>mrseo_sv_native_labels(),'da'=>mrseo_da_native_labels(),'fi'=>mrseo_fi_native_labels(),default=>mrseo_de_labels()};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),'es'=>mrseo_es_native_labels(),'nl'=>mrseo_nl_native_labels(),'sv'=>mrseo_sv_native_labels(),'da'=>mrseo_da_native_labels(),'fi'=>mrseo_fi_native_labels(),'cs'=>mrseo_cs_native_labels(),default=>mrseo_de_labels()};
 }
 
 function mrseo_native_text($source){
@@ -34,7 +34,7 @@ function mrseo_native_text($source){
 }
 
 function mrseo_native_art_labels($slug){
- return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),'es'=>mrseo_es_art_labels($slug),'nl'=>mrseo_nl_art_labels($slug),'sv'=>mrseo_sv_art_labels($slug),'da'=>mrseo_da_art_labels($slug),'fi'=>mrseo_fi_art_labels($slug),default=>mrseo_de_art_labels($slug)};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),'es'=>mrseo_es_art_labels($slug),'nl'=>mrseo_nl_art_labels($slug),'sv'=>mrseo_sv_art_labels($slug),'da'=>mrseo_da_art_labels($slug),'fi'=>mrseo_fi_art_labels($slug),'cs'=>mrseo_cs_art_labels($slug),default=>mrseo_de_art_labels($slug)};
 }
 
 function mrseo_native_service_label($slug){
@@ -120,6 +120,7 @@ function mrseo_native_master_copy($slug,$art){
   'sv'=>isset(mrseo_sv_legacy_service_data()[$slug]),
   'da'=>isset(mrseo_da_legacy_service_data()[$slug]),
   'fi'=>isset(mrseo_fi_legacy_service_data()[$slug]),
+  'cs'=>isset(mrseo_cs_legacy_service_data()[$slug]),
   default=>false,
  };
  return array(

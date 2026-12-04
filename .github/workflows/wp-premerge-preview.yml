@@ -17,6 +17,7 @@ on:
       - 'docs/market-design/da.md'
       - 'scripts/verify-fi-browser.cjs'
       - 'docs/market-design/fi.md'
+      - 'docs/market-design/cs.md'
       - 'docs/market-design/es.md'
       - 'scripts/verify-native-market-browser.cjs'
       - 'docs/market-design/it.md'
@@ -139,7 +140,7 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-ro-browser.cjs
-      - name: Verify 25 Czech services, native menu, forms and responsive CSS in WordPress
+      - name: Verify 50 Czech pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
@@ -202,6 +203,7 @@ jobs:
             shots/nl-diagnostics-*.json
             shots/ro-*.jpg
             shots/cs-*.jpg
+            shots/cs-diagnostics-*.json
             shots/pt-*.jpg
             shots/sv-*.jpg
             shots/sv-diagnostics-*.json

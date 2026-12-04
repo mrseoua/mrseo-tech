@@ -1568,8 +1568,8 @@ function mrseo_eu_all(){
     ],
     "pages": {
       "": {
-        "title": "SEO audit e-shopu, PPC a vývoj webu pro Česko",
-        "description": "Technické SEO, měření konverzí, správa kampaní a vývoj webových nástrojů pro konkrétní obchodní problémy.",
+        "title": "SEO, Google Ads a tvorba webů pro české firmy",
+        "description": "Zjistíme, proč se zákazníci neozývají nebo kde se ztrácejí objednávky. Propojujeme SEO, Google Ads, tvorbu webů a vývoj aplikací.",
         "eyebrow": "VIDITELNOST / POPTÁVKY / DATA",
         "headline": "Web máte. <em>A kde jsou poptávky?</em>",
         "lead": "Pokud reklama utrácí a web nepřináší zákazníky, problém nemusí být jen v návštěvnosti. Prověřujeme vyhledávání, obsah, měření i technické překážky.",
@@ -1598,7 +1598,7 @@ function mrseo_eu_all(){
         "faq": [
           [
             "Máte pobočku v Česku?",
-            "Ne. Pracujeme vzdáleně a předem dohodneme komunikaci i rozsah."
+            "Spolupracujeme na dálku z Ukrajiny. Předem domluvíme jazyk komunikace a rozsah práce."
           ]
         ],
         "offer": {
@@ -1611,7 +1611,7 @@ function mrseo_eu_all(){
             },
             {
               "title": "Reklamní výkon",
-              "detail": "Porovnat objednávky se záznamy v Google Ads a případně Skliku nebo Heurece."
+              "detail": "Porovnat objednávky se záznamy v Google Ads."
             },
             {
               "title": "Přenos dat",
