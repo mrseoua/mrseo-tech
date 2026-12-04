@@ -108,7 +108,7 @@ function mrseo_pt_service_part2(){return json_decode(<<<'MRSEO_PT_P2'
     "description": "Criação de sites para empresas de serviços: estrutura comercial, design responsivo, informação clara e formulários de pedido de orçamento.",
     "kicker": "CRIAÇÃO DE SITES PARA EMPRESAS DE SERVIÇOS",
     "hero": [
-      "Criação de sites para empresas de serviços.",
+      "Sites para empresas de serviços.",
       "O visitante percebe como pode contratar a sua empresa?"
     ],
     "lead": "Desenvolvemos sites que explicam a oferta, respondem às perguntas dos clientes e simplificam o pedido de orçamento. Começamos pelas decisões que o visitante precisa de tomar, não por um tema genérico.",
@@ -196,9 +196,9 @@ function mrseo_pt_service_part2(){return json_decode(<<<'MRSEO_PT_P2'
         "Organize as páginas de serviços segundo a procura real."
       ],
       [
-        "website-design",
-        "Criação de sites",
-        "Construa um site claro, responsivo e fácil de gerir."
+        "websites-for-trades",
+        "Sites para construção e remodelação",
+        "Mostre as obras e receba pedidos de orçamento estruturados."
       ]
     ],
     "cta": "Criar um site para serviços"
@@ -604,12 +604,12 @@ function mrseo_pt_service_part2(){return json_decode(<<<'MRSEO_PT_P2'
     "cta": "Pedir assistência WordPress"
   },
   "api-integrations": {
-    "title": "Integrações API e automatização | MrSeo.tech",
-    "description": "Integrações API e automatização: ligação de CRM, lojas e sistemas de gestão, mapeamento de dados, validação e tratamento de erros.",
-    "kicker": "INTEGRAÇÕES API E AUTOMATIZAÇÃO",
+    "title": "Integração de APIs e ligação entre sistemas | MrSeo.tech",
+    "description": "Ligamos sistemas através de interfaces documentadas. Validamos campos, permissões, duplicados e falhas com dados de teste.",
+    "kicker": "LIGAÇÃO ENTRE SISTEMAS POR API",
     "hero": [
-      "Integrações API e automatização.",
-      "Deixe de copiar dados entre sistemas."
+      "Integração entre sistemas.",
+      "Evite reintroduzir os mesmos dados."
     ],
     "lead": "Ligamos sites, lojas online, CRM e aplicações internas através das interfaces disponíveis. Primeiro definimos os dados a transferir, permissões, validação e o que acontece quando um sistema falha.",
     "intro": "Onde se perdem dados ou horas de trabalho?",
@@ -697,7 +697,7 @@ function mrseo_pt_service_part2(){return json_decode(<<<'MRSEO_PT_P2'
       ],
       [
         "web-applications",
-        "Desenvolvimento de aplicações web, CRM e portais",
+        "Desenvolvimento de aplicações web",
         "Transforme um processo concreto numa aplicação."
       ]
     ],
@@ -708,7 +708,7 @@ function mrseo_pt_service_part2(){return json_decode(<<<'MRSEO_PT_P2'
     "description": "Otimização de velocidade, segurança e acessibilidade: análise de Core Web Vitals, configuração técnica e verificação das correções.",
     "kicker": "VELOCIDADE, SEGURANÇA E ACESSIBILIDADE DE SITES",
     "hero": [
-      "Velocidade, segurança e acessibilidade.",
+      "Um site mais rápido e seguro.",
       "O que impede os visitantes de utilizar o site?"
     ],
     "lead": "Analisamos carregamento lento, riscos técnicos observáveis e obstáculos de utilização. Definimos intervenções concretas e repetimos testes em condições comparáveis, sem prometer uma pontuação automática perfeita.",

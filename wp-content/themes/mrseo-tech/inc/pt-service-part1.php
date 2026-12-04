@@ -304,12 +304,12 @@ function mrseo_pt_service_part1(){return json_decode(<<<'MRSEO_PT_P1'
     "cta": "Planear SEO internacional"
   },
   "google-shopping": {
-    "title": "Google Shopping e Performance Max | MrSeo.tech",
-    "description": "Google Shopping e Performance Max para lojas online: análise do feed, compras, segmentação de produtos e custos de publicidade.",
-    "kicker": "GOOGLE SHOPPING E PERFORMANCE MAX",
+    "title": "Google Shopping para lojas online | MrSeo.tech",
+    "description": "Analisamos os dados de produto, os preços, o stock, os pedidos e o investimento por grupo para otimizar campanhas Google Shopping.",
+    "kicker": "GOOGLE SHOPPING",
     "hero": [
-      "Google Shopping e Performance Max.",
-      "As vendas dos anúncios deixam margem?"
+      "Google Shopping para lojas.",
+      "Controle o investimento por produto."
     ],
     "lead": "Produtos aprovados não significam campanhas rentáveis. Cruzamos os dados do catálogo, preços em euros, disponibilidade, valores de compra e custos publicitários para perceber que produtos justificam investimento.",
     "intro": "Onde está a ser gasto o orçamento da loja?",
@@ -365,8 +365,8 @@ function mrseo_pt_service_part1(){return json_decode(<<<'MRSEO_PT_P1'
     ],
     "faq": [
       [
-        "Shopping standard ou Performance Max?",
-        "A escolha depende do histórico, objetivos, orçamento e nível de controlo necessário."
+        "Quando faz sentido o Shopping padrão?",
+        "Quando precisa de analisar diretamente os grupos de produtos e o orçamento de anúncios de catálogo. A configuração Performance Max tem um âmbito próprio."
       ],
       [
         "O que é CSS no Shopping?",
@@ -396,9 +396,9 @@ function mrseo_pt_service_part1(){return json_decode(<<<'MRSEO_PT_P1'
         "Identifique a causa de erros de produtos ou restrições."
       ],
       [
-        "catalog-automation",
-        "Automatização de catálogos de produtos",
-        "Sincronize os dados de produtos com regras verificáveis."
+        "performance-max",
+        "Desenvolver uma campanha Performance Max",
+        "Compare objetivos, materiais e sinais de conversão."
       ]
     ],
     "cta": "Analisar campanhas Shopping"
@@ -704,84 +704,84 @@ function mrseo_pt_service_part1(){return json_decode(<<<'MRSEO_PT_P1'
     "cta": "Analisar produtos reprovados"
   },
   "woocommerce-shopify-stores": {
-    "title": "Lojas online WooCommerce e Shopify | MrSeo.tech",
-    "description": "Criação de lojas WooCommerce e Shopify: catálogo, variantes, pagamentos, transportadoras, integrações e testes do processo de compra.",
-    "kicker": "LOJAS ONLINE WOOCOMMERCE E SHOPIFY",
+    "title": "Shopify ou WooCommerce? Comparação para lojas online | MrSeo.tech",
+    "description": "Compare Shopify e WooCommerce quanto ao catálogo, pagamento, entrega, custos recorrentes e manutenção. Receba uma recomendação antes de avançar.",
+    "kicker": "COMPARAÇÃO DE PLATAFORMAS",
     "hero": [
-      "Lojas online WooCommerce e Shopify.",
-      "Qual é a plataforma certa para o seu negócio?"
+      "Shopify ou WooCommerce?",
+      "Escolha em função da sua operação."
     ],
-    "lead": "Criamos lojas com base no catálogo, variantes, pagamentos, entregas e gestão de encomendas. Comparamos necessidades de operação, custos e integrações disponíveis antes de escolher a solução.",
-    "intro": "O que precisa de funcionar antes de vender?",
-    "introText": "O design é importante, mas não substitui um processo de compra fiável nem uma gestão sustentável do catálogo.",
+    "lead": "Comparamos as duas plataformas com produtos, tarefas e meios de pagamento da sua operação. Recebe uma recomendação fundamentada para decidir antes de contratar o desenvolvimento.",
+    "intro": "Que tarefas precisam de funcionar na plataforma?",
+    "introText": "Reconstituímos exemplos de catálogo, compra e expedição para evidenciar custos, limitações e dependências.",
     "problems": [
       [
-        "Variantes difíceis de gerir",
-        "A equipa demora demasiado a manter preços e stock.",
-        "Definimos o modelo de produto, categorias e atributos."
+        "Catálogo com muitas variantes",
+        "Quem gere a loja pode precisar de editar as mesmas opções em muitos produtos.",
+        "Analisamos a edição de um conjunto de variantes nas duas plataformas."
       ],
       [
-        "Pagamentos e entregas",
-        "Os métodos pretendidos podem não estar disponíveis na solução escolhida.",
-        "Verificamos os fornecedores e integrações compatíveis."
+        "Pagamentos e entrega",
+        "Uma modalidade pode depender do prestador, do plano e do país.",
+        "Confirmamos opções e custos conhecidos com base na documentação aplicável."
       ],
       [
-        "Trabalho duplicado",
-        "As encomendas são copiadas para outros sistemas.",
-        "Mapeamos os dados que devem ser enviados e recebidos."
+        "Custo continuado pouco claro",
+        "Licenças, alojamento e manutenção podem ficar de fora do orçamento inicial.",
+        "Distinguimos custos pontuais e recorrentes e quem é responsável por cada tarefa."
       ]
     ],
     "process": [
       [
         "Requisitos",
-        "Definimos catálogo, stock, pagamento, entrega e administração."
+        "Reunimos necessidades de catálogo, pagamento, entrega e acesso da equipa."
       ],
       [
-        "Modelo de dados",
-        "Organizamos variantes, categorias e possibilidades de importação."
+        "Edição e compra",
+        "Comparamos produtos de amostra e os percursos necessários."
       ],
       [
-        "Implementação",
-        "Configuramos a loja e as integrações acordadas."
+        "Custos e limites",
+        "Registamos as dependências e os custos conhecidos."
       ],
       [
-        "Entrega",
-        "Testamos compra, pagamento, notificações e gestão."
+        "Recomendação",
+        "Entregamos a escolha justificada e os pontos a verificar antes da construção."
       ]
     ],
     "outcomes": [
       [
-        "Seleção de plataforma",
-        "Comparação de requisitos, custos e limitações."
+        "Decisão fundamentada",
+        "Comparação das opções adequadas ao seu catálogo e à equipa."
       ],
       [
-        "Loja funcional",
-        "Catálogo, compra e integrações acordadas."
+        "Custos e responsabilidades",
+        "Lista do que se paga e de quem mantém a loja."
       ],
       [
-        "Testes de lançamento",
-        "Cenários de pagamento, envio e gestão de encomendas."
+        "Requisitos a testar",
+        "Lista das funções e situações de compra a validar na fase de desenvolvimento."
       ]
     ],
     "faq": [
       [
-        "WooCommerce ou Shopify?",
-        "Depende dos requisitos, custos recorrentes, autonomia e manutenção."
+        "Qual é a opção mais simples?",
+        "Depende do catálogo, das personalizações e de quem vai manter a loja."
       ],
       [
-        "Podem integrar Multibanco ou MB WAY?",
-        "Verificamos a disponibilidade de fornecedores de pagamento e compatibilidade antes de incluir qualquer integração."
+        "Podem avaliar o prestador de pagamento atual?",
+        "Sim, com base na documentação, no contrato e nas opções disponíveis."
       ],
       [
-        "É possível importar um catálogo existente?",
-        "Sim, desde que haja exportações e dados adequados; avaliamos amostras."
+        "A comparação inclui desenvolvimento?",
+        "Inclui a recomendação e os requisitos. A criação da loja na plataforma escolhida é contratada à parte."
       ]
     ],
     "example": [
-      "SITUAÇÃO ILUSTRATIVA",
-      "Uma loja de roupa precisa de gerir tamanhos e cores, aceitar pagamentos locais e entregar encomendas.",
-      "Selecionamos a plataforma e fornecedores compatíveis com a operação.",
-      "Testamos produtos, pagamentos, notificações e encaminhamento das encomendas."
+      "CENÁRIO ILUSTRATIVO",
+      "Uma loja de calçado com muitas variantes precisa de escolher plataforma.",
+      "Comparamos a edição de tamanhos, o percurso de pagamento e os custos conhecidos.",
+      "O responsável recebe uma recomendação e os pontos ainda por confirmar."
     ],
     "visual": [
       "CATÁLOGO",
@@ -791,24 +791,24 @@ function mrseo_pt_service_part1(){return json_decode(<<<'MRSEO_PT_P1'
     "risk": "Licenças, subscrições, fornecedores de pagamentos e transportadoras podem ter custos próprios. A compatibilidade é validada antes da implementação.",
     "related": [
       [
-        "online-shop-development",
-        "Criação de lojas online",
-        "Planeie catálogo, compra, pagamentos e operação."
+        "shopify-development",
+        "Criação de lojas Shopify",
+        "Prepare o catálogo e a compra em Shopify."
       ],
       [
-        "store-migration",
-        "Migração de lojas online",
-        "Preserve os dados e endereços relevantes na mudança de loja."
+        "woocommerce-development",
+        "Criação de lojas WooCommerce",
+        "Planeie as vendas no WordPress."
       ]
     ],
-    "cta": "Escolher a plataforma da loja"
+    "cta": "Comparar plataformas para a loja"
   },
   "store-conversion": {
     "title": "Otimização de conversões de lojas online | MrSeo.tech",
     "description": "Otimização de conversões de lojas online: análise de páginas de produto, carrinho, portes, pagamento e medição de compras.",
     "kicker": "OTIMIZAÇÃO DE CONVERSÕES DE LOJAS ONLINE",
     "hero": [
-      "Otimização de conversões de lojas online.",
+      "Melhore as compras na loja online.",
       "Onde é que os clientes desistem da compra?"
     ],
     "lead": "Mais tráfego não resolve um carrinho confuso ou informação insuficiente. Analisamos produto, preço, entrega, devoluções e pagamento, dando atenção especial à experiência em telemóvel.",
@@ -908,7 +908,7 @@ function mrseo_pt_service_part1(){return json_decode(<<<'MRSEO_PT_P1'
     "description": "Automatização de catálogos: importação de produtos, sincronização de preços e stock, mapeamento de atributos e controlo de erros.",
     "kicker": "AUTOMATIZAÇÃO DE CATÁLOGOS DE PRODUTOS",
     "hero": [
-      "Automatização de catálogos de produtos.",
+      "Automatização do catálogo.",
       "Os preços e o stock estão sempre atualizados?"
     ],
     "lead": "Ligamos os dados dos fornecedores à loja e aos canais de venda de acordo com regras verificadas. O objetivo é reduzir tarefas repetidas e conseguir identificar os artigos que falham numa importação.",

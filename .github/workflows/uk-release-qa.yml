@@ -42,7 +42,7 @@ jobs:
         run: python3 scripts/verify-ro-complete.py
       - name: Czech commercial landings and 45 real catalogue destinations
         run: python3 scripts/verify-cs-complete.py
-      - name: Portuguese commercial landings and 25 real menu links
+      - name: Portuguese commercial landings and 45 real catalogue destinations
         run: python3 scripts/verify-pt-complete.py
       - name: Swedish commercial landings and 44 real menu destinations
         run: python3 scripts/verify-sv-complete.py

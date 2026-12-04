@@ -18,6 +18,7 @@ on:
       - 'scripts/verify-fi-browser.cjs'
       - 'docs/market-design/fi.md'
       - 'docs/market-design/cs.md'
+      - 'docs/market-design/pt.md'
       - 'docs/market-design/es.md'
       - 'scripts/verify-native-market-browser.cjs'
       - 'docs/market-design/it.md'
@@ -145,7 +146,7 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-cs-browser.cjs
-      - name: Verify 25 Portuguese services, native menu, forms and responsive CSS in WordPress
+      - name: Verify 50 Portuguese pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
@@ -205,6 +206,7 @@ jobs:
             shots/cs-*.jpg
             shots/cs-diagnostics-*.json
             shots/pt-*.jpg
+            shots/pt-diagnostics-*.json
             shots/sv-*.jpg
             shots/sv-diagnostics-*.json
             shots/da-*.jpg
