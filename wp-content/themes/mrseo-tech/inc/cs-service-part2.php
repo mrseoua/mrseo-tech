@@ -108,10 +108,10 @@ function mrseo_cs_service_part2(){return json_decode(<<<'MRSEO_CS_P2'
     "description": "Tvorba webů pro poskytovatele služeb: obchodní struktura, přehledné stránky, responzivní design a funkční poptávkové formuláře.",
     "kicker": "TVORBA WEBŮ PRO POSKYTOVATELE SLUŽEB",
     "hero": [
-      "Weby pro poskytovatele služeb.",
+      "Weby pro firmy a živnostníky.",
       "Rozumí návštěvník vaší nabídce?"
     ],
-    "lead": "Tvoříme weby pro firmy, které potřebují vysvětlit jednotlivé služby a získávat kvalifikované poptávky. Obsah, strukturu a formulář navrhujeme podle skutečných rozhodnutí zákazníka.",
+    "lead": "Připravíme web pro služby s jasnou nabídkou, průběhem spolupráce a snadným kontaktem. Pro řemeslné zakázky nabízíme samostatnou stránku s ukázkami prací a strukturovanou poptávkou.",
     "intro": "Co musí zákazník vědět před kontaktem?",
     "introText": "Nejdříve řešíme nabídku, podmínky a praktický postup, až potom vzhled jednotlivých šablon.",
     "problems": [
@@ -196,9 +196,9 @@ function mrseo_cs_service_part2(){return json_decode(<<<'MRSEO_CS_P2'
         "Podívejte se, jak tato služba navazuje na váš projekt."
       ],
       [
-        "website-design",
-        "Tvorba webových stránek",
-        "Podívejte se, jak tato služba navazuje na váš projekt."
+        "websites-for-trades",
+        "Weby pro řemeslníky a stavební firmy",
+        "Připravte ukázky realizací a formulář pro konkrétní zakázky."
       ]
     ],
     "cta": "Probrat web pro služby"
@@ -604,12 +604,12 @@ function mrseo_cs_service_part2(){return json_decode(<<<'MRSEO_CS_P2'
     "cta": "Probrat správu WordPressu"
   },
   "api-integrations": {
-    "title": "API integrace a automatizace | MrSeo.tech",
-    "description": "API integrace a automatizace: propojení CRM, e-shopů a dalších systémů, mapování dat, validace a sledování chyb.",
-    "kicker": "API INTEGRACE A AUTOMATIZACE",
+    "title": "API integrace a propojení systémů | MrSeo.tech",
+    "description": "Propojíme CRM, e-shop nebo evidenci přes schválené rozhraní. Ověříme mapování polí, duplicity, přístupová práva a průchod při chybě.",
+    "kicker": "PROPOJENÍ SYSTÉMŮ PŘES API",
     "hero": [
-      "API integrace a automatizace.",
-      "Přestaňte ručně přepisovat data."
+      "Propojení systémů přes API.",
+      "Přenášejte data bez přepisování."
     ],
     "lead": "Propojujeme weby, e-shopy, CRM a interní systémy přes dostupná rozhraní. Nejdříve definujeme, která data se přenášejí, jak se ověřují a co se stane při chybě.",
     "intro": "Kde se ztrácejí data nebo čas?",
@@ -679,7 +679,7 @@ function mrseo_cs_service_part2(){return json_decode(<<<'MRSEO_CS_P2'
     ],
     "example": [
       "MODELOVÁ SITUACE",
-      "Český e-shop přepisuje objednávky do účetního systému, například POHODA, a do CRM ručně.",
+      "E-shop přepisuje objednávky do účetní evidence a CRM ručně.",
       "Prověříme dostupné rozhraní a oprávnění, zmapujeme objednávky a navrhneme přenos bez duplicit.",
       "Otestujeme běžné přenosy, opakování a chybové stavy."
     ],
@@ -697,7 +697,7 @@ function mrseo_cs_service_part2(){return json_decode(<<<'MRSEO_CS_P2'
       ],
       [
         "web-applications",
-        "Webové aplikace, CRM a portály",
+        "Vývoj webových aplikací",
         "Podívejte se, jak tato služba navazuje na váš projekt."
       ]
     ],
@@ -708,7 +708,7 @@ function mrseo_cs_service_part2(){return json_decode(<<<'MRSEO_CS_P2'
     "description": "Optimalizace rychlosti, bezpečnosti a přístupnosti webu: diagnostika Core Web Vitals, technické kontroly a ověření nápravy.",
     "kicker": "RYCHLOST, BEZPEČNOST A PŘÍSTUPNOST WEBU",
     "hero": [
-      "Rychlost, bezpečnost a přístupnost.",
+      "Rychlý a bezpečný web.",
       "Co brzdí uživatele vašeho webu?"
     ],
     "lead": "Prověříme pomalé načítání, viditelná technická rizika a bariéry ovládání. Stanovíme konkrétní úpravy a způsob ověření, místo abychom slibovali dokonalé automatické skóre.",

@@ -1,57 +1,58 @@
-# Czechia — proposed Ukrainian master references
-Baseline 90cf934300a5d9a42748a9249f3e26516a62dd8c. Follow Finland #260 and Denmark #259. Reuse shared native-market adapter. Existing Czech-specific PHP routing, cs-service-content.php and cs-services.json must be inspected; narrowly supersede legacy routing only for native Czech routes. Proposed map; validate actual active UA references and locale URL prefix before implementation.
+# Czechia — Ukrainian visual references
 
-| Czech route | Ukrainian reference | Decision |
-|---|---|---|
-| /cs/seo/ | /seo/ | KEEP |
-| /cs/local-seo/ | /local-seo/ | KEEP |
-| /cs/ecommerce-seo/ | /ecommerce-seo/ | KEEP |
-| /cs/service-business-seo/ | /service-business-seo/ | KEEP |
-| /cs/international-seo/ | /international-seo/ | KEEP |
-| /cs/seo-audit/ | /seo-audit/ | KEEP |
-| /cs/google-ads/ | /google-ads/ | KEEP |
-| /cs/google-shopping/ | /google-shopping/ | KEEP |
-| /cs/local-google-ads/ | /local-google-ads/ | KEEP |
-| /cs/google-ads-audit/ | /seo-audit/ | KEEP |
-| /cs/merchant-center-help/ | /google-shopping/ | KEEP |
-| /cs/online-shop-development/ | /horoshop/ | KEEP |
-| /cs/woocommerce-shopify-stores/ | /landing-pages/ | KEEP |
-| /cs/store-conversion/ | /landing-pages/ | KEEP |
-| /cs/catalog-automation/ | /business-automation/ | KEEP |
-| /cs/store-migration/ | /landing-pages/ | KEEP |
-| /cs/website-design/ | /service-websites/ | KEEP |
-| /cs/service-websites/ | /local-business-websites/ | KEEP |
-| /cs/landing-pages/ | /landing-pages/ | KEEP |
-| /cs/corporate-websites/ | /corporate-websites/ | KEEP |
-| /cs/website-redesign/ | /corporate-websites/ | KEEP |
-| /cs/wordpress-care/ | /corporate-websites/ | KEEP |
-| /cs/website-speed-security/ | /corporate-websites/ | KEEP |
-| /cs/web-development/ | /web-development/ | KEEP |
-| /cs/web-applications/ | /web-applications/ | KEEP |
-| /cs/api-integrations/ | /api-integrations/ | KEEP |
-| /cs/analytics/ | /business-dashboards/ | KEEP |
-| /cs/seo-consulting/ | /seo-audit/ | ADD |
-| /cs/technical-seo/ | /seo-audit/ | ADD |
-| /cs/performance-max/ | /performance-max/ | ADD |
-| /cs/shopify-development/ | /landing-pages/ | ADD |
-| /cs/wordpress-development/ | /wordpress-development/ | ADD |
-| /cs/custom-software/ | /web-applications/ | ADD |
-| /cs/business-automation/ | /business-automation/ | ADD |
-| /cs/ai-agents/ | /ai-agents/ | ADD |
-| /cs/wordpress-seo/ | /ecommerce-seo/ | CANDIDATE |
-| /cs/shopify-seo/ | /ecommerce-seo/ | CANDIDATE |
-| /cs/woocommerce-development/ | /landing-pages/ | CANDIDATE |
-| /cs/seo-relaunch/ | /corporate-websites/ | CANDIDATE |
-| /cs/white-label-seo/ | /service-business-seo/ | CANDIDATE |
-| /cs/crm-development/ | /crm-development/ | CANDIDATE |
-| /cs/client-portals/ | /client-portals/ | CANDIDATE |
-| /cs/business-dashboards/ | /business-dashboards/ | CANDIDATE |
-| /cs/ga4-conversions/ | /business-dashboards/ | CANDIDATE |
-| /cs/websites-for-trades/ | /local-business-websites/ | CANDIDATE |
-| /cs/ | / | Preserve Earth |
-| /cs/about/ | /about/ | Preserve |
-| /cs/contact/ | /contact/ | Preserve |
-| /cs/portfolio/ | /portfolio/ | Preserve |
-| /cs/privacy/ | /privacy/ | Preserve |
+Baseline `90cf934300a5d9a42748a9249f3e26516a62dd8c`. Czech uses the shared native-market adapter, active Ukrainian PHP renderers, original artwork and motion. The legacy Czech design is superseded on the same `/cs/` routes.
 
-Use original UA Earth, category planets, service-specific artwork, controls and motion. Natural Czech labels and commercial copy. Full pair QA at 360/390/1440 px, CTA contrast >=4.5 normal/hover, keyboard, reduced motion, links, reciprocal hreflang, canonical, sitemap, structured data, form, robots meta/header, non-CS regression. Finland deployed successfully; EU audit passed, Ukrainian live audit failed, international live audit in progress; report separately. One draft PR, no merge or deploy without approval.
+| Czech route | Ukrainian reference | Renderer | Decision |
+|---|---|---|---|
+| /cs/seo/ | /seo/ | native UA interior and category orbit | KEEP |
+| /cs/local-seo/ | /local-seo/ | native SEO cluster reference family | KEEP |
+| /cs/ecommerce-seo/ | /ecommerce-seo/ | native SEO cluster reference family | KEEP |
+| /cs/service-business-seo/ | /service-business-seo/ | native SEO cluster reference family | KEEP |
+| /cs/international-seo/ | /international-seo/ | native SEO cluster reference family | KEEP |
+| /cs/seo-audit/ | /seo-audit/ | native SEO cluster reference family | KEEP |
+| /cs/seo-consulting/ | /seo-audit/ | native SEO cluster reference family | ADD |
+| /cs/technical-seo/ | /seo-audit/ | native SEO cluster reference family | ADD |
+| /cs/seo-relaunch/ | /corporate-websites/ | native commercial, archived redesign artwork | ADD |
+| /cs/shopify-seo/ | /ecommerce-seo/ | native SEO cluster reference family | ADD |
+| /cs/wordpress-seo/ | /ecommerce-seo/ | native SEO cluster reference family | ADD |
+| /cs/white-label-seo/ | /service-business-seo/ | native SEO cluster, original UA service artwork | ADD |
+| /cs/google-ads/ | /google-ads/ | native UA interior and category orbit | KEEP |
+| /cs/google-shopping/ | /google-shopping/ | native campaign renderer | KEEP |
+| /cs/local-google-ads/ | /local-google-ads/ | native campaign renderer | KEEP |
+| /cs/google-ads-audit/ | /seo-audit/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/merchant-center-help/ | /google-shopping/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/performance-max/ | /performance-max/ | native campaign renderer | ADD |
+| /cs/online-shop-development/ | /horoshop/ | native Ukrainian category orbit with Czech service copy and artwork | KEEP |
+| /cs/woocommerce-shopify-stores/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/shopify-development/ | /landing-pages/ | native commercial renderer and archived storefront artwork | ADD |
+| /cs/woocommerce-development/ | /landing-pages/ | native commercial renderer and Ukrainian catalogue automation artwork | ADD |
+| /cs/store-conversion/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/catalog-automation/ | /business-automation/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/store-migration/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/website-design/ | /service-websites/ | native Ukrainian category orbit with Czech service copy and artwork | KEEP |
+| /cs/service-websites/ | /local-business-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/landing-pages/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/corporate-websites/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/website-redesign/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/wordpress-care/ | /corporate-websites/ | native commercial renderer and archived WordPress maintenance artwork | KEEP |
+| /cs/website-speed-security/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/wordpress-development/ | /wordpress-development/ | native UA expansion renderer | ADD |
+| /cs/websites-for-trades/ | /local-business-websites/ | native commercial renderer, original UA service-business artwork with distinctive Czech labels | ADD |
+| /cs/web-development/ | /web-development/ | native UA interior and category orbit | KEEP |
+| /cs/custom-software/ | /web-applications/ | native commercial renderer and closest service-specific artwork | ADD |
+| /cs/web-applications/ | /web-applications/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/api-integrations/ | /api-integrations/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/business-automation/ | /business-automation/ | native UA expansion renderer | ADD |
+| /cs/ai-agents/ | /ai-agents/ | native UA expansion renderer | ADD |
+| /cs/crm-development/ | /crm-development/ | native Ukrainian expansion renderer | ADD |
+| /cs/client-portals/ | /client-portals/ | native UA portal WebP scene and controls | ADD |
+| /cs/business-dashboards/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | ADD |
+| /cs/analytics/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /cs/ga4-conversions/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | ADD |
+| /cs/ | / | Native Earth and satellites | Preserve |
+| /cs/about/ | /about/ | Native About | Preserve |
+| /cs/contact/ | /contact/ | Native contact form | Preserve |
+| /cs/portfolio/ | /portfolio/ | Native Experience | Preserve |
+| /cs/privacy/ | /privacy/ | Native legal page | Preserve |
+
+The homepage uses the original 3D Earth and five satellites. The five service hubs use the original category planets and interactive catalogues. Czech content and controls accompany the Ukrainian service scenes. The preview checks each pair at 360, 390 and 1440 px.

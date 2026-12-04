@@ -108,7 +108,7 @@ function mrseo_cs_service_part1(){return json_decode(<<<'MRSEO_CS_P1'
     "description": "SEO pro firmy poskytující služby: návrh struktury, komerčních stránek, interních odkazů a měření relevantních poptávek.",
     "kicker": "SEO PRO FIRMY POSKYTUJÍCÍ SLUŽBY",
     "hero": [
-      "SEO pro firmy poskytující služby.",
+      "SEO pro weby služeb.",
       "Proč návštěvy nekončí poptávkou?"
     ],
     "lead": "U služeb nestačí být vidět na obecný dotaz. Zákazník potřebuje rychle pochopit rozsah nabídky, postup spolupráce a možnost kontaktu. Spojíme jeho otázky s konkrétními stránkami.",
@@ -304,12 +304,12 @@ function mrseo_cs_service_part1(){return json_decode(<<<'MRSEO_CS_P1'
     "cta": "Probrat zahraniční expanzi"
   },
   "google-shopping": {
-    "title": "Google Shopping a Performance Max | MrSeo.tech",
-    "description": "Google Shopping a Performance Max pro e-shopy: kontrola feedu, nákupních konverzí, produktů a efektivity reklamních nákladů.",
-    "kicker": "GOOGLE SHOPPING A PERFORMANCE MAX",
+    "title": "Google Shopping pro e-shopy | MrSeo.tech",
+    "description": "Prověříme katalog pro Google Shopping, ceny v Kč, dostupnost, měření nákupů a rozdělení výdajů mezi produkty.",
+    "kicker": "GOOGLE SHOPPING PRO E-SHOPY",
     "hero": [
-      "Google Shopping a Performance Max.",
-      "Vydělává váš produktový katalog?"
+      "Google Shopping pro e-shopy.",
+      "Zjistěte, které zboží se vyplatí inzerovat."
     ],
     "lead": "Zboží může být schválené a přesto reklama nemusí přinášet zisk. Prověříme produktová data, ceny v Kč, dostupnost, měření nákupů a rozdělení nákladů v Google Ads.",
     "intro": "Kde se ztrácí rozpočet e-shopu?",
@@ -396,9 +396,9 @@ function mrseo_cs_service_part1(){return json_decode(<<<'MRSEO_CS_P1'
         "Podívejte se, jak tato služba navazuje na váš projekt."
       ],
       [
-        "catalog-automation",
-        "Automatizace produktového katalogu",
-        "Podívejte se, jak tato služba navazuje na váš projekt."
+        "performance-max",
+        "Performance Max",
+        "Porovnejte samostatnou správu kampaní Performance Max."
       ]
     ],
     "cta": "Probrat produktové kampaně"
@@ -704,84 +704,84 @@ function mrseo_cs_service_part1(){return json_decode(<<<'MRSEO_CS_P1'
     "cta": "Probrat zamítnuté produkty"
   },
   "woocommerce-shopify-stores": {
-    "title": "E-shopy na WooCommerce a Shopify | MrSeo.tech",
-    "description": "Tvorba e-shopů WooCommerce a Shopify: katalog, nákupní proces, platby, doprava a integrace s ověřením před spuštěním.",
-    "kicker": "E-SHOPY NA WOOCOMMERCE A SHOPIFY",
+    "title": "Shopify, nebo WooCommerce? Srovnání pro e-shop | MrSeo.tech",
+    "description": "Porovnejte Shopify a WooCommerce podle nákladů, variant zboží, nákupu a správy. Platformu vyberete na základě konkrétních požadavků.",
+    "kicker": "SROVNÁNÍ E-SHOPOVÝCH PLATFOREM",
     "hero": [
-      "WooCommerce a Shopify.",
-      "Které řešení odpovídá vašemu obchodu?"
+      "Shopify, nebo WooCommerce?",
+      "Rozhodněte podle potřeb obchodu."
     ],
-    "lead": "Výběr platformy začíná katalogem, provozem, náklady, platbou a dopravou. Navrhujeme e-shopy na WooCommerce a Shopify s ohledem na český prodejní proces a možnosti integrací.",
-    "intro": "Co musí e-shop zvládnout před spuštěním?",
-    "introText": "Porovnáme požadavky s možnostmi platformy a dostupnými službami třetích stran.",
+    "lead": "Porovnáme, jak se na obou platformách spravují vaše produkty, platby a doprava. Dostanete doporučení a přehled nákladů před objednáním vývoje.",
+    "intro": "Co musí platforma zvládnout?",
+    "introText": "Vybereme příklady z vašeho sortimentu a projdeme jejich správu, nákup i každodenní provoz.",
     "problems": [
       [
-        "Složitý katalog",
-        "Varianty a atributy se obtížně spravují.",
-        "Navrhneme model produktů a kategorií."
+        "Varianty zboží",
+        "Přehledné kategorie nestačí, pokud se nové varianty obtížně zadávají.",
+        "Porovnáme, jak se na obou platformách upravuje použitelný vzorek katalogu."
       ],
       [
         "Platba a doprava",
-        "Požadovaná metoda nemusí být dostupná pro dané řešení.",
-        "Prověříme dostupné platební a dopravní integrace."
+        "Požadovaný způsob zaplacení nebo doručení závisí na poskytovateli a plánu.",
+        "Ověříme dostupnost a známé poplatky před rozhodnutím."
       ],
       [
-        "Ruční správa",
-        "Objednávky se přepisují mezi systémy.",
-        "Definujeme předávání dat a odpovědnosti."
+        "Cena provozu",
+        "Předplatné, hosting, pluginy a údržba se nacenění vývoje nemusí týkat.",
+        "Sepíšeme zvlášť jednorázové a pravidelné náklady a odpovědnosti."
       ]
     ],
     "process": [
       [
         "Požadavky",
-        "Sepíšeme katalog, platby, dopravu, administraci a rozpočet."
+        "Sepíšeme sortiment, platby, dopravu a pravidelné úkoly týmu."
       ],
       [
-        "Návrh produktů",
-        "Vyřešíme varianty, kategorie a dostupné importy."
+        "Zkušební katalog",
+        "Porovnáme přidání zboží, úpravu variant a pohyb v administraci."
       ],
       [
-        "Realizace nákupu",
-        "Připravíme dohodnutou platformu a integrace."
+        "Srovnání",
+        "Pojmenujeme omezení, náklady a otevřené otázky."
       ],
       [
-        "Předání",
-        "Ověříme objednávky, platby, notifikace a správu."
+        "Doporučení",
+        "Předáme doporučení s důvody a se seznamem podmínek pro vývoj."
       ]
     ],
     "outcomes": [
       [
         "Výběr platformy",
-        "Srovnání požadavků, nákladů a omezení."
+        "Přehled možností, omezení a známých nákladů."
       ],
       [
-        "Funkční e-shop",
-        "Katalog, košík a dohodnuté integrace."
+        "Podmínky poskytovatelů",
+        "Seznam skutečností, které je třeba ověřit u platby a dopravy."
       ],
       [
-        "Test spuštění",
-        "Scénáře nákupu, plateb a předání objednávky."
+        "Zadání k realizaci",
+        "Přehled funkcí a nákupních situací, které potřebují před spuštěním test."
       ]
     ],
     "faq": [
       [
-        "WooCommerce, Shopify, nebo Shoptet?",
-        "Pokud zvažujete i Shoptet, porovnáme dostupné funkce, české platební a dopravní integrace, náklady a správu. WooCommerce a Shopify nabízíme v rámci této služby; jiné platformy posoudíme samostatně."
+        "Která platforma je jednodušší?",
+        "Záleží na sortimentu, tom, kdo ho spravuje, a změnách, které bude tým potřebovat."
       ],
       [
-        "Zahrnuje cena platební bránu?",
-        "Integraci dohodneme; smlouvy a poplatky poskytovatele jsou samostatné."
+        "Prověříte současného poskytovatele plateb?",
+        "Ano, podle dostupné dokumentace, smlouvy a podporovaných variant."
       ],
       [
-        "Lze převést starší katalog?",
-        "Prověříme exporty, varianty a cílový formát před odhadem."
+        "Zahrnuje srovnání vývoj?",
+        "Výstupem je doporučení. Vývoj na Shopify nebo WooCommerce lze poptat zvlášť."
       ]
     ],
     "example": [
       "MODELOVÁ SITUACE",
-      "Prodejce oblečení potřebuje nové varianty, objednávky a napojení na dopravce.",
-      "Vybereme platformu podle katalogu a dostupných integrací.",
-      "Otestujeme správu produktů a kompletní nákup."
+      "Prodejce oblečení vybírá platformu kvůli velikostem a způsobu dopravy.",
+      "Porovnáme správu jednoho vzorového sortimentu, platby i provozní úkony.",
+      "Předáme doporučení, předpoklady a otevřené otázky."
     ],
     "visual": [
       "KATALOG",
@@ -791,17 +791,17 @@ function mrseo_cs_service_part1(){return json_decode(<<<'MRSEO_CS_P1'
     "risk": "Licence, předplatné a externí služby mohou mít vlastní náklady. Kompatibilitu nejdříve ověříme.",
     "related": [
       [
-        "online-shop-development",
-        "Tvorba e-shopů",
-        "Podívejte se, jak tato služba navazuje na váš projekt."
+        "shopify-development",
+        "Tvorba e-shopu na Shopify",
+        "Proberte realizaci na zvolené platformě."
       ],
       [
-        "store-migration",
-        "Migrace e-shopu",
-        "Podívejte se, jak tato služba navazuje na váš projekt."
+        "woocommerce-development",
+        "Tvorba obchodu ve WooCommerce",
+        "Proberte zapojení obchodu do WordPressu."
       ]
     ],
-    "cta": "Probrat platformu e-shopu"
+    "cta": "Probrat výběr platformy"
   },
   "store-conversion": {
     "title": "Optimalizace konverzí e-shopu | MrSeo.tech",
@@ -908,7 +908,7 @@ function mrseo_cs_service_part1(){return json_decode(<<<'MRSEO_CS_P1'
     "description": "Automatizace katalogu e-shopu: import produktů, aktualizace cen a skladovosti, mapování atributů a kontrola chyb.",
     "kicker": "AUTOMATIZACE PRODUKTOVÉHO KATALOGU",
     "hero": [
-      "Automatizace produktového katalogu.",
+      "Automatizace katalogu.",
       "Jsou ceny a zásoby opravdu aktuální?"
     ],
     "lead": "Propojíme dodavatelské podklady, e-shop a prodejní kanály tak, aby se ceny, dostupnost a další údaje přenášely podle ověřených pravidel. Chyby musí být dohledatelné.",

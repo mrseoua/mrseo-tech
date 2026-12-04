@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 /* Approved Premium Tech UA homepage. Keep the native WP header/footer and SEO hooks. */
-if (!in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi'),true) || mrseo_slug() !== '') { return; }
+if (!in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs'),true) || mrseo_slug() !== '') { return; }
 $pl=mrseo_locale()==='pl';$native=mrseo_native_market();
 add_action('wp_enqueue_scripts',static function()use($pl,$native){
  wp_enqueue_style('mrseo-home-uk-premium',get_template_directory_uri().'/assets/home-uk-premium.css',array('mrseo-style'),'1.0.1');

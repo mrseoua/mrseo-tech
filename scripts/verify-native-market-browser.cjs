@@ -6,11 +6,11 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const market = process.env.MRSEO_NATIVE_MARKET;
-assert(['de','fr','it','es','nl','sv','da','fi'].includes(market));
+assert(['de','fr','it','es','nl','sv','da','fi','cs'].includes(market));
 const prefix = '/'+market+'/';
 const href = (slug) => prefix+(slug ? slug+'/' : '');
 const shotPrefix = market+'-';
-const language = ({ sv: 'sv-SE', da: 'da-DK' })[market] ?? market+'-'+market.toUpperCase();
+const language = ({ sv: 'sv-SE', da: 'da-DK', cs: 'cs-CZ' })[market] ?? market+'-'+market.toUpperCase();
 
 const origin = (process.env.MRSEO_TEST_ORIGIN || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const shard = Number(process.env.MRSEO_LOCALE_SHARD ?? 0);
@@ -20,7 +20,7 @@ const routes = [...referenceMap.matchAll(new RegExp('^\\| ('+prefix+'[^ ]*) \\| 
 const commercial = routes.slice(0, -5).map(([route]) => route);
 const hubs = new Set(['seo','google-ads','website-design','online-shop-development','web-development'].map(href));
 const widths = [360, 390, 1440];
-assert.equal(routes.length, {de:53,fr:54,it:56,es:59,nl:55,sv:49,da:50,fi:50}[market]);
+assert.equal(routes.length, {de:53,fr:54,it:56,es:59,nl:55,sv:49,da:50,fi:50,cs:50}[market]);
 assert.equal(new Set(routes.map(([route]) => route)).size, routes.length);
 assert.equal(commercial.length, routes.length-5);
 assert([0,1,2,3].includes(shard));
