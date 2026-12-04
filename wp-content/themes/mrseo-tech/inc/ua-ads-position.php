@@ -33,7 +33,7 @@ function mrseo_ads_position_render($slug){
  <section data-ua-stage="approach" class="mrseo-ads-position<?php echo $hub?' mrseo-ads-position-hub':'';?>" id="mrseo-ads-approach" aria-labelledby="mrseo-ads-position-title">
   <div class="pti-wrap mrseo-ads-position-wrap">
    <div class="mrseo-ads-position-intro">
-    <span class="mrseo-ads-position-kicker"><?php echo mrseo_native_market()?mrseo_native_local('03 / UNSER ANSATZ','03 / NOTRE APPROCHE','03 / IL NOSTRO APPROCCIO','03 / CÓMO TRABAJAMOS','03 / ONZE AANPAK'):(mrseo_locale()==='pl'?'03 / PRACUJEMY INACZEJ':'03 / МИ ПРАЦЮЄМО ІНАКШЕ');?></span>
+    <span class="mrseo-ads-position-kicker"><?php echo mrseo_native_market()?mrseo_native_local('03 / UNSER ANSATZ','03 / NOTRE APPROCHE','03 / IL NOSTRO APPROCCIO','03 / CÓMO TRABAJAMOS','03 / ONZE AANPAK','03 / SÅ ARBETAR VI'):(mrseo_locale()==='pl'?'03 / PRACUJEMY INACZEJ':'03 / МИ ПРАЦЮЄМО ІНАКШЕ');?></span>
     <h2 id="mrseo-ads-position-title"><?php echo esc_html($copy['headline'][0]);?> <em><?php echo esc_html($copy['headline'][1]);?></em></h2>
    </div>
    <div class="mrseo-ads-position-items">

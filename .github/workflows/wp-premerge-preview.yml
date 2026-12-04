@@ -11,6 +11,8 @@ on:
       - 'scripts/verify-es-browser.cjs'
       - 'scripts/verify-nl-browser.cjs'
       - 'docs/market-design/nl.md'
+      - 'scripts/verify-sv-browser.cjs'
+      - 'docs/market-design/sv.md'
       - 'docs/market-design/es.md'
       - 'scripts/verify-native-market-browser.cjs'
       - 'docs/market-design/it.md'
@@ -143,7 +145,7 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-pt-browser.cjs
-      - name: Verify 25 Swedish services, native menu, forms and responsive CSS in WordPress
+      - name: Verify 49 Swedish pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
@@ -193,6 +195,7 @@ jobs:
             shots/cs-*.jpg
             shots/pt-*.jpg
             shots/sv-*.jpg
+            shots/sv-diagnostics-*.json
             shots/da-*.jpg
             shots/fi-*.jpg
             shots/hu-*.jpg

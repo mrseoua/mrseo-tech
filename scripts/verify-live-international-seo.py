@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 817
+EXPECTED_PAGES = 834
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -347,9 +347,28 @@ CS_MATCHED = set(RO_MATCHED)
 CS_ALL_NEW = set(RO_ALL_NEW)
 PT_MATCHED = set(CS_MATCHED)
 PT_ALL_NEW = set(CS_ALL_NEW)
-SV_MATCHED = set(PT_MATCHED)
+SV_MATCHED = set(PT_MATCHED) | {'ga4-conversions', 'business-dashboards'}
 SV_ALL_NEW = set(PT_ALL_NEW)
-DA_MATCHED = set(SV_MATCHED)
+SV_NATIVE_ADDITIONS = {
+    'ai-agents',
+    'business-automation',
+    'business-dashboards',
+    'client-portals',
+    'custom-software',
+    'ga4-conversions',
+    'performance-max',
+    'seo-consulting',
+    'seo-relaunch',
+    'shopify-development',
+    'shopify-seo',
+    'technical-seo',
+    'websites-for-trades',
+    'white-label-seo',
+    'woocommerce-development',
+    'wordpress-development',
+    'wordpress-seo',
+}
+DA_MATCHED = set(PT_MATCHED)
 DA_ALL_NEW = set(SV_ALL_NEW)
 FINAL_MARKETS = {"fi":"fi-FI","hu":"hu-HU","sk":"sk-SK","el":"el-GR","bg":"bg-BG","hr":"hr-HR"}
 DE_ALL_NEW = {
@@ -366,6 +385,18 @@ UK_MICRO = {"ga4-conversions", "catalog-automation",
 SAMPLE.extend("/en/" + slug + "/" for slug in UK_NEW_SLUGS)
 SAMPLE.extend("/" + slug + "/" for slug in PAIRED_RU_SLUGS)
 SAMPLE.extend("/ru/" + slug + "/" for slug in PAIRED_RU_SLUGS)
+
+def native_service_alternates(slug):
+    locales = {
+        "de-DE": "de", "fr-FR": "fr", "it-IT": "it", "es-ES": "es", "nl-NL": "nl"
+    }
+    if slug in {"ga4-conversions", "business-dashboards", "business-automation",
+                "crm-development", "ai-agents", "chatbot-development", "client-portals"}:
+        locales["pl-PL"] = "pl"
+    if slug in SV_NATIVE_ADDITIONS:
+        locales["sv-SE"] = "sv"
+    return {code: f"{HOST}/{locale}/{slug}/" for code, locale in locales.items()}
+
 
 def assert_paired_ru_pages(sitemap):
     for slug in PAIRED_RU_SLUGS:
@@ -538,7 +569,9 @@ if __name__ == "__main__":
         url = HOST + '/' + slug + '/'
         expected = {'uk-UA': url, 'ru': HOST + '/ru/' + slug + '/'}
         if slug in UK_NEW_SLUGS: expected['en-GB'] = HOST + '/en/' + slug + '/'
-        assert sitemap.get(url) == expected, ('Missing genuine UA/RU/UK alternate', slug)
+        if slug == 'client-portals':
+            expected.update(native_service_alternates(slug))
+        assert sitemap.get(url) == expected, ('Unexpected development service alternates', slug)
     SAMPLE[:] = sorted(path for path in set(SAMPLE) | {url[len(HOST):] for url in ua_urls} if path.strip('/') not in RETIRED)
     for slug,target in RETIRED.items():
         old=HOST+'/'+slug+'/'
@@ -634,6 +667,10 @@ if __name__ == "__main__":
         if slug in RETIRED: expected.pop("uk-UA",None)
         if slug in {"technical-seo", "shopify-seo", "white-label-seo", "ai-search-optimization"}:
             expected = {"en-GB": uk_url}
+        if slug in {"ga4-conversions", "wordpress-development", "business-automation",
+                    "crm-development", "business-dashboards", "client-portals", "technical-seo",
+                    "shopify-seo", "ai-agents", "chatbot-development"}:
+            expected.update(native_service_alternates(slug))
         if any(sitemap.get(href) != expected for href in expected.values()):
             fail(f"Unpaired real international service: {slug}")
 
@@ -681,7 +718,7 @@ if __name__ == "__main__":
         if url not in sitemap or sitemap[url].get("pt-PT") != url:
             fail(f"Missing Portuguese canonical: {slug}")
 
-    for slug in SV_ALL_NEW:
+    for slug in SV_ALL_NEW | SV_NATIVE_ADDITIONS:
         url = HOST + "/sv/" + slug + "/"
         if url not in sitemap or sitemap[url].get("sv-SE") != url:
             fail(f"Missing Swedish canonical: {slug}")
