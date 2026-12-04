@@ -1444,3 +1444,7 @@ The release gate checks paired WordPress views at 360, 390 and 1440 px, CTA cont
 The `client-portals` audit expectation now includes the ten genuine translations and is checked against the isolated sitemap. The previous [international SEO audit](https://github.com/mrseoua/mrseo-tech/actions/runs/47159719887) and [Ukrainian layout audit with HTTP 429](https://github.com/mrseoua/mrseo-tech/actions/runs/47159719804) remain separate production results.
 
 Keep the pull request in draft pending owner approval. After an approved rollout, verify the live routes and crawler directives. Roll back by reverting the release PR and following the approved deployment process.
+
+
+### Denmark demand-first implementation — 2026-12-04
+Sweden #258 merged 158ad37d3317ea2d9c70dd5432642fdfbc41fce3 with explicit approval; deployment #47323381488 successful, push QA successful. Live international audit cancelled and Ukrainian live audit failed; production robots not independently verified. Owner requests Denmark next. Branch `chatgpt/da-demand-native-20261204`. Research only: 27 retained commercial routes plus 5 common, 10 proposed additions and 7 conditional candidates, no cap. docs/market-research/da.md and docs/market-design/da.md record actual g_dk evidence and proposed UA references. Follow #258 shared native adapter, narrow legacy DA routing changes, all other locales protected, noindex preserved, full isolated QA, one draft PR, no merge or deploy without owner approval.
