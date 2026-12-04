@@ -1,5 +1,5 @@
 # Denmark — demand-first research 2026-12-04
-Baseline 158ad37d3317ea2d9c70dd5432642fdfbc41fce3. Serpstat Google Denmark g_dk bulk candidate keyword metrics and 23 top-four SERP samples. Monthly estimates, not leads, not additive; absent data unknown. Existing 27 commercial and five common URLs retained. Ten proposed additions and seven conditional candidates; no quota. Verify qualified commercial intent and actual capability before adding candidates. Avoid duplicate city pages, claims of Danish offices, and unsupported platform integrations.
+Baseline 158ad37d3317ea2d9c70dd5432642fdfbc41fce3. Serpstat Google Denmark g_dk bulk candidate keyword metrics and 23 top-four SERP samples. Monthly estimates, not leads, not additive; absent data unknown. Existing 27 commercial and five common URLs retained. The 45 commercial routes retain all 27 existing services and add 18, including ten planned routes, seven validated candidates and one independently validated trade-website offering. Avoid duplicate city pages, claims of Danish offices, and unsupported platform integrations.
 
 | Route | Danish working heading | Demand evidence | Decision |
 |---|---|---|---|
@@ -39,14 +39,16 @@ Baseline 158ad37d3317ea2d9c70dd5432642fdfbc41fce3. Serpstat Google Denmark g_dk 
 | /da/woocommerce-development/ | WooCommerce-udvikling | woocommerce udvikler 40; woocommerce bureau 20 | ADD |
 | /da/wordpress-development/ | WordPress-bureau og udvikling | wordpress udvikler 90; wordpress bureau 70 | ADD |
 | /da/business-automation/ | Automatisering af forretningsprocesser | automatisering af processer 50 | ADD |
-| /da/ai-agents/ | AI-agenter og automatisering | ai konsulent 140 (broader intent; validate qualified agent term) | CANDIDATE |
-| /da/crm-development/ | Udvikling af CRM-systemer | crm udvikling 10 | CANDIDATE |
+| /da/ai-agents/ | AI-agenter og automatisering | ai konsulent 140 (broader intent; validate qualified agent term) | ADD |
+| /da/crm-development/ | Udvikling af CRM-systemer | crm udvikling 10 | ADD |
 | /da/ga4-conversions/ | GA4 og konverteringssporing | konverteringssporing 10; google tag manager 3600 (mostly navigational) | ADD |
-| /da/client-portals/ | Udvikling af kundeportaler | kundeportal 140 (navigational); b2b portal 20 | CANDIDATE |
-| /da/business-dashboards/ | Marketingdashboards og rapportering | marketing dashboard 20 (mostly guides); looker studio 1000 (navigational) | CANDIDATE |
-| /da/white-label-seo/ | White label SEO til bureauer | white label seo 10; no sampled SERP | CANDIDATE |
-| /da/custom-software/ | Skræddersyet softwareudvikling | softwareudvikling 170 (education-heavy) | CANDIDATE |
-| /da/seo-relaunch/ | SEO ved relancering og migrering | direct volume unknown | CANDIDATE |
+| /da/client-portals/ | Udvikling af kundeportaler | kundeportal 140 (navigational); b2b portal 20 | ADD |
+| /da/business-dashboards/ | Marketingdashboards og rapportering | marketing dashboard 20 (mostly guides); looker studio 1000 (navigational) | ADD |
+| /da/white-label-seo/ | White label SEO til bureauer | white label seo 10; no sampled SERP | ADD |
+| /da/custom-software/ | Skræddersyet softwareudvikling | softwareudvikling 170 (education-heavy) | ADD |
+| /da/seo-relaunch/ | SEO ved relancering og migrering | direct volume unknown | ADD |
+
+| /da/websites-for-trades/ | Hjemmesider til håndværkere | Qualified local providers, monthly estimate unavailable | ADD |
 
 ## SERP evidence (g_dk)
 - SEO: michaelrurupandersen.dk/seo-bureau/, dinseokonsulent.dk, juldigital.dk/seo-konsulent/, inboundcph.dk/teknisk-seo/, become.dk/seo/teknisk-seo/. Webshop SEO: bullmade.dk/specialer/seo/webshop-seo/, refyne.dk/webshop-seo/. Shopify SEO: bullmade.dk/specialer/seo/platforme/shopify/. WordPress SEO: wordpress.org, wordpress.com, webto.dk/seo-optimering-i-wordpress/ (mixed intent; distinguish actual implementation). White label: no sampled SERP.
@@ -54,3 +56,14 @@ Baseline 158ad37d3317ea2d9c70dd5432642fdfbc41fce3. Serpstat Google Denmark g_dk 
 - Commerce: 8kilo.dk and grafikr.dk/shopify-udvikling; brandstoff.dk/services/webudvikling/woocommerce-udvikling/, mercive.dk/woocommerce-udvikler, makers.dk/webshop/woocommerce/.
 - Websites: jyskwebbureau.dk, awork.dk, hmarketing.dk/ny-hjemmeside/, myonline.dk/virksomheds-hjemmeside/. WordPress development: adtention.dk/wordpress-udvikler/, webbureaucph.dk/wordpress-bureau-kobenhavn/. Care: magio.dk/vedligeholdelse/, apparat.dk/ydelse/wordpress-serviceaftale/, websitecare.dk/wordpress-vedligeholdelse/.
 - Dev: softwareudvikling top four education/jobs/discussion, not sufficient for a standalone purchase page; system integration tiblo.dk/system-integrationer/. Automation: soprasteria.dk/hvad-kan-vi/automation-rpa, morningtrain.dk/automatisering-af-processer/. AI consulting: hverdagsai.dk/ai-loesninger/ai-konsulent/, ai-konsulenterne.dk, proview.dk/ai-konsulent; validate agent implementation intent, not broad consultancy. CRM: companial.com/da/crm-udvikling/ and waveaccess.dk MS CRM services; no unsupported Dynamics claims. Customer portal top four login/navigation. Marketing dashboards top four guides/templates. Validate qualified phrases before adding. Do not treat 9900 ai chatbot searches as service demand; no standalone chatbot or niche websites without evidence. Verify additional opportunities for SEO migration and reporting, Danish agency subcontracting, and other distinct scopes. No claims for MobilePay, e-conomic, Dinero, MitID, DanDomain or other local integrations without capability verification.
+
+
+## Supplemental commercial evidence and service boundaries
+
+- [Humane](https://www.humane.dk/ydelser/ai-automatisering/ai-agenter) and [PackageFactory](https://packagefactory.dk/ydelser/) sell implementation of AI agents for bounded workflows. Danish AI agents handle tasks that require interpretation, with human review and restricted access. Process automation serves workflows that can be expressed as fixed rules.
+- [Indexed](https://www.indexed.dk/systemudvikling/crm-system) and [Grumsen Development](https://grumsendev.dk/services/crm-udvikling) offer custom CRM development for sales pipelines and customer data. [Apply](https://apply.dk/ydelser/hjemmesider-og-webudvikling/kundeportal) offers customer self-service for status and documents as a separate purchase. CRM covers internal sales ownership and follow-up. Customer portals cover authenticated external self-service.
+- [Apply](https://apply.dk/ydelser/softwareudvikling/softwareudvikling-fra-ide-til-drift) and [ZN Code](https://zennor.dk/skraeddersyede-systemer) offer custom software for internal workflows with their own rules and roles. The site differentiates internal systems, user-facing browser apps and external portals. The broad Serpstat term was not used as standalone proof of purchasing intent.
+- [Bullmade](https://bullmade.dk/specialer/paid/rapportering/) explicitly sells reporting dashboards as a one-off implementation. A dashboard covers repeatable reporting and agreed definitions. Web analytics interprets existing data. GA4 and Tag Manager implement tracking.
+- [Online Marketing](https://www.onlinemarketing.dk/white-label-pakker.html) and [OnlineSynlighed.dk](https://onlinesynlighed.dk/specialer/bureauaftale/) sell search work as subcontractors. White-label SEO covers confidential agency fulfilment, agreed account access and an agency-owned client relationship.
+- [Bonzer](https://bonzer.dk/ydelser/site-migrering) offers site migration SEO separately from website development. This offer covers URL mapping and pre/post-launch controls. Redesign covers the customer experience. Store migration covers products, order data and platform changes.
+- [Pace Media](https://pacemedia.dk/hjemmeside-til-haandvaerkere) and [Estimas](https://www.estimas.dk/haandvaerkere) explicitly design websites for Danish trades. Projects, actual service areas and quote intake with job type, location and timing justify a separate page from generic service websites. These sources establish an offer, with no additional search volume asserted.

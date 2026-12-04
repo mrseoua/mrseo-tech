@@ -46,7 +46,7 @@ jobs:
         run: python3 scripts/verify-pt-complete.py
       - name: Swedish commercial landings and 44 real menu destinations
         run: python3 scripts/verify-sv-complete.py
-      - name: Danish commercial landings and 25 real menu links
+      - name: Danish commercial landings and 45 real menu destinations
         run: python3 scripts/verify-da-complete.py
       - name: Final six commercial market packages
         run: python3 scripts/verify-final-markets.py

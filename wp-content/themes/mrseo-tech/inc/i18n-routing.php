@@ -9,6 +9,7 @@ function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/'
 require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
+ if($lang==='da'&&function_exists('mrseo_da_service_page')&&mrseo_da_service_page($slug))return mrseo_i18n_exact_url('da',$slug);
  if($lang==='sv'&&function_exists('mrseo_sv_service_page')&&mrseo_sv_service_page($slug))return mrseo_i18n_exact_url('sv',$slug);
  if($lang==='nl'&&function_exists('mrseo_nl_service_page')&&mrseo_nl_service_page($slug))return mrseo_i18n_exact_url('nl',$slug);
  if($lang==='es'&&function_exists('mrseo_es_service_page')&&mrseo_es_service_page($slug))return mrseo_i18n_exact_url('es',$slug);
@@ -56,11 +57,7 @@ function mrseo_url($slug='',$lang=null){
     && in_array($slug,mrseo_pt_service_slugs(),true)
     && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))
   return mrseo_i18n_exact_url('pt',$slug);
- // Completed Danish services must keep exact URL paths.
- if($lang==='da' && function_exists('mrseo_da_service_slugs')
-    && in_array($slug,mrseo_da_service_slugs(),true)
-    && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))
-  return mrseo_i18n_exact_url('da',$slug);
+
  // Final six markets have actual service landings, not fallback parents.
  if(function_exists('mrseo_final_market_slugs') && in_array($slug,mrseo_final_market_slugs($lang),true)
     && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))

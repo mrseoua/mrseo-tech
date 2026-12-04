@@ -108,7 +108,7 @@ function mrseo_da_service_part2(){return json_decode(<<<'MRSEO_DA_P2'
     "description": "Hjemmesider til servicevirksomheder: tydelige servicesider, responsivt design, indhold og tilbudsformularer.",
     "kicker": "HJEMMESIDER TIL SERVICEVIRKSOMHEDER",
     "hero": [
-      "Hjemmesider til servicevirksomheder.",
+      "Hjemmesider til servicefag.",
       "Forstår kunden, hvad din virksomhed tilbyder?"
     ],
     "lead": "Vi bygger hjemmesider, der gør det let at finde den rigtige ydelse og bede om et tilbud. Strukturen tager udgangspunkt i kundernes beslutninger, virksomhedens faktiske opgaver og de oplysninger, der er nødvendige før kontakt.",
@@ -308,7 +308,7 @@ function mrseo_da_service_part2(){return json_decode(<<<'MRSEO_DA_P2'
     "description": "Virksomhedshjemmesider: præsentation af forretningsområder, kompetencer og verificerede projekter, navigation og kontakt.",
     "kicker": "VIRKSOMHEDSHJEMMESIDER OG PRÆSENTATIONER",
     "hero": [
-      "Virksomhedshjemmesider og præsentationer.",
+      "Hjemmesider til større virksomheder.",
       "Gør det let for kunder og partnere at forstå virksomheden."
     ],
     "lead": "En virksomhedshjemmeside skal forklare kompetencer, forretningsområder og dokumenterede projekter for forskellige målgrupper. Vi organiserer materialet, så virksomheden også kan holde oplysningerne opdateret efter lancering.",
@@ -397,7 +397,7 @@ function mrseo_da_service_part2(){return json_decode(<<<'MRSEO_DA_P2'
       ],
       [
         "web-applications",
-        "Webapplikationer, CRM og kundeportaler",
+        "Udvikling af webapps",
         "Byg værktøjer til en konkret arbejdsgang."
       ]
     ],
@@ -604,11 +604,11 @@ function mrseo_da_service_part2(){return json_decode(<<<'MRSEO_DA_P2'
     "cta": "Få hjælp til WordPress"
   },
   "api-integrations": {
-    "title": "API-integrationer og automatisering | MrSeo.tech",
+    "title": "API-integrationer mellem systemer | MrSeo.tech",
     "description": "API-integrationer: forbind webshop, CRM og økonomisystem, map data, håndtér fejl og automatisér gentagne arbejdsgange.",
-    "kicker": "API-INTEGRATIONER OG AUTOMATISERING",
+    "kicker": "SYSTEMINTEGRATION MED API",
     "hero": [
-      "API-integrationer og automatisering.",
+      "API-integrationer mellem systemer.",
       "Stop med at indtaste de samme data flere steder."
     ],
     "lead": "Vi forbinder hjemmesider, webshops, CRM og forretningssystemer via tilgængelige grænseflader. Før vi bygger integrationen, fastlægger vi data, adgang og håndtering af dubletter og fejl.",
@@ -697,7 +697,7 @@ function mrseo_da_service_part2(){return json_decode(<<<'MRSEO_DA_P2'
       ],
       [
         "web-applications",
-        "Webapplikationer, CRM og kundeportaler",
+        "Udvikling af webapps",
         "Byg værktøjer til en konkret arbejdsgang."
       ]
     ],
@@ -708,7 +708,7 @@ function mrseo_da_service_part2(){return json_decode(<<<'MRSEO_DA_P2'
     "description": "Hjemmesidens hastighed, sikkerhed og tilgængelighed: Core Web Vitals, teknisk gennemgang, prioriterede rettelser og kontrol.",
     "kicker": "HASTIGHED, SIKKERHED OG TILGÆNGELIGHED",
     "hero": [
-      "Hastighed, sikkerhed og tilgængelighed.",
+      "En hurtig og sikker hjemmeside.",
       "Hvad gør hjemmesiden langsom eller svær at bruge?"
     ],
     "lead": "Vi undersøger langsom indlæsning, observerbare tekniske risici og hindringer for brugerne. Vi prioriterer konkrete ændringer og gentager kontroller under sammenlignelige forhold frem for at love et perfekt automatisk resultat.",

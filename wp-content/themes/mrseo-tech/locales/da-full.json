@@ -647,7 +647,7 @@
       "title": "Privatliv og behandling af kontaktoplysninger",
       "description": "Sådan behandler MrSeo.tech oplysninger fra kontaktformularen.",
       "eyebrow": "PRIVATLIV",
-      "headline": "Privatliv og kontaktforespørgsler",
+      "headline": "Sådan bruger vi jeres oplysninger",
       "lead": "Sådan behandler MrSeo.tech oplysninger fra kontaktformularen.",
       "problems": [],
       "outcomes": [],
@@ -655,7 +655,7 @@
     }
   },
   "privacy": [
-    "Privatliv og kontaktforespørgsler",
+    "Sådan bruger vi jeres oplysninger",
     "Sådan behandler MrSeo.tech oplysninger fra kontaktformularen.",
     "Indsendte oplysninger",
     "Navn, e-mailadresse, eventuel webadresse og besked. Midlertidige tekniske data hjælper med at begrænse spam.",
