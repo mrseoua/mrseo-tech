@@ -3,27 +3,27 @@ if(!defined('ABSPATH'))exit;
 
 /** Locale adapters for markets sharing the native Ukrainian commercial templates. */
 function mrseo_native_market(){
- return in_array(mrseo_locale(),array('de','fr','it','es','nl','sv'),true);
+ return in_array(mrseo_locale(),array('de','fr','it','es','nl','sv','da'),true);
 }
 
-function mrseo_native_local($german,$french,$italian,$spanish,$dutch,$swedish){
- return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,'es'=>$spanish,'nl'=>$dutch,'sv'=>$swedish,default=>$german};
+function mrseo_native_local($german,$french,$italian,$spanish,$dutch,$swedish,$danish){
+ return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,'es'=>$spanish,'nl'=>$dutch,'sv'=>$swedish,'da'=>$danish,default=>$german};
 }
 
 function mrseo_native_service_route(){
- return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route()||mrseo_nl_service_route()||mrseo_sv_service_route();
+ return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route()||mrseo_nl_service_route()||mrseo_sv_service_route()||mrseo_da_service_route();
 }
 
 function mrseo_native_service_page($slug=null){
- return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),'es'=>mrseo_es_service_page($slug),'nl'=>mrseo_nl_service_page($slug),'sv'=>mrseo_sv_service_page($slug),default=>mrseo_de_service_page($slug)};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),'es'=>mrseo_es_service_page($slug),'nl'=>mrseo_nl_service_page($slug),'sv'=>mrseo_sv_service_page($slug),'da'=>mrseo_da_service_page($slug),default=>mrseo_de_service_page($slug)};
 }
 
 function mrseo_native_groups(){
- return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),'es'=>mrseo_es_native_groups(),'nl'=>mrseo_nl_native_groups(),'sv'=>mrseo_sv_native_groups(),default=>mrseo_de_native_groups()};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),'es'=>mrseo_es_native_groups(),'nl'=>mrseo_nl_native_groups(),'sv'=>mrseo_sv_native_groups(),'da'=>mrseo_da_native_groups(),default=>mrseo_de_native_groups()};
 }
 
 function mrseo_native_labels(){
- return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),'es'=>mrseo_es_native_labels(),'nl'=>mrseo_nl_native_labels(),'sv'=>mrseo_sv_native_labels(),default=>mrseo_de_labels()};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),'es'=>mrseo_es_native_labels(),'nl'=>mrseo_nl_native_labels(),'sv'=>mrseo_sv_native_labels(),'da'=>mrseo_da_native_labels(),default=>mrseo_de_labels()};
 }
 
 function mrseo_native_text($source){
@@ -34,12 +34,12 @@ function mrseo_native_text($source){
 }
 
 function mrseo_native_art_labels($slug){
- return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),'es'=>mrseo_es_art_labels($slug),'nl'=>mrseo_nl_art_labels($slug),'sv'=>mrseo_sv_art_labels($slug),default=>mrseo_de_art_labels($slug)};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),'es'=>mrseo_es_art_labels($slug),'nl'=>mrseo_nl_art_labels($slug),'sv'=>mrseo_sv_art_labels($slug),'da'=>mrseo_da_art_labels($slug),default=>mrseo_de_art_labels($slug)};
 }
 
 function mrseo_native_service_label($slug){
  $page=mrseo_native_service_page($slug);
- return $page?explode(' | ',$page['title'])[0]:mrseo_native_local('Kontakt','Contact','Contatti','Contacto','Contact','Kontakt');
+ return $page?explode(' | ',$page['title'])[0]:mrseo_native_local('Kontakt','Contact','Contatti','Contacto','Contact','Kontakt','Kontakt');
 }
 
 function mrseo_native_header_groups(){
@@ -58,11 +58,11 @@ function mrseo_native_header_groups(){
 
 function mrseo_native_category_data($slug){
  $config=match($slug){
-  'seo'=>array('seo','seo',mrseo_locale().'-seo-services','SEO',mrseo_native_local('SEO-Leistungen','Prestations SEO','Servizi SEO','Servicios SEO','SEO-diensten','SEO-tjänster')),
-  'google-ads'=>array('ads','ads',mrseo_locale().'-ads-services','Google Ads',mrseo_native_local('Kampagnen und Werbedaten','Campagnes et données publicitaires','Campagne e dati pubblicitari','Campañas y datos publicitarios','Campagnes en advertentiegegevens','Kampanjer och annonsdata')),
-  'online-store-development'=>array('horoshop','shop',mrseo_locale().'-shop-services',mrseo_native_local('Onlineshops','Boutiques en ligne','Negozi online','Tiendas online','Webshops','E-handel'),mrseo_native_local('Leistungen für Onlineshops','Services pour les boutiques en ligne','Servizi per e-commerce','Servicios para comercio electrónico','Diensten voor webshops','Tjänster för e-handel')),
-  'service-websites'=>array('sites','sites',mrseo_locale().'-site-services',mrseo_native_local('Websites','Sites internet','Siti web','Diseño web','Websites','Webbplatser'),mrseo_native_local('Leistungen für Ihre Website','Services pour votre site internet','Servizi per il tuo sito web','Servicios para tu web','Diensten voor je website','Tjänster för webbplatser')),
-  'web-development'=>array('dev','dev',mrseo_locale().'-dev-services',mrseo_native_local('Webentwicklung','Développement web','Sviluppo web','Desarrollo web','Webdevelopment','Webbutveckling'),mrseo_native_local('Anwendungen, Automatisierung und Analyse','Applications, automatisation et analyse','Applicazioni, automazione e analisi','Aplicaciones, automatización y analítica','Applicaties, automatisering en analyse','Webbappar, automatisering och analys')),
+  'seo'=>array('seo','seo',mrseo_locale().'-seo-services','SEO',mrseo_native_local('SEO-Leistungen','Prestations SEO','Servizi SEO','Servicios SEO','SEO-diensten','SEO-tjänster','SEO-ydelser')),
+  'google-ads'=>array('ads','ads',mrseo_locale().'-ads-services','Google Ads',mrseo_native_local('Kampagnen und Werbedaten','Campagnes et données publicitaires','Campagne e dati pubblicitari','Campañas y datos publicitarios','Campagnes en advertentiegegevens','Kampanjer och annonsdata','Kampagner og annoncedata')),
+  'online-store-development'=>array('horoshop','shop',mrseo_locale().'-shop-services',mrseo_native_local('Onlineshops','Boutiques en ligne','Negozi online','Tiendas online','Webshops','E-handel','Webshops'),mrseo_native_local('Leistungen für Onlineshops','Services pour les boutiques en ligne','Servizi per e-commerce','Servicios para comercio electrónico','Diensten voor webshops','Tjänster för e-handel','Ydelser til webshops')),
+  'service-websites'=>array('sites','sites',mrseo_locale().'-site-services',mrseo_native_local('Websites','Sites internet','Siti web','Diseño web','Websites','Webbplatser','Hjemmesider'),mrseo_native_local('Leistungen für Ihre Website','Services pour votre site internet','Servizi per il tuo sito web','Servicios para tu web','Diensten voor je website','Tjänster för webbplatser','Ydelser til hjemmesider')),
+  'web-development'=>array('dev','dev',mrseo_locale().'-dev-services',mrseo_native_local('Webentwicklung','Développement web','Sviluppo web','Desarrollo web','Webdevelopment','Webbutveckling','Webudvikling'),mrseo_native_local('Anwendungen, Automatisierung und Analyse','Applications, automatisation et analyse','Applicazioni, automazione e analisi','Aplicaciones, automatización y analítica','Applicaties, automatisering en analyse','Webbappar, automatisering och analys','Webapps, automatisering og analyse')),
   default=>null,
  };
  if(!$config)return null;
@@ -118,6 +118,7 @@ function mrseo_native_master_copy($slug,$art){
   'es'=>isset(mrseo_es_legacy_service_data()[$slug]),
   'nl'=>isset(mrseo_nl_legacy_service_data()[$slug]),
   'sv'=>isset(mrseo_sv_legacy_service_data()[$slug]),
+  'da'=>isset(mrseo_da_legacy_service_data()[$slug]),
   default=>false,
  };
  return array(
@@ -126,25 +127,25 @@ function mrseo_native_master_copy($slug,$art){
   'label'=>mrseo_native_text($art['label']),
   'tabs'=>array_map(static fn($tab,$step)=>array(mrseo_native_text($tab),$step[1]),$art['phases'],$work),
   'pains'=>$p['problems'],'problemHeading'=>$p['intro'],'problemLead'=>$p['introText'],'benefits'=>$work,
-  'sectionTitle'=>mrseo_native_local('So gehen wir <em>vor.</em>','Notre façon de <em>travailler.</em>','Come <em>lavoriamo.</em>','Cómo <em>trabajamos.</em>','Zo <em>werken we.</em>','Så <em>arbetar vi.</em>'),'resultTitle'=>$p['outcomes'][0][0],'result'=>$p['outcomes'][0][1],
-  'faq'=>$p['faq'],'faqHeading'=>mrseo_native_local('Häufige Fragen','Questions fréquentes','Domande frequenti','Preguntas frecuentes','Veelgestelde vragen','Vanliga frågor'),'ctaTitle'=>$p['cta'],'ctaLead'=>$p['example'][2],
+  'sectionTitle'=>mrseo_native_local('So gehen wir <em>vor.</em>','Notre façon de <em>travailler.</em>','Come <em>lavoriamo.</em>','Cómo <em>trabajamos.</em>','Zo <em>werken we.</em>','Så <em>arbetar vi.</em>','Sådan <em>arbejder vi.</em>'),'resultTitle'=>$p['outcomes'][0][0],'result'=>$p['outcomes'][0][1],
+  'faq'=>$p['faq'],'faqHeading'=>mrseo_native_local('Häufige Fragen','Questions fréquentes','Domande frequenti','Preguntas frecuentes','Veelgestelde vragen','Vanliga frågor','Ofte stillede spørgsmål'),'ctaTitle'=>$p['cta'],'ctaLead'=>$p['example'][2],
   'related'=>$related,'approach'=>mrseo_native_approach($slug),'plan'=>null,
  )+($legacyNeedsAnchor?array('problemId'=>'pl-needs'):array());
 }
 
 function mrseo_native_approach($slug){
  $p=mrseo_native_service_page($slug);
- return array('heading'=>array($p['intro'],mrseo_native_local('Unser Ansatz','Notre approche','Il nostro approccio','Cómo trabajamos','Onze aanpak','Så arbetar vi')), 'body'=>$p['process'][0][1]);
+ return array('heading'=>array($p['intro'],mrseo_native_local('Unser Ansatz','Notre approche','Il nostro approccio','Cómo trabajamos','Onze aanpak','Så arbetar vi','Sådan arbejder vi')), 'body'=>$p['process'][0][1]);
 }
 
 function mrseo_native_seo_reference($slug){
  $p=mrseo_native_service_page($slug);
  return array('kicker'=>$p['kicker'],'button'=>$p['cta'],'foot'=>$p['risk'],
   'problemTitle'=>esc_html($p['intro']),'problemLead'=>$p['introText'],'problems'=>$p['problems'],
-  'workTitle'=>mrseo_native_local('So gehen wir vor','Les étapes de notre intervention','Le fasi del lavoro','Fases del trabajo','Stappen in het traject','Arbetssteg'),'workLead'=>$p['lead'],'work'=>array_slice($p['process'],0,3),
+  'workTitle'=>mrseo_native_local('So gehen wir vor','Les étapes de notre intervention','Le fasi del lavoro','Fases del trabajo','Stappen in het traject','Arbetssteg','Sådan foregår arbejdet'),'workLead'=>$p['lead'],'work'=>array_slice($p['process'],0,3),
   'resultTitle'=>$p['outcomes'][0][0],'result'=>$p['outcomes'][0][1],
   'metrics'=>array_column($p['outcomes'],1),'note'=>$p['example'][2],
-  'terms'=>array(array(mrseo_native_local('Abstimmung','Périmètre','Ambito','Alcance','Afspraken','Överenskommelse'),$p['risk'])),'termsNote'=>$p['risk'],'faq'=>$p['faq'],
+  'terms'=>array(array(mrseo_native_local('Abstimmung','Périmètre','Ambito','Alcance','Afspraken','Överenskommelse','Aftalegrundlag'),$p['risk'])),'termsNote'=>$p['risk'],'faq'=>$p['faq'],
   'links'=>array_map(static fn($link)=>array($link[0],$link[1]?:mrseo_native_service_label($link[0])),$p['related'])
  );
 }
@@ -163,7 +164,7 @@ function mrseo_native_enqueue_script($handle,$file,$labels=array()){
 }
 
 function mrseo_native_styles($handle,$mobile){
- $html_lang=mrseo_native_local('de','fr-FR','it-IT','es-ES','nl-NL','sv-SE');
+ $html_lang=mrseo_native_local('de','fr-FR','it-IT','es-ES','nl-NL','sv-SE','da-DK');
  foreach($mobile?array('ua-unified-style.css','ua-mobile-compact.css'):array('ua-unified-style.css') as $file){
   $css=file_get_contents(get_template_directory().'/assets/'.$file);
   wp_add_inline_style($handle,str_replace('html[lang="uk-UA"]','html[lang="'.$html_lang.'"]',$css));
@@ -216,9 +217,9 @@ function mrseo_native_tile_art($slug){
 function mrseo_native_ads_position($slug){
  if(!in_array($slug,array('google-ads','google-shopping','local-google-ads','google-ads-audit','merchant-center','performance-max'),true))return null;
  $p=mrseo_native_service_page($slug==='merchant-center'?'merchant-center-help':$slug);
- return array('hero'=>mrseo_native_local('Wir gleichen Kampagnensignale mit dem tatsächlichen Geschäftsergebnis ab.','Nous vérifions que les chiffres des campagnes correspondent aux actions qui comptent pour votre entreprise.','Confrontiamo i dati delle campagne con le richieste e gli acquisti effettivi.','Contrastamos las cifras de las campañas con las consultas y compras reales.','We vergelijken campagnecijfers met echte aanvragen en aankopen.','Vi stämmer av kampanjdata mot förfrågningar och köp.'),
-  'headline'=>array(mrseo_native_local('Ziele vor Einstellungen.','Partir de vos objectifs.','Partiamo dai tuoi obiettivi.','Partimos de tus objetivos.','We beginnen bij je doelen.','Vi utgår från era mål.'),mrseo_native_local('Ergebnisse nachvollziehbar machen.','Savoir ce que les campagnes apportent.','Verifichiamo cosa portano le campagne.','Comprobamos qué aportan las campañas.','We controleren wat je campagnes opleveren.','Vi följer upp vad kampanjerna ger.')),
-  'items'=>array_slice($p['process'],0,3),'close'=>mrseo_native_local('Werbebudget und Betreuung werden getrennt vereinbart.','Le budget publicitaire et les honoraires de gestion sont définis séparément.','Budget pubblicitario e compenso di gestione sono concordati separatamente.','Acordamos por separado el presupuesto publicitario y los honorarios de gestión.','We spreken het advertentiebudget en de beheervergoeding apart af.','Vi avtalar separat om annonsbudget och arvode.'));
+ return array('hero'=>mrseo_native_local('Wir gleichen Kampagnensignale mit dem tatsächlichen Geschäftsergebnis ab.','Nous vérifions que les chiffres des campagnes correspondent aux actions qui comptent pour votre entreprise.','Confrontiamo i dati delle campagne con le richieste e gli acquisti effettivi.','Contrastamos las cifras de las campañas con las consultas y compras reales.','We vergelijken campagnecijfers met echte aanvragen en aankopen.','Vi stämmer av kampanjdata mot förfrågningar och köp.','Vi afstemmer kampagnedata med henvendelser og køb.'),
+  'headline'=>array(mrseo_native_local('Ziele vor Einstellungen.','Partir de vos objectifs.','Partiamo dai tuoi obiettivi.','Partimos de tus objetivos.','We beginnen bij je doelen.','Vi utgår från era mål.','Vi tager udgangspunkt i jeres mål.'),mrseo_native_local('Ergebnisse nachvollziehbar machen.','Savoir ce que les campagnes apportent.','Verifichiamo cosa portano le campagne.','Comprobamos qué aportan las campañas.','We controleren wat je campagnes opleveren.','Vi följer upp vad kampanjerna ger.','Vi følger op på, hvad kampagnerne giver.')),
+  'items'=>array_slice($p['process'],0,3),'close'=>mrseo_native_local('Werbebudget und Betreuung werden getrennt vereinbart.','Le budget publicitaire et les honoraires de gestion sont définis séparément.','Budget pubblicitario e compenso di gestione sono concordati separatamente.','Acordamos por separado el presupuesto publicitario y los honorarios de gestión.','We spreken het advertentiebudget en de beheervergoeding apart af.','Vi avtalar separat om annonsbudget och arvode.','Vi aftaler annoncebudget og honorar hver for sig.'));
 }
 
 /** Service-specific vocabulary on the corresponding original Ukrainian scene. */

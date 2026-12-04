@@ -108,7 +108,7 @@ function mrseo_da_service_part1(){return json_decode(<<<'MRSEO_DA_P1'
     "description": "SEO til servicevirksomheder: søgeintention, sidestruktur, servicesider, interne links og måling af henvendelser.",
     "kicker": "SEO TIL SERVICEVIRKSOMHEDER",
     "hero": [
-      "SEO til servicevirksomheder.",
+      "SEO til servicefag.",
       "Gør det nemt at vælge den rigtige ydelse."
     ],
     "lead": "Kunder, der søger rengøring, rådgivning eller installation, har forskellige spørgsmål. Vi forbinder de konkrete søgebehov med overskuelige servicesider, der forklarer, hvad virksomheden tilbyder, og hvordan kunden kommer videre.",
@@ -304,12 +304,12 @@ function mrseo_da_service_part1(){return json_decode(<<<'MRSEO_DA_P1'
     "cta": "Planlæg international SEO"
   },
   "google-shopping": {
-    "title": "Google Shopping og Performance Max | MrSeo.tech",
-    "description": "Google Shopping og Performance Max til webshops: produktfeed, konverteringsmåling, produktsegmentering og annonceøkonomi.",
-    "kicker": "GOOGLE SHOPPING OG PERFORMANCE MAX",
+    "title": "Google Shopping til webshops | MrSeo.tech",
+    "description": "Annoncér for udvalgte varer i Google Shopping. Vi gennemgår produktfeed, varegrupper, ordremåling og udgift pr. salg.",
+    "kicker": "GOOGLE SHOPPING TIL WEBSHOPS",
     "hero": [
-      "Google Shopping og Performance Max.",
-      "Giver produktannoncerne et sundt salg?"
+      "Google Shopping til webshops.",
+      "Se, hvilke varer annoncekronerne går til."
     ],
     "lead": "Et godkendt produktfeed er ikke det samme som rentable kampagner. Vi sammenholder produktpriser i kroner, lagerstatus, ordrebeløb og annonceudgifter for at vurdere, hvilke varer der bør prioriteres.",
     "intro": "Hvilke varer bruger annoncebudgettet?",
@@ -365,7 +365,7 @@ function mrseo_da_service_part1(){return json_decode(<<<'MRSEO_DA_P1'
     ],
     "faq": [
       [
-        "Standard Shopping eller Performance Max?",
+        "Hvornår passer Standard Shopping?",
         "Valget afhænger af historik, mål, budget og ønsket kontrol."
       ],
       [
@@ -692,7 +692,7 @@ function mrseo_da_service_part1(){return json_decode(<<<'MRSEO_DA_P1'
     "related": [
       [
         "google-shopping",
-        "Google Shopping og Performance Max",
+        "Google Shopping",
         "Forbind produktdata og annoncer med verificerede køb."
       ],
       [
@@ -704,84 +704,84 @@ function mrseo_da_service_part1(){return json_decode(<<<'MRSEO_DA_P1'
     "cta": "Få hjælp til afviste produkter"
   },
   "woocommerce-shopify-stores": {
-    "title": "Webshops med WooCommerce og Shopify | MrSeo.tech",
-    "description": "Udvikling af WooCommerce- og Shopify-webshops: katalog, checkout, betaling, levering, integrationer og test.",
-    "kicker": "WEBSHOPS MED WOOCOMMERCE OG SHOPIFY",
+    "title": "Shopify eller WooCommerce til jeres webshop? | MrSeo.tech",
+    "description": "Sammenlign Shopify og WooCommerce på sortiment, betaling, drift og redigering. Få et praktisk grundlag, før I bestiller en webshop.",
+    "kicker": "SAMMENLIGN SHOPIFY OG WOOCOMMERCE",
     "hero": [
-      "Webshops med WooCommerce og Shopify.",
-      "Vælg platform efter din forretning."
+      "Shopify eller WooCommerce?",
+      "Vælg platform med det rette grundlag."
     ],
-    "lead": "En webshop skal håndtere varianter, lager, betaling, levering og ordrer uden unødigt dobbeltarbejde. Vi planlægger WooCommerce eller Shopify efter virksomhedens behov og undersøger danske betalings- og fragtmuligheder før en integration aftales.",
-    "intro": "Hvad skal fungere før den første ordre?",
-    "introText": "Produktstruktur, kasse, administration og systemintegrationer skal fungere sammen.",
+    "lead": "Det rigtige valg afhænger af jeres produkter, checkout og daglige arbejde. Vi sammenligner platformene på faktiske krav og omkostninger, før butikken bestilles.",
+    "intro": "Hvilke krav skal platformen dække?",
+    "introText": "Vi bruger konkrete produkter, opgaver og betal- og fragtvalg til at begrunde det anbefalede platformvalg.",
     "problems": [
       [
-        "Komplekse produktdata",
-        "Varianter og priser er svære at vedligeholde.",
-        "Planlæg kategorier, attributter og produktmodel."
+        "Mange produktvarianter",
+        "Vareegenskaber kan blive svære at rette, hvis produktmodellen passer dårligt.",
+        "Prøv et repræsentativt udsnit af kataloget på begge platforme."
       ],
       [
-        "Betaling og fragt",
-        "Den ønskede løsning er ikke nødvendigvis kompatibel med platformen.",
-        "Undersøg betalingsleverandører, fragtaftaler og integrationer."
+        "Valg af betaling og fragt",
+        "En bestemt betalings- eller fragtmetode kan afhænge af udbyderaftaler.",
+        "Kontrollér muligheder, aftaler og eventuelle udgifter til udvidelser."
       ],
       [
-        "Manuel ordrebehandling",
-        "Ordrer skal registreres igen i andre systemer.",
-        "Definér data, ansvar og overførsler."
+        "Uklart driftsbudget",
+        "Abonnementer, webhotel og opdateringer kan gøre valget svært at sammenligne.",
+        "List kendte opstarts- og driftsomkostninger og forklar, hvem der står for vedligeholdelse."
       ]
     ],
     "process": [
       [
         "Krav",
-        "Afklar sortiment, lager, betaling, levering og administration."
+        "Gennemgå sortiment, betaling, fragt og administration."
       ],
       [
         "Produktmodel",
-        "Planlæg kategorier, varianter og import."
+        "Afprøv, hvordan eksempler på varer og varianter kan organiseres."
       ],
       [
-        "Udvikling",
-        "Implementér den aftalte butik og integrationer."
+        "Platformvalg",
+        "Sammenlign funktioner, begrænsninger og kendte omkostninger."
       ],
       [
-        "Prøvekøb",
-        "Kontrollér ordre, betaling, beskeder og administration."
+        "Aflevering",
+        "Gennemgå anbefalingen og de forhold, der skal afklares før udvikling."
       ]
     ],
     "outcomes": [
       [
-        "Platformvalg",
-        "Sammenligning af krav, omkostninger og begrænsninger."
+        "Beslutningsgrundlag",
+        "Sammenligning af platformenes muligheder, prisposter og begrænsninger."
       ],
       [
-        "Fungerende webshop",
-        "Katalog, checkout og aftalte integrationer."
+        "Krav til leverandører",
+        "Forhold omkring betaling og fragt, som skal bekræftes."
       ],
       [
-        "Test før lancering",
-        "Prøvekøb, betaling, levering og ordrebehandling."
+        "Projektgrundlag",
+        "En prioriteret liste over funktioner og købsforløb, der skal afprøves."
       ]
     ],
     "faq": [
       [
-        "WooCommerce eller Shopify?",
-        "Det afhænger af sortiment, løbende omkostninger, kontrol og vedligeholdelse."
+        "Hvilken platform er nemmest for redaktørerne?",
+        "Det afhænger af deres opgaver, arbejdsgange og hvor meget de skal kunne tilpasse selv."
       ],
       [
-        "Kan I tilslutte MobilePay eller Dankort?",
-        "Vi undersøger betalingsleverandør, aftaler, platform og tekniske muligheder før vi aftaler integrationen."
+        "Kan I vurdere vores nuværende betalingsløsning?",
+        "Ja. Vi undersøger aftale og dokumentation, før vi regner med en bestemt integration."
       ],
       [
-        "Kan vi importere eksisterende varer?",
-        "Ja, hvis eksport og produktdata er egnede. Vi vurderer først stikprøver."
+        "Er udviklingen en del af sammenligningen?",
+        "Sammenligningen giver jer et valggrundlag. De to udviklingsydelser kan bestilles hver for sig."
       ]
     ],
     "example": [
       "ILLUSTRATIVT EKSEMPEL",
-      "En dansk tøjbutik vil håndtere farver og størrelser og tilbyde lokale betalings- og leveringsmuligheder.",
-      "Vi vælger platform efter kataloget og de løsninger, der kan integreres.",
-      "Vi tester produktvarianter, betaling, ordrebekræftelse og ordreflow."
+      "En butik med flere størrelser og farver vil skifte platform.",
+      "Vi sammenligner, hvordan varianterne håndteres, og gennemgår redigering, betaling og drift.",
+      "Teamet får et anbefalet valg og en liste over uafklarede forhold."
     ],
     "visual": [
       "KATALOG",
@@ -791,24 +791,24 @@ function mrseo_da_service_part1(){return json_decode(<<<'MRSEO_DA_P1'
     "risk": "Betalingsaftaler, abonnementer, udvidelser og fragtleverandører kan medføre egne omkostninger. Kompatibilitet skal bekræftes først.",
     "related": [
       [
-        "online-shop-development",
-        "Udvikling af webshops",
-        "Planlæg katalog, checkout og ordrebehandling."
+        "shopify-development",
+        "Udvikling af Shopify-webshops",
+        "Byg videre med den valgte Shopify-løsning."
       ],
       [
-        "store-migration",
-        "Migrering af webshops",
-        "Bevar vigtige data og adresser ved platformsskift."
+        "woocommerce-development",
+        "Udvikling af WooCommerce-webshops",
+        "Planlæg en WooCommerce-butik med WordPress."
       ]
     ],
-    "cta": "Planlæg din nye webshop"
+    "cta": "Få hjælp til at vælge platform"
   },
   "store-conversion": {
     "title": "Konverteringsoptimering til webshops | MrSeo.tech",
     "description": "Konverteringsoptimering til webshops: produktsider, indkøbskurv, checkout, fragtvilkår og kontrolleret købsmåling.",
     "kicker": "KONVERTERINGSOPTIMERING TIL WEBSHOPS",
     "hero": [
-      "Konverteringsoptimering til webshops.",
+      "Gør det lettere at gennemføre købet.",
       "Hvorfor forlader kunderne indkøbskurven?"
     ],
     "lead": "Flere besøgende løser ikke uklare produktvalg, uventede fragtpriser eller en besværlig checkout. Vi gennemgår købsrejsen på mobilen og skelner faktiske hindringer fra fejl i målingen.",
@@ -908,7 +908,7 @@ function mrseo_da_service_part1(){return json_decode(<<<'MRSEO_DA_P1'
     "description": "Automatisering af produktkataloger: import, pris- og lagersynkronisering, attributmapping og håndtering af fejl.",
     "kicker": "AUTOMATISERING AF PRODUKTKATALOGER",
     "hero": [
-      "Automatisering af produktkataloger.",
+      "Automatisér jeres varekatalog.",
       "Slip for at opdatere priser og lager manuelt."
     ],
     "lead": "Leverandørfiler med forskellige varenumre og formater kræver faste regler for import og opdatering. Vi bygger kontrollerede dataflows, så det er tydeligt, hvilke varer der blev opdateret, og hvilke der fejlede.",

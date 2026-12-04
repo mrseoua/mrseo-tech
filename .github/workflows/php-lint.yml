@@ -106,7 +106,7 @@ jobs:
         run: python3 scripts/verify-pt-complete.py
       - name: Verify 44 Swedish services and native Ukrainian renderer bindings
         run: python3 scripts/verify-sv-complete.py
-      - name: Verify 25 complete Danish services and original Denmark-market content
+      - name: Verify 45 Danish services and native Ukrainian renderer bindings
         run: python3 scripts/verify-da-complete.py
       - name: Verify final six market content packages
         run: python3 scripts/verify-final-markets.py
@@ -813,7 +813,7 @@ jobs:
                   ('mrseo_render_ua_portfolio_visual()',portfolio_template),
                   ('mrseo_render_ua_contact_visual()',contact_template)):
               assert named_func in template
-              assert "mrseo_locale()==='uk'" in template or any(guard in template for guard in ("array('uk','pl'),true)","array('uk','pl','de'),true)","array('uk','pl','de','fr'),true)","array('uk','pl','de','fr','it'),true)","array('uk','pl','de','fr','it','es'),true)","array('uk','pl','de','fr','it','es','nl'),true)","array('uk','pl','de','fr','it','es','nl','sv'),true)")), 'Native editorial renderer must be explicitly scoped'
+              assert "mrseo_locale()==='uk'" in template or any(guard in template for guard in ("array('uk','pl'),true)","array('uk','pl','de'),true)","array('uk','pl','de','fr'),true)","array('uk','pl','de','fr','it'),true)","array('uk','pl','de','fr','it','es'),true)","array('uk','pl','de','fr','it','es','nl'),true)","array('uk','pl','de','fr','it','es','nl','sv'),true)","array('uk','pl','de','fr','it','es','nl','sv','da'),true)")), 'Native editorial renderer must be explicitly scoped'
           for func in ('mrseo_render_ua_final_service','mrseo_render_ua_about_visual',
                        'mrseo_render_ua_portfolio_visual','mrseo_render_ua_contact_visual'):
               assert 'function '+func+'(' in final_php
