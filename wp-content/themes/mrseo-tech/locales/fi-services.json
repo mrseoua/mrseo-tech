@@ -93,7 +93,7 @@
       "description": "Paikallinen hakukoneoptimointi: Yhdistämme todelliset palvelualueet, paikalliset hakusanat ja toimivan yhteydenottopolun.",
       "kicker": "PAIKALLINEN HAKUKONEOPTIMOINTI",
       "hero": [
-        "Paikallinen hakukoneoptimointi.",
+        "Paikallinen SEO.",
         "Löytääkö asiakas yrityksesi läheltä?"
       ],
       "lead": "Tampereella toimivan autokorjaamon kannattaa näkyä silloin, kun lähialueen asiakas tarvitsee huoltoa. Selvitämme Google-yritysprofiilin, hakutulokset ja ajanvaraukseen johtavan reitin.",
@@ -293,7 +293,7 @@
       "description": "Kansainvälinen hakukoneoptimointi: Rakennamme markkinakohtaisen URL-, canonical- ja hreflang-suunnitelman todellisille vastinesivuille.",
       "kicker": "KANSAINVÄLINEN HAKUKONEOPTIMOINTI",
       "hero": [
-        "Kansainvälinen hakukoneoptimointi.",
+        "Kansainvälinen SEO.",
         "Ohjaako kieliversio oikeaan maahan?"
       ],
       "lead": "Suomalainen verkkokauppa voi myydä Ruotsiin ja Viroon, mutta pelkkä tekstin kääntäminen ei takaa löydettävyyttä. Tarkistamme kieliversiot, hakukysynnän ja sivujen vastaavuuden.",
@@ -389,14 +389,14 @@
       "cta": "Suunnittele kansainvälinen SEO"
     },
     "google-shopping": {
-      "title": "Google Shopping ja Performance Max | MrSeo.tech",
-      "description": "Google Shopping ja Performance Max: Tarkistamme syötteen, ostotapahtumat, tuoteryhmät ja mainonnan taloudelliset lähtökohdat.",
-      "kicker": "GOOGLE SHOPPING JA PERFORMANCE MAX",
+      "title": "Google Shopping -mainonta | MrSeo.tech",
+      "description": "Mainosta valittuja tuotteita Google Shoppingissa. Käymme läpi tuotetietosyötteen, tuoteryhmät, tilausten mittauksen ja mainonnan kulut.",
+      "kicker": "GOOGLE SHOPPING -MAINONTA",
       "hero": [
-        "Google Shopping ja Performance Max.",
+        "Google Shopping -mainonta.",
         "Tuottavatko tuotemainokset kannattavaa myyntiä?"
       ],
-      "lead": "Verkkokaupan suuri ROAS voi peittää matalakatteiset tuotteet ja virheellisen ostomittauksen. Yhdistämme tuotesyötteen, eurohinnat, tilaukset ja kustannukset tuoteryhmien arviointiin.",
+      "lead": "Selvitä, mitkä tuotteet näkyvät Shoppingissa ja miten mainoskulu jakautuu. Jäsennämme tuoteryhmät ja tarkistamme tuotetiedot, hinnat sekä tilausten mittauksen ennen kampanjan muutoksia.",
       "intro": "Mihin mainosbudjetti todellisuudessa kuluu?",
       "introText": "Tarkistamme syötteen, ostotapahtumat, tuoteryhmät ja mainonnan taloudelliset lähtökohdat.",
       "problems": [
@@ -789,84 +789,84 @@
       "cta": "Selvitä tuotehylkäykset"
     },
     "woocommerce-shopify-stores": {
-      "title": "WooCommerce- ja Shopify-verkkokaupat | MrSeo.tech",
-      "description": "WooCommerce- ja Shopify-verkkokaupat: Määritämme tuotemallin, kassan, tilausten käsittelyn ja tarvittavat järjestelmäyhteydet.",
-      "kicker": "WOOCOMMERCE- JA SHOPIFY-VERKKOKAUPAT",
+      "title": "Shopify vai WooCommerce? | MrSeo.tech",
+      "description": "Vertaile Shopifyta ja WooCommercea tuotteiden, maksamisen, ylläpidon ja kustannusten kannalta ennen verkkokaupan tilaamista.",
+      "kicker": "SHOPIFYN JA WOOCOMMERCEN VERTAILU",
       "hero": [
-        "WooCommerce- ja Shopify-verkkokaupat.",
-        "Valitse alusta liiketoiminnan mukaan."
+        "Shopify vai WooCommerce?",
+        "Valitse alusta omien vaatimustesi perusteella."
       ],
-      "lead": "Verkkokaupan pitää käsitellä tuotteet, varasto, maksut, toimitukset ja tilaukset yhdessä. Suunnittelemme ratkaisun ja selvitämme Paytrailin tai muiden maksupalvelujen sekä toimitusten yhteensopivuuden ennen sopimista.",
-      "intro": "Mitä pitää toimia ennen ensimmäistä tilausta?",
-      "introText": "Määritämme tuotemallin, kassan, tilausten käsittelyn ja tarvittavat järjestelmäyhteydet.",
+      "lead": "Sopiva alusta riippuu valikoimasta, kassasta ja siitä, kuka päivittää kauppaa. Vertailemme alustoja konkreettisten työvaiheiden, ominaisuuksien ja kustannusten perusteella.",
+      "intro": "Mitä verkkokauppa tarvitsee arjessa?",
+      "introText": "Käymme läpi muutaman tyypillisen tuotteen, maksu- ja toimitustavat sekä ylläpidon, jotta alustapäätöksen voi perustella.",
       "problems": [
         [
-          "Monimutkaiset variantit",
-          "Koot ja hinnat ovat työläitä ylläpitää.",
-          "Suunnittele tuotemalli ja attribuutit."
+          "Hankalat tuotevariantit",
+          "Kokojen ja värien ylläpito vie aikaa, jos tuotemalli sopii valikoimaan huonosti.",
+          "Vertaa edustavaa tuotejoukkoa molemmilla alustoilla."
         ],
         [
           "Maksut ja toimitukset",
-          "Haluttu maksutapa ei välttämättä sovi valitulle alustalle.",
-          "Varmista palveluntarjoajan sopimus ja tekninen tuki."
+          "Yhteensopivuus voi riippua maksupalvelun tai kuljetusliikkeen sopimuksesta.",
+          "Tarkista saatavuus, sopimukset ja mahdolliset lisäkulut."
         ],
         [
-          "Manuaaliset tilaukset",
-          "Tilaus kirjataan uudelleen varastoon tai taloushallintoon.",
-          "Kartoita tietovirrat ja vastuut."
+          "Epäselvät ylläpitokulut",
+          "Kuukausimaksujen, teknisen ylläpidon ja lisäosien kustannuksia on vaikea verrata.",
+          "Erittele tiedossa olevat kulut ja ylläpitovastuut."
         ]
       ],
       "process": [
         [
           "Vaatimukset",
-          "Rajaa valikoima ja toimitukset."
+          "Kartoita valikoima, maksut, toimitukset ja päivittäinen ylläpito."
         ],
         [
           "Tuotemalli",
-          "Suunnittele kategoriat ja import."
+          "Katso, miten esimerkkituotteet ja variantit voi järjestää."
         ],
         [
-          "Rakennus",
-          "Toteuta sovitut toiminnot."
+          "Vertailu",
+          "Punnitse ominaisuudet, rajoitteet ja tiedossa olevat kustannukset."
         ],
         [
-          "Testi",
-          "Tee koeosto ja tarkista tilaus."
+          "Suositus",
+          "Käy läpi alustapäätös ja ennen toteutusta avoimet kysymykset."
         ]
       ],
       "outcomes": [
         [
-          "Alustapäätös",
-          "Vertailu tarpeisiin ja kuluihin."
+          "Päätöksen perusteet",
+          "Alustojen ominaisuudet, rajoitteet ja kustannuserät rinnakkain."
         ],
         [
-          "Toimiva kauppa",
-          "Tuotteet, kassa ja sovitut yhteydet."
+          "Palveluntarjoajien ehdot",
+          "Maksu- ja toimitusvaatimukset, jotka pitää vahvistaa."
         ],
         [
-          "Koeostot",
-          "Maksu, toimitus ja ilmoitukset."
+          "Toteutuksen pohja",
+          "Luettelo toiminnoista ja ostotilanteista, jotka tulee testata."
         ]
       ],
       "faq": [
         [
-          "WooCommerce vai Shopify?",
-          "Riippuu valikoimasta, ylläpidosta ja kustannuksista."
+          "Kumpi on helpompi ylläpitää?",
+          "Se riippuu päivitystehtävistä, käytössä olevista työkaluista ja tarvittavasta muokattavuudesta."
         ],
         [
-          "Voitteko liittää Paytrailin?",
-          "Selvitämme alustan, sopimuksen ja yhteensopivan integraation."
+          "Voitteko arvioida nykyisen maksutapamme?",
+          "Kyllä. Tarkistamme ensin sopimuksen, dokumentaation ja alustakohtaisen saatavuuden."
         ],
         [
-          "Voiko nykyiset tuotteet tuoda?",
-          "Kyllä, jos vientidata ja kohdeformaatti soveltuvat."
+          "Sisältyykö vertailuun verkkokaupan toteutus?",
+          "Vertailu auttaa valitsemaan alustan. Shopify- ja WooCommerce-toteutukset voi tilata erikseen."
         ]
       ],
       "example": [
         "HAVAINNOLLISTAVA ESIMERKKI",
-        "Urheiluvälineliike tarvitsee kokovariantit ja suomalaiset maksutavat.",
-        "Valitse alusta katalogin ja saatavien maksu- ja toimitusratkaisujen mukaan.",
-        "Testaa variantit, maksu, tilausvahvistus ja varastopäivitys."
+        "Urheiluvälineliike vertailee alustoja kokovarianttien ja maksutapojen perusteella.",
+        "Käymme läpi variantit, tuotehallinnan, maksut ja ylläpitokustannukset.",
+        "Kauppias saa alustasuosituksen ja listan avoimista kysymyksistä."
       ],
       "visual": [
         "KATALOGI",
@@ -876,24 +876,24 @@
       "risk": "Maksusopimukset, lisäosat, alustamaksut ja kuljetuspalvelut voivat aiheuttaa erillisiä kuluja. Yhteensopivuus tarkistetaan ensin.",
       "related": [
         [
-          "online-shop-development",
-          "Verkkokaupan rakentaminen",
-          "Suunnittele tuotteet, kassa ja tilausprosessi."
+          "shopify-development",
+          "Shopify-verkkokaupan toteutus",
+          "Jatka suunnittelua valitulla Shopify-alustalla."
         ],
         [
-          "store-migration",
-          "Verkkokaupan siirto",
-          "Suunnittelemme tuotemigraation, 301-ohjaukset, kassatestit ja julkaisun jälkeisen seurannan."
+          "woocommerce-development",
+          "WooCommerce-verkkokaupan toteutus",
+          "Suunnittele WooCommerce-kauppa WordPressiin."
         ]
       ],
-      "cta": "Suunnittele uusi verkkokauppa"
+      "cta": "Pyydä apua alustan valintaan"
     },
     "store-conversion": {
       "title": "Verkkokaupan konversio-optimointi | MrSeo.tech",
       "description": "Verkkokaupan konversio-optimointi: Tutkimme tuotevalinnan, toimitusehdot, maksamisen ja ostopolun mittauksen.",
       "kicker": "VERKKOKAUPAN KONVERSIO-OPTIMOINTI",
       "hero": [
-        "Verkkokaupan konversio-optimointi.",
+        "Sujuvampi verkkokaupan kassa.",
         "Miksi asiakas jättää ostoskorin kesken?"
       ],
       "lead": "Lisää liikennettä ei korjaa epäselvää toimitusaikaa tai hankalaa mobiilikassaa. Käymme ostopolun läpi ja selvitämme, missä todellinen este tai mittausvirhe syntyy.",
@@ -1294,7 +1294,7 @@
       "kicker": "MAINONNAN LASKEUTUMISSIVUT",
       "hero": [
         "Mainonnan laskeutumissivut.",
-        "Tee mainosklikkauksesta relevantti tarjouspyyntö."
+        "Ohjaa mainoksesta tarjouspyyntöön."
       ],
       "lead": "Hakumainoksen lupaus pitää lunastaa sivulla. Suunnittelemme yhden selkeän tarjouksen, vastaukset tärkeisiin kysymyksiin ja mitattavan toimintakehotuksen.",
       "intro": "Missä mainoksen ja sivun yhteys katkeaa?",
@@ -1693,7 +1693,7 @@
       "description": "API-integraatiot ja automaatio: Määritämme tietovirrat, käyttöoikeudet, tunnisteet ja virheiden valvonnan.",
       "kicker": "API-INTEGRAATIOT JA AUTOMAATIO",
       "hero": [
-        "API-integraatiot ja automaatio.",
+        "Järjestelmien API-integraatiot.",
         "Lopeta samojen tilausten kirjaaminen käsin."
       ],
       "lead": "Kun verkkokauppa, CRM ja taloushallinto eivät keskustele, työntekijät joutuvat siirtämään tietoja käsin. Suunnittelemme rajapinnat, tietokentät ja turvallisen virheenkäsittelyn.",
@@ -1793,7 +1793,7 @@
       "description": "Sivuston nopeus, turvallisuus ja saavutettavuus: Erotamme Core Web Vitals -mittarit, tietoturvan ja saavutettavuuden omiksi korjattaviksi kokonaisuuksiksi.",
       "kicker": "SIVUSTON NOPEUS, TURVALLISUUS JA SAAVUTETTAVUUS",
       "hero": [
-        "Sivuston nopeus, turvallisuus ja saavutettavuus.",
+        "Nopea ja turvallinen sivusto.",
         "Mikä hidastaa tai estää sivuston käyttöä?"
       ],
       "lead": "Tutkimme todellisen latauksen, havaittavat tekniset riskit ja käyttäjän esteet. Korjaukset perustuvat mitattuun ongelmaan, eivät lupaukseen täydellisistä testipisteistä.",

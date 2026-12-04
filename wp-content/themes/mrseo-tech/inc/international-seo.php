@@ -86,7 +86,9 @@ function mrseo_i18n_page_groups() {
                 && in_array($slug,mrseo_sv_service_slugs(),true))$pages['sv']=$slug;
             if(function_exists('mrseo_da_service_slugs')
                 && in_array($slug,mrseo_da_service_slugs(),true))$pages['da']=$slug;
-        if(function_exists('mrseo_final_market_alternates'))$pages=array_merge($pages,mrseo_final_market_alternates($slug));
+            if(function_exists('mrseo_final_market_alternates'))$pages=array_merge($pages,mrseo_final_market_alternates($slug));
+            if(function_exists('mrseo_fi_service_slugs')
+                && in_array($slug,mrseo_fi_service_slugs(),true))$pages['fi']=$slug;
             $groups[]=array('group'=>'ua-service:'.$slug,'pages'=>$pages);
         }
     }
@@ -116,6 +118,8 @@ function mrseo_i18n_page_groups() {
         if(function_exists('mrseo_da_service_slugs')
             && in_array($slug,mrseo_da_service_slugs(),true))$pages['da']=$slug;
         if(function_exists('mrseo_final_market_alternates'))$pages=array_merge($pages,mrseo_final_market_alternates($slug));
+        if(function_exists('mrseo_fi_service_slugs')
+            && in_array($slug,mrseo_fi_service_slugs(),true))$pages['fi']=$slug;
         $groups[] = array('group' => 'three:' . $slug,'pages'=>$pages);
     }
 
@@ -153,6 +157,8 @@ function mrseo_i18n_page_groups() {
         if(function_exists('mrseo_da_service_slugs')
             && in_array($slug,mrseo_da_service_slugs(),true))$pages['da']=$slug;
         if(function_exists('mrseo_final_market_alternates'))$pages=array_merge($pages,mrseo_final_market_alternates($slug));
+        if(function_exists('mrseo_fi_service_slugs')
+            && in_array($slug,mrseo_fi_service_slugs(),true))$pages['fi']=$slug;
         $groups[] = array('group'=>'ua-ru:' . $slug,'pages'=>$pages);
     }
 
@@ -205,14 +211,14 @@ function mrseo_i18n_page_groups() {
         if(function_exists('mrseo_final_market_alternates'))$pages=array_merge($pages,mrseo_final_market_alternates('woocommerce-shopify-stores'));
         $groups[]=array('group'=>'platform:woocommerce-shopify','pages'=>$pages);
     }
-    foreach(mrseo_ua_expansion_slugs() as $slug){$pages=array('uk'=>$slug);if(function_exists('mrseo_ru_expansion_data')&&isset(mrseo_ru_expansion_data()[$slug]))$pages['ru']=$slug;if(in_array($slug,mrseo_en_gb_slugs(),true))$pages['en']=$slug;if(in_array($slug,array('crm-development','business-automation','ai-agents','chatbot-development'),true))$pages['pl']=$slug;if(in_array($slug,array('wordpress-development','business-automation','crm-development','ai-agents','chatbot-development'),true))$pages['de']=$slug;if(in_array($slug,array('wordpress-development','business-automation','crm-development','ai-agents','chatbot-development'),true))$pages['fr']=$slug;if(in_array($slug,array('wordpress-development','business-automation','crm-development','ai-agents','chatbot-development'),true)){$pages['it']=$slug;$pages['es']=$slug;$pages['nl']=$slug;}if(in_array($slug,array('wordpress-development','business-automation','ai-agents'),true))$pages['sv']=$slug;if(in_array($slug,array('wordpress-development','business-automation','ai-agents','crm-development'),true))$pages['da']=$slug;$groups[]=array('group'=>'ua-expansion:'.$slug,'pages'=>$pages);}
+    foreach(mrseo_ua_expansion_slugs() as $slug){$pages=array('uk'=>$slug);if(function_exists('mrseo_ru_expansion_data')&&isset(mrseo_ru_expansion_data()[$slug]))$pages['ru']=$slug;if(in_array($slug,mrseo_en_gb_slugs(),true))$pages['en']=$slug;if(in_array($slug,array('crm-development','business-automation','ai-agents','chatbot-development'),true))$pages['pl']=$slug;if(in_array($slug,array('wordpress-development','business-automation','crm-development','ai-agents','chatbot-development'),true))$pages['de']=$slug;if(in_array($slug,array('wordpress-development','business-automation','crm-development','ai-agents','chatbot-development'),true))$pages['fr']=$slug;if(in_array($slug,array('wordpress-development','business-automation','crm-development','ai-agents','chatbot-development'),true)){$pages['it']=$slug;$pages['es']=$slug;$pages['nl']=$slug;}if(in_array($slug,array('wordpress-development','business-automation','ai-agents'),true))$pages['sv']=$slug;if(in_array($slug,array('wordpress-development','business-automation','ai-agents','crm-development'),true))$pages['da']=$slug;if(in_array($slug,array('wordpress-development','business-automation','ai-agents','crm-development'),true))$pages['fi']=$slug;$groups[]=array('group'=>'ua-expansion:'.$slug,'pages'=>$pages);}
     $groups[]=array('group'=>'ua-pricing','pages'=>array('uk'=>'pricing','ru'=>'pricing','en'=>'pricing'));
     // Additional original UA services: one genuine Ukrainian version each.
-    foreach(array_keys(mrseo_ua_dev_new_pages()) as $slug){$pages=array('uk'=>$slug);if(function_exists('mrseo_ru_dev_pages')&&isset(mrseo_ru_dev_pages()[$slug]))$pages['ru']=$slug;if(in_array($slug,mrseo_en_gb_slugs(),true))$pages['en']=$slug;if($slug==='client-portals'){$pages['pl']=$slug;$pages['de']=$slug;$pages['fr']=$slug;$pages['it']=$slug;$pages['es']=$slug;$pages['nl']=$slug;$pages['sv']=$slug;$pages['da']=$slug;}$groups[]=array('group'=>'ua-dev:'.$slug,'pages'=>$pages);}
+    foreach(array_keys(mrseo_ua_dev_new_pages()) as $slug){$pages=array('uk'=>$slug);if(function_exists('mrseo_ru_dev_pages')&&isset(mrseo_ru_dev_pages()[$slug]))$pages['ru']=$slug;if(in_array($slug,mrseo_en_gb_slugs(),true))$pages['en']=$slug;if($slug==='client-portals'){$pages['pl']=$slug;$pages['de']=$slug;$pages['fr']=$slug;$pages['it']=$slug;$pages['es']=$slug;$pages['nl']=$slug;$pages['sv']=$slug;$pages['da']=$slug;$pages['fi']=$slug;}$groups[]=array('group'=>'ua-dev:'.$slug,'pages'=>$pages);}
     foreach(array_keys(mrseo_hs_pages()) as $key){$pages=array('uk'=>'horoshop/'.$key);if(function_exists('mrseo_ru_hs_pages')&&isset(mrseo_ru_hs_pages()[$key]))$pages['ru']='horoshop/'.$key;$groups[]=array('group'=>'ua-horoshop:'.$key,'pages'=>$pages);}
     foreach(mrseo_en_gb_exclusive_slugs() as $slug){
         $pages=array('en'=>$slug);
-        if(in_array($slug,array('technical-seo','shopify-seo'),true)){$pages['de']=$slug;$pages['fr']=$slug;$pages['it']=$slug;$pages['es']=$slug;$pages['nl']=$slug;$pages['sv']=$slug;$pages['da']=$slug;}
+        if(in_array($slug,array('technical-seo','shopify-seo'),true)){$pages['de']=$slug;$pages['fr']=$slug;$pages['it']=$slug;$pages['es']=$slug;$pages['nl']=$slug;$pages['sv']=$slug;$pages['da']=$slug;$pages['fi']=$slug;}
         $groups[]=array('group'=>'en-GB:'.$slug,'pages'=>$pages);
     }
     foreach(array('seo-consulting','seo-relaunch','seo-for-doctors','seo-for-trades','shopify-development','woocommerce-development','websites-for-trades','websites-for-doctors','websites-for-dentists','websites-for-tax-advisers') as $slug){
@@ -223,18 +229,19 @@ function mrseo_i18n_page_groups() {
         if(in_array($slug,array('seo-consulting','seo-relaunch','shopify-development','woocommerce-development','websites-for-dentists','websites-for-trades'),true))$pages['nl']=$slug;
         if(in_array($slug,array('seo-consulting','seo-relaunch','shopify-development','woocommerce-development','websites-for-trades'),true))$pages['sv']=$slug;
         if(in_array($slug,array('seo-consulting','seo-relaunch','shopify-development','woocommerce-development','websites-for-trades'),true))$pages['da']=$slug;
+        if(in_array($slug,array('seo-consulting','seo-relaunch','shopify-development','woocommerce-development','websites-for-trades'),true))$pages['fi']=$slug;
         $groups[]=array('group'=>'de-DE:'.$slug,'pages'=>$pages);
     }
     foreach(array('wordpress-seo','websites-for-lawyers','websites-for-accountants','websites-for-restaurants','websites-for-real-estate') as $slug){
         $pages=array('fr'=>$slug,'it'=>$slug);
         if($slug!=='websites-for-accountants')$pages['es']=$slug;
         if(in_array($slug,array('wordpress-seo','websites-for-real-estate'),true))$pages['nl']=$slug;
-        if($slug==='wordpress-seo'){$pages['sv']=$slug;$pages['da']=$slug;}
+        if($slug==='wordpress-seo'){$pages['sv']=$slug;$pages['da']=$slug;$pages['fi']=$slug;}
         $groups[]=array('group'=>'fr-FR:'.$slug,'pages'=>$pages);
     }
     foreach(array('websites-for-hotels','custom-software') as $slug){
         $pages=array('it'=>$slug,'es'=>$slug);
-        if($slug==='custom-software'){$pages['nl']=$slug;$pages['sv']=$slug;$pages['da']=$slug;}
+        if($slug==='custom-software'){$pages['nl']=$slug;$pages['sv']=$slug;$pages['da']=$slug;$pages['fi']=$slug;}
         $groups[]=array('group'=>'it-IT:'.$slug,'pages'=>$pages);
     }
     foreach(array('seo-for-lawyers','seo-for-dentists','seo-for-restaurants','seo-for-real-estate','seo-for-hotels') as $slug){
@@ -242,7 +249,7 @@ function mrseo_i18n_page_groups() {
         if($slug==='seo-for-lawyers')$pages['nl']=$slug;
         $groups[]=array('group'=>'es-ES:'.$slug,'pages'=>$pages);
     }
-    foreach(array('white-label-seo','websites-for-zzp') as $slug)$groups[]=array('group'=>'nl-NL:'.$slug,'pages'=>array('nl'=>$slug)+($slug==='white-label-seo'?array('sv'=>$slug,'da'=>$slug):array()));
+    foreach(array('white-label-seo','websites-for-zzp') as $slug)$groups[]=array('group'=>'nl-NL:'.$slug,'pages'=>array('nl'=>$slug)+($slug==='white-label-seo'?array('sv'=>$slug,'da'=>$slug,'fi'=>$slug):array()));
     foreach($groups as $i=>$group){
         if(isset($group['pages']['uk'])&&isset(mrseo_ua_retired_services()[$group['pages']['uk']]))unset($groups[$i]['pages']['uk']);
         if(!$groups[$i]['pages'])unset($groups[$i]);
