@@ -84,12 +84,6 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-pt-services',get_template_directory_uri().'/assets/pt-services.css',array('mrseo-pt-art-base'),'1.0.0');
   wp_enqueue_script('mrseo-pt-hero-contact',get_template_directory_uri().'/assets/pt-service-hero-contact.js',array(),'1.0.0',true);
  }
- if(function_exists('mrseo_sv_service_route') && mrseo_sv_service_route()){
-  wp_enqueue_style('mrseo-sv-services-base',get_template_directory_uri().'/assets/pl-services.css',array('mrseo-international'),'1.0.0');
-  wp_enqueue_style('mrseo-sv-art-base',get_template_directory_uri().'/assets/pl-unique-scenes.css',array('mrseo-sv-services-base'),'1.0.0');
-  wp_enqueue_style('mrseo-sv-services',get_template_directory_uri().'/assets/sv-services.css',array('mrseo-sv-art-base'),'1.0.0');
-  wp_enqueue_script('mrseo-sv-hero-contact',get_template_directory_uri().'/assets/sv-service-hero-contact.js',array(),'1.0.0',true);
- }
  if(function_exists('mrseo_da_service_route') && mrseo_da_service_route()){
   wp_enqueue_style('mrseo-da-services-base',get_template_directory_uri().'/assets/pl-services.css',array('mrseo-international'),'1.0.0');
   wp_enqueue_style('mrseo-da-art-base',get_template_directory_uri().'/assets/pl-unique-scenes.css',array('mrseo-da-services-base'),'1.0.0');
@@ -161,7 +155,7 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-ua-ads-pricing',get_template_directory_uri().'/assets/ua-google-ads-pricing.css',
    array('mrseo-ua-commercial-visuals'),'1.0.2');
  }
- if(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl'),true)
+ if(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl','sv'),true)
     || (function_exists('mrseo_fr_service_route') && mrseo_fr_service_route())
     || (function_exists('mrseo_it_service_route') && mrseo_it_service_route())
     || (function_exists('mrseo_es_service_route') && mrseo_es_service_route())
@@ -201,7 +195,7 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-ua-four-service-visuals',
    get_template_directory_uri().'/assets/ua-four-service-visuals.css',array('mrseo-uk-rest'),'1.0.0');
  }
- if((in_array(mrseo_locale(),array('uk','ru','pl','de','fr','it','es','nl'),true) && in_array(mrseo_slug(),array('about','portfolio','contact'),true))
+ if((in_array(mrseo_locale(),array('uk','ru','pl','de','fr','it','es','nl','sv'),true) && in_array(mrseo_slug(),array('about','portfolio','contact'),true))
     ||(in_array(mrseo_locale(),array('uk','ru','pl'),true) && mrseo_slug()==='web-development')){
   $ua_polish_deps=mrseo_slug()==='about'?array('mrseo-about'):(mrseo_slug()==='web-development'?array('mrseo-development'):array('mrseo-style'));
   wp_enqueue_style('mrseo-uk-polish',get_template_directory_uri().'/assets/uk-interior-polish.css',$ua_polish_deps,'1.0.0');
@@ -212,7 +206,7 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-ua-four-service-visuals',
    get_template_directory_uri().'/assets/ua-four-service-visuals.css',array($ua_final_base),'1.0.0');
  }
- if((mrseo_locale()==='uk' && in_array(mrseo_slug(),array('seo-audit','performance-max','about','portfolio','contact'),true))||(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl'),true) && in_array(mrseo_slug(),array('about','portfolio','contact'),true))){
+ if((mrseo_locale()==='uk' && in_array(mrseo_slug(),array('seo-audit','performance-max','about','portfolio','contact'),true))||(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl','sv'),true) && in_array(mrseo_slug(),array('about','portfolio','contact'),true))){
   $ua_final_dep=in_array(mrseo_slug(),array('seo-audit','performance-max'),true)?
    'mrseo-ua-four-service-visuals':'mrseo-uk-polish';
   wp_enqueue_style('mrseo-ua-final-interiors',
@@ -270,7 +264,7 @@ function mrseo_assets(){
  // Shared compact language dropdown, loaded after both header variants' styles.
  wp_enqueue_style('mrseo-language-dropdown',get_template_directory_uri().'/assets/language-dropdown.css',array('mrseo-style'),'1.0.2');
  wp_enqueue_style('mrseo-services-menu-toggle',get_template_directory_uri().'/assets/services-menu-toggle.css',array('mrseo-style'),'2.6.0');
- if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl'),true)){
+ if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv'),true)){
   wp_enqueue_style('mrseo-ua-simple-menu',get_template_directory_uri().'/assets/ua-simple-menu.css',array('mrseo-services-menu-toggle'),'1.1.0');
   wp_enqueue_style('mrseo-ua-catalog-header',get_template_directory_uri().'/assets/ua-catalog-header.css',array('mrseo-ua-simple-menu'),'4.0.1');
  }
@@ -278,7 +272,7 @@ function mrseo_assets(){
  // After theme/intl footer styles: fix the old .footer .container flex layout and normalize full-width footer.
  wp_enqueue_style('mrseo-footer-layout-premium',get_template_directory_uri().'/assets/footer-layout-premium.css',array('mrseo-footer-contact-channels'),'1.0.0');
  wp_enqueue_script('mrseo-ui',get_template_directory_uri().'/assets/site.js',array(),'3.7.5',true);
- wp_enqueue_style('mrseo-contact-ui',get_template_directory_uri().'/assets/contact-ui.css',array('mrseo-footer-layout-premium'),mrseo_locale()==='nl'?'1.0.11':(mrseo_locale()==='es'?'1.0.10':(mrseo_locale()==='it'?'1.0.9':(mrseo_locale()==='fr'?'1.0.8':(mrseo_locale()==='de'?'1.0.7':(mrseo_locale()==='pl'?'1.0.6':'1.0.5'))))));
+ wp_enqueue_style('mrseo-contact-ui',get_template_directory_uri().'/assets/contact-ui.css',array('mrseo-footer-layout-premium'),mrseo_locale()==='sv'?'1.0.12':(mrseo_locale()==='nl'?'1.0.11':(mrseo_locale()==='es'?'1.0.10':(mrseo_locale()==='it'?'1.0.9':(mrseo_locale()==='fr'?'1.0.8':(mrseo_locale()==='de'?'1.0.7':(mrseo_locale()==='pl'?'1.0.6':'1.0.5')))))));
  wp_enqueue_script('mrseo-contact-ui',get_template_directory_uri().'/assets/contact-ui.js',array(),'1.0.0',true);
 }
 add_action('wp_enqueue_scripts','mrseo_assets');

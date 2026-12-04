@@ -308,7 +308,7 @@ function mrseo_sv_service_part2(){return json_decode(<<<'MRSEO_SV_P2'
     "description": "Företagswebbplatser: presentation av verksamhet, kompetens och verifierade projekt, responsiv navigation och kontaktvägar.",
     "kicker": "FÖRETAGSWEBBPLATSER OCH PRESENTATIONER",
     "hero": [
-      "Företagswebbplatser och presentationer.",
+      "Webbplatser för större företag.",
       "Gör det enkelt för kunder och partners att förstå ert företag."
     ],
     "lead": "En företagswebbplats måste beskriva kompetens, verksamhetsområden och verifierade projekt för flera målgrupper. Vi organiserar innehåll och ansvar så att företaget kan hålla webbplatsen aktuell efter lansering.",
@@ -397,7 +397,7 @@ function mrseo_sv_service_part2(){return json_decode(<<<'MRSEO_SV_P2'
       ],
       [
         "web-applications",
-        "Webbapplikationer, CRM och kundportaler",
+        "Utveckling av webbapplikationer",
         "Bygg verktyg för konkreta arbetsflöden."
       ]
     ],
@@ -604,14 +604,14 @@ function mrseo_sv_service_part2(){return json_decode(<<<'MRSEO_SV_P2'
     "cta": "Diskutera WordPress-underhåll"
   },
   "api-integrations": {
-    "title": "API-integrationer och automatisering | MrSeo.tech",
+    "title": "API-integrationer mellan system | MrSeo.tech",
     "description": "API-integrationer: koppla webbutik, CRM och affärssystem, mappa data, hantera fel och automatisera återkommande uppgifter.",
-    "kicker": "API-INTEGRATIONER OCH AUTOMATISERING",
+    "kicker": "SYSTEMINTEGRATION MED API",
     "hero": [
-      "API-integrationer och automatisering.",
+      "API-integrationer mellan system.",
       "Sluta registrera samma information i flera system."
     ],
-    "lead": "Vi kopplar webbplatser, webbutiker, CRM och verksamhetssystem med tillgängliga gränssnitt. Först definierar vi vilka data som ska överföras och hur fel, dubletter och behörigheter hanteras.",
+    "lead": "Vi kopplar webbplatser, webbutiker, CRM och verksamhetssystem med tillgängliga gränssnitt. Först definierar vi vilka data som ska överföras och hur fel, dubbletter och behörigheter hanteras.",
     "intro": "Var försvinner tid eller orderinformation?",
     "introText": "En integration behöver ett tydligt dataflöde, kontrollerad åtkomst och möjlighet att upptäcka och rätta fel.",
     "problems": [
@@ -646,7 +646,7 @@ function mrseo_sv_service_part2(){return json_decode(<<<'MRSEO_SV_P2'
       ],
       [
         "Test",
-        "Verifiera korrekta överföringar, dubletter, fel och loggar."
+        "Verifiera korrekta överföringar, dubbletter, fel och loggar."
       ]
     ],
     "outcomes": [
@@ -656,7 +656,7 @@ function mrseo_sv_service_part2(){return json_decode(<<<'MRSEO_SV_P2'
       ],
       [
         "Testad integration",
-        "Normala flöden, dubletter och felhantering."
+        "Normala flöden, dubbletter och felhantering."
       ],
       [
         "Driftunderlag",
@@ -681,7 +681,7 @@ function mrseo_sv_service_part2(){return json_decode(<<<'MRSEO_SV_P2'
       "ILLUSTRATIVT EXEMPEL",
       "En svensk butik registrerar order manuellt i sitt ekonomisystem och CRM.",
       "Vi undersöker tillgängliga gränssnitt, mappar orderdata och planerar överföringen.",
-      "Vi testar order, dubletter och vad som händer vid ett tillfälligt avbrott."
+      "Vi testar order, dubbletter och vad som händer vid ett tillfälligt avbrott."
     ],
     "visual": [
       "KÄLLA",
@@ -697,7 +697,7 @@ function mrseo_sv_service_part2(){return json_decode(<<<'MRSEO_SV_P2'
       ],
       [
         "web-applications",
-        "Webbapplikationer, CRM och kundportaler",
+        "Utveckling av webbapplikationer",
         "Bygg verktyg för konkreta arbetsflöden."
       ]
     ],
@@ -804,11 +804,11 @@ function mrseo_sv_service_part2(){return json_decode(<<<'MRSEO_SV_P2'
     "cta": "Granska hastighet och säkerhet"
   },
   "web-applications": {
-    "title": "Webbapplikationer, CRM och kundportaler | MrSeo.tech",
-    "description": "Webbapplikationer, CRM och kundportaler: processanalys, användarroller, integrationer och testbar första version.",
+    "title": "Utveckling av webbapplikationer | MrSeo.tech",
+    "description": "Utveckling av webbapplikationer: processanalys, användarroller, integrationer och testbar första version.",
     "kicker": "WEBBAPPLIKATIONER, CRM OCH KUNDPORTALER",
     "hero": [
-      "Webbapplikationer, CRM och kundportaler.",
+      "Utveckling av webbapplikationer.",
       "Har verksamheten vuxit ur kalkylbladen?"
     ],
     "lead": "Vi utvecklar webbaserade verktyg för ett konkret arbetsflöde: ärenden, offerter, dokument, behörigheter eller integrationer. En första användbar version ska lösa ett tydligt problem innan projektet växer.",

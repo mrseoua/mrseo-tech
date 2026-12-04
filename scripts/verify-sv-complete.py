@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Swedish market release gate: 19 original pages, 25 real services and isolated styling."""
+"""Swedish market release gate for existing content and native Ukrainian renderer bindings."""
 from pathlib import Path
-import json,re
+import json,re,subprocess
 root=Path(__file__).resolve().parents[1]/"wp-content/themes/mrseo-tech"
 def read(path):return (root/path).read_text(encoding="utf-8")
 def json_php(path,marker):
@@ -33,44 +33,34 @@ assert len({p["hero"][0] for p in pages.values()}) == 19
 assert len({tuple(tuple(x) for x in p["process"]) for p in pages.values()}) == 19
 assert all(all(len(node)<=8 for node in p["visual"]) for p in pages.values())
 assert "omfattar inte automatiskt" in pages["google-ads-audit"]["risk"].lower()
-menu=read("inc/mega-menu-trial.php")
-mm=re.search(r"if\(\$locale==='sv'\)return array\(([\s\S]*?)\n\s*\);",menu)
-assert mm,"SV menu routes missing"
-links=[]
-for group in ("seo","ads","commerce","sites","dev"):
-    row=re.search(r"'"+group+r"'=>array\(([^)]*)\)",mm.group(1))
-    assert row,group
-    items=re.findall(r"'([^']+)'",row.group(1))
-    assert len(items)==5,(group,items)
-    links.extend(items)
-assert len(links)==len(set(links))==25,links
-existing={"ecommerce-seo","seo-audit","google-ads","web-development","website-design","online-shop-development"}
-assert set(links)==set(pages)|existing
-assert "null" not in mm.group(1) and "horoshop" not in mm.group(1)
-nav=json_php("inc/mega-menu-trial.php","MRSEO_TRIAL_NAV_JSON")
-assert "sv" in nav and all(len(nav["sv"][x])==7 for x in ("seo","ads","commerce","sites","dev"))
-scenes=json_php("inc/sv-service-art.php","MRSEO_SV_ART")
-assert len(scenes)==19 and set(scenes)==set(pages)
-assert len({v["variant"] for v in scenes.values()})==19
-assert all(scenes[k]["nodes"]==p["visual"] for k,p in pages.items())
-tpl=read("sv-service-landing.php")
-assert tpl.count("<h1 ")==1 and "mrseo_sv_render_unique_scene($pl_slug)" in tpl
-assert "mrseo_url('contact','sv')" in tpl and 'class="pl-svc sv-svc' in tpl
-assert "EXEMPEL / PROCESS" in tpl and "mrseo_locale()!=='sv'" in tpl
-assert "mrseo_sv_service_rules_v1" in read("inc/sv-service-routing.php")
-fn=read("functions.php")
-assert "/inc/sv-service-routing.php" in fn
-assert "wp_enqueue_style('mrseo-sv-services'" in fn
-assert "wp_enqueue_script('mrseo-sv-hero-contact'" in fn
-assert "mrseo_sv_service_route()" in fn
+fixture = """<?php
+define('ABSPATH', true);
+require 'inc/sv-service-content.php';
+require 'inc/sv-native-components.php';
+require 'inc/native-market-components.php';
+function mrseo_locale(){return 'sv';}
+function mrseo_i18n_exact_url($language,$slug){return '/'.$language.'/'.$slug.'/';}
+echo json_encode(array(mrseo_sv_service_data(),mrseo_native_header_groups()),JSON_UNESCAPED_UNICODE);
+"""
+legacy=pages
+pages,groups=json.loads(subprocess.run(["php"],input=fixture,cwd=root,text=True,capture_output=True,check=True).stdout)
+rows=re.findall(r"^\| (/sv/[^ ]*) \| (/[^ ]*) \|", (root.parents[2]/"docs/market-design/sv.md").read_text(),re.M)
+expected={route[4:-1] for route,_ in rows[:-5]}
+assert len(rows)==49 and len(pages)==44 and set(pages)==expected
+assert set(legacy)<=expected
+destinations=[group["parent"] for group in groups]+[item["slug"] for group in groups for section in group["sections"] for item in section["items"]]
+assert len(groups)==5 and len(destinations)==len(set(destinations))==44 and set(destinations)==expected
+assert len({tuple(page["hero"]) for page in pages.values()})==44
+for field in ("title","description","lead"):
+    assert len({page[field] for page in pages.values()})==44, field
+for slug,page in pages.items():
+    assert len(page["faq"])==3 and len(page["problems"])==3 and len(page["process"])>=3, slug
+    assert all(item[0] in pages and item[0]!=slug for item in page["related"]), (slug,page["related"])
+    assert len(page["description"])<=195 and re.search("[.!?]$",page["description"]), (slug,page["description"])
+routing=read("inc/sv-service-routing.php")
+for template in ("premium-seo-cluster.php","premium-ua-commercial.php","premium-ua-interior.php","ua-dev-new-landing.php","home-uk-premium.php"):
+    assert template in routing
+assert "mrseo_sv_service_rules_v2" in routing
+assert "X-Robots-Tag: noindex, nofollow" in read("functions.php")
 assert "mrseo_sv_service_slugs" in read("inc/international-seo.php")
-assert "prefers-reduced-motion:reduce" in read("assets/sv-services.css")
-assert "IntersectionObserver" in read("assets/sv-service-hero-contact.js")
-assert "mrseo-sv-scene-visible" in read("assets/sv-services.css")
-assert "X-Robots-Tag: noindex, nofollow" in fn
-base=json.loads(read("locales/sv-full.json"))
-assert base["code"]=="sv-SE" and len(base["pages"]["contact"]["lead"])>25
-assert "Google Ads-förvaltning" in base["pages"]["google-ads"]["title"]
-assert "Granskning av Google Ads" in pages["google-ads-audit"]["title"]
-assert all(x[0] in set(pages)|set(base["pages"]) for p in pages.values() for x in p["related"])
-print("SV PASS: 19 original services, 25 real menu links, 19 unique scenes and staging noindex")
+print("Sweden QA PASS: 44 unique commercial destinations, five native catalogue groups and strict noindex.")

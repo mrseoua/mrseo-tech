@@ -304,14 +304,14 @@ function mrseo_sv_service_part1(){return json_decode(<<<'MRSEO_SV_P1'
     "cta": "Planera internationell SEO"
   },
   "google-shopping": {
-    "title": "Google Shopping och Performance Max | MrSeo.tech",
-    "description": "Google Shopping och Performance Max för e-handel: produktflöde, köpdata, segmentering och analys av annonskostnader.",
-    "kicker": "GOOGLE SHOPPING OCH PERFORMANCE MAX",
+    "title": "Google Shopping för webbutiker | MrSeo.tech",
+    "description": "Få ordning på produktdata och annonsera utvalda varor med Google Shopping. Vi granskar flöde, produktgrupper och kostnader per försäljning.",
+    "kicker": "GOOGLE SHOPPING FÖR E-HANDEL",
     "hero": [
-      "Google Shopping och Performance Max.",
-      "Ger produktannonserna lönsam försäljning?"
+      "Google Shopping för webbutiker.",
+      "Följ varje produktgrupp."
     ],
-    "lead": "En godkänd produktfeed är bara början. Vi jämför priser i kronor, lagersaldo, ordervärden och annonskostnader för att förstå vilka produkter som förtjänar mer investering och vilka som behöver åtgärdas.",
+    "lead": "Vi arbetar med produktflödet och Shopping-kampanjerna som visar varor, priser och länkar till butiken. Vi jämför produktgrupper, marginaler och verkliga order innan budgeten ändras.",
     "intro": "Vilka delar av katalogen tar annonsbudgeten?",
     "introText": "Vi skiljer produktdata och felaktig köpmätning från kampanjproblem innan vi ändrar budgivning eller budget.",
     "problems": [
@@ -365,8 +365,8 @@ function mrseo_sv_service_part1(){return json_decode(<<<'MRSEO_SV_P1'
     ],
     "faq": [
       [
-        "Standard Shopping eller Performance Max?",
-        "Valet beror på historik, mål, budget och behov av kontroll."
+        "När passar Standard Shopping?",
+        "Standard Shopping kan ge tydligare kontroll över valda produktgrupper. Vi bedömer kontots historik, tillgänglig mätning och möjligheten att prova en avgränsad kampanj."
       ],
       [
         "Vad är CSS i Shopping?",
@@ -704,31 +704,31 @@ function mrseo_sv_service_part1(){return json_decode(<<<'MRSEO_SV_P1'
     "cta": "Diskutera nekade produkter"
   },
   "woocommerce-shopify-stores": {
-    "title": "Webbutiker med WooCommerce och Shopify | MrSeo.tech",
-    "description": "Utveckling av WooCommerce- och Shopify-butiker: katalog, kassa, betalning, leverans, integrationer och tester.",
-    "kicker": "WEBBUTIKER MED WOOCOMMERCE OCH SHOPIFY",
+    "title": "Shopify eller WooCommerce? | MrSeo.tech",
+    "description": "Välj mellan Shopify och WooCommerce utifrån sortiment, betalning, drift och redigering. Få en praktisk jämförelse innan ni beställer en webbutik.",
+    "kicker": "JÄMFÖR SHOPIFY OCH WOOCOMMERCE",
     "hero": [
-      "Webbutiker med WooCommerce och Shopify.",
-      "Välj teknik efter hur butiken faktiskt drivs."
+      "Shopify eller WooCommerce?",
+      "Välj plattform med rätt underlag."
     ],
-    "lead": "En butik ska hantera varianter, lagersaldo, betalning, leverans och order utan onödigt dubbelarbete. Vi planerar WooCommerce eller Shopify efter era krav och kontrollerar svenska betalnings- och leveransalternativ innan de ingår i projektet.",
-    "intro": "Vad måste fungera innan första ordern?",
-    "introText": "Vi bedömer produktmodell, kassa, administration och externa integrationer tillsammans.",
+    "lead": "Den bästa plattformen beror på hur ni ska lägga upp sortimentet, hantera order och uppdatera butiken. Vi jämför verkliga krav och kostnader innan ni väljer teknik.",
+    "intro": "Vad behöver fungera på er plattform?",
+    "introText": "Vi utgår från sortiment, betalning, redigering och förvaltning. Krav på frakt och kopplingar bekräftas med tillgängliga leverantörer.",
     "problems": [
       [
         "Komplex produktkatalog",
-        "Varianter och priser är svåra att underhålla.",
-        "Planera produkter, attribut och kategorier utifrån verksamheten."
+        "Varianter och attribut kan bli svåra att redigera med fel produktmodell.",
+        "Jämför hur ett stickprov av sortimentet skulle hanteras i respektive plattform."
       ],
       [
         "Betalning och leverans",
-        "Önskat betalsätt eller fraktalternativ saknar bekräftad kompatibilitet.",
-        "Undersök tillgängliga leverantörer och integrationer."
+        "Kostnad och kompatibilitet beror på avtal och den koppling som går att använda.",
+        "Kontrollera alternativ, tillägg och ansvar hos respektive leverantör."
       ],
       [
-        "Manuella orderflöden",
-        "Order måste registreras på nytt i andra system.",
-        "Definiera data, ansvar och överföringar."
+        "Svårt att bedöma driftkostnaden",
+        "Abonnemang, webbhotell och tillägg kan göra två alternativ svåra att jämföra.",
+        "Lista startkostnader, löpande utgifter och vilka uppdateringar teamet behöver hantera."
       ]
     ],
     "process": [
@@ -738,50 +738,50 @@ function mrseo_sv_service_part1(){return json_decode(<<<'MRSEO_SV_P1'
       ],
       [
         "Produktmodell",
-        "Planera kategorier, varianter och import."
+        "Jämför representativa kategorier, varianter och dataimport."
       ],
       [
-        "Butiksbygge",
-        "Implementera överenskommen plattform och integrationer."
+        "Plattformsval",
+        "Stäm av hur de båda alternativen uppfyller kraven och vilka kostnader som är kända."
       ],
       [
-        "Testköp",
-        "Verifiera order, betalning, aviseringar och administration."
+        "Överlämning",
+        "Gå igenom rekommendation, kompromisser och kontrollpunkter inför ett bygge."
       ]
     ],
     "outcomes": [
       [
-        "Plattformsbeslut",
+        "Ett beslutsunderlag",
         "Jämförelse av krav, kostnader och begränsningar."
       ],
       [
-        "Fungerande webbutik",
-        "Katalog, kassa och överenskomna integrationer."
+        "Leverantörskrav",
+        "Vilka betal- och fraktlösningar som behöver avtal eller egen kontroll."
       ],
       [
-        "Lanseringstest",
-        "Testköp, betalning, leverans och orderhantering."
+        "Plan inför ett bygge",
+        "Vilka sidtyper, funktioner och köpflöden som behöver testas."
       ]
     ],
     "faq": [
       [
-        "WooCommerce eller Shopify?",
-        "Det beror på sortiment, löpande kostnader, kontroll och underhåll."
+        "Vilken plattform är enklast att förvalta?",
+        "Det beror på roller, befintliga arbetsrutiner och hur mycket ni vill kunna anpassa själva."
       ],
       [
-        "Kan ni ansluta Swish eller Klarna?",
-        "Vi kontrollerar betalningsleverantör, avtal, plattform och kompatibilitet innan en integration planeras."
+        "Kan ni jämföra Swish och Klarna?",
+        "Vi kan kontrollera vilka avtal och kopplingar som erbjuds för den butik ni planerar."
       ],
       [
-        "Kan befintliga produkter importeras?",
-        "Vi behöver först granska export, varianter och målformat."
+        "Ingår det att bygga butiken?",
+        "Detta arbete ger ett underlag för plattformsvalet. Shopify- och WooCommerce-utveckling går att beställa separat."
       ]
     ],
     "example": [
       "ILLUSTRATIVT EXEMPEL",
-      "En klädbutik vill sälja flera storlekar och färger med svenska betalningsalternativ.",
-      "Vi väljer plattform efter katalogen och tillgängliga betalnings- och fraktlösningar.",
-      "Vi testar produkter, kassa, bekräftelser och orderflöden."
+      "En butik med många varianter överväger att byta plattform.",
+      "Vi jämför ett urval av artiklar och går igenom redigering, betalning och underhåll.",
+      "Teamet får ett motiverat plattformsval och en lista över öppna frågor att verifiera."
     ],
     "visual": [
       "KATALOG",
@@ -791,24 +791,24 @@ function mrseo_sv_service_part1(){return json_decode(<<<'MRSEO_SV_P1'
     "risk": "Betalningsavtal, abonnemang, tillägg och fraktleverantörer kan medföra separata kostnader. Kompatibilitet måste verifieras först.",
     "related": [
       [
-        "online-shop-development",
-        "Utveckling av webbutiker",
-        "Planera katalog, kassa och orderhantering."
+        "shopify-development",
+        "Utveckling av Shopify-butiker",
+        "Bygg vidare på den valda Shopify-plattformen."
       ],
       [
-        "store-migration",
-        "Migrering av webbutiker",
-        "Bevara viktiga adresser och data vid plattformsbyte."
+        "woocommerce-development",
+        "Utveckling av WooCommerce-butiker",
+        "Planera en butik med WordPress och WooCommerce."
       ]
     ],
-    "cta": "Planera er nya webbutik"
+    "cta": "Få hjälp att välja plattform"
   },
   "store-conversion": {
     "title": "Konverteringsoptimering för e-handel | MrSeo.tech",
     "description": "Konverteringsoptimering för e-handel: produktsidor, varukorg, kassa, fraktvillkor och verifierbar köpmätning.",
     "kicker": "KONVERTERINGSOPTIMERING FÖR E-HANDEL",
     "hero": [
-      "Konverteringsoptimering för e-handel.",
+      "Hjälp fler kunder att slutföra köpet.",
       "Varför lämnar kunderna kassan?"
     ],
     "lead": "Fler besök löser inte otydliga produktuppgifter, oväntade fraktkostnader eller en krånglig kassa. Vi granskar köpresan i mobilen och skiljer verkliga hinder från problem med mätningen.",
@@ -908,7 +908,7 @@ function mrseo_sv_service_part1(){return json_decode(<<<'MRSEO_SV_P1'
     "description": "Automatisering av produktkataloger: produktimport, pris- och lagersynkronisering, attributmappning och felhantering.",
     "kicker": "AUTOMATISERING AV PRODUKTKATALOGER",
     "hero": [
-      "Automatisering av produktkataloger.",
+      "Automatisera er produktkatalog.",
       "Slipp uppdatera priser och lager för hand."
     ],
     "lead": "När leverantörer skickar olika filer behöver butiken tydliga regler för identifierare, varianter och uppdatering. Vi bygger kontrollerade importflöden som gör det möjligt att se vilka poster som ändrats och vilka som misslyckats.",

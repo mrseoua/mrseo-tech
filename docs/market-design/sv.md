@@ -1,54 +1,57 @@
-# Sweden — Ukrainian master references (implementation brief)
-Baseline 0e51568338254816f994e429de9587fe143007ea. Reuse the existing shared DE/FR/IT/ES/NL native-market adapter. Existing Swedish service routing uses priority 140 and its own template; inspect and narrowly bypass only for native Swedish routes; ensure no duplicate title/description, canonical or rewrite handlers. Verify actual active UA routes and renderer availability in implementation; this is a proposed reference map based on the completed NL map, not visual QA.
+# Sweden — Ukrainian visual references
 
-| Proposed SV route | UA reference | Decision |
-|---|---|---|
-| /sv/seo/ | /seo/ | KEEP |
-| /sv/local-seo/ | /local-seo/ | KEEP |
-| /sv/ecommerce-seo/ | /ecommerce-seo/ | KEEP |
-| /sv/service-business-seo/ | /service-business-seo/ | KEEP |
-| /sv/international-seo/ | /international-seo/ | KEEP |
-| /sv/seo-audit/ | /seo-audit/ | KEEP |
-| /sv/google-ads/ | /google-ads/ | KEEP |
-| /sv/google-shopping/ | /google-shopping/ | KEEP |
-| /sv/local-google-ads/ | /local-google-ads/ | KEEP |
-| /sv/google-ads-audit/ | /seo-audit/ | KEEP |
-| /sv/merchant-center-help/ | /google-shopping/ | KEEP |
-| /sv/online-shop-development/ | /horoshop/ | KEEP |
-| /sv/woocommerce-shopify-stores/ | /landing-pages/ | KEEP |
-| /sv/store-conversion/ | /landing-pages/ | KEEP |
-| /sv/catalog-automation/ | /business-automation/ | KEEP |
-| /sv/store-migration/ | /landing-pages/ | KEEP |
-| /sv/website-design/ | /service-websites/ | KEEP |
-| /sv/service-websites/ | /local-business-websites/ | KEEP |
-| /sv/landing-pages/ | /landing-pages/ | KEEP |
-| /sv/corporate-websites/ | /corporate-websites/ | KEEP |
-| /sv/website-redesign/ | /corporate-websites/ | KEEP |
-| /sv/wordpress-care/ | /corporate-websites/ | KEEP |
-| /sv/website-speed-security/ | /corporate-websites/ | KEEP |
-| /sv/web-development/ | /web-development/ | KEEP |
-| /sv/web-applications/ | /web-applications/ | KEEP |
-| /sv/api-integrations/ | /api-integrations/ | KEEP |
-| /sv/analytics/ | /business-dashboards/ | KEEP |
-| /sv/seo-consulting/ | /seo-audit/ | PROPOSE ADD |
-| /sv/technical-seo/ | /seo-audit/ | PROPOSE ADD |
-| /sv/shopify-seo/ | /ecommerce-seo/ | PROPOSE ADD |
-| /sv/wordpress-seo/ | /ecommerce-seo/ | PROPOSE ADD |
-| /sv/white-label-seo/ | /service-business-seo/ | PROPOSE ADD |
-| /sv/performance-max/ | /performance-max/ | PROPOSE ADD |
-| /sv/shopify-development/ | /landing-pages/ | PROPOSE ADD |
-| /sv/woocommerce-development/ | /landing-pages/ | PROPOSE ADD |
-| /sv/wordpress-development/ | /wordpress-development/ | PROPOSE ADD |
-| /sv/websites-for-trades/ | /local-business-websites/ | PROPOSE ADD |
-| /sv/custom-software/ | /web-applications/ | PROPOSE ADD |
-| /sv/business-automation/ | /business-automation/ | PROPOSE ADD |
-| /sv/ai-agents/ | /ai-agents/ | PROPOSE ADD |
-| /sv/client-portals/ | /client-portals/ | PROPOSE ADD |
-| /sv/ga4-conversions/ | /business-dashboards/ | PROPOSE ADD |
-| /sv/ | / | Preserve Earth |
-| /sv/about/ | /about/ | Preserve |
-| /sv/contact/ | /contact/ | Preserve |
-| /sv/portfolio/ | /portfolio/ | Preserve |
-| /sv/privacy/ | /privacy/ | Preserve |
+Baseline `0e51568338254816f994e429de9587fe143007ea`. Swedish uses the existing native-market adapter and the active Ukrainian PHP renderers, artwork and motion. Every route below has an active Ukrainian comparison URL.
 
-All labels, scene text, SVG controls, nav, forms and metadata native Swedish. Keep original Ukrainian assets and five category planets; no new bespoke design. Reuse NL gate for all final SV routes and UA pairs at 360/390/1440 px; contrast >=4.5 normal/hover; reduced motion, links, reciprocal hreflang, sitemap, robots meta/header, form nonce/honeypot and non-SV regression. Known previous live failures: client-portals hreflang assertion and UA HTTP429; report separately, do not suppress or silently claim resolved. Draft only, explicit approval before merge.
+| Swedish route | Ukrainian reference | Renderer | Decision |
+|---|---|---|---|
+| /sv/seo/ | /seo/ | native UA interior and category orbit | KEEP |
+| /sv/local-seo/ | /local-seo/ | native SEO cluster reference family | KEEP |
+| /sv/ecommerce-seo/ | /ecommerce-seo/ | native SEO cluster reference family | KEEP |
+| /sv/service-business-seo/ | /service-business-seo/ | native SEO cluster reference family | KEEP |
+| /sv/international-seo/ | /international-seo/ | native SEO cluster reference family | KEEP |
+| /sv/seo-audit/ | /seo-audit/ | native SEO cluster reference family | KEEP |
+| /sv/seo-consulting/ | /seo-audit/ | native SEO cluster reference family | ADD |
+| /sv/technical-seo/ | /seo-audit/ | native SEO cluster reference family | ADD |
+| /sv/seo-relaunch/ | /corporate-websites/ | native commercial, archived redesign artwork | ADD |
+| /sv/shopify-seo/ | /ecommerce-seo/ | native SEO cluster reference family | ADD |
+| /sv/wordpress-seo/ | /ecommerce-seo/ | native SEO cluster reference family | ADD |
+| /sv/white-label-seo/ | /service-business-seo/ | native SEO cluster, original UA service artwork | ADD |
+| /sv/google-ads/ | /google-ads/ | native UA interior and category orbit | KEEP |
+| /sv/google-shopping/ | /google-shopping/ | native campaign renderer | KEEP |
+| /sv/local-google-ads/ | /local-google-ads/ | native campaign renderer | KEEP |
+| /sv/google-ads-audit/ | /seo-audit/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/merchant-center-help/ | /google-shopping/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/performance-max/ | /performance-max/ | native campaign renderer | ADD |
+| /sv/online-shop-development/ | /horoshop/ | native Ukrainian category orbit with Swedish service copy and artwork | KEEP |
+| /sv/woocommerce-shopify-stores/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/shopify-development/ | /landing-pages/ | native commercial renderer and archived storefront artwork | ADD |
+| /sv/woocommerce-development/ | /landing-pages/ | native commercial renderer and Ukrainian catalogue automation artwork | ADD |
+| /sv/store-conversion/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/catalog-automation/ | /business-automation/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/store-migration/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/website-design/ | /service-websites/ | native Ukrainian category orbit with Swedish service copy and artwork | KEEP |
+| /sv/service-websites/ | /local-business-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/landing-pages/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/corporate-websites/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/website-redesign/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/wordpress-care/ | /corporate-websites/ | native commercial renderer and archived WordPress maintenance artwork | KEEP |
+| /sv/website-speed-security/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/wordpress-development/ | /wordpress-development/ | native UA expansion renderer | ADD |
+| /sv/websites-for-trades/ | /local-business-websites/ | native commercial renderer, original UA service-business artwork with distinctive Swedish labels | ADD |
+| /sv/web-development/ | /web-development/ | native UA interior and category orbit | KEEP |
+| /sv/custom-software/ | /web-applications/ | native commercial renderer and closest service-specific artwork | ADD |
+| /sv/web-applications/ | /web-applications/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/api-integrations/ | /api-integrations/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/business-automation/ | /business-automation/ | native UA expansion renderer | ADD |
+| /sv/ai-agents/ | /ai-agents/ | native UA expansion renderer | ADD |
+| /sv/client-portals/ | /client-portals/ | native UA portal WebP scene and controls | ADD |
+| /sv/business-dashboards/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | ADD |
+| /sv/analytics/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /sv/ga4-conversions/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | ADD |
+| /sv/ | / | Native Earth and satellites | Preserve |
+| /sv/about/ | /about/ | Native About | Preserve |
+| /sv/contact/ | /contact/ | Native contact form | Preserve |
+| /sv/portfolio/ | /portfolio/ | Native Experience | Preserve |
+| /sv/privacy/ | /privacy/ | Native legal page | Preserve |
+
+The homepage uses the original 3D Earth. SEO, Google Ads, e-commerce, websites and web development retain their original category planets and interactive catalogues. The localization uses the same components for the Swedish scene text, form labels and keyboard controls. The browser gate compares the listed routes at 360, 390 and 1440 px.
