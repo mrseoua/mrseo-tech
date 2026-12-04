@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 852
+EXPECTED_PAGES = 870
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -391,7 +391,28 @@ DA_NATIVE_ADDITIONS = {
     'wordpress-development',
     'wordpress-seo',
 }
-FINAL_MARKETS = {"fi":"fi-FI","hu":"hu-HU","sk":"sk-SK","el":"el-GR","bg":"bg-BG","hr":"hr-HR"}
+FI_NATIVE_ADDITIONS = {
+    'ai-agents',
+    'business-automation',
+    'business-dashboards',
+    'client-portals',
+    'crm-development',
+    'custom-software',
+    'ga4-conversions',
+    'performance-max',
+    'seo-consulting',
+    'seo-relaunch',
+    'shopify-development',
+    'shopify-seo',
+    'technical-seo',
+    'websites-for-trades',
+    'white-label-seo',
+    'woocommerce-development',
+    'wordpress-development',
+    'wordpress-seo',
+}
+FI_MATCHED = DA_MATCHED
+FINAL_MARKETS = {"hu":"hu-HU","sk":"sk-SK","el":"el-GR","bg":"bg-BG","hr":"hr-HR"}
 DE_ALL_NEW = {
     "local-seo", "service-business-seo", "international-seo",
     "google-shopping", "local-google-ads", "google-ads-audit",
@@ -418,6 +439,8 @@ def native_service_alternates(slug):
         locales["sv-SE"] = "sv"
     if slug in DA_NATIVE_ADDITIONS:
         locales["da-DK"] = "da"
+    if slug in FI_NATIVE_ADDITIONS:
+        locales["fi-FI"] = "fi"
     return {code: f"{HOST}/{locale}/{slug}/" for code, locale in locales.items()}
 
 
@@ -452,6 +475,8 @@ def assert_paired_ru_pages(sitemap):
             expected["sv-SE"] = HOST + "/sv/" + slug + "/"
         if slug in DA_MATCHED:
             expected["da-DK"] = HOST + "/da/" + slug + "/"
+        if slug in FI_MATCHED:
+            expected["fi-FI"] = HOST + "/fi/" + slug + "/"
         if slug in OTHER_EU_MATCHED:
             for locale, code in FINAL_MARKETS.items():
                 expected[code] = HOST + "/" + locale + "/" + slug + "/"
@@ -658,6 +683,8 @@ if __name__ == "__main__":
                 expected["sv-SE"] = HOST + "/sv/" + slug + "/"
             if slug in DA_MATCHED:
                 expected["da-DK"] = HOST + "/da/" + slug + "/"
+            if slug in FI_MATCHED:
+                expected["fi-FI"] = HOST + "/fi/" + slug + "/"
             if slug in OTHER_EU_MATCHED:
                 for locale, code in FINAL_MARKETS.items():
                     expected[code] = HOST + "/" + locale + "/" + slug + "/"
@@ -687,6 +714,8 @@ if __name__ == "__main__":
                 expected["sv-SE"] = HOST + "/sv/" + slug + "/"
             if slug in DA_MATCHED:
                 expected["da-DK"] = HOST + "/da/" + slug + "/"
+            if slug in FI_MATCHED:
+                expected["fi-FI"] = HOST + "/fi/" + slug + "/"
             if slug in OTHER_EU_MATCHED:
                 for locale, code in FINAL_MARKETS.items():
                     expected[code] = HOST + "/" + locale + "/" + slug + "/"
@@ -753,6 +782,11 @@ if __name__ == "__main__":
         url = HOST + "/da/" + slug + "/"
         if url not in sitemap or sitemap[url].get("da-DK") != url:
             fail(f"Missing Danish canonical: {slug}")
+
+    for slug in DA_ALL_NEW | FI_NATIVE_ADDITIONS:
+        url = HOST + "/fi/" + slug + "/"
+        if url not in sitemap or sitemap[url].get("fi-FI") != url:
+            fail(f"Missing Finnish canonical: {slug}")
 
     for locale, code in FINAL_MARKETS.items():
         for slug in DA_ALL_NEW:

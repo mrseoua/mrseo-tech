@@ -32,8 +32,8 @@
   ],
   "pages": {
     "": {
-      "title": "Hakukoneoptimointi, Google Ads ja verkkokehitys Suomessa",
-      "description": "Hakukoneoptimointi, Google Ads ja verkkokehitys Suomessa. Jos kävijät eivät muutu tilauksiksi tai yhteydenotoiksi, lisämainonta ei aina auta.",
+      "title": "SEO, Google Ads ja verkkokehitys Suomen yrityksille",
+      "description": "SEO, Google Ads ja verkkokehitys Suomen yrityksille. Jos kävijät eivät muutu tilauksiksi tai yhteydenotoiksi, lisämainonta ei aina auta.",
       "eyebrow": "MRSEO.TECH",
       "headline": "Verkkosivusto on olemassa. <em>Mutta tuleeko asiakkaita?</em>",
       "lead": "Jos kävijät eivät muutu tilauksiksi tai yhteydenotoiksi, lisämainonta ei aina auta. Tutkimme löydettävyyden, ostotapahtumien mittauksen ja manuaaliset työvaiheet ennen ehdotuksia.",
@@ -647,7 +647,7 @@
       "title": "Tietosuoja ja yhteydenottotietojen käsittely",
       "description": "Näin käsittelemme MrSeo.techin yhteydenottolomakkeen tietoja.",
       "eyebrow": "TIETOSUOJA",
-      "headline": "Tietosuoja ja yhteydenotot",
+      "headline": "Näin käsittelemme tietojasi",
       "lead": "Näin käsittelemme MrSeo.techin yhteydenottolomakkeen tietoja.",
       "problems": [],
       "outcomes": [],
@@ -655,7 +655,7 @@
     }
   },
   "privacy": [
-    "Tietosuoja ja yhteydenotot",
+    "Näin käsittelemme tietojasi",
     "Näin käsittelemme MrSeo.techin yhteydenottolomakkeen tietoja.",
     "Toimitettavat tiedot",
     "Nimi, sähköpostiosoite, valinnainen verkkosivusto ja viesti. Väliaikaiset tekniset tiedot auttavat roskapostin torjunnassa.",
@@ -670,7 +670,7 @@
     "Lähettämällä lomakkeen annat tiedot vastaamista varten. Lisätietoja:"
   ],
   "market": {
-    "heading": "Hakukoneoptimointi, Google Ads ja verkkokehitys Suomessa",
+    "heading": "SEO, Google Ads ja verkkokehitys Suomen yrityksille",
     "description": "Jos kävijät eivät muutu tilauksiksi tai yhteydenotoiksi, lisämainonta ei aina auta. Tutkimme löydettävyyden, ostotapahtumien mittauksen ja manuaaliset työvaiheet ennen ehdotuksia.",
     "cta": "Kerro verkkosivustosi ongelmasta",
     "brief": "Kerro verkkosivustostasi tai työnkulustasi, kohdemarkkinasta ja konkreettisesta ongelmasta. Älä lähetä salasanoja.",

@@ -25,6 +25,7 @@ for locale,code in codes.items():
     for key in ("title","description","lead","intro","introText","risk","cta"):
         vals=[p[key] for p in pages.values()]
         assert len(set(vals))==19 and all(isinstance(v,str) and len(v.strip())>10 for v in vals),(locale,key)
+    native_routes = {"shopify-development", "woocommerce-development"} if locale == "fi" else set()
     for slug,p in pages.items():
         assert 70<len(p["description"])<=195,(locale,slug,"description")
         assert len(p["hero"])==2 and all(len(v)>8 for v in p["hero"]),(locale,slug,"hero")
@@ -33,7 +34,7 @@ for locale,code in codes.items():
         assert all(len(row[1])>12 for row in p["problems"]),(locale,slug,"problem body")
         assert len(p["example"])==4 and all(len(v)>5 for v in p["example"]),(locale,slug,"example")
         assert len(p["visual"])==len(set(p["visual"]))==3 and all(1<=len(v)<=8 for v in p["visual"]),(locale,slug,"visual")
-        assert all(row[0] in slugs|set(base["pages"]) and row[0]!=slug for row in p["related"]),(locale,slug,"related")
+        assert all(row[0] in slugs|set(base["pages"])|native_routes and row[0]!=slug for row in p["related"]),(locale,slug,"related")
         assert f".pl-art--{slug}" in read("assets/final-market-services.css"),(locale,slug,"art")
         all_titles.append(p["title"]);all_descriptions.append(p["description"]);all_leads.append(p["lead"])
     assert base["pages"]["google-ads"]["title"]!=pages["google-ads-audit"]["title"],locale
