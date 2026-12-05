@@ -195,10 +195,10 @@
     },
     "ecommerce-seo": {
       "title": "SEO para lojas online: categorias, filtros e produtos",
-      "description": "SEO para lojas online: categorias, filtros e produtos. Uma loja em WooCommerce, PrestaShop ou Shopify precisa de categorias, filtros e páginas de produto bem estruturados.",
+      "description": "SEO para lojas online: categorias, filtros e produtos. As lojas online precisam de categorias, filtros e páginas de produto bem estruturados.",
       "eyebrow": "SEO PARA LOJAS ONLINE",
       "headline": "Milhares de produtos. <em>Quantos são encontrados?</em>",
-      "lead": "Uma loja em WooCommerce, PrestaShop ou Shopify precisa de categorias, filtros e páginas de produto bem estruturados. Verificamos a configuração existente e não afirmamos qualquer parceria oficial com estas plataformas.",
+      "lead": "As lojas online precisam de categorias, filtros e páginas de produto bem estruturados. Verificamos o percurso do cliente e os dados que o site apresenta.",
       "problems": [
         [
           "Categorias pouco visíveis",
@@ -229,7 +229,7 @@
       ],
       "offer": {
         "title": "Diagnóstico por dados → Validação prática",
-        "intro": "Uma loja em WooCommerce, PrestaShop ou Shopify precisa de categorias, filtros e páginas de produto bem estruturados. Verificamos a configuração existente e não afirmamos qualquer parceria oficial com estas plataformas.",
+        "intro": "As lojas online precisam de categorias, filtros e páginas de produto bem estruturados. Verificamos o percurso do cliente e os dados que o site apresenta.",
         "items": [
           {
             "title": "Diagnóstico por dados",

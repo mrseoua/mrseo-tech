@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 888
+EXPECTED_PAGES = 906
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -345,7 +345,7 @@ RO_MATCHED = set(NL_MATCHED)
 RO_ALL_NEW = set(NL_ALL_NEW)
 CS_MATCHED = RO_MATCHED | {'ga4-conversions', 'business-dashboards'}
 CS_ALL_NEW = set(RO_ALL_NEW)
-PT_MATCHED = set(RO_MATCHED)
+PT_MATCHED = RO_MATCHED | {'ga4-conversions', 'business-dashboards'}
 PT_ALL_NEW = set(CS_ALL_NEW)
 SV_MATCHED = set(PT_MATCHED) | {'ga4-conversions', 'business-dashboards'}
 SV_ALL_NEW = set(PT_ALL_NEW)
@@ -368,7 +368,7 @@ SV_NATIVE_ADDITIONS = {
     'wordpress-development',
     'wordpress-seo',
 }
-OTHER_EU_MATCHED = set(PT_MATCHED)
+OTHER_EU_MATCHED = set(RO_MATCHED)
 DA_MATCHED = OTHER_EU_MATCHED | {'ga4-conversions', 'business-dashboards'}
 DA_ALL_NEW = set(SV_ALL_NEW)
 DA_NATIVE_ADDITIONS = {
@@ -418,6 +418,12 @@ CS_NATIVE_ADDITIONS = {
     'wordpress-development', 'websites-for-trades', 'custom-software', 'business-automation',
     'ai-agents', 'crm-development', 'client-portals', 'business-dashboards', 'ga4-conversions',
 }
+PT_NATIVE_ADDITIONS = {
+    'seo-consulting', 'technical-seo', 'seo-relaunch', 'shopify-seo', 'wordpress-seo',
+    'white-label-seo', 'performance-max', 'shopify-development', 'woocommerce-development',
+    'wordpress-development', 'websites-for-trades', 'custom-software', 'business-automation',
+    'ai-agents', 'crm-development', 'client-portals', 'business-dashboards', 'ga4-conversions',
+}
 FINAL_MARKETS = {"hu":"hu-HU","sk":"sk-SK","el":"el-GR","bg":"bg-BG","hr":"hr-HR"}
 DE_ALL_NEW = {
     "local-seo", "service-business-seo", "international-seo",
@@ -449,6 +455,8 @@ def native_service_alternates(slug):
         locales["fi-FI"] = "fi"
     if slug in CS_NATIVE_ADDITIONS:
         locales["cs-CZ"] = "cs"
+    if slug in PT_NATIVE_ADDITIONS:
+        locales["pt-PT"] = "pt"
     return {code: f"{HOST}/{locale}/{slug}/" for code, locale in locales.items()}
 
 
@@ -776,7 +784,7 @@ if __name__ == "__main__":
         if url not in sitemap or sitemap[url].get("cs-CZ") != url:
             fail(f"Missing Czech canonical: {slug}")
 
-    for slug in PT_ALL_NEW:
+    for slug in PT_ALL_NEW | PT_NATIVE_ADDITIONS:
         url = HOST + "/pt/" + slug + "/"
         if url not in sitemap or sitemap[url].get("pt-PT") != url:
             fail(f"Missing Portuguese canonical: {slug}")
