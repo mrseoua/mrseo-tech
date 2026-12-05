@@ -59,7 +59,7 @@
   },
   "ecommerce-seo": {
     "title": "SEO pentru magazine online: categorii, filtre și produse",
-    "description": "Optimizarea structurii magazinelor MerchantPro, Gomag, WooCommerce și a altor platforme după analiza reală.",
+    "description": "Verificăm categoriile, filtrele și paginile de produs înainte să recomandăm modificări pentru magazinul online.",
     "eyebrow": "SEO / MAGAZINE ONLINE",
     "headline": "Produsele sunt în magazin. <em>Dar apar în căutările de cumpărare?</em>",
     "lead": "Un catalog mare poate genera pagini duplicate sau categorii greu de descoperit. Verificăm structura, intențiile de căutare și filtrele înainte de a recomanda texte suplimentare.",
@@ -87,8 +87,8 @@
     ],
     "faq": [
       [
-        "Sunteți partener oficial MerchantPro sau Gomag?",
-        "Nu revendicăm un astfel de statut. Putem evalua limitările platformei folosite efectiv."
+        "Lucrați pe magazinul existent?",
+        "Verificăm ce modificări permite platforma înainte să stabilim lucrarea."
       ],
       [
         "Trebuie rescrise toate descrierile?",
@@ -265,8 +265,8 @@
         "Migrările se evaluează separat pentru date, URL-uri, redirecturi și continuitate."
       ],
       [
-        "Alegeți automat MerchantPro sau Gomag?",
-        "Nu. Platforma se alege în funcție de catalog, procese și posibilitățile de integrare."
+        "Cum alegem între Shopify și WooCommerce?",
+        "Comparăm cele două platforme pe catalog, procese și opțiunile de integrare."
       ]
     ],
     "offer": {
@@ -291,7 +291,7 @@
   },
   "about": {
     "title": "Despre MrSeo.tech: echipă de SEO și dezvoltare",
-    "description": "O echipă mică, cu zece ani de experiență în SEO, Google Ads, analiză și dezvoltare web.",
+    "description": "Cunoaște echipa MrSeo.tech și modul în care lucrăm la distanță din Ucraina pentru proiecte SEO, Google Ads și dezvoltare web.",
     "eyebrow": "MRSEO.TECH / ECHIPA",
     "headline": "Echipă mică. <em>Probleme reale rezolvate sistematic.</em>",
     "lead": "Lucrăm de la distanță din Ucraina și analizăm ce împiedică rezultatele afacerii înainte de a recomanda servicii. Nu promitem poziții garantate sau rezultate neverificabile.",
@@ -349,7 +349,7 @@
   },
   "portfolio": {
     "title": "Proiecte și experiență MrSeo.tech",
-    "description": "Exemple de site-uri din portofoliul public, fără rezultate confidențiale inventate sau clienți români presupuşi.",
+    "description": "Ce tipuri de proiecte acceptăm, cum validăm livrabilele și cum păstrăm confidențialitatea datelor în colaborările MrSeo.tech.",
     "eyebrow": "MRSEO.TECH / PROIECTE",
     "headline": "Domenii diferite. <em>Abordare adaptată problemei.</em>",
     "lead": "Prezentăm site-uri publice din portofoliul nostru pentru a arăta contextul proiectelor. Nu pretindem că sunt clienți români sau că anumite cifre au fost obținute fără dovezi.",

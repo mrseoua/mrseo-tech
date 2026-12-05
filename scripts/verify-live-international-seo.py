@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 906
+EXPECTED_PAGES = 924
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -341,7 +341,7 @@ NL_NATIVE_ADDITIONS = {
     'wordpress-development',
     'wordpress-seo',
 }
-RO_MATCHED = set(NL_MATCHED)
+RO_MATCHED = NL_MATCHED | {'ga4-conversions', 'business-dashboards'}
 RO_ALL_NEW = set(NL_ALL_NEW)
 CS_MATCHED = RO_MATCHED | {'ga4-conversions', 'business-dashboards'}
 CS_ALL_NEW = set(RO_ALL_NEW)
@@ -368,7 +368,7 @@ SV_NATIVE_ADDITIONS = {
     'wordpress-development',
     'wordpress-seo',
 }
-OTHER_EU_MATCHED = set(RO_MATCHED)
+OTHER_EU_MATCHED = set(NL_MATCHED)
 DA_MATCHED = OTHER_EU_MATCHED | {'ga4-conversions', 'business-dashboards'}
 DA_ALL_NEW = set(SV_ALL_NEW)
 DA_NATIVE_ADDITIONS = {
@@ -424,6 +424,7 @@ PT_NATIVE_ADDITIONS = {
     'wordpress-development', 'websites-for-trades', 'custom-software', 'business-automation',
     'ai-agents', 'crm-development', 'client-portals', 'business-dashboards', 'ga4-conversions',
 }
+RO_NATIVE_ADDITIONS = set(PT_NATIVE_ADDITIONS)
 FINAL_MARKETS = {"hu":"hu-HU","sk":"sk-SK","el":"el-GR","bg":"bg-BG","hr":"hr-HR"}
 DE_ALL_NEW = {
     "local-seo", "service-business-seo", "international-seo",
@@ -457,6 +458,8 @@ def native_service_alternates(slug):
         locales["cs-CZ"] = "cs"
     if slug in PT_NATIVE_ADDITIONS:
         locales["pt-PT"] = "pt"
+    if slug in RO_NATIVE_ADDITIONS:
+        locales["ro-RO"] = "ro"
     return {code: f"{HOST}/{locale}/{slug}/" for code, locale in locales.items()}
 
 
@@ -774,7 +777,9 @@ if __name__ == "__main__":
         if url not in sitemap or sitemap[url].get("nl-NL") != url:
             fail(f"Missing Dutch canonical: {slug}")
 
-    for slug in RO_ALL_NEW:
+    if sum(url.startswith(HOST + "/ro/") for url in sitemap) != 50:
+        fail("Incorrect Romanian sitemap coverage")
+    for slug in RO_ALL_NEW | RO_NATIVE_ADDITIONS:
         url = HOST + "/ro/" + slug + "/"
         if url not in sitemap or sitemap[url].get("ro-RO") != url:
             fail(f"Missing Romanian canonical: {slug}")

@@ -593,12 +593,12 @@ function mrseo_ro_service_part1(){return json_decode(<<<'MRSEO_RO_P1'
       [
         "google-ads",
         "Administrare Google Ads",
-        "Vezi serviciul complementar și lucrările pe care le include."
+        "Discută gestionarea contului după audit."
       ],
       [
-        "analytics",
-        "Analiză GA4",
-        "Vezi serviciul complementar și lucrările pe care le include."
+        "ga4-conversions",
+        "Configurare GA4 și conversii",
+        "Verifică cererile și achizițiile înregistrate."
       ]
     ],
     "cta": "Solicită auditul Google Ads"
@@ -692,13 +692,13 @@ function mrseo_ro_service_part1(){return json_decode(<<<'MRSEO_RO_P1'
     "related": [
       [
         "google-shopping",
-        "Google Shopping și Performance Max",
-        "Vezi serviciul complementar și lucrările pe care le include."
+        "Google Shopping pentru magazine online",
+        "Verifică produsele eligibile și cheltuielile pe grupuri."
       ],
       [
         "catalog-automation",
-        "Automatizarea catalogului de produse",
-        "Vezi serviciul complementar și lucrările pe care le include."
+        "Automatizarea catalogului",
+        "Păstrează sursa produselor actualizată."
       ]
     ],
     "cta": "Discută problemele Merchant Center"
