@@ -1693,8 +1693,8 @@
       "description": "API-integrációk és rendszerkapcsolatok: Az adatátadás szabályait, azonosítóit, hozzáférését és az ismételt feldolgozás biztonságát tervezzük.",
       "kicker": "API-INTEGRÁCIÓK ÉS AUTOMATIZÁLÁS",
       "hero": [
-        "API-integrációk és rendszerkapcsolatok.",
-        "Ne kelljen ugyanazt a rendelést többször rögzíteni."
+        "API-integráció.",
+        "Kapcsolja össze a rendszereit."
       ],
       "lead": "A webshop, CRM és számlázó között elakadhat az adatfolyam. A rendelkezésre álló interfészek alapján megtervezzük az átadandó mezőket, az azonosítókat, jogosultságokat és hibakezelést.",
       "intro": "Hol vész el adat vagy munkaidő?",
