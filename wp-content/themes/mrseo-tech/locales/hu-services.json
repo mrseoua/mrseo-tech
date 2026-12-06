@@ -49,7 +49,7 @@
       "Google Ads",
       "Hirdetések világos célokkal és ellenőrizhető méréssel.",
       "Google Ads kezelés",
-      "Google Shopping és Performance Max",
+      "Standard Google Shopping",
       "Google Ads helyi vállalkozásoknak",
       "Google Ads audit",
       "Google Merchant Center segítség"
@@ -76,10 +76,10 @@
       "Webfejlesztés",
       "Technikai megoldások és automatizált munkafolyamatok.",
       "WordPress karbantartás és támogatás",
-      "API-integrációk és automatizálás",
+      "API-integrációk és rendszerkapcsolatok",
       "Weboldal sebessége, biztonsága és hozzáférhetősége",
       "Egyedi webfejlesztés",
-      "Webalkalmazások, CRM és ügyfélportálok"
+      "Webalkalmazások, SaaS és MVP"
     ],
     "bottom": [
       "Nem találja a megfelelő szolgáltatást?",
@@ -93,7 +93,7 @@
       "description": "Helyi keresőoptimalizálás: Összekötjük a valós szolgáltatási területet, a helyi kereséseket és az ajánlatkérés útját.",
       "kicker": "HELYI KERESŐOPTIMALIZÁLÁS",
       "hero": [
-        "Helyi keresőoptimalizálás.",
+        "Helyi SEO.",
         "Megtalálják Önt a közelben kereső ügyfelek?"
       ],
       "lead": "Egy szegedi szerviznek nem országos látogatottságra, hanem a tényleges körzetéből érkező megkeresésekre van szüksége. A Google Cégprofilt, a helyi találatokat és a kapcsolatfelvétel útját vizsgáljuk.",
@@ -389,11 +389,11 @@
       "cta": "Tervezzen nemzetközi SEO-t"
     },
     "google-shopping": {
-      "title": "Google Shopping és Performance Max | MrSeo.tech",
-      "description": "Google Shopping és Performance Max: A Shopping-feed, a vásárlásmérés és a termékcsoportok gazdasági eredménye alapján tervezzük a kampányokat.",
+      "title": "Standard Google Shopping | MrSeo.tech",
+      "description": "Standard Google Shopping: A Shopping-feed, a vásárlásmérés és a termékcsoportok gazdasági eredménye alapján tervezzük a kampányokat.",
       "kicker": "GOOGLE SHOPPING ÉS PERFORMANCE MAX",
       "hero": [
-        "Google Shopping és Performance Max.",
+        "Standard Google Shopping.",
         "A termékhirdetés valóban nyereséget hoz?"
       ],
       "lead": "A forintban mért magas hirdetési bevétel nem azonos a nyereséggel. A termékadatokat, rendeléseket, költségeket és elérhető árrésadatokat együtt vizsgáljuk, mielőtt a költségkeretet növelnénk.",
@@ -777,8 +777,8 @@
       "related": [
         [
           "google-shopping",
-          "Google Shopping és Performance Max",
-          "A Shopping-feed, a vásárlásmérés és a termékcsoportok gazdasági eredménye alapján tervezzük a kampányokat."
+          "Standard Google Shopping",
+          "Termékcsoportok és kampánybeállítás a Merchant Center ellenőrzött adataiból."
         ],
         [
           "catalog-automation",
@@ -854,11 +854,11 @@
           "A választék, kontroll, üzemeltetés és költség alapján döntünk."
         ],
         [
-          "Barion vagy SimplePay beköthető?",
+          "Beköthető a választott fizetési szolgáltató?",
           "A szolgáltatói szerződést, platformot és technikai támogatást ellenőrizzük."
         ],
         [
-          "Lehet Foxpost vagy GLS szállítás?",
+          "Beállítható futár vagy csomagpontos átvétel?",
           "A megfelelő integrációt és feltételeket külön vizsgáljuk."
         ]
       ],
@@ -893,7 +893,7 @@
       "description": "Webáruház konverzióoptimalizálás: A termékoldalt, kosarat, szállítási feltételeket és vásárlásmérést a valós akadályok alapján javítjuk.",
       "kicker": "WEBÁRUHÁZ KONVERZIÓOPTIMALIZÁLÁS",
       "hero": [
-        "Webáruház konverzióoptimalizálás.",
+        "Webshop konverziók.",
         "Miért marad félbe a vásárlás?"
       ],
       "lead": "A több látogató nem oldja meg a bizonytalan termékválasztást, a későn látható szállítási díjat vagy a nehézkes mobil pénztárat. A vásárlói utat és mérési adatokat együtt vizsgáljuk.",
@@ -1077,7 +1077,7 @@
       "related": [
         [
           "api-integrations",
-          "API-integrációk és automatizálás",
+          "API-integrációk és rendszerkapcsolatok",
           "Az adatátadás szabályait, azonosítóit, hozzáférését és az ismételt feldolgozás biztonságát tervezzük."
         ],
         [
@@ -1281,9 +1281,9 @@
           "A keresési szándékra épülő szolgáltatásoldalakat, belső linkeket és ajánlatkérési útvonalat tervezzük."
         ],
         [
-          "website-design",
-          "Weboldalkészítés",
-          "Érthető és karbantartható weboldal."
+          "websites-for-trades",
+          "Építőipari weboldal",
+          "Kivitelezőknek készült szolgáltatási oldalak és ajánlatkérési folyamat."
         ]
       ],
       "cta": "Tervezzen szolgáltatói weboldalt"
@@ -1482,7 +1482,7 @@
         ],
         [
           "web-applications",
-          "Webalkalmazások, CRM és ügyfélportálok",
+          "Webalkalmazások, SaaS és MVP",
           "A felhasználók, adatmodell, hozzáférések és elfogadási feltételek alapján határoljuk le a fejlesztést."
         ]
       ],
@@ -1682,18 +1682,18 @@
         ],
         [
           "api-integrations",
-          "API-integrációk és automatizálás",
+          "API-integrációk és rendszerkapcsolatok",
           "Az adatátadás szabályait, azonosítóit, hozzáférését és az ismételt feldolgozás biztonságát tervezzük."
         ]
       ],
       "cta": "Kérjen WordPress-támogatást"
     },
     "api-integrations": {
-      "title": "API-integrációk és automatizálás | MrSeo.tech",
-      "description": "API-integrációk és automatizálás: Az adatátadás szabályait, azonosítóit, hozzáférését és az ismételt feldolgozás biztonságát tervezzük.",
+      "title": "API-integrációk és rendszerkapcsolatok | MrSeo.tech",
+      "description": "API-integrációk és rendszerkapcsolatok: Az adatátadás szabályait, azonosítóit, hozzáférését és az ismételt feldolgozás biztonságát tervezzük.",
       "kicker": "API-INTEGRÁCIÓK ÉS AUTOMATIZÁLÁS",
       "hero": [
-        "API-integrációk és automatizálás.",
+        "API-integrációk és rendszerkapcsolatok.",
         "Ne kelljen ugyanazt a rendelést többször rögzíteni."
       ],
       "lead": "A webshop, CRM és számlázó között elakadhat az adatfolyam. A rendelkezésre álló interfészek alapján megtervezzük az átadandó mezőket, az azonosítókat, jogosultságokat és hibakezelést.",
@@ -1754,7 +1754,7 @@
           "Nem mindig, engedélyezett export vagy webhook is lehet."
         ],
         [
-          "Billingo vagy Számlázz.hu integrálható?",
+          "Összekapcsolható a rendelés és a számlázás?",
           "A csomagot, interfészt, szerződést és hozzáférést előbb ellenőrizzük."
         ],
         [
@@ -1776,13 +1776,13 @@
       "risk": "A munka az interfésztől, jogosultságtól, adatminőségtől és szerződéstől függ. A számlázási és adózási szabályokat a vállalkozásnak kell igazolnia.",
       "related": [
         [
-          "catalog-automation",
-          "Termékkatalógus automatizálása",
-          "Stabil azonosítókat, mezőtérképet, frissítési szabályokat és hibakezelést határozunk meg."
+          "business-automation",
+          "Üzleti folyamatok automatizálása",
+          "A rendszerkapcsolat a teljes munkafolyamat részeként tervezhető."
         ],
         [
           "web-applications",
-          "Webalkalmazások, CRM és ügyfélportálok",
+          "Webalkalmazások, SaaS és MVP",
           "A felhasználók, adatmodell, hozzáférések és elfogadási feltételek alapján határoljuk le a fejlesztést."
         ]
       ],
@@ -1889,14 +1889,14 @@
       "cta": "Vizsgálja meg a sebességet és biztonságot"
     },
     "web-applications": {
-      "title": "Webalkalmazások, CRM és ügyfélportálok | MrSeo.tech",
-      "description": "Webalkalmazások, CRM és ügyfélportálok: A felhasználók, adatmodell, hozzáférések és elfogadási feltételek alapján határoljuk le a fejlesztést.",
+      "title": "Webalkalmazás, SaaS és MVP fejlesztése | MrSeo.tech",
+      "description": "Böngészőben futó üzleti alkalmazást és tesztelhető SaaS MVP-t készítünk, előre rögzített felhasználói folyamatokkal.",
       "kicker": "WEBALKALMAZÁSOK, CRM ÉS ÜGYFÉLPORTÁLOK",
       "hero": [
-        "Webalkalmazások, CRM és ügyfélportálok.",
-        "Kinőtte a vállalkozás a táblázatokat?"
+        "Webalkalmazás és MVP.",
+        "Az első változattól a használatig."
       ],
-      "lead": "Ajánlatok, munkalapok és ügyféladatok széttagolt tárolása lassítja a csapatot. Egy konkrét folyamatra tervezünk webalkalmazást, ellenőrizhető első verzióval, szerepkörökkel és integrációkkal.",
+      "lead": "Böngészőből működő alkalmazást vagy SaaS-termék első változatát készítjük el. Kijelöljük az induláshoz szükséges funkciókat, és próbaüzemben ellenőrizzük őket.",
       "intro": "Melyik munkafolyamat igényel saját alkalmazást?",
       "introText": "A felhasználók, adatmodell, hozzáférések és elfogadási feltételek alapján határoljuk le a fejlesztést.",
       "problems": [
@@ -1963,10 +1963,10 @@
         ]
       ],
       "example": [
-        "SZEMLÉLTETŐ PÉLDA",
-        "Egy szerviz több táblázatban követi a munkalapokat és ajánlatokat.",
-        "Szerepkörökkel és rendelésstátuszokkal tervezünk első portált.",
-        "Kiválasztott munkatársakkal teszteljük a fő folyamatokat."
+        "Szemléltető példa",
+        "Egy szolgáltató böngészős időpontfoglaló terméket indítana.",
+        "Elsőként a naptárat, a foglalást és a visszaigazolást készítjük el.",
+        "Próbaügyfelek útján ellenőrizzük a foglalást és a lemondást."
       ],
       "visual": [
         "FOLYAMAT",
@@ -1977,13 +1977,13 @@
       "related": [
         [
           "api-integrations",
-          "API-integrációk és automatizálás",
+          "API-integrációk és rendszerkapcsolatok",
           "Az adatátadás szabályait, azonosítóit, hozzáférését és az ismételt feldolgozás biztonságát tervezzük."
         ],
         [
-          "web-development",
-          "Egyedi webfejlesztés",
-          "A vállalkozásnak szükséges funkciók fejlesztése."
+          "custom-software",
+          "Egyedi szoftverfejlesztés",
+          "Belső munkafolyamatok és jóváhagyási szabályok fejlesztése."
         ]
       ],
       "cta": "Tervezze meg webalkalmazását"

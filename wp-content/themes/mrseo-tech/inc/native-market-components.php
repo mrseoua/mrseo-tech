@@ -3,27 +3,27 @@ if(!defined('ABSPATH'))exit;
 
 /** Locale adapters for markets sharing the native Ukrainian commercial templates. */
 function mrseo_native_market(){
- return in_array(mrseo_locale(),array('de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el'),true);
+ return in_array(mrseo_locale(),array('de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu'),true);
 }
 
 function mrseo_native_local($german,$french,$italian,$spanish,$dutch,$swedish,$danish,$finnish){
- return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,'es'=>$spanish,'nl'=>$dutch,'sv'=>$swedish,'da'=>$danish,'fi'=>$finnish,'cs'=>mrseo_cs_native_interface($german),'pt'=>mrseo_pt_native_interface($german),'ro'=>mrseo_ro_native_interface($german),'el'=>mrseo_el_native_interface($german),default=>$german};
+ return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,'es'=>$spanish,'nl'=>$dutch,'sv'=>$swedish,'da'=>$danish,'fi'=>$finnish,'cs'=>mrseo_cs_native_interface($german),'pt'=>mrseo_pt_native_interface($german),'ro'=>mrseo_ro_native_interface($german),'el'=>mrseo_el_native_interface($german),'hu'=>mrseo_hu_native_interface($german),default=>$german};
 }
 
 function mrseo_native_service_route(){
- return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route()||mrseo_nl_service_route()||mrseo_sv_service_route()||mrseo_da_service_route()||mrseo_fi_service_route()||mrseo_cs_service_route()||mrseo_pt_service_route()||mrseo_ro_service_route()||mrseo_el_service_route();
+ return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route()||mrseo_nl_service_route()||mrseo_sv_service_route()||mrseo_da_service_route()||mrseo_fi_service_route()||mrseo_cs_service_route()||mrseo_pt_service_route()||mrseo_ro_service_route()||mrseo_el_service_route()||mrseo_hu_service_route();
 }
 
 function mrseo_native_service_page($slug=null){
- return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),'es'=>mrseo_es_service_page($slug),'nl'=>mrseo_nl_service_page($slug),'sv'=>mrseo_sv_service_page($slug),'da'=>mrseo_da_service_page($slug),'fi'=>mrseo_fi_service_page($slug),'cs'=>mrseo_cs_service_page($slug),'pt'=>mrseo_pt_service_page($slug),'ro'=>mrseo_ro_service_page($slug),'el'=>mrseo_el_service_page($slug),default=>mrseo_de_service_page($slug)};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),'es'=>mrseo_es_service_page($slug),'nl'=>mrseo_nl_service_page($slug),'sv'=>mrseo_sv_service_page($slug),'da'=>mrseo_da_service_page($slug),'fi'=>mrseo_fi_service_page($slug),'cs'=>mrseo_cs_service_page($slug),'pt'=>mrseo_pt_service_page($slug),'ro'=>mrseo_ro_service_page($slug),'el'=>mrseo_el_service_page($slug),'hu'=>mrseo_hu_service_page($slug),default=>mrseo_de_service_page($slug)};
 }
 
 function mrseo_native_groups(){
- return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),'es'=>mrseo_es_native_groups(),'nl'=>mrseo_nl_native_groups(),'sv'=>mrseo_sv_native_groups(),'da'=>mrseo_da_native_groups(),'fi'=>mrseo_fi_native_groups(),'cs'=>mrseo_cs_native_groups(),'pt'=>mrseo_pt_native_groups(),'ro'=>mrseo_ro_native_groups(),'el'=>mrseo_el_native_groups(),default=>mrseo_de_native_groups()};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),'es'=>mrseo_es_native_groups(),'nl'=>mrseo_nl_native_groups(),'sv'=>mrseo_sv_native_groups(),'da'=>mrseo_da_native_groups(),'fi'=>mrseo_fi_native_groups(),'cs'=>mrseo_cs_native_groups(),'pt'=>mrseo_pt_native_groups(),'ro'=>mrseo_ro_native_groups(),'el'=>mrseo_el_native_groups(),'hu'=>mrseo_hu_native_groups(),default=>mrseo_de_native_groups()};
 }
 
 function mrseo_native_labels(){
- return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),'es'=>mrseo_es_native_labels(),'nl'=>mrseo_nl_native_labels(),'sv'=>mrseo_sv_native_labels(),'da'=>mrseo_da_native_labels(),'fi'=>mrseo_fi_native_labels(),'cs'=>mrseo_cs_native_labels(),'pt'=>mrseo_pt_native_labels(),'ro'=>mrseo_ro_native_labels(),'el'=>mrseo_el_native_labels(),default=>mrseo_de_labels()};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),'es'=>mrseo_es_native_labels(),'nl'=>mrseo_nl_native_labels(),'sv'=>mrseo_sv_native_labels(),'da'=>mrseo_da_native_labels(),'fi'=>mrseo_fi_native_labels(),'cs'=>mrseo_cs_native_labels(),'pt'=>mrseo_pt_native_labels(),'ro'=>mrseo_ro_native_labels(),'el'=>mrseo_el_native_labels(),'hu'=>mrseo_hu_native_labels(),default=>mrseo_de_labels()};
 }
 
 function mrseo_native_text($source){
@@ -34,7 +34,7 @@ function mrseo_native_text($source){
 }
 
 function mrseo_native_art_labels($slug){
- return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),'es'=>mrseo_es_art_labels($slug),'nl'=>mrseo_nl_art_labels($slug),'sv'=>mrseo_sv_art_labels($slug),'da'=>mrseo_da_art_labels($slug),'fi'=>mrseo_fi_art_labels($slug),'cs'=>mrseo_cs_art_labels($slug),'pt'=>mrseo_pt_art_labels($slug),'ro'=>mrseo_ro_art_labels($slug),'el'=>mrseo_el_art_labels($slug),default=>mrseo_de_art_labels($slug)};
+ return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),'es'=>mrseo_es_art_labels($slug),'nl'=>mrseo_nl_art_labels($slug),'sv'=>mrseo_sv_art_labels($slug),'da'=>mrseo_da_art_labels($slug),'fi'=>mrseo_fi_art_labels($slug),'cs'=>mrseo_cs_art_labels($slug),'pt'=>mrseo_pt_art_labels($slug),'ro'=>mrseo_ro_art_labels($slug),'el'=>mrseo_el_art_labels($slug),'hu'=>mrseo_hu_art_labels($slug),default=>mrseo_de_art_labels($slug)};
 }
 
 function mrseo_native_service_label($slug){
@@ -124,6 +124,7 @@ function mrseo_native_master_copy($slug,$art){
   'pt'=>isset(mrseo_pt_legacy_service_data()[$slug]),
   'ro'=>isset(mrseo_ro_legacy_service_data()[$slug]),
   'el'=>isset(mrseo_el_legacy_service_data()[$slug]),
+  'hu'=>isset(mrseo_hu_legacy_service_data()[$slug]),
   default=>false,
  };
  return array(
@@ -244,4 +245,25 @@ function mrseo_native_language_destination($slug,$lang){
   return mrseo_i18n_exact_url($lang,$fallback);
  }
  return mrseo_i18n_exact_url($lang,'');
+}
+
+/**
+ * Point the published legacy EU fragments at their equivalent native sections.
+ * The aliases carry no styles and preserve the original Ukrainian markup.
+ */
+function mrseo_native_preserve_legacy_fragments(string $html): string {
+ $targets=match(mrseo_slug()){
+  'seo','ecommerce-seo','seo-audit','google-ads','analytics','web-development','website-design','online-shop-development'=>array(
+   'eu-checks'=>'<section\b[^>]*data-ua-stage="problems"[^>]*>',
+   'eu-diagnostic'=>'<section\b[^>]*data-ua-stage="work"[^>]*>',
+  ),
+  'about'=>array('eu-checks'=>'<section\b[^>]*class="about-method"[^>]*>','eu-diagnostic'=>'<section\b[^>]*class="about-fit"[^>]*>'),
+  'portfolio'=>array('eu-checks'=>'<section\b[^>]*class="mx-wrap mx-policy"[^>]*>','eu-diagnostic'=>'<section\b[^>]*class="mx-wrap mx-skills"[^>]*>'),
+  'contact'=>array('eu-contact-form'=>'<form\b[^>]*id="contact-form"[^>]*>'),
+  default=>array(),
+ };
+ foreach($targets as $id=>$target){
+  $html=preg_replace('~'.$target.'~','$0<span id="'.$id.'" aria-hidden="true"></span>',$html,1);
+ }
+ return $html;
 }
