@@ -34,12 +34,12 @@ add_filter('pre_get_document_title',function($title){
     return stripos($page['title'],'MrSeo.tech')!==false?$page['title']:$page['title'].' | MrSeo.tech';
 },140);
 add_action('wp_head',function(){
-    if(!mrseo_eu_route() || mrseo_slug()==='privacy' || mrseo_fr_service_route() || mrseo_it_service_route() || mrseo_es_service_route() || mrseo_nl_service_route() || mrseo_sv_service_route() || mrseo_da_service_route() || mrseo_fi_service_route() || mrseo_cs_service_route() || mrseo_pt_service_route() || mrseo_ro_service_route() || mrseo_el_service_route())return;
+    if(!mrseo_eu_route() || mrseo_slug()==='privacy' || mrseo_fr_service_route() || mrseo_it_service_route() || mrseo_es_service_route() || mrseo_nl_service_route() || mrseo_sv_service_route() || mrseo_da_service_route() || mrseo_fi_service_route() || mrseo_cs_service_route() || mrseo_pt_service_route() || mrseo_ro_service_route() || mrseo_el_service_route() || mrseo_hu_service_route())return;
     $page=mrseo_eu_page();
     if($page)echo '<meta name="description" content="'.esc_attr($page['description']).'">'."\n";
 },5);
 add_action('wp_enqueue_scripts',function(){
-    if(!mrseo_eu_route()||in_array(mrseo_locale(),array('fr','it','es','nl','sv','da','fi','cs','pt','ro','el'),true))return;
+    if(!mrseo_eu_route()||in_array(mrseo_locale(),array('fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu'),true))return;
     // The homepage is rendered by the same orbit-lab.php as UA/RU/EN/PL/DE.
     // Never load the legacy EU landing stylesheet there: its global heading,
     // background and link rules alter the approved shared homepage styling.

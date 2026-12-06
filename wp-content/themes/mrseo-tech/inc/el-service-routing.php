@@ -17,32 +17,11 @@ add_action('init',function(){
 },11);
 add_filter('pre_handle_404',function($pre){return mrseo_el_service_route()?true:$pre;},135);
 add_filter('redirect_canonical',function($canonical){return mrseo_el_service_route()?false:$canonical;},135);
-/**
- * Point the published generic Greek fragments at their equivalent native sections.
- * The aliases carry no styles and preserve the original Ukrainian markup.
- */
-function mrseo_el_preserve_legacy_fragments(string $html): string {
- $targets=match(mrseo_slug()){
-  'seo','ecommerce-seo','seo-audit','google-ads','analytics','web-development','website-design','online-shop-development'=>array(
-   'eu-checks'=>'<section\b[^>]*data-ua-stage="problems"[^>]*>',
-   'eu-diagnostic'=>'<section\b[^>]*data-ua-stage="work"[^>]*>',
-  ),
-  'about'=>array('eu-checks'=>'<section\b[^>]*class="about-method"[^>]*>','eu-diagnostic'=>'<section\b[^>]*class="about-fit"[^>]*>'),
-  'portfolio'=>array('eu-checks'=>'<section\b[^>]*class="mx-wrap mx-policy"[^>]*>','eu-diagnostic'=>'<section\b[^>]*class="mx-wrap mx-skills"[^>]*>'),
-  'contact'=>array('eu-contact-form'=>'<form\b[^>]*id="contact-form"[^>]*>'),
-  default=>array(),
- };
- foreach($targets as $id=>$target){
-  $html=preg_replace('~'.$target.'~','$0<span id="'.$id.'" aria-hidden="true"></span>',$html,1);
- }
- return $html;
-}
-
 add_filter('template_include',function($template){
  if(mrseo_locale()!=='el')return $template;
  $slug=mrseo_slug();
  if(in_array($slug,array('seo','ecommerce-seo','seo-audit','google-ads','analytics','web-development','website-design','online-shop-development','about','contact','portfolio'),true)){
-  ob_start('mrseo_el_preserve_legacy_fragments');
+  ob_start('mrseo_native_preserve_legacy_fragments');
  }
  if(!mrseo_el_service_route()){
   if(!mrseo_eu_route())return $template;

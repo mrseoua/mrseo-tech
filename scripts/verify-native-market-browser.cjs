@@ -6,7 +6,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const market = process.env.MRSEO_NATIVE_MARKET;
-assert(['de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el'].includes(market));
+assert(['de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu'].includes(market));
 const prefix = '/'+market+'/';
 const href = (slug) => prefix+(slug ? slug+'/' : '');
 const shotPrefix = market+'-';
@@ -20,7 +20,7 @@ const routes = [...referenceMap.matchAll(new RegExp('^\\| ('+prefix+'[^ ]*) \\| 
 const commercial = routes.slice(0, -5).map(([route]) => route);
 const hubs = new Set(['seo','google-ads','website-design','online-shop-development','web-development'].map(href));
 const widths = [360, 390, 1440];
-assert.equal(routes.length, {de:53,fr:54,it:56,es:59,nl:55,sv:49,da:50,fi:50,cs:50,pt:50,ro:50,el:50}[market]);
+assert.equal(routes.length, {de:53,fr:54,it:56,es:59,nl:55,sv:49,da:50,fi:50,cs:50,pt:50,ro:50,el:50,hu:50}[market]);
 assert.equal(new Set(routes.map(([route]) => route)).size, routes.length);
 assert.equal(commercial.length, routes.length-5);
 assert([0,1,2,3].includes(shard));
@@ -36,16 +36,34 @@ async function capture(page, route, name) {
     const links = (selector) => [...document.querySelectorAll(selector)].map(a => a.pathname);
     const values = [...main.querySelectorAll('svg text,[aria-label],[alt],[data-detail],[data-puc-caption]')].flatMap(el =>
       [el.matches('text') ? el.textContent : '', ...['aria-label','alt','data-detail','data-puc-caption'].map(k => el.getAttribute(k) || '')]);
+    const localizedText = main.innerText + ' ' + values.join(' ');
+    const foreignText = localizedText.match(/\p{Script=Cyrillic}+/gu);
+    const hungarianFallback = document.documentElement.lang === 'hu-HU'
+      && localizedText.match(/Planen Sie einen Onlineshop|Beschreiben Sie Ihr Sortiment|Kundenportal mit Dokumenten|Unser Ansatz/);
+    const heading = main.querySelector('h1');
+    const splitHeadingWords = [];
+    if (document.documentElement.lang === 'hu-HU' && heading) {
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const word of node.data.matchAll(/\p{L}{4,}/gu)) {
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          const lines = new Set(Array.from(range.getClientRects(), rect => rect.top));
+          if (lines.size > 1) splitHeadingWords.push(word[0]);
+        }
+      }
+    }
     return {
       lang: document.documentElement.lang, h1: document.querySelectorAll('h1').length,
-      title: document.title, heading: main.querySelector('h1')?.innerText,
+      title: document.title, heading: heading?.innerText, splitHeadingWords,
       descriptions: [...document.querySelectorAll('meta[name="description"]')].map(el => el.content),
       canonical: [...document.querySelectorAll('link[rel=canonical]')].map(el => el.href),
       robots: document.querySelector('meta[name=robots]')?.content,
       alternates: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(el => [el.hreflang, el.href]),
       overflow: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - innerWidth,
       native: !!main.querySelector(selectors) || !!main.querySelector('form'),
-      foreignText: (main.innerText + ' ' + values.join(' ')).match(/\p{Script=Cyrillic}+/gu),
+      foreignText: foreignText ?? (hungarianFallback || null),
       satellites: links('.pt-node[href]'), catalog: links('.category-tile a[href]'),
       menu: links('[data-ua-mega] .mrseo-catalog-parent,[data-ua-mega] .mrseo-catalog-link'),
       texture: main.querySelector('.pt-globe')?.dataset.earthSrc,
@@ -151,6 +169,7 @@ async function run() {
           for(const text of [ours.robots,ours.robotsHeader]) assert(/noindex/i.test(text)&&/nofollow/i.test(text));
           assert(ours.native&&ours.overflow<=3,'Native page geometry');
           assert.equal(ours.foreignText,null,'Untranslated content: '+ours.foreignText?.join(' '));
+          if (market==='hu') assert.deepEqual(ours.splitHeadingWords,[],'Hungarian heading breaks inside a word');
           assert.deepEqual([...new Set(ours.menu)].sort(),[...commercial].sort(),'Native localized catalogue');
           assert.equal(ours.menu.length,commercial.length);
           if(commercial.includes(route)){

@@ -132,6 +132,9 @@ const measure=page=>page.evaluate(()=>{
   await b.goto(origin+'/el/',{waitUntil:'load'});
   assert.equal(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),false,'Greek compact mobile call action');
   assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'Greek mobile messenger action missing');
+  await b.goto(origin+'/hu/',{waitUntil:'load'});
+  assert.equal(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),false,'Hungarian compact mobile call action');
+  assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'Hungarian mobile messenger action missing');
   await b.goto(origin+'/hr/',{waitUntil:'load'});
   assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),'Other foreign locale phone action unexpectedly removed');
  }finally{await browser.close();}

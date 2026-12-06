@@ -9,6 +9,7 @@ function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/'
 require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
+ if($lang==='hu'&&function_exists('mrseo_hu_service_page')&&mrseo_hu_service_page($slug))return mrseo_i18n_exact_url('hu',$slug);
  if($lang==='el'&&function_exists('mrseo_el_service_page')&&mrseo_el_service_page($slug))return mrseo_i18n_exact_url('el',$slug);
  if($lang==='ro'&&function_exists('mrseo_ro_service_page')&&mrseo_ro_service_page($slug))return mrseo_i18n_exact_url('ro',$slug);
  if($lang==='pt'&&function_exists('mrseo_pt_service_page')&&mrseo_pt_service_page($slug))return mrseo_i18n_exact_url('pt',$slug);

@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 942
+EXPECTED_PAGES = 960
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -426,6 +426,7 @@ PT_NATIVE_ADDITIONS = {
 }
 RO_NATIVE_ADDITIONS = set(PT_NATIVE_ADDITIONS)
 EL_NATIVE_ADDITIONS = set(PT_NATIVE_ADDITIONS)
+HU_NATIVE_ADDITIONS = set(PT_NATIVE_ADDITIONS)
 FINAL_MARKETS = {"hu":"hu-HU","sk":"sk-SK","el":"el-GR","bg":"bg-BG","hr":"hr-HR"}
 DE_ALL_NEW = {
     "local-seo", "service-business-seo", "international-seo",
@@ -463,6 +464,8 @@ def native_service_alternates(slug):
         locales["ro-RO"] = "ro"
     if slug in EL_NATIVE_ADDITIONS:
         locales["el-GR"] = "el"
+    if slug in HU_NATIVE_ADDITIONS:
+        locales["hu-HU"] = "hu"
     return {code: f"{HOST}/{locale}/{slug}/" for code, locale in locales.items()}
 
 
@@ -818,6 +821,13 @@ if __name__ == "__main__":
         url = HOST + "/el/" + slug + "/"
         if url not in sitemap or sitemap[url].get("el-GR") != url:
             fail(f"Missing Greek canonical: {slug}")
+
+    if sum(url.startswith(HOST + "/hu/") for url in sitemap) != 50:
+        fail("Incorrect Hungarian sitemap coverage")
+    for slug in HU_NATIVE_ADDITIONS:
+        url = HOST + "/hu/" + slug + "/"
+        if url not in sitemap or sitemap[url].get("hu-HU") != url:
+            fail(f"Missing Hungarian canonical: {slug}")
 
     for locale, code in FINAL_MARKETS.items():
         for slug in DA_ALL_NEW:

@@ -195,10 +195,10 @@
     },
     "ecommerce-seo": {
       "title": "Webáruház SEO: kategóriák, szűrők és termékoldalak",
-      "description": "Webáruház SEO: kategóriák, szűrők és termékoldalak. Egy Shoprenter, UNAS vagy WooCommerce webáruház kategóriáinak és szűrőinek jól kell működniük.",
+      "description": "Webáruház SEO: kategóriák, szűrők és termékoldalak. A kategóriaszerkezetet, a szűrési szabályokat és a termékek elérhetőségét ellenőrizzük.",
       "eyebrow": "WEBÁRUHÁZ SEO",
       "headline": "Sok termék van. <em>De megtalálják a vásárlók?</em>",
-      "lead": "Egy Shoprenter, UNAS vagy WooCommerce webáruház kategóriáinak és szűrőinek jól kell működniük. A tényleges beállítást vizsgáljuk, és nem állítunk hivatalos partnerséget.",
+      "lead": "Megvizsgáljuk a kategóriák és szűrők működését, valamint a platformon elérhető technikai beállításokat.",
       "problems": [
         [
           "Gyenge kategórialáthatóság",
@@ -223,13 +223,13 @@
       ],
       "faq": [
         [
-          "Csak a Shoprenterrel foglalkoznak?",
-          "Nem. A használt rendszert és annak technikai korlátait vizsgáljuk."
+          "Milyen platformon végezhető el a javítás?",
+          "A használt rendszer beállításai és az elérhető hozzáférések alapján mérjük fel."
         ]
       ],
       "offer": {
         "title": "A tények ellenőrzése → Eredmények visszamérése",
-        "intro": "Egy Shoprenter, UNAS vagy WooCommerce webáruház kategóriáinak és szűrőinek jól kell működniük. A tényleges beállítást vizsgáljuk, és nem állítunk hivatalos partnerséget.",
+        "intro": "Megvizsgáljuk a kategóriák és szűrők működését, valamint a platformon elérhető technikai beállításokat.",
         "items": [
           {
             "title": "A tények ellenőrzése",
@@ -647,7 +647,7 @@
       "title": "Adatvédelem és a kapcsolati adatok kezelése",
       "description": "Így kezeljük a MrSeo.tech kapcsolatfelvételi űrlapján elküldött adatokat.",
       "eyebrow": "ADATVÉDELEM",
-      "headline": "Adatvédelem és kapcsolatfelvétel",
+      "headline": "Hogyan kezeljük az adatokat?",
       "lead": "Így kezeljük a MrSeo.tech kapcsolatfelvételi űrlapján elküldött adatokat.",
       "problems": [],
       "outcomes": [],
@@ -655,7 +655,7 @@
     }
   },
   "privacy": [
-    "Adatvédelem és kapcsolatfelvétel",
+    "Hogyan kezeljük az adatokat?",
     "Így kezeljük a MrSeo.tech kapcsolatfelvételi űrlapján elküldött adatokat.",
     "Megadott adatok",
     "Név, e-mail-cím, opcionális weboldal és üzenet. Ideiglenes technikai adatok segítenek a kéretlen üzenetek kiszűrésében.",
