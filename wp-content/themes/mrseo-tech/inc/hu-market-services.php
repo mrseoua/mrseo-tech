@@ -10,7 +10,7 @@ function mrseo_hu_market_services(){
     "description": "Felmérjük, hol veszíti el weboldala a releváns keresőforgalmat, majd a technikai javításokat és a tartalmi munkát üzleti célokhoz kötjük.",
     "kicker": "Folyamatos SEO",
     "hero": [
-      "SEO vállalkozásoknak.",
+      "SEO cégeknek.",
       "Több releváns érdeklődő."
     ],
     "lead": "Felmérjük, hol veszíti el weboldala a releváns keresőforgalmat, majd a technikai javításokat és a tartalmi munkát üzleti célokhoz kötjük.",
@@ -2465,7 +2465,7 @@ function mrseo_hu_market_services(){
     "kicker": "Standard Shopping",
     "hero": [
       "Google Shopping.",
-      "Átlátható termékhirdetések."
+      "Látható termékek."
     ],
     "lead": "Standard Shopping kampányokat építünk és kezelünk Merchant Center-termékadatokból, egyértelmű termékcsoportokkal és előre egyeztetett költési szabályokkal.",
     "intro": "A termékfeeden alapuló kampányok külön kezelése.",
