@@ -16,7 +16,7 @@ function mrseo_final_market_slugs($locale=null){return array_keys(mrseo_final_ma
 function mrseo_final_market_page($slug=null,$locale=null){return mrseo_final_market_data($locale)['pages'][$slug??mrseo_slug()]??null;}
 function mrseo_final_market_route(){
  $locale=mrseo_locale();$slug=mrseo_slug();
- if($locale==='fi')return false;
+ if(in_array($locale,array('fi','el'),true))return false;
  if(!in_array($slug,mrseo_final_market_slugs($locale),true))return false;
  return trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/')===$locale.'/'.$slug;
 }
@@ -31,7 +31,7 @@ function mrseo_final_market_routes(){
 function mrseo_final_market_alternates($slug){$out=array();foreach(mrseo_final_market_codes() as $locale=>$code)if(in_array($slug,mrseo_final_market_slugs($locale),true))$out[$locale]=$slug;return $out;}
 add_action('init',function(){
  foreach(mrseo_final_market_codes() as $locale=>$code){
-  if($locale==='fi')continue;
+  if(in_array($locale,array('fi','el'),true))continue;
   $slugs=mrseo_final_market_slugs($locale);if(!$slugs)continue;
   $part=implode('|',array_map('preg_quote',$slugs));
   add_rewrite_rule('^'.$locale.'/('.$part.')/?$','index.php?mrseo_lang='.$locale.'&mrseo_service=$matches[1]','top');
