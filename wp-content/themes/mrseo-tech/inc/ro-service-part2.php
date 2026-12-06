@@ -193,12 +193,12 @@ function mrseo_ro_service_part2(){return json_decode(<<<'MRSEO_RO_P2'
       [
         "service-business-seo",
         "SEO pentru firme de servicii",
-        "Vezi serviciul complementar și lucrările pe care le include."
+        "Alege paginile în funcție de ce caută clienții."
       ],
       [
-        "website-design",
-        "Creare site-uri web",
-        "Vezi serviciul complementar și lucrările pe care le include."
+        "websites-for-trades",
+        "Site-uri pentru firme de construcții",
+        "Prezintă lucrările și primește cereri de ofertă."
       ]
     ],
     "cta": "Discută site-ul pentru servicii"
@@ -604,12 +604,12 @@ function mrseo_ro_service_part2(){return json_decode(<<<'MRSEO_RO_P2'
     "cta": "Discută mentenanța WordPress"
   },
   "api-integrations": {
-    "title": "Integrări API și automatizări | MrSeo.tech",
+    "title": "Integrări API și schimb de date între sisteme | MrSeo.tech",
     "description": "Integrări API și automatizări: conectare CRM, magazine și sisteme externe, sincronizare date, validare și monitorizarea erorilor.",
     "kicker": "INTEGRĂRI API ȘI AUTOMATIZĂRI",
     "hero": [
-      "Integrări API și automatizări.",
-      "Elimină introducerea repetată a datelor."
+      "Integrări API între sisteme.",
+      "Fără să introduci aceleași date de două ori."
     ],
     "lead": "Conectăm site-uri, magazine, CRM-uri și servicii externe prin interfețe disponibile. Definim ce date circulă, când, cu ce permisiuni și ce se întâmplă dacă transferul eșuează.",
     "intro": "Unde se repetă sau se pierd datele?",
@@ -692,13 +692,13 @@ function mrseo_ro_service_part2(){return json_decode(<<<'MRSEO_RO_P2'
     "related": [
       [
         "catalog-automation",
-        "Automatizarea catalogului de produse",
-        "Vezi serviciul complementar și lucrările pe care le include."
+        "Automatizarea catalogului",
+        "Sincronizează produsele și stocurile."
       ],
       [
-        "web-applications",
-        "Aplicații web, CRM și portaluri",
-        "Vezi serviciul complementar și lucrările pe care le include."
+        "business-automation",
+        "Automatizarea proceselor",
+        "Organizează aprobările și excepțiile."
       ]
     ],
     "cta": "Discută integrarea sistemelor"
@@ -804,14 +804,14 @@ function mrseo_ro_service_part2(){return json_decode(<<<'MRSEO_RO_P2'
     "cta": "Discută optimizarea tehnică"
   },
   "web-applications": {
-    "title": "Aplicații web, CRM și portaluri | MrSeo.tech",
-    "description": "Dezvoltare aplicații web, CRM și portaluri: analiză de proces, roluri, fluxuri, integrări și MVP verificabil.",
+    "title": "Dezvoltare de aplicații web, SaaS și MVP | MrSeo.tech",
+    "description": "Dezvoltăm aplicații web, produse SaaS și versiuni pilot pentru utilizatori reali. Stabilim traseele, accesul și criteriile de verificare înainte de predare.",
     "kicker": "APLICAȚII WEB, CRM ȘI PORTALURI",
     "hero": [
-      "Aplicații web, CRM și portaluri.",
-      "Transformă procesele într-un sistem."
+      "Aplicații web și SaaS.",
+      "Testează produsul cu utilizatori reali."
     ],
-    "lead": "Dezvoltăm aplicații web și portaluri pentru procese definite: solicitări, roluri, stări, documente și integrări. Începem cu un flux esențial, nu cu o listă nelimitată de funcții.",
+    "lead": "Construim aplicații web și produse SaaS cu o primă versiune care poate fi încercată de utilizatori. Definim traseul, datele și criteriile pentru etapa următoare.",
     "intro": "Ce activitate merită transformată într-un sistem?",
     "introText": "Definim utilizatorii, regulile și rezultatele măsurabile ale primului modul.",
     "problems": [

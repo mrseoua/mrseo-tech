@@ -40,7 +40,7 @@ function mrseo_ua_v2_result($detail){
  <?php
 }
 function mrseo_ua_v2_catalog($key,$nested=false){
- if(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl','sv','da','fi','cs','pt'),true)){
+ if(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro'),true)){
   $native=mrseo_native_market();
   $items=$native?mrseo_native_category_items($key):mrseo_pl_category_items($key);
   unset($items[mrseo_slug()]);

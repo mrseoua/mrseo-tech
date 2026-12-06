@@ -9,6 +9,7 @@ function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/'
 require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
+ if($lang==='ro'&&function_exists('mrseo_ro_service_page')&&mrseo_ro_service_page($slug))return mrseo_i18n_exact_url('ro',$slug);
  if($lang==='pt'&&function_exists('mrseo_pt_service_page')&&mrseo_pt_service_page($slug))return mrseo_i18n_exact_url('pt',$slug);
  if($lang==='cs'&&function_exists('mrseo_cs_service_page')&&mrseo_cs_service_page($slug))return mrseo_i18n_exact_url('cs',$slug);
  if($lang==='fi'&&function_exists('mrseo_fi_service_page')&&mrseo_fi_service_page($slug))return mrseo_i18n_exact_url('fi',$slug);
@@ -45,11 +46,6 @@ function mrseo_url($slug='',$lang=null){
  if($lang==='ru' && function_exists('mrseo_ru_website_slugs')
      && in_array($slug,mrseo_ru_website_slugs(),true))
   return mrseo_i18n_exact_url('ru',$slug);
- // Completed Romanian services must keep exact URL paths.
- if($lang==='ro' && function_exists('mrseo_ro_service_slugs')
-    && in_array($slug,mrseo_ro_service_slugs(),true)
-    && ($lang===mrseo_locale() || !function_exists('mrseo_i18n_matching_slug')))
-  return mrseo_i18n_exact_url('ro',$slug);
 
  // Final six markets have actual service landings, not fallback parents.
  if(function_exists('mrseo_final_market_slugs') && in_array($slug,mrseo_final_market_slugs($lang),true)
@@ -119,7 +115,6 @@ function mrseo_url($slug='',$lang=null){
     && !($lang==='it' && function_exists('mrseo_it_service_slugs') && in_array($slug,mrseo_it_service_slugs(),true))
     && !($lang==='es' && function_exists('mrseo_es_service_slugs') && in_array($slug,mrseo_es_service_slugs(),true))
      && !($lang==='nl' && function_exists('mrseo_nl_service_slugs') && in_array($slug,mrseo_nl_service_slugs(),true))
-     && !($lang==='ro' && function_exists('mrseo_ro_service_slugs') && in_array($slug,mrseo_ro_service_slugs(),true))
      && !($lang==='sv' && function_exists('mrseo_sv_service_slugs') && in_array($slug,mrseo_sv_service_slugs(),true))
      && !($lang==='da' && function_exists('mrseo_da_service_slugs') && in_array($slug,mrseo_da_service_slugs(),true))
       && !(function_exists('mrseo_final_market_slugs') && in_array($slug,mrseo_final_market_slugs($lang),true))){
@@ -135,7 +130,6 @@ function mrseo_url($slug='',$lang=null){
       || ($lang==='it' && function_exists('mrseo_it_service_slugs') && in_array($slug,mrseo_it_service_slugs(),true))
       || ($lang==='es' && function_exists('mrseo_es_service_slugs') && in_array($slug,mrseo_es_service_slugs(),true))
        || ($lang==='nl' && function_exists('mrseo_nl_service_slugs') && in_array($slug,mrseo_nl_service_slugs(),true))
-       || ($lang==='ro' && function_exists('mrseo_ro_service_slugs') && in_array($slug,mrseo_ro_service_slugs(),true))
        || ($lang==='sv' && function_exists('mrseo_sv_service_slugs') && in_array($slug,mrseo_sv_service_slugs(),true))
        || ($lang==='da' && function_exists('mrseo_da_service_slugs') && in_array($slug,mrseo_da_service_slugs(),true))
         || (function_exists('mrseo_final_market_slugs') && in_array($slug,mrseo_final_market_slugs($lang),true)))){
