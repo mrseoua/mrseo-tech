@@ -1,57 +1,58 @@
-# Greece — proposed Ukrainian master references
-Baseline dcdc4a25527fd71ea284f3bad54c622444e7fcf9. Follow Romania #263 and Portugal #262 native-market adapter. Existing locales/el-full.json (13 pages) and el-services.json plus generic international routing; inspect exact route registry and confirm /el/ prefix. Proposed UA references must be verified against active renderer and actual route before implementation.
+# Greece — active Ukrainian reference map
 
-| Greek route | Ukrainian reference | Decision |
-|---|---|---|
-| /el/seo/ | /seo/ | KEEP |
-| /el/local-seo/ | /local-seo/ | KEEP |
-| /el/ecommerce-seo/ | /ecommerce-seo/ | KEEP |
-| /el/service-business-seo/ | /service-business-seo/ | KEEP |
-| /el/international-seo/ | /international-seo/ | KEEP |
-| /el/seo-audit/ | /seo-audit/ | KEEP |
-| /el/google-ads/ | /google-ads/ | KEEP |
-| /el/google-shopping/ | /google-shopping/ | KEEP |
-| /el/local-google-ads/ | /local-google-ads/ | KEEP |
-| /el/google-ads-audit/ | /seo-audit/ | KEEP |
-| /el/merchant-center-help/ | /google-shopping/ | KEEP |
-| /el/online-shop-development/ | /horoshop/ | KEEP |
-| /el/woocommerce-shopify-stores/ | /landing-pages/ | KEEP |
-| /el/store-conversion/ | /landing-pages/ | KEEP |
-| /el/catalog-automation/ | /business-automation/ | KEEP |
-| /el/store-migration/ | /landing-pages/ | KEEP |
-| /el/website-design/ | /service-websites/ | KEEP |
-| /el/service-websites/ | /local-business-websites/ | KEEP |
-| /el/landing-pages/ | /landing-pages/ | KEEP |
-| /el/corporate-websites/ | /corporate-websites/ | KEEP |
-| /el/website-redesign/ | /corporate-websites/ | KEEP |
-| /el/wordpress-care/ | /corporate-websites/ | KEEP |
-| /el/website-speed-security/ | /corporate-websites/ | KEEP |
-| /el/web-development/ | /web-development/ | KEEP |
-| /el/web-applications/ | /web-applications/ | KEEP |
-| /el/api-integrations/ | /api-integrations/ | KEEP |
-| /el/analytics/ | /business-dashboards/ | KEEP |
-| /el/wordpress-development/ | /wordpress-development/ | ADD |
-| /el/custom-software/ | /web-applications/ | ADD |
-| /el/seo-consulting/ | /seo-audit/ | CANDIDATE |
-| /el/technical-seo/ | /seo-audit/ | CANDIDATE |
-| /el/wordpress-seo/ | /ecommerce-seo/ | CANDIDATE |
-| /el/shopify-seo/ | /ecommerce-seo/ | CANDIDATE |
-| /el/seo-relaunch/ | /corporate-websites/ | CANDIDATE |
-| /el/white-label-seo/ | /service-business-seo/ | CANDIDATE |
-| /el/performance-max/ | /performance-max/ | CANDIDATE |
-| /el/shopify-development/ | /landing-pages/ | CANDIDATE |
-| /el/woocommerce-development/ | /landing-pages/ | CANDIDATE |
-| /el/websites-for-trades/ | /local-business-websites/ | CANDIDATE |
-| /el/business-automation/ | /business-automation/ | CANDIDATE |
-| /el/ai-agents/ | /ai-agents/ | CANDIDATE |
-| /el/crm-development/ | /crm-development/ | CANDIDATE |
-| /el/client-portals/ | /client-portals/ | CANDIDATE |
-| /el/business-dashboards/ | /business-dashboards/ | CANDIDATE |
-| /el/ga4-conversions/ | /business-dashboards/ | CANDIDATE |
-| /el/ | / | Preserve Earth |
-| /el/about/ | /about/ | Preserve |
-| /el/contact/ | /contact/ | Preserve |
-| /el/portfolio/ | /portfolio/ | Preserve |
-| /el/privacy/ | /privacy/ | Preserve |
+Base `dcdc4a25527fd71ea284f3bad54c622444e7fcf9`. All 50 Greek URLs use the active original Ukrainian renderer family and artwork. See [commercial evidence](../market-research/el.md).
 
-Reuse original UA Earth, five category planets, satellites, service-specific artwork and controls. Greek copy and labels. Horoshop visual reference only, not a Greek offer. Full pair QA at 360/390/1440, CTA contrast >=4.5 normal/hover, keyboard, reduced motion, links, canonical, reciprocal hreflang, sitemap, schema, forms, robots meta/header, non-EL regression. Baseline 924 canonicals. Romanian deploy and EU audit passed; international live audit cancelled, Ukrainian live audit failed. Report separately. One draft PR, no merge/deploy/index without approval.
+| Greek route | Ukrainian reference | Renderer | Decision |
+|---|---|---|---|
+| /el/seo/ | /seo/ | native UA interior and category orbit | KEEP |
+| /el/local-seo/ | /local-seo/ | native SEO cluster reference family | KEEP |
+| /el/ecommerce-seo/ | /ecommerce-seo/ | native SEO cluster reference family | KEEP |
+| /el/service-business-seo/ | /service-business-seo/ | native SEO cluster reference family | KEEP |
+| /el/international-seo/ | /international-seo/ | native SEO cluster reference family | KEEP |
+| /el/seo-audit/ | /seo-audit/ | native SEO cluster reference family | KEEP |
+| /el/seo-consulting/ | /seo-audit/ | native SEO cluster reference family | ADD |
+| /el/technical-seo/ | /seo-audit/ | native SEO cluster reference family | ADD |
+| /el/seo-relaunch/ | /corporate-websites/ | native commercial, archived redesign artwork | ADD |
+| /el/shopify-seo/ | /ecommerce-seo/ | native SEO cluster reference family | ADD |
+| /el/wordpress-seo/ | /ecommerce-seo/ | native SEO cluster reference family | ADD |
+| /el/white-label-seo/ | /service-business-seo/ | native SEO cluster, original UA service artwork | ADD |
+| /el/google-ads/ | /google-ads/ | native UA interior and category orbit | KEEP |
+| /el/google-shopping/ | /google-shopping/ | native campaign renderer | KEEP |
+| /el/local-google-ads/ | /local-google-ads/ | native campaign renderer | KEEP |
+| /el/google-ads-audit/ | /seo-audit/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/merchant-center-help/ | /google-shopping/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/performance-max/ | /performance-max/ | native campaign renderer | ADD |
+| /el/online-shop-development/ | /horoshop/ | native Ukrainian category orbit with Greek service copy and artwork | KEEP |
+| /el/woocommerce-shopify-stores/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/shopify-development/ | /landing-pages/ | native commercial renderer and archived storefront artwork | ADD |
+| /el/woocommerce-development/ | /landing-pages/ | native commercial renderer and Ukrainian catalogue automation artwork | ADD |
+| /el/store-conversion/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/catalog-automation/ | /business-automation/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/store-migration/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/website-design/ | /service-websites/ | native Ukrainian category orbit with Greek service copy and artwork | KEEP |
+| /el/service-websites/ | /local-business-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/landing-pages/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/corporate-websites/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/website-redesign/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/wordpress-care/ | /corporate-websites/ | native commercial renderer and archived WordPress maintenance artwork | KEEP |
+| /el/website-speed-security/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/wordpress-development/ | /wordpress-development/ | native UA expansion renderer | ADD |
+| /el/websites-for-trades/ | /local-business-websites/ | native commercial renderer, original UA service-business artwork with distinctive Greek labels | ADD |
+| /el/web-development/ | /web-development/ | native UA interior and category orbit | KEEP |
+| /el/custom-software/ | /web-applications/ | native commercial renderer and closest service-specific artwork | ADD |
+| /el/web-applications/ | /web-applications/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/api-integrations/ | /api-integrations/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/business-automation/ | /business-automation/ | native UA expansion renderer | ADD |
+| /el/ai-agents/ | /ai-agents/ | native UA expansion renderer | ADD |
+| /el/crm-development/ | /crm-development/ | native Ukrainian expansion renderer | ADD |
+| /el/client-portals/ | /client-portals/ | native UA portal WebP scene and controls | ADD |
+| /el/business-dashboards/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | ADD |
+| /el/analytics/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | KEEP |
+| /el/ga4-conversions/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | ADD |
+| /el/ | / | Native Earth and satellites | Preserve |
+| /el/about/ | /about/ | Native About | Preserve |
+| /el/contact/ | /contact/ | Native contact form | Preserve |
+| /el/portfolio/ | /portfolio/ | Native Experience | Preserve |
+| /el/privacy/ | /privacy/ | Native legal page | Preserve |
+
+The homepage uses the original 3D Earth and five satellites. The five service hubs use the original category planets and interactive catalogues. Greek content and controls accompany the Ukrainian service scenes. The preview checks each pair at 360, 390 and 1440 px.
