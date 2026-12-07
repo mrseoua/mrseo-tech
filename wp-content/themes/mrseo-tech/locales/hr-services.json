@@ -40,7 +40,7 @@
       "SEO i vidljivost",
       "Pomažemo pravim kupcima pronaći vašu tvrtku.",
       "Lokalni SEO za tvrtke",
-      "SEO web-trgovina",
+      "SEO web trgovina",
       "SEO za uslužne djelatnosti",
       "Međunarodni SEO",
       "Tehnička SEO revizija"
@@ -55,21 +55,21 @@
       "Pomoć za Google Merchant Center"
     ],
     "commerce": [
-      "Web-trgovine",
+      "Web trgovine",
       "Izrada, razvoj i automatizacija prodaje.",
-      "Izrada web-trgovine",
-      "WooCommerce i Shopify web-trgovine",
-      "Optimizacija konverzija web-trgovine",
+      "Izrada web trgovine",
+      "WooCommerce i Shopify web trgovine",
+      "Optimizacija konverzija web trgovine",
       "Automatizacija kataloga proizvoda",
-      "Migracija web-trgovine"
+      "Migracija web trgovine"
     ],
     "sites": [
-      "Izrada web-stranica",
+      "Izrada web stranica",
       "Webovi koji objašnjavaju ponudu i olakšavaju kontakt.",
-      "Izrada web-stranice",
-      "Web-stranice za uslužne tvrtke",
+      "Izrada web stranice",
+      "Web stranice za uslužne tvrtke",
       "Odredišne stranice za oglašavanje",
-      "Korporativne i prezentacijske web-stranice",
+      "Korporativne i prezentacijske web stranice",
       "Redizajn i modernizacija weba"
     ],
     "dev": [
@@ -182,7 +182,7 @@
         ],
         [
           "service-websites",
-          "Web-stranice za uslužne tvrtke",
+          "Web stranice za uslužne tvrtke",
           "Organiziramo stvarne usluge, odobrene materijale i funkcionalan mobilni obrazac."
         ]
       ],
@@ -282,7 +282,7 @@
         ],
         [
           "service-websites",
-          "Web-stranice za uslužne tvrtke",
+          "Web stranice za uslužne tvrtke",
           "Organiziramo stvarne usluge, odobrene materijale i funkcionalan mobilni obrazac."
         ]
       ],
@@ -377,12 +377,12 @@
       "related": [
         [
           "ecommerce-seo",
-          "SEO web-trgovina",
+          "SEO web trgovina",
           "Organiziramo kategorije i proizvode za pretragu."
         ],
         [
           "website-design",
-          "Izrada web-stranice",
+          "Izrada web stranice",
           "Razumljiv web kojim je lako upravljati."
         ]
       ],
@@ -789,14 +789,14 @@
       "cta": "Riješite odbijene proizvode"
     },
     "woocommerce-shopify-stores": {
-      "title": "WooCommerce i Shopify web-trgovine | MrSeo.tech",
-      "description": "WooCommerce i Shopify web-trgovine: Planiramo katalog, blagajnu, dostavu, narudžbe i provjerene veze s drugim sustavima.",
+      "title": "WooCommerce i Shopify web trgovine | MrSeo.tech",
+      "description": "WooCommerce i Shopify web trgovine: Planiramo katalog, blagajnu, dostavu, narudžbe i provjerene veze s drugim sustavima.",
       "kicker": "WOOCOMMERCE I SHOPIFY WEB-TRGOVINE",
       "hero": [
-        "WooCommerce i Shopify web-trgovine.",
+        "WooCommerce i Shopify web trgovine.",
         "Odaberite platformu prema stvarnim potrebama."
       ],
-      "lead": "Web-trgovina mora upravljati varijantama, zalihom, plaćanjem, dostavom i narudžbama. Procjenjujemo hrvatske načine plaćanja i dostavne usluge prije dogovora o integracijama.",
+      "lead": "Web trgovina mora upravljati varijantama, zalihom, plaćanjem, dostavom i narudžbama. Procjenjujemo hrvatske načine plaćanja i dostavne usluge prije dogovora o integracijama.",
       "intro": "Što mora raditi prije prve narudžbe?",
       "introText": "Planiramo katalog, blagajnu, dostavu, narudžbe i provjerene veze s drugim sustavima.",
       "problems": [
@@ -877,23 +877,23 @@
       "related": [
         [
           "online-shop-development",
-          "Izrada web-trgovine",
+          "Izrada web trgovine",
           "Planiramo katalog, blagajnu i narudžbe."
         ],
         [
           "store-migration",
-          "Migracija web-trgovine",
+          "Migracija web trgovine",
           "Planiramo prijenos kataloga, mapiranje URL-ova, 301 preusmjeravanja i testiranje narudžbi."
         ]
       ],
-      "cta": "Planirajte novu web-trgovinu"
+      "cta": "Planirajte novu web trgovinu"
     },
     "store-conversion": {
-      "title": "Optimizacija konverzija web-trgovine | MrSeo.tech",
-      "description": "Optimizacija konverzija web-trgovine: Provjeravamo odabir proizvoda, košaricu, dostavu, plaćanje i mjerenje kupnje.",
+      "title": "Optimizacija konverzija web trgovine | MrSeo.tech",
+      "description": "Optimizacija konverzija web trgovine: Provjeravamo odabir proizvoda, košaricu, dostavu, plaćanje i mjerenje kupnje.",
       "kicker": "OPTIMIZACIJA KONVERZIJA WEB-TRGOVINE",
       "hero": [
-        "Optimizacija konverzija web-trgovine.",
+        "Optimizacija konverzija web trgovine.",
         "Zašto kupci napuštaju košaricu?"
       ],
       "lead": "Više posjeta ne rješava nejasan izbor proizvoda, iznenadnu cijenu dostave ili teško plaćanje na mobitelu. Analiziramo put kupnje i njegove podatke.",
@@ -1089,11 +1089,11 @@
       "cta": "Automatizirajte katalog"
     },
     "store-migration": {
-      "title": "Migracija web-trgovine | MrSeo.tech",
-      "description": "Migracija web-trgovine: Planiramo prijenos kataloga, mapiranje URL-ova, 301 preusmjeravanja i testiranje narudžbi.",
+      "title": "Migracija web trgovine | MrSeo.tech",
+      "description": "Migracija web trgovine: Planiramo prijenos kataloga, mapiranje URL-ova, 301 preusmjeravanja i testiranje narudžbi.",
       "kicker": "MIGRACIJA WEB-TRGOVINE",
       "hero": [
-        "Migracija web-trgovine.",
+        "Migracija web trgovine.",
         "Promijenite platformu bez nepotrebnih prekida."
       ],
       "lead": "Prijenos trgovine zahtijeva očuvanje važnih adresa, proizvoda i narudžbenih procesa. Testiramo uvoz, preusmjeravanja i kupnju prije zamjene stare trgovine.",
@@ -1177,23 +1177,23 @@
       "related": [
         [
           "woocommerce-shopify-stores",
-          "WooCommerce i Shopify web-trgovine",
+          "WooCommerce i Shopify web trgovine",
           "Planiramo katalog, blagajnu, dostavu, narudžbe i provjerene veze s drugim sustavima."
         ],
         [
           "ecommerce-seo",
-          "SEO web-trgovina",
+          "SEO web trgovina",
           "Organiziramo kategorije i proizvode za pretragu."
         ]
       ],
       "cta": "Planirajte migraciju trgovine"
     },
     "service-websites": {
-      "title": "Web-stranice za uslužne tvrtke | MrSeo.tech",
-      "description": "Web-stranice za uslužne tvrtke: Organiziramo stvarne usluge, odobrene materijale i funkcionalan mobilni obrazac.",
+      "title": "Web stranice za uslužne tvrtke | MrSeo.tech",
+      "description": "Web stranice za uslužne tvrtke: Organiziramo stvarne usluge, odobrene materijale i funkcionalan mobilni obrazac.",
       "kicker": "WEB-STRANICE ZA USLUŽNE TVRTKE",
       "hero": [
-        "Web-stranice za uslužne tvrtke.",
+        "Web stranice za uslužne tvrtke.",
         "Razumije li kupac što vaša tvrtka nudi?"
       ],
       "lead": "Gradimo web na kojem posjetitelj nalazi odgovarajuću uslugu, uvjete i jednostavan način da zatraži ponudu. Struktura slijedi stvarna pitanja kupaca, a ne dekorativne efekte.",
@@ -1282,7 +1282,7 @@
         ],
         [
           "website-design",
-          "Izrada web-stranice",
+          "Izrada web stranice",
           "Razumljiv web kojim je lako upravljati."
         ]
       ],
@@ -1389,11 +1389,11 @@
       "cta": "Izradite stranicu kampanje"
     },
     "corporate-websites": {
-      "title": "Korporativne i prezentacijske web-stranice | MrSeo.tech",
-      "description": "Korporativne i prezentacijske web-stranice: Planiramo strukturu poslovnih područja, potvrđene materijale, dokumente i ciljane kontakte.",
+      "title": "Korporativne i prezentacijske web stranice | MrSeo.tech",
+      "description": "Korporativne i prezentacijske web stranice: Planiramo strukturu poslovnih područja, potvrđene materijale, dokumente i ciljane kontakte.",
       "kicker": "KORPORATIVNE I PREZENTACIJSKE WEB-STRANICE",
       "hero": [
-        "Korporativne i prezentacijske web-stranice.",
+        "Korporativne i prezentacijske web stranice.",
         "Predstavite sposobnosti tvrtke razumljivo."
       ],
       "lead": "Poslovni partner mora pronaći područja rada, tehničke dokumente i pravi odjel. Organiziramo sadržaj za različite publike i jasnu odgovornost za održavanje.",
@@ -1477,7 +1477,7 @@
       "related": [
         [
           "website-design",
-          "Izrada web-stranice",
+          "Izrada web stranice",
           "Razumljiv web kojim je lako upravljati."
         ],
         [
@@ -1582,7 +1582,7 @@
         ],
         [
           "service-websites",
-          "Web-stranice za uslužne tvrtke",
+          "Web stranice za uslužne tvrtke",
           "Organiziramo stvarne usluge, odobrene materijale i funkcionalan mobilni obrazac."
         ]
       ],
@@ -1696,7 +1696,7 @@
         "API integracije i automatizacija.",
         "Prestanite unositi iste podatke u više sustava."
       ],
-      "lead": "Web-trgovina, CRM i računovodstveni sustav trebaju pouzdan prijenos narudžbi. Najprije definiramo polja, prava, stabilne identifikatore i obradu pogrešaka.",
+      "lead": "Web trgovina, CRM i računovodstveni sustav trebaju pouzdan prijenos narudžbi. Najprije definiramo polja, prava, stabilne identifikatore i obradu pogrešaka.",
       "intro": "Gdje se gubi vrijeme ili podatak o narudžbi?",
       "introText": "Planiramo tokove podataka, pristup, validaciju, sigurno ponavljanje i nadzor pogrešaka.",
       "problems": [
