@@ -777,8 +777,8 @@
       "related": [
         [
           "google-shopping",
-          "Google Shopping a Performance Max",
-          "Spojíme feed, meranie nákupov, produktové skupiny a ekonomiku kampaní."
+          "Správa štandardných kampaní Google Shopping",
+          "Údaje Merchant Center preveríme, predtým než rozdelíme produktové skupiny."
         ],
         [
           "catalog-automation",
@@ -854,11 +854,11 @@
           "Podľa sortimentu, údržby a kontroly."
         ],
         [
-          "Dá sa pripojiť GoPay alebo TrustPay?",
+          "Dá sa pripojiť vybraná platobná brána?",
           "Najprv overíme poskytovateľa, zmluvu a platformu."
         ],
         [
-          "Dá sa pripojiť Packeta?",
+          "Dá sa pripojiť vybraná doručovacia služba?",
           "Posúdime kompatibilitu a podmienky doručovania."
         ]
       ],
@@ -1889,14 +1889,14 @@
       "cta": "Preskúmať rýchlosť a bezpečnosť"
     },
     "web-applications": {
-      "title": "Webové aplikácie, CRM a zákaznícke portály | MrSeo.tech",
-      "description": "Webové aplikácie, CRM a zákaznícke portály: Najprv určíme používateľov, dátový model, oprávnenia a kritériá prijatia prvej verzie.",
+      "title": "Vývoj webových aplikácií a MVP | MrSeo.tech",
+      "description": "Navrhneme webovú aplikáciu alebo prvú verziu SaaS produktu podľa použitia, ktoré viete otestovať s budúcimi používateľmi.",
       "kicker": "WEBOVÉ APLIKÁCIE, CRM A ZÁKAZNÍCKE PORTÁLY",
       "hero": [
-        "Webové aplikácie, CRM a zákaznícke portály.",
-        "Prerástli procesy firmy tabuľky?"
+        "Webová aplikácia a MVP.",
+        "Prvá verzia na skúšku."
       ],
-      "lead": "Vyvíjame webové nástroje pre konkrétnu prácu: ponuky, zákazky, dokumenty, používateľské roly alebo integrácie. Prvá verzia musí riešiť jasne vymedzenú potrebu.",
+      "lead": "Vyberieme prvú použiteľnú verziu webovej aplikácie alebo SaaS produktu. Overíme ju s ľuďmi, ktorí budú vykonávať dohodnuté úlohy.",
       "intro": "Ktorý pracovný postup potrebuje aplikáciu?",
       "introText": "Najprv určíme používateľov, dátový model, oprávnenia a kritériá prijatia prvej verzie.",
       "problems": [
@@ -1963,10 +1963,10 @@
         ]
       ],
       "example": [
-        "ILUSTRAČNÝ PRÍKLAD",
-        "Servisná firma eviduje zákazky a ponuky v niekoľkých tabuľkách.",
-        "Navrhneme portál so stavmi zákaziek a rolami.",
-        "Vybraní používatelia otestujú pracovný postup a prístupy."
+        "Ilustračný príklad",
+        "Poskytovateľ školení potrebuje vlastný rezervačný nástroj.",
+        "Prvá verzia zobrazí dostupný kurz a odošle potvrdenie rezervácie.",
+        "Na skúške overíme prihlásenie, zmenu termínu a zrušenie."
       ],
       "visual": [
         "PROCES",
@@ -1981,9 +1981,9 @@
           "Navrhneme dátové toky, oprávnenia, validáciu, bezpečné opakovanie a dohľad nad chybami."
         ],
         [
-          "web-development",
-          "Vývoj webu na mieru",
-          "Funkcie podľa skutočných potrieb firmy."
+          "custom-software",
+          "Softvér na mieru",
+          "Pripravíme vnútrofiremné pravidlá, schvaľovanie a záznam zmien."
         ]
       ],
       "cta": "Naplánovať webovú aplikáciu"

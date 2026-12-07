@@ -195,10 +195,10 @@
     },
     "ecommerce-seo": {
       "title": "SEO pre e-shopy: kategórie, filtre a produkty",
-      "description": "SEO pre e-shopy: kategórie, filtre a produkty. Shoptet, Upgates aj WooCommerce majú vlastné možnosti práce s kategóriami a filtrami.",
+      "description": "SEO pre e-shopy: kategórie, filtre a produkty. Overujeme kategórie, filtrovanie a dostupnosť produktových stránok.",
       "eyebrow": "SEO PRE E-SHOPY",
       "headline": "E-shop má produkty. <em>Vedia ich zákazníci nájsť?</em>",
-      "lead": "Shoptet, Upgates aj WooCommerce majú vlastné možnosti práce s kategóriami a filtrami. Skúmame konkrétny systém bez tvrdení o oficiálnom partnerstve.",
+      "lead": "Preveríme nastavenia kategórií, filtrov a produktov na používanom systéme.",
       "problems": [
         [
           "Slabé kategórie",
@@ -223,13 +223,13 @@
       ],
       "faq": [
         [
-          "Robíte SEO pre Shoptet?",
+          "Dá sa zlepšiť existujúci e-shop?",
           "Môžeme posúdiť jeho dostupné nastavenia; netvrdíme, že sme oficiálnym partnerom."
         ]
       ],
       "offer": {
         "title": "Analýza skutočného stavu → Overenie zmien",
-        "intro": "Shoptet, Upgates aj WooCommerce majú vlastné možnosti práce s kategóriami a filtrami. Skúmame konkrétny systém bez tvrdení o oficiálnom partnerstve.",
+        "intro": "Preveríme nastavenia kategórií, filtrov a produktov na používanom systéme.",
         "items": [
           {
             "title": "Analýza skutočného stavu",
