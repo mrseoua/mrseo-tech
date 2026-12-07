@@ -156,7 +156,8 @@ const measure=page=>page.evaluate(()=>{
    const rect=await panel.boundingBox();
    assert.ok(rect&&rect.x>=-1&&rect.x+rect.width<=width+1&&rect.y>=0&&rect.y+rect.height<=844,'Croatian messenger menu off-screen');
    assert.equal(await panel.locator('a:visible').count(),3);
-   assert.deepEqual(await panel.locator('a span:first-child').allTextContents(),['Telegram','Viber','WhatsApp']);
+   // International locales intentionally prioritize WhatsApp; UA/RU prioritize Telegram.
+   assert.deepEqual(await panel.locator('a span:first-child').allTextContents(),['WhatsApp','Telegram','Viber']);
    await write.click();
    assert.equal(await panel.isVisible(),false);
    assert.ok(await b.locator('footer a[href^="tel:"]:visible').count()>0,'Croatian footer phone action missing');
