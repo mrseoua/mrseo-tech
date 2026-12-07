@@ -64,5 +64,5 @@ for template in ("premium-seo-cluster.php", "premium-ua-commercial.php", "premiu
     assert template in routing
 assert "mrseo_hu_service_rules_v1" in routing
 assert "X-Robots-Tag: noindex, nofollow" in read("functions.php")
-assert "array('fi','el','hu')" in read("inc/final-market-services.php")
+assert "array('fi','el','hu','sk')" in read("inc/final-market-services.php")
 print("HU PASS: 45 services, 18 additions, exact native catalogue, noindex safeguards.")

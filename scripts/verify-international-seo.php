@@ -4,7 +4,7 @@
  * Load actual routing/data files and execute their registered wp_head callbacks.
  *
  * Assertions:
- * - all completed pages are represented exactly once (960 URLs)
+ * - all completed pages are represented exactly once (965 URLs)
  * - locale tags and self canonicals have no invented parent-page alternates
  * - reciprocal hreflang annotations are the same in sitemap and in HTML
  * - localized slugs with different spellings resolve in the language selector
@@ -70,6 +70,7 @@ require_once $root . '/inc/da-service-routing.php';
 require_once $root . '/inc/final-market-services.php';
 require_once $root . '/inc/el-service-routing.php';
 require_once $root . '/inc/hu-service-routing.php';
+require_once $root . '/inc/sk-service-routing.php';
 require_once $root . '/inc/fi-service-routing.php';
 require_once $root . '/inc/uk-market-routing.php';
 require_once $root . '/inc/eu-routing.php';
@@ -86,9 +87,10 @@ $inventory = mrseo_i18n_inventory();
 $groups = mrseo_i18n_page_groups();
 $codes = mrseo_i18n_locale_codes();
 assert_seo(count($groups) === 88, 'Expected 88 active editorial equivalence groups');
-assert_seo(count($inventory) === 960, 'Expected 960 completed country-language URLs, got ' . count($inventory));
+assert_seo(count($inventory) === 965, 'Expected 965 completed country-language URLs, got ' . count($inventory));
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='el'))===50, 'Expected 50 Greek canonicals');
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='hu'))===50, 'Expected 50 Hungarian canonicals');
+assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='sk'))===37, 'Expected 37 Slovak canonicals');
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='ro'))===50, 'Expected 50 Romanian canonicals');
 
 $expected = [
@@ -108,7 +110,7 @@ $expected = [
     'da' => array_merge(mrseo_eu_slugs(),mrseo_da_service_slugs()),
     'fi' => array_merge(mrseo_eu_slugs(),mrseo_fi_service_slugs()),
     'hu' => array_unique(array_merge(mrseo_eu_slugs(),mrseo_hu_service_slugs())),
-    'sk' => array_merge(mrseo_eu_slugs(),mrseo_final_market_slugs('sk')),
+    'sk' => array_unique(array_merge(mrseo_eu_slugs(),mrseo_sk_service_slugs())),
     'el' => array_unique(array_merge(mrseo_eu_slugs(),mrseo_el_service_slugs())),
     'bg' => array_merge(mrseo_eu_slugs(),mrseo_final_market_slugs('bg')),
     'hr' => array_merge(mrseo_eu_slugs(),mrseo_final_market_slugs('hr')),
@@ -142,7 +144,7 @@ foreach ($inventory as $entry) {
         $home_count++;
     }
 }
-assert_seo(count($seen) === 960 && $home_count === 20, 'Unexpected sitemap coverage or fallback');
+assert_seo(count($seen) === 965 && $home_count === 20, 'Unexpected sitemap coverage or fallback');
 foreach ($expected as $lang => $slugs) {
     foreach ($slugs as $slug) {
         $expected_url = mrseo_i18n_exact_url($lang, $slug);
@@ -447,14 +449,14 @@ foreach($exp as $slug=>$d){
  assert_seo(mrseo_ua_expansion_route(),'New UA route missing '.$slug);
  $entry=mrseo_i18n_current_entry();
  if(isset(mrseo_ua_retired_services()[$slug]))assert_seo($entry===null,'Archived service still in SEO registry '.$slug);
- else assert_seo($entry&&count($entry['alternates'])===(1+(isset(mrseo_ru_expansion_data()[$slug])?1:0)+(in_array($slug,mrseo_en_gb_slugs(),true)?1:0)+(in_array($slug,array('crm-development','business-automation','ai-agents','chatbot-development'),true)?1:0)+(in_array($slug,$native_expansion,true)?5:0)+(in_array($slug,$sv_expansion,true)?1:0)+(in_array($slug,$da_expansion,true)?1:0)+(in_array($slug,$fi_expansion,true)?1:0)+(in_array($slug,$cs_expansion,true)?1:0)+(in_array($slug,$pt_expansion,true)?1:0)+(in_array($slug,$ro_expansion,true)?1:0)+(in_array($slug,$el_expansion,true)?1:0)+(in_array($slug,$hu_expansion,true)?1:0))&&$entry['canonical']==='https://mrseo.tech/'.$slug.'/','False alternate or canonical '.$slug);
+ else assert_seo($entry&&count($entry['alternates'])===(1+(isset(mrseo_ru_expansion_data()[$slug])?1:0)+(in_array($slug,mrseo_en_gb_slugs(),true)?1:0)+(in_array($slug,array('crm-development','business-automation','ai-agents','chatbot-development'),true)?1:0)+(in_array($slug,$native_expansion,true)?5:0)+(in_array($slug,$sv_expansion,true)?1:0)+(in_array($slug,$da_expansion,true)?1:0)+(in_array($slug,$fi_expansion,true)?1:0)+(in_array($slug,$cs_expansion,true)?1:0)+(in_array($slug,$pt_expansion,true)?1:0)+(in_array($slug,$ro_expansion,true)?1:0)+(in_array($slug,$el_expansion,true)?1:0)+(in_array($slug,$hu_expansion,true)?1:0)+($slug==='wordpress-development'?1:0))&&$entry['canonical']==='https://mrseo.tech/'.$slug.'/','False alternate or canonical '.$slug);
  assert_seo(count($d['headline'])===2&&count($d['pains'])===3&&count($d['benefits'])===3&&count($d['faq'])===3&&count($d['tabs'])===3,'Incomplete new commercial copy '.$slug);
  foreach(mrseo_i18n_locale_codes() as $language=>$code){
   if($language==='uk')continue;
   $url=mrseo_url($slug,$language);
   assert_seo(isset($seen[$url]),'New UA service locale fallback not real '.$slug.' '.$language);
   $_SERVER['REQUEST_URI']='/'.$language.'/'.$slug.'/';
-  $translated=($language==='ru'&&isset(mrseo_ru_expansion_data()[$slug]))||($language==='en'&&in_array($slug,mrseo_en_gb_slugs(),true))||($language==='pl'&&in_array($slug,array('crm-development','business-automation','ai-agents','chatbot-development'),true))||(in_array($language,array('de','fr','it','es','nl'),true)&&in_array($slug,$native_expansion,true))||($language==='sv'&&in_array($slug,$sv_expansion,true))||($language==='da'&&in_array($slug,$da_expansion,true))||($language==='fi'&&in_array($slug,$fi_expansion,true))||($language==='cs'&&in_array($slug,$cs_expansion,true))||($language==='pt'&&in_array($slug,$pt_expansion,true))||($language==='ro'&&in_array($slug,$ro_expansion,true))||($language==='el'&&in_array($slug,$el_expansion,true))||($language==='hu'&&in_array($slug,$hu_expansion,true));
+  $translated=($language==='ru'&&isset(mrseo_ru_expansion_data()[$slug]))||($language==='en'&&in_array($slug,mrseo_en_gb_slugs(),true))||($language==='pl'&&in_array($slug,array('crm-development','business-automation','ai-agents','chatbot-development'),true))||(in_array($language,array('de','fr','it','es','nl'),true)&&in_array($slug,$native_expansion,true))||($language==='sv'&&in_array($slug,$sv_expansion,true))||($language==='da'&&in_array($slug,$da_expansion,true))||($language==='fi'&&in_array($slug,$fi_expansion,true))||($language==='cs'&&in_array($slug,$cs_expansion,true))||($language==='pt'&&in_array($slug,$pt_expansion,true))||($language==='ro'&&in_array($slug,$ro_expansion,true))||($language==='el'&&in_array($slug,$el_expansion,true))||($language==='hu'&&in_array($slug,$hu_expansion,true))||($language==='sk'&&$slug==='wordpress-development');
   $foreign=mrseo_i18n_current_entry();
   assert_seo(!mrseo_ua_expansion_route()&&($translated?($foreign&&$foreign['slug']===$slug):$foreign===null),'Invalid foreign expansion route '.$language.'/'.$slug);
  }

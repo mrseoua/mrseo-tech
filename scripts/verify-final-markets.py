@@ -26,7 +26,7 @@ for locale,code in codes.items():
         vals=[p[key] for p in pages.values()]
         assert len(set(vals))==19 and all(isinstance(v,str) and len(v.strip())>10 for v in vals),(locale,key)
     native_routes = {"shopify-development", "woocommerce-development"} if locale == "fi" else set()
-    if locale in {"el", "hu"}:
+    if locale in {"el", "hu", "sk"}:
         design = (root.parents[2] / f"docs/market-design/{locale}.md").read_text(encoding="utf-8")
         native_routes.update(re.findall(rf"^\| /{locale}/([^/]+)/ \| .*\| ADD \|$", design, re.M))
     for slug,p in pages.items():
