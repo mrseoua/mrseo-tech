@@ -138,8 +138,39 @@ const measure=page=>page.evaluate(()=>{
   await b.goto(origin+'/sk/',{waitUntil:'load'});
   assert.equal(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),false,'Slovak compact mobile call action');
   assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'Slovak mobile messenger action missing');
-  await b.goto(origin+'/hr/',{waitUntil:'load'});
+  // Croatia now uses the native compact contact UI; Bulgaria remains on the legacy UI.
+  for(const width of [390,360,320]){
+   await b.setViewportSize({width,height:844});
+   const response=await b.goto(origin+'/hr/',{waitUntil:'load'});
+   assert.equal(response.status(),200);
+   assert.equal(await b.locator('html').getAttribute('lang'),'hr-HR');
+   const bar=b.locator('.mrseo-mobile-contact-bar');
+   assert.equal(await bar.locator('.mrseo-mobile-call').isVisible(),false,'Croatian compact mobile call action');
+   const write=bar.locator('.mrseo-mobile-write');
+   assert.ok(await write.isVisible(),'Croatian mobile messenger action missing');
+   const button=await write.boundingBox();
+   assert.ok(button&&button.x>=8&&button.x+button.width<=width-8&&button.height>=44&&button.width<=160,'Croatian message button out of bounds');
+   await write.click();
+   const panel=bar.locator('.mrseo-contact-ui-panel');
+   assert.ok(await panel.isVisible(),'Croatian messenger menu hidden');
+   const rect=await panel.boundingBox();
+   assert.ok(rect&&rect.x>=-1&&rect.x+rect.width<=width+1&&rect.y>=0&&rect.y+rect.height<=844,'Croatian messenger menu off-screen');
+   assert.equal(await panel.locator('a:visible').count(),3);
+   assert.deepEqual(await panel.locator('a span:first-child').allTextContents(),['Telegram','Viber','WhatsApp']);
+   await write.click();
+   assert.equal(await panel.isVisible(),false);
+   assert.ok(await b.locator('footer a[href^="tel:"]:visible').count()>0,'Croatian footer phone action missing');
+  }
+  await b.setViewportSize({width:1440,height:844});
+  assert.ok(await b.locator('.mrseo-header-phone').isVisible(),'Croatian desktop phone action missing');
+  await b.setViewportSize({width:390,height:844});
+  const contactResponse=await b.goto(origin+'/hr/contact/',{waitUntil:'load'});
+  assert.equal(contactResponse.status(),200);
+  assert.ok(await b.locator('main a[href^="tel:"]:visible, .contact-layout a[href^="tel:"]:visible').count()>0,'Croatian contact page phone action missing');
+  const legacyResponse=await b.goto(origin+'/bg/',{waitUntil:'load'});
+  assert.equal(legacyResponse.status(),200);
   assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-call').isVisible(),'Other foreign locale phone action unexpectedly removed');
+  assert.ok(await b.locator('.mrseo-mobile-contact-bar .mrseo-mobile-write').isVisible(),'Bulgarian legacy messenger action missing');
  }finally{await browser.close();}
  const failed=results.filter(r=>r.errors.length);
  fs.writeFileSync(path.join(shotDir,'report.json'),JSON.stringify({routes:results.length,failed:failed.length,results},null,2));
