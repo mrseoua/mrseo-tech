@@ -23,6 +23,7 @@ on:
       - 'docs/market-design/el.md'
       - 'docs/market-design/hu.md'
       - 'docs/market-design/sk.md'
+      - 'docs/market-design/hr.md'
       - 'docs/market-design/es.md'
       - 'scripts/verify-native-market-browser.cjs'
       - 'docs/market-design/it.md'
@@ -185,14 +186,16 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-sk-browser.cjs
-      - name: Verify final two markets at all three viewport sizes
+      - name: Verify 35 Croatian pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
-        run: |
-          for locale in bg hr; do
-            MRSEO_FINAL_LOCALE="$locale" node scripts/verify-final-markets-browser.cjs || exit 1
-          done
+        run: node scripts/verify-hr-browser.cjs
+      - name: Verify the remaining market at all three viewport sizes
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+          MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
+        run: MRSEO_FINAL_LOCALE=bg node scripts/verify-final-markets-browser.cjs
       - name: Browser smoke test all 20 locales (isolated site, no public deployment)
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
@@ -235,6 +238,7 @@ jobs:
             shots/fi-diagnostics-*.json
             shots/hu-*.jpg
             shots/sk-*.jpg
+            shots/hr-*.jpg
             shots/el-*.jpg
             shots/bg-*.jpg
             shots/hr-*.jpg
@@ -253,6 +257,7 @@ jobs:
             shots/fi-diagnostics-*.json
             shots/hu-diagnostics-*.json
             shots/sk-diagnostics-*.json
+            shots/hr-diagnostics-*.json
             shots/el-diagnostics-*.json
             shots/bg-diagnostics-*.json
             shots/hr-diagnostics-*.json

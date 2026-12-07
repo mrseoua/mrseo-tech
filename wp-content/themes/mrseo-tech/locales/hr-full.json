@@ -21,7 +21,7 @@
     "Pošaljite upit",
     "Ime",
     "E-pošta",
-    "Web-stranica (nije obavezno)",
+    "Web stranica (nije obavezno)",
     "Opišite problem",
     "Pošalji upit",
     "Poruka je predana za slanje. Odgovorit ćemo e-poštom.",
@@ -35,7 +35,7 @@
       "title": "SEO, Google Ads i web razvoj za tvrtke u Hrvatskoj",
       "description": "SEO, Google Ads i web razvoj za tvrtke u Hrvatskoj. Ako se posjeti ne pretvaraju u narudžbe i upite, dodatno oglašavanje nije uvijek rješenje.",
       "eyebrow": "MRSEO.TECH",
-      "headline": "Web-stranica postoji. <em>Ali donosi li nove klijente?</em>",
+      "headline": "Web stranica postoji. <em>Ali donosi li nove klijente?</em>",
       "lead": "Ako se posjeti ne pretvaraju u narudžbe i upite, dodatno oglašavanje nije uvijek rješenje. Provjeravamo vidljivost, mjerenje kupnji i poslovne procese prije prijedloga rada.",
       "problems": [
         [
@@ -50,7 +50,7 @@
         ],
         [
           "Ručni procesi",
-          "Web-trgovina i interni sustavi nisu povezani.",
+          "Web trgovina i interni sustavi nisu povezani.",
           "Provjeriti mogućnosti API integracije."
         ]
       ],
@@ -86,8 +86,8 @@
       }
     },
     "seo": {
-      "title": "SEO usluge za poslovne stranice i web-trgovine",
-      "description": "SEO usluge za poslovne stranice i web-trgovine. SEO započinje razumijevanjem onoga što korisnici traže.",
+      "title": "SEO usluge za poslovne stranice i web trgovine",
+      "description": "SEO usluge za poslovne stranice i web trgovine. SEO započinje razumijevanjem onoga što korisnici traže.",
       "eyebrow": "SEO",
       "headline": "Važne stranice <em>ne pojavljuju se u pretrazi?</em>",
       "lead": "SEO započinje razumijevanjem onoga što korisnici traže. Analiziramo strukturu, interne poveznice i sadržaj prije nego predložimo dodatne tekstove.",
@@ -194,11 +194,11 @@
       }
     },
     "ecommerce-seo": {
-      "title": "SEO za web-trgovine: kategorije, filtri i proizvodi",
-      "description": "SEO za web-trgovine: kategorije, filtri i proizvodi. Kategorije, filtri i varijante proizvoda određuju koliko je web-trgovina razumljiva tražilicama.",
+      "title": "SEO za web trgovine: kategorije, filtri i proizvodi",
+      "description": "SEO za web trgovine: kategorije, filtri i proizvodi. Kategorije, filtri i varijante proizvoda određuju koliko je web trgovina razumljiva tražilicama.",
       "eyebrow": "SEO ZA WEB-TRGOVINE",
       "headline": "Proizvodi su u trgovini. <em>Pronalaze li ih kupci?</em>",
-      "lead": "Kategorije, filtri i varijante proizvoda određuju koliko je web-trgovina razumljiva tražilicama. Provjeravamo stvarne postavke WooCommercea, Shopifyja ili druge platforme.",
+      "lead": "Kategorije, filtri i varijante proizvoda određuju koliko je web trgovina razumljiva tražilicama. Provjeravamo stvarne postavke WooCommercea, Shopifyja ili druge platforme.",
       "problems": [
         [
           "Kategorije se ne pronalaze",
@@ -229,7 +229,7 @@
       ],
       "offer": {
         "title": "Provjera stanja → Provjera učinka",
-        "intro": "Kategorije, filtri i varijante proizvoda određuju koliko je web-trgovina razumljiva tražilicama. Provjeravamo stvarne postavke WooCommercea, Shopifyja ili druge platforme.",
+        "intro": "Kategorije, filtri i varijante proizvoda određuju koliko je web trgovina razumljiva tražilicama. Provjeravamo stvarne postavke WooCommercea, Shopifyja ili druge platforme.",
         "items": [
           {
             "title": "Provjera stanja",
@@ -252,7 +252,7 @@
       "description": "Upravljanje Google Ads kampanjama: pretraživački oglasi, Shopping, Performance Max, mjerenje konverzija i stalna optimizacija.",
       "eyebrow": "GOOGLE ADS",
       "headline": "Ulažete u oglašavanje. <em>Dosežete li prave kupce?</em>",
-      "lead": "Upravljamo Google Ads kampanjama za uslužne tvrtke i web-trgovine. Dogovaramo ciljeve, provjeravamo kupnje i upite te razvijamo kampanje prema potvrđenim poslovnim podacima.",
+      "lead": "Upravljamo Google Ads kampanjama za uslužne tvrtke i web trgovine. Dogovaramo ciljeve, provjeravamo kupnje i upite te razvijamo kampanje prema potvrđenim poslovnim podacima.",
       "problems": [
         [
           "Proračun bez jasnog cilja",
@@ -372,7 +372,7 @@
       "problems": [
         [
           "Narudžbe se prepisuju",
-          "Web-trgovina i ERP nisu povezani.",
+          "Web trgovina i ERP nisu povezani.",
           "Procijeniti mogućnost sinkronizacije."
         ],
         [
@@ -419,10 +419,10 @@
     },
     "website-design": {
       "title": "Izrada poslovnih web stranica",
-      "description": "Izrada poslovnih web stranica. Izrađujemo poslovne web-stranice koje objašnjavaju usluge i olakšavaju slanje upita.",
+      "description": "Izrada poslovnih web stranica. Izrađujemo poslovne web stranice koje objašnjavaju usluge i olakšavaju slanje upita.",
       "eyebrow": "IZRADA WEB-STRANICA",
-      "headline": "Dobra web-stranica <em>jasno vodi do kontakta.</em>",
-      "lead": "Izrađujemo poslovne web-stranice koje objašnjavaju usluge i olakšavaju slanje upita. Navigacija i iskustvo na telefonu važniji su od dekoracije.",
+      "headline": "Dobra web stranica <em>jasno vodi do kontakta.</em>",
+      "lead": "Izrađujemo poslovne web stranice koje objašnjavaju usluge i olakšavaju slanje upita. Navigacija i iskustvo na telefonu važniji su od dekoracije.",
       "problems": [
         [
           "Ponuda je nejasna",
@@ -453,7 +453,7 @@
       ],
       "offer": {
         "title": "Provjera stanja → Provjera učinka",
-        "intro": "Izrađujemo poslovne web-stranice koje objašnjavaju usluge i olakšavaju slanje upita. Navigacija i iskustvo na telefonu važniji su od dekoracije.",
+        "intro": "Izrađujemo poslovne web stranice koje objašnjavaju usluge i olakšavaju slanje upita. Navigacija i iskustvo na telefonu važniji su od dekoracije.",
         "items": [
           {
             "title": "Provjera stanja",
@@ -473,10 +473,10 @@
     },
     "online-shop-development": {
       "title": "Izrada web trgovina s integracijama",
-      "description": "Izrada web trgovina s integracijama. Razvoj web-trgovine obuhvaća katalog, varijante, plaćanja, dostavu i obradu narudžbi.",
+      "description": "Izrada web trgovina s integracijama. Razvoj web trgovine obuhvaća katalog, varijante, plaćanja, dostavu i obradu narudžbi.",
       "eyebrow": "IZRADA WEB-TRGOVINA",
-      "headline": "Web-trgovina mora prodavati. <em>I biti jednostavna za vođenje.</em>",
-      "lead": "Razvoj web-trgovine obuhvaća katalog, varijante, plaćanja, dostavu i obradu narudžbi. Platformu biramo prema stvarnim procesima i potrebnim integracijama.",
+      "headline": "Web trgovina mora prodavati. <em>I biti jednostavna za vođenje.</em>",
+      "lead": "Razvoj web trgovine obuhvaća katalog, varijante, plaćanja, dostavu i obradu narudžbi. Platformu biramo prema stvarnim procesima i potrebnim integracijama.",
       "problems": [
         [
           "Katalog bez strukture",
@@ -490,7 +490,7 @@
         ],
         [
           "Zalihe se ažuriraju ručno",
-          "Web-trgovina i skladište nisu sinkronizirani.",
+          "Web trgovina i skladište nisu sinkronizirani.",
           "Provjeriti API povezivanje."
         ]
       ],
@@ -507,7 +507,7 @@
       ],
       "offer": {
         "title": "Provjera stanja → Provjera učinka",
-        "intro": "Razvoj web-trgovine obuhvaća katalog, varijante, plaćanja, dostavu i obradu narudžbi. Platformu biramo prema stvarnim procesima i potrebnim integracijama.",
+        "intro": "Razvoj web trgovine obuhvaća katalog, varijante, plaćanja, dostavu i obradu narudžbi. Platformu biramo prema stvarnim procesima i potrebnim integracijama.",
         "items": [
           {
             "title": "Provjera stanja",
@@ -580,11 +580,11 @@
       }
     },
     "portfolio": {
-      "title": "Projekti i iskustvo tima MrSeo.tech",
-      "description": "Projekti i iskustvo tima MrSeo.tech. Prikazujemo javne web-stranice iz portfelja kao primjere djelatnosti i tehničkih okruženja.",
+      "title": "Iskustvo i povjerljivost projekata | MrSeo.tech",
+      "description": "Kako iskustvo iz SEO-a, oglašavanja i razvoja primjenjujemo na vaš projekt uz dogovor o povjerljivosti poslovnih podataka.",
       "eyebrow": "PROJEKTI",
-      "headline": "Stvarni projekti. <em>Bez izmišljenih brojki.</em>",
-      "lead": "Prikazujemo javne web-stranice iz portfelja kao primjere djelatnosti i tehničkih okruženja. Ne predstavljamo ih kao hrvatske klijente i ne objavljujemo povjerljive rezultate bez dopuštenja.",
+      "headline": "Vaša tvrtka. Vaši podaci. <em>Naša odgovornost.</em>",
+      "lead": "Na prvom razgovoru pokazujemo način rada na primjeru vašeg zadatka. Imena i poslovne podatke klijenata objavljujemo samo uz njihov pristanak.",
       "problems": [
         [
           "Autooprema i katalozi",
@@ -603,19 +603,19 @@
         ]
       ],
       "outcomes": [
-        "Javni stvarni domeni",
+        "Primjeri načina rada",
         "Različiti poslovni konteksti",
         "Čuvanje povjerljivosti"
       ],
       "faq": [
         [
-          "Jesu li to hrvatski projekti?",
-          "Ne tvrdimo da su lokalni klijenti bez potvrde."
+          "Kako štitite podatke projekta?",
+          "Opseg pristupa dogovaramo prije početka. Za javno predstavljanje projekta tražimo pristanak klijenta."
         ]
       ],
       "offer": {
         "title": "Provjera stanja → Provjera učinka",
-        "intro": "Prikazujemo javne web-stranice iz portfelja kao primjere djelatnosti i tehničkih okruženja. Ne predstavljamo ih kao hrvatske klijente i ne objavljujemo povjerljive rezultate bez dopuštenja.",
+        "intro": "Na prvom razgovoru pokazujemo način rada na primjeru vašeg zadatka. Imena i poslovne podatke klijenata objavljujemo samo uz njihov pristanak.",
         "items": [
           {
             "title": "Provjera stanja",
@@ -635,7 +635,7 @@
     },
     "contact": {
       "title": "Kontakt za SEO, oglašavanje ili web razvoj",
-      "description": "Kontaktirajte MrSeo.tech za SEO, Google Ads, web, web-trgovinu ili razvoj sustava.",
+      "description": "Kontaktirajte MrSeo.tech za SEO, Google Ads, web, web trgovinu ili razvoj sustava.",
       "eyebrow": "KONTAKT",
       "headline": "Što sprječava <em>nove upite i narudžbe?</em>",
       "lead": "Trebate li više relevantnih upita, bolje oglase, novi web ili automatizaciju radnog procesa? Opišite web ili radni proces, ciljano tržište i konkretan problem. Ne šaljite lozinke.",
@@ -658,11 +658,11 @@
     "Privatnost i kontaktni upiti",
     "Kako MrSeo.tech obrađuje podatke iz obrasca za kontakt.",
     "Podaci koje šaljete",
-    "Ime, adresa e-pošte, neobavezna web-stranica i poruka. Privremeni tehnički podaci pomažu u smanjenju neželjene pošte.",
+    "Ime, adresa e-pošte, neobavezna web stranica i poruka. Privremeni tehnički podaci pomažu u smanjenju neželjene pošte.",
     "Svrha",
     "Podatke koristimo za odgovor na upit i mogući razgovor o suradnji na vaš zahtjev.",
     "Prosljeđivanje",
-    "Poruka se šalje na hello@mrseo.tech i prosljeđuje u poslovni sandučić UKR.NET. Hosting i pružatelji e-pošte tehnički sudjeluju u obradi.",
+    "Poruka se šalje na hello@mrseo.tech i prosljeđuje u poslovni pretinac UKR.NET. Hosting i pružatelji e-pošte tehnički sudjeluju u obradi.",
     "Čuvanje",
     "Korespondenciju čuvamo koliko je potrebno za odgovor i eventualne zakonske obveze. Točno razdoblje odredit će se prije javnog pokretanja.",
     "Prava i kontakt",
@@ -679,12 +679,12 @@
   "serviceLabels": {
     "seo": "SEO",
     "seo-audit": "Tehnička SEO analiza",
-    "ecommerce-seo": "SEO za web-trgovine",
+    "ecommerce-seo": "SEO za web trgovine",
     "google-ads": "Google Ads",
     "analytics": "GA4 analitika",
     "web-development": "Razvoj po mjeri",
-    "website-design": "Izrada web-stranica",
-    "online-shop-development": "Izrada web-trgovina",
+    "website-design": "Izrada web stranica",
+    "online-shop-development": "Izrada web trgovina",
     "about": "O nama",
     "portfolio": "Projekti",
     "contact": "Kontakt"
