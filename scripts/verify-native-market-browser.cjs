@@ -38,7 +38,7 @@ async function capture(page, route, name) {
     const values = [...main.querySelectorAll('svg text,[aria-label],[alt],[data-detail],[data-puc-caption]')].flatMap(el =>
       [el.matches('text') ? el.textContent : '', ...['aria-label','alt','data-detail','data-puc-caption'].map(k => el.getAttribute(k) || '')]);
     const localizedText = main.innerText + ' ' + values.join(' ');
-    const foreignText = localizedText.match(/\p{Script=Cyrillic}+/gu);
+    const foreignText = document.documentElement.lang==='bg-BG' ? localizedText.match(/[іїєґІЇЄҐыэёЫЭЁ]/gu) : localizedText.match(/\p{Script=Cyrillic}+/gu);
     const untranslatedNativeText = ['hu-HU','sk-SK','hr-HR','bg-BG'].includes(document.documentElement.lang)
       && localizedText.match(/Planen Sie einen Onlineshop|Beschreiben Sie Ihr Sortiment|Kundenportal mit Dokumenten|Unser Ansatz/);
     const heading = main.querySelector('h1');

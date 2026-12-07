@@ -46,7 +46,7 @@ function mrseo_bg_service_labels(){
   'store-conversion'=>'Конверсии в магазина',
   'catalog-automation'=>'Автоматизация на каталог',
   'store-migration'=>'Миграция на магазин',
-  'service-websites'=>'Сайтове за фирми за услуги',
+  'service-websites'=>'Сайтове за услуги',
   'landing-pages'=>'Целеви страници',
   'corporate-websites'=>'Корпоративни сайтове',
   'website-redesign'=>'Редизайн на сайт',
