@@ -1,4 +1,4 @@
-# Bulgaria — proposed Ukrainian reference map
+# Bulgaria — Ukrainian reference map
 Base c4cbd42bf244d166570136ab26ddf1628f114b5a. Final market. Reuse Croatian #267 and Slovak #266 native adapter and selective expansion. Existing bg-full.json has 13 pages, bg-services.json 19. Preserve 32 URLs and verify historical anchors against base. Isolate Bulgaria only.
 
 | Bulgarian route | Ukrainian reference | Renderer family | Decision |
@@ -9,22 +9,14 @@ Base c4cbd42bf244d166570136ab26ddf1628f114b5a. Final market. Reuse Croatian #267
 | /bg/service-business-seo/ | /service-business-seo/ | native SEO cluster reference family | KEEP |
 | /bg/international-seo/ | /international-seo/ | native SEO cluster reference family | KEEP |
 | /bg/seo-audit/ | /seo-audit/ | native SEO cluster reference family | KEEP |
-| /bg/seo-consulting/ | /seo-audit/ | native SEO cluster reference family | PROPOSE |
-| /bg/technical-seo/ | /seo-audit/ | native SEO cluster reference family | CANDIDATE |
-| /bg/seo-relaunch/ | /corporate-websites/ | native commercial, archived redesign artwork | CANDIDATE |
-| /bg/shopify-seo/ | /ecommerce-seo/ | native SEO cluster reference family | CANDIDATE |
-| /bg/wordpress-seo/ | /ecommerce-seo/ | native SEO cluster reference family | CANDIDATE |
-| /bg/white-label-seo/ | /service-business-seo/ | native SEO cluster, original UA service artwork | CANDIDATE |
+| /bg/seo-consulting/ | /seo-audit/ | native SEO cluster reference family | ADD |
 | /bg/google-ads/ | /google-ads/ | native UA interior and category orbit | KEEP |
 | /bg/google-shopping/ | /google-shopping/ | native campaign renderer | KEEP |
 | /bg/local-google-ads/ | /local-google-ads/ | native campaign renderer | KEEP |
 | /bg/google-ads-audit/ | /seo-audit/ | native commercial renderer and closest service-specific artwork | KEEP |
 | /bg/merchant-center-help/ | /google-shopping/ | native commercial renderer and closest service-specific artwork | KEEP |
-| /bg/performance-max/ | /performance-max/ | native campaign renderer | CANDIDATE |
 | /bg/online-shop-development/ | /horoshop/ | native Ukrainian category orbit with Bulgarian service copy and artwork | KEEP |
 | /bg/woocommerce-shopify-stores/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
-| /bg/shopify-development/ | /landing-pages/ | native commercial renderer and archived storefront artwork | CANDIDATE |
-| /bg/woocommerce-development/ | /landing-pages/ | native commercial renderer and Ukrainian catalogue automation artwork | CANDIDATE |
 | /bg/store-conversion/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
 | /bg/catalog-automation/ | /business-automation/ | native commercial renderer and closest service-specific artwork | KEEP |
 | /bg/store-migration/ | /landing-pages/ | native commercial renderer and closest service-specific artwork | KEEP |
@@ -35,19 +27,13 @@ Base c4cbd42bf244d166570136ab26ddf1628f114b5a. Final market. Reuse Croatian #267
 | /bg/website-redesign/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
 | /bg/wordpress-care/ | /corporate-websites/ | native commercial renderer and archived WordPress maintenance artwork | KEEP |
 | /bg/website-speed-security/ | /corporate-websites/ | native commercial renderer and closest service-specific artwork | KEEP |
-| /bg/wordpress-development/ | /wordpress-development/ | native UA expansion renderer | PROPOSE |
-| /bg/websites-for-trades/ | /local-business-websites/ | native commercial renderer, original UA service-business artwork with distinctive Bulgarian labels | CANDIDATE |
+| /bg/wordpress-development/ | /wordpress-development/ | native UA expansion renderer | ADD |
 | /bg/web-development/ | /web-development/ | native UA interior and category orbit | KEEP |
-| /bg/custom-software/ | /web-applications/ | native commercial renderer and closest service-specific artwork | PROPOSE |
+| /bg/custom-software/ | /web-applications/ | native commercial renderer and closest service-specific artwork | ADD |
 | /bg/web-applications/ | /web-applications/ | native commercial renderer and closest service-specific artwork | KEEP |
 | /bg/api-integrations/ | /api-integrations/ | native commercial renderer and closest service-specific artwork | KEEP |
-| /bg/business-automation/ | /business-automation/ | native UA expansion renderer | PROPOSE |
-| /bg/ai-agents/ | /ai-agents/ | native UA expansion renderer | CANDIDATE |
-| /bg/crm-development/ | /crm-development/ | native Ukrainian expansion renderer | CANDIDATE |
-| /bg/client-portals/ | /client-portals/ | native UA portal WebP scene and controls | CANDIDATE |
-| /bg/business-dashboards/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | CANDIDATE |
+| /bg/business-automation/ | /business-automation/ | native UA expansion renderer | ADD |
 | /bg/analytics/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | KEEP |
-| /bg/ga4-conversions/ | /business-dashboards/ | native commercial renderer and closest service-specific artwork | CANDIDATE |
 | /bg/ | / | Native Earth and satellites | Preserve |
 | /bg/about/ | /about/ | Native About | Preserve |
 | /bg/contact/ | /contact/ | Native contact form | Preserve |
