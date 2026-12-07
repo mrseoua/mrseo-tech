@@ -56,7 +56,7 @@ add_action('wp_head',function(){
   '@type'=>match($slug){'about'=>'AboutPage','contact'=>'ContactPage',default=>'WebPage'},
   'url'=>$entry['canonical'],
   'name'=>wp_get_document_title(),
-  'inLanguage'=>'bg-HR',
+  'inLanguage'=>'bg-BG',
  );
  if($service)$data['mainEntity']=array(
   '@type'=>'Service',
@@ -85,6 +85,6 @@ add_action('wp_enqueue_scripts',static function(){
  }
  if(mrseo_bg_service_route()){
   $contrast=file_get_contents(get_template_directory().'/assets/pl-final-cta-contrast.css');
-  wp_add_inline_style('mrseo-style',str_replace('html[lang="pl"]','html[lang="bg-HR"]',$contrast));
+  wp_add_inline_style('mrseo-style',str_replace('html[lang="pl"]','html[lang="bg-BG"]',$contrast));
  }
 },999);
