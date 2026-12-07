@@ -1,10 +1,10 @@
 <?php
 if(!defined('ABSPATH'))exit;
-if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true))require_once get_template_directory().'/inc/ua-final-interior-visuals.php';
-if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true)){require_once get_template_directory().'/inc/premium-ua-editorial.php';mrseo_pue_setup('about');}
+if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true))require_once get_template_directory().'/inc/ua-final-interior-visuals.php';
+if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true)){require_once get_template_directory().'/inc/premium-ua-editorial.php';mrseo_pue_setup('about');}
 if(mrseo_locale()==='ru'){require_once get_template_directory().'/inc/premium-ru-editorial.php';mrseo_rue_setup('about');}
 if(mrseo_locale()==='en'){require_once get_template_directory().'/inc/premium-en-gb-editorial.php';mrseo_gbe_setup('about');}
-get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true))mrseo_pue_marker('about');elseif(mrseo_locale()==='ru')mrseo_rue_marker('about');elseif(mrseo_locale()==='en')mrseo_gbe_marker('about');
+get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true))mrseo_pue_marker('about');elseif(mrseo_locale()==='ru')mrseo_rue_marker('about');elseif(mrseo_locale()==='en')mrseo_gbe_marker('about');
 ?>
 <div class="about-page">
   <section class="about-hero" aria-labelledby="about-heading">
@@ -38,7 +38,7 @@ get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl'
           <span><?php echo esc_html(mrseo_pl_editorial_locale('НЕВЕЛИКА КОМАНДА','НЕБОЛЬШАЯ КОМАНДА','SMALL TEAM'));?></span>
           <div><span>SEO</span><span><?php echo esc_html(mrseo_pl_editorial_locale('РЕКЛАМА','ADS','ADS'));?></span><span><?php echo esc_html(mrseo_pl_editorial_locale('ДАНІ','DATA','DATA'));?></span><span><?php echo esc_html(mrseo_pl_editorial_locale('САЙТИ','WEB','WEB'));?></span></div>
         </div>
-         <?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true))mrseo_pue_art('about-experience','pue-about-hero');elseif(mrseo_locale()==='ru')mrseo_rue_art('about-experience','pue-about-hero');elseif(mrseo_locale()==='en')mrseo_gbe_art('about-experience','pue-about-hero');?>
+         <?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true))mrseo_pue_art('about-experience','pue-about-hero');elseif(mrseo_locale()==='ru')mrseo_rue_art('about-experience','pue-about-hero');elseif(mrseo_locale()==='en')mrseo_gbe_art('about-experience','pue-about-hero');?>
         <span class="about-experience-ring about-experience-ring-one" aria-hidden="true"></span>
         <span class="about-experience-ring about-experience-ring-two" aria-hidden="true"></span>
       </div>
@@ -50,7 +50,7 @@ get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl'
         <div class="eyebrow"><?php echo esc_html(mrseo_pl_editorial_locale('ЯК МИ ПРАЦЮЄМО','КАК МЫ РАБОТАЕМ','HOW WE WORK'));?></div>
         <h2 id="about-method-heading"><?php echo esc_html(mrseo_pl_editorial_locale('Спочатку розуміємо проблему. Потім діємо.','Сначала понимаем проблему. Потом действуем.','Understand the problem first. Then act.'));?></h2>
       </div>
-      <?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true))mrseo_pue_pause();elseif(mrseo_locale()==='ru')mrseo_rue_pause();elseif(mrseo_locale()==='en')mrseo_gbe_pause();?>
+      <?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true))mrseo_pue_pause();elseif(mrseo_locale()==='ru')mrseo_rue_pause();elseif(mrseo_locale()==='en')mrseo_gbe_pause();?>
       <div class="about-method-grid">
         <?php
         $steps=array(
@@ -72,7 +72,7 @@ get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl'
         );
         foreach($steps as $step):?>
         <article class="about-method-item">
-          <span class="about-method-index"><?php echo esc_html($step[0]);?></span><?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true))mrseo_pue_art(array('01'=>'about-listen','02'=>'about-investigate','03'=>'about-solve')[$step[0]]);elseif(mrseo_locale()==='ru')mrseo_rue_art(array('01'=>'about-listen','02'=>'about-investigate','03'=>'about-solve')[$step[0]]);elseif(mrseo_locale()==='en')mrseo_gbe_art(array('01'=>'about-listen','02'=>'about-investigate','03'=>'about-solve')[$step[0]]);?>
+          <span class="about-method-index"><?php echo esc_html($step[0]);?></span><?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true))mrseo_pue_art(array('01'=>'about-listen','02'=>'about-investigate','03'=>'about-solve')[$step[0]]);elseif(mrseo_locale()==='ru')mrseo_rue_art(array('01'=>'about-listen','02'=>'about-investigate','03'=>'about-solve')[$step[0]]);elseif(mrseo_locale()==='en')mrseo_gbe_art(array('01'=>'about-listen','02'=>'about-investigate','03'=>'about-solve')[$step[0]]);?>
           <h3><?php echo esc_html($step[1]);?></h3>
           <p><?php echo esc_html($step[2]);?></p>
         </article>
@@ -80,7 +80,7 @@ get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl'
       </div>
     </div>
   </section>
-  <?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true))mrseo_render_ua_about_visual();elseif(mrseo_locale()==='ru')mrseo_render_ru_about_visual();elseif(mrseo_locale()==='en')mrseo_render_en_gb_about_visual(); ?>
+  <?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true))mrseo_render_ua_about_visual();elseif(mrseo_locale()==='ru')mrseo_render_ru_about_visual();elseif(mrseo_locale()==='en')mrseo_render_en_gb_about_visual(); ?>
   <section class="about-fit" aria-labelledby="about-fit-heading">
     <div class="container">
       <div class="about-section-intro about-fit-heading">
@@ -97,7 +97,7 @@ get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl'
         foreach($audiences as $i=>$audience):?>
         <a class="about-fit-card" href="<?php echo esc_url(mrseo_url($audience[0]));?>">
           <span class="about-fit-top"><span><?php echo esc_html(sprintf('%02d',$i+1));?></span><span aria-hidden="true">↗</span></span>
-          <?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true))mrseo_pue_art(array('about-fit-store','about-fit-service','about-fit-ads')[$i]);elseif(mrseo_locale()==='ru')mrseo_rue_art(array('about-fit-store','about-fit-service','about-fit-ads')[$i]);elseif(mrseo_locale()==='en')mrseo_gbe_art(array('about-fit-store','about-fit-service','about-fit-ads')[$i]);?><h3><?php echo esc_html($audience[1]);?></h3>
+          <?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true))mrseo_pue_art(array('about-fit-store','about-fit-service','about-fit-ads')[$i]);elseif(mrseo_locale()==='ru')mrseo_rue_art(array('about-fit-store','about-fit-service','about-fit-ads')[$i]);elseif(mrseo_locale()==='en')mrseo_gbe_art(array('about-fit-store','about-fit-service','about-fit-ads')[$i]);?><h3><?php echo esc_html($audience[1]);?></h3>
           <p><?php echo esc_html($audience[2]);?></p>
         </a>
         <?php endforeach;?>
@@ -106,7 +106,7 @@ get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl'
   </section>
   <section class="about-final">
     <div class="container about-final-inner">
-      <div><?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true))mrseo_pue_art('about-next','pue-about-next');elseif(mrseo_locale()==='ru')mrseo_rue_art('about-next','pue-about-next');elseif(mrseo_locale()==='en')mrseo_gbe_art('about-next','pue-about-next');?>
+      <div><?php if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true))mrseo_pue_art('about-next','pue-about-next');elseif(mrseo_locale()==='ru')mrseo_rue_art('about-next','pue-about-next');elseif(mrseo_locale()==='en')mrseo_gbe_art('about-next','pue-about-next');?>
         <div class="eyebrow"><?php echo esc_html(mrseo_pl_editorial_locale('ПОЧНІМО З ГОЛОВНОГО','НАЧНЁМ С ГЛАВНОГО','START WITH WHAT MATTERS'));?></div>
         <h2><?php echo esc_html(mrseo_pl_editorial_locale('Розкажіть, що не працює. Знайдемо, з чого почати.','Расскажите, что не работает. Найдём, с чего начать.','Tell us what is not working. We will find where to start.'));?></h2>
       </div>
