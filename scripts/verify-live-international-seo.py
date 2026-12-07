@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 968
+EXPECTED_PAGES = 972
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -471,6 +471,8 @@ def native_service_alternates(slug):
         locales["sk-SK"] = "sk"
     if slug == "business-automation":
         locales["hr-HR"] = "hr"
+    if slug in ("wordpress-development", "business-automation"):
+        locales["bg-BG"] = "bg"
     return {code: f"{HOST}/{locale}/{slug}/" for code, locale in locales.items()}
 
 
@@ -847,6 +849,12 @@ if __name__ == "__main__":
             if url not in sitemap or sitemap[url].get(code) != url:
                 fail(f"Missing final-market canonical: {locale}/{slug}")
 
+    if sum(url.startswith(HOST + "/bg/") for url in sitemap) != 36:
+        fail("Incorrect Bulgarian sitemap coverage")
+    for slug in ("seo-consulting", "wordpress-development", "custom-software", "business-automation"):
+        url = HOST + "/bg/" + slug + "/"
+        if url not in sitemap or sitemap[url].get("bg-BG") != url:
+            fail(f"Missing Bulgarian canonical: {slug}")
     if sum(url.startswith(HOST + "/hr/") for url in sitemap) != 35:
         fail("Incorrect Croatian sitemap coverage")
     for slug in ("websites-for-trades", "business-automation", "custom-software"):
