@@ -1591,3 +1591,7 @@ Draft candidate only. Four additions (SEO consulting, WordPress development, cus
 
 ### Bulgarian CI hotfix — 2026-12-08
 All six PR #268 runs on 4ba145c8bc0566500f61696cf15eab896e83c2a8 failed during PHP lint or isolated WordPress activation: functions.php line 254 unparenthesized ternary added for BG contact stylesheet version. Replace nested conditional chain with explicit locale-to-version map, preserving each prior version and default. Russian Playwright errors are secondary to failed setup. No test changes, no merge or deploy. Require all six CI on new head.
+
+
+### Bulgarian CI follow-up — 2026-12-08
+PR #268 on b525e81a877e561affb2c285f077eb63499b9acb: Russian counterpart and British premium homepage passed; international and UK safety failed exact UA expansion alternate count (new BG counterparts for WordPress development and business automation omitted from expected count); UA unified style passed 42 UA routes/126 views before duplicate JS declaration; all four browser shards failed BG commercial artwork/CTA and two desktop heading wraps. Correct exact count (retain assertions), uniquely name BG contact response, permit Bulgarian Cyrillic in the shared SVG renderer while preserving foreign-letter rejection and all other locale guards, and scope heading wrap/sizing to BG. Root of empty artwork: the previous shared renderer rejects every Cyrillic character, including valid Bulgarian text. New CI required on new head; no visual success claimed; no merge/deploy/indexing.

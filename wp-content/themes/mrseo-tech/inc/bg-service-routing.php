@@ -86,5 +86,7 @@ add_action('wp_enqueue_scripts',static function(){
  if(mrseo_bg_service_route()){
   $contrast=file_get_contents(get_template_directory().'/assets/pl-final-cta-contrast.css');
   wp_add_inline_style('mrseo-style',str_replace('html[lang="pl"]','html[lang="bg-BG"]',$contrast));
+  // Long Bulgarian headings must wrap between words, not inside them.
+  wp_add_inline_style('mrseo-style','html[lang="bg-BG"] main h1{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important} @media(min-width:1024px){html[lang="bg-BG"] main .pti-page h1{font-size:clamp(42px,3.7vw,62px)!important}}');
  }
 },999);

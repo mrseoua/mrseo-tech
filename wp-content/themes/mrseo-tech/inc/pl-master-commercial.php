@@ -183,7 +183,9 @@ function mrseo_pl_render_art($renderer,$id,$overrides=array()){
  $svg=preg_replace_callback('~<text\b([^>]*)>(.*?)</text>~su',static function($match)use($labels){
   return '<text'.$match[1].'>'.esc_html($labels[$match[2]]??html_entity_decode($match[2],ENT_QUOTES,'UTF-8')).'</text>';
  },$svg);
- if(!$svg||preg_match('~\p{Cyrillic}~u',$svg)){error_log('PL native art translation incomplete: '.$id);return;}
+ // Bulgarian uses Cyrillic; reject foreign Ukrainian/Russian letters instead.
+ $foreign_pattern=mrseo_locale()==='bg'?'~[іїєґІЇЄҐыэёЫЭЁ]~u':'~\p{Cyrillic}~u';
+ if(!$svg||preg_match($foreign_pattern,$svg)){error_log('PL native art translation incomplete: '.$id);return;}
  echo $svg;
 }
 function mrseo_pl_master_copy($slug,$art){

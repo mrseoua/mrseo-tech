@@ -195,8 +195,8 @@ const measure=page=>page.evaluate(()=>{
   await b.setViewportSize({width:1440,height:844});
   assert.ok(await b.locator('.mrseo-header-phone').isVisible(),'Bulgarian desktop phone action missing');
   await b.setViewportSize({width:390,height:844});
-  const contactResponse=await b.goto(origin+'/bg/contact/',{waitUntil:'load'});
-  assert.equal(contactResponse.status(),200);
+  const bgContactResponse=await b.goto(origin+'/bg/contact/',{waitUntil:'load'});
+  assert.equal(bgContactResponse.status(),200);
   assert.ok(await b.locator('main a[href^="tel:"]:visible, .contact-layout a[href^="tel:"]:visible').count()>0,'Bulgarian contact page phone action missing');
 
  }finally{await browser.close();}
