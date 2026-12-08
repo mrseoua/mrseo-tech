@@ -1587,3 +1587,7 @@ Croatia PR #267 final head 8ba26fb86c2c60a8e23608bf40c02b981b96d1d7 passed all s
 
 ### Bulgarian native implementation — 2026-12-07
 Draft candidate only. Four additions (SEO consulting, WordPress development, custom software, business automation), 31 commercial and five editorial/home routes, target 972 canonical URLs. Native Bulgarian labels, original UA renderer, bg-BG schema and compact contacts with international WhatsApp/Telegram/Viber order. Existing HR assertions retained, final legacy BG mobile expectation replaced with full compact contract. CI extended, not yet passed. No merge, production deployment or indexing permission. Verify all six workflows, actual Bulgarian text, typography, links, form and canonical coverage before owner approval. Production Croatian postdeploy audits not independently rechecked in this implementation pass.
+
+
+### Bulgarian CI hotfix — 2026-12-08
+All six PR #268 runs on 4ba145c8bc0566500f61696cf15eab896e83c2a8 failed during PHP lint or isolated WordPress activation: functions.php line 254 unparenthesized ternary added for BG contact stylesheet version. Replace nested conditional chain with explicit locale-to-version map, preserving each prior version and default. Russian Playwright errors are secondary to failed setup. No test changes, no merge or deploy. Require all six CI on new head.
