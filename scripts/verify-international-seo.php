@@ -81,9 +81,35 @@ require_once $root . '/inc/horoshop-premium-routes.php';
 require_once $root . '/inc/ru-parity-routes.php';
 require_once $root . '/inc/international-seo.php';
 require_once $root . '/inc/privacy-page.php';
+require_once $root . '/inc/native-market-components.php';
+require_once $root . '/inc/language-dropdown.php';
+require_once $root . '/inc/contact-ui.php';
 
 function assert_seo($condition, $message) {
     if (!$condition) throw new RuntimeException($message);
+}
+foreach ([
+    '/en/online-shop-development/' => 'service-websites',
+    '/en/woocommerce-shopify-stores/' => 'service-websites',
+    '/pl/tworzenie-sklepow-internetowych/' => 'service-websites',
+    '/en/merchant-center-help/' => 'google-shopping',
+    '/pl/problemy-merchant-center/' => 'google-shopping',
+    '/it/wordpress-development/' => 'wordpress-development',
+] as $source => $destination) {
+    $_SERVER['REQUEST_URI'] = $source;
+    assert_seo(mrseo_language_dropdown_destination(mrseo_slug(), 'uk') === home_url('/' . $destination . '/'),
+        'Incorrect direct Ukrainian language selector target for ' . $source);
+}
+$_SERVER['REQUEST_URI'] = '/';
+foreach (array_merge(['de'], array_keys(mrseo_eu_markets())) as $locale) {
+    $messages = [];
+    foreach (['sent', 'invalid', 'error'] as $status) {
+        $message = mrseo_contact_form_status_message($locale, $status);
+        assert_seo(is_string($message) && $message !== '', "Missing form status $locale/$status");
+        $messages[] = $message;
+    }
+    assert_seo(count(array_unique($messages)) === 3, 'Distinct form outcomes required for ' . $locale);
+    assert_seo(mrseo_contact_form_status_message($locale, 'unexpected') === null, 'Unexpected contact status shown');
 }
 $inventory = mrseo_i18n_inventory();
 $groups = mrseo_i18n_page_groups();

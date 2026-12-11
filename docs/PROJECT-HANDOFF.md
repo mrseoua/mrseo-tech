@@ -1595,3 +1595,10 @@ All six PR #268 runs on 4ba145c8bc0566500f61696cf15eab896e83c2a8 failed during P
 
 ### Bulgarian CI follow-up — 2026-12-08
 PR #268 on b525e81a877e561affb2c285f077eb63499b9acb: Russian counterpart and British premium homepage passed; international and UK safety failed exact UA expansion alternate count (new BG counterparts for WordPress development and business automation omitted from expected count); UA unified style passed 42 UA routes/126 views before duplicate JS declaration; all four browser shards failed BG commercial artwork/CTA and two desktop heading wraps. Correct exact count (retain assertions), uniquely name BG contact response, permit Bulgarian Cyrillic in the shared SVG renderer while preserving foreign-letter rejection and all other locale guards, and scope heading wrap/sizing to BG. Root of empty artwork: the previous shared renderer rejects every Cyrillic character, including valid Bulgarian text. New CI required on new head; no visual success claimed; no merge/deploy/indexing.
+
+
+### Визуальная приёмка Болгарии и аудит 20 локалей — 2026-12-11
+
+Основа `main` — `c4cbd42bf244d166570136ab26ddf1628f114b5a`. В исходном коммите черновика [#268](https://github.com/mrseoua/mrseo-tech/pull/268) `3cc57df11abe0c413cee58d587e1e4b3e673f0f2` прошли все шесть GitHub Actions. Локально проверены 108 пар болгарских страниц с украинскими эталонами, все 56 итальянских и 49 шведских страниц на трёх ширинах и 972 канонических URL кандидата. Закрыты три подтверждённых дефекта: язык квитанций на общей форме, архивные украинские адреса в переключателе EN/PL и лишние строки заголовка болгарской главной. Полное покрытие, измерения, ограничения и ссылки на первичные CI записаны в [отчёте аудита](I18N-ACCEPTANCE-2026-12-11.md).
+
+Черновик #268 остаётся точкой приёмки всех исправлений. Проверять [CI актуального коммита](https://github.com/mrseoua/mrseo-tech/pull/268/checks), отдельно выяснить причины неуспешных live-аудитов при доступе к production и логам. Ожидается отдельное согласование владельца на merge, публикацию и включение индексации.

@@ -1,6 +1,14 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+/** Reuse the messages from the localized form bundles in the shared template. */
+function mrseo_contact_form_status_message(string $locale, string $status): ?string {
+    $indices = array('sent' => 12, 'invalid' => 13, 'error' => 14);
+    if (!isset($indices[$status])) return null;
+    if ($locale === 'de') return mrseo_int_ui($locale)['common'][$status] ?? null;
+    return mrseo_eu_market($locale)['ui'][$indices[$status]] ?? null;
+}
+
 /** Shared, translated contact UI for both header and footer variants. */
 function mrseo_contact_ui_copy() {
     $data = array(
