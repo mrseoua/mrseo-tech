@@ -1,20 +1,27 @@
 name: International SEO live pre-index audit
-
-on:
-  workflow_dispatch:
-  workflow_run:
-    workflows: ["Deploy WordPress theme"]
-    types: [completed]
-
+on: workflow_dispatch
 permissions:
   contents: read
-
 jobs:
-  verify-live-international-seo:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+  audit-bg-production:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-      - name: Check live routes, canonical, hreflang and noindex (read only)
-        run: python3 scripts/verify-live-international-seo.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify production sitemap and its reciprocal equivalents
+        run: python3 scripts/verify-bg-production-sitemap.py
+      - name: Install pinned Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify every Bulgarian production URL in the browser
+        run: node scripts/verify-bg-production-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bulgaria-production-acceptance
+          path: bg-production-*.json
+          retention-days: 14
