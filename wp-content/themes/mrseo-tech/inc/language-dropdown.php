@@ -8,6 +8,21 @@
  */
 if (!defined('ABSPATH')) exit;
 
+function mrseo_language_dropdown_destination($slug, $lang) {
+    $url = mrseo_native_service_route()
+        ? mrseo_native_language_destination($slug, $lang) : mrseo_url($slug, $lang);
+    if ($lang !== 'uk') return $url;
+
+    // Follow the existing UA retirement map for exact links, without adding hreflang counterparts.
+    $path = parse_url($url, PHP_URL_PATH);
+    $old_slug = basename(rtrim((string)$path, '/'));
+    $target = mrseo_ua_active_service_slug($old_slug);
+    if ($target !== $old_slug && $url === mrseo_i18n_exact_url('uk', $old_slug)) {
+        return mrseo_i18n_exact_url('uk', $target);
+    }
+    return $url;
+}
+
 function mrseo_render_language_dropdown($slug = null, $current = null, $placement = 'header') {
     $slug = $slug === null ? mrseo_slug() : $slug;
     $current = $current === null ? mrseo_locale() : $current;
@@ -71,8 +86,7 @@ function mrseo_render_language_dropdown($slug = null, $current = null, $placemen
     echo '<div class="mrseo-language-options" role="group" aria-label="' . esc_attr($switch_label) . '">';
     foreach ($languages as $lang => $label) {
         $is_current = $lang === $current;
-        $url = mrseo_native_service_route()
-            ? mrseo_native_language_destination($slug,$lang) : mrseo_url($slug,$lang);
+        $url = mrseo_language_dropdown_destination($slug, $lang);
         echo '<a href="' . esc_url($url) . '"' . ($is_current ? ' aria-current="page"' : '') . ' lang="' . esc_attr($lang) . '">';
         echo '<span class="mrseo-language-option-code">' . esc_html($label['short']) . '</span>';
         echo '<span class="mrseo-language-option-name">' . esc_html($label['name']) . '</span>';

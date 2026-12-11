@@ -108,6 +108,8 @@ jobs:
         run: python3 scripts/verify-sk-complete.py
       - name: Verify Croatian native scope
         run: python3 scripts/verify-hr-complete.py
+      - name: Verify Bulgarian native scope
+        run: python3 scripts/verify-bg-complete.py
       - name: Verify 45 Czech services and Ukrainian renderer bindings
         run: python3 scripts/verify-cs-complete.py
       - name: Verify 45 Portuguese services and Ukrainian renderer bindings
@@ -824,7 +826,7 @@ jobs:
                   ('mrseo_render_ua_portfolio_visual()',portfolio_template),
                   ('mrseo_render_ua_contact_visual()',contact_template)):
               assert named_func in template
-              assert "mrseo_locale()==='uk'" in template or any(guard in template for guard in ("array('uk','pl'),true)","array('uk','pl','de'),true)","array('uk','pl','de','fr'),true)","array('uk','pl','de','fr','it'),true)","array('uk','pl','de','fr','it','es'),true)","array('uk','pl','de','fr','it','es','nl'),true)","array('uk','pl','de','fr','it','es','nl','sv'),true)","array('uk','pl','de','fr','it','es','nl','sv','da'),true)","array('uk','pl','de','fr','it','es','nl','sv','da','fi'),true)","array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs'),true)","array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr'),true)")), 'Native editorial renderer must be explicitly scoped'
+              assert "mrseo_locale()==='uk'" in template or any(guard in template for guard in ("array('uk','pl'),true)","array('uk','pl','de'),true)","array('uk','pl','de','fr'),true)","array('uk','pl','de','fr','it'),true)","array('uk','pl','de','fr','it','es'),true)","array('uk','pl','de','fr','it','es','nl'),true)","array('uk','pl','de','fr','it','es','nl','sv'),true)","array('uk','pl','de','fr','it','es','nl','sv','da'),true)","array('uk','pl','de','fr','it','es','nl','sv','da','fi'),true)","array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs'),true)","array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true)")), 'Native editorial renderer must be explicitly scoped'
           for func in ('mrseo_render_ua_final_service','mrseo_render_ua_about_visual',
                        'mrseo_render_ua_portfolio_visual','mrseo_render_ua_contact_visual'):
               assert 'function '+func+'(' in final_php

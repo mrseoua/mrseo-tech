@@ -24,6 +24,7 @@ on:
       - 'docs/market-design/hu.md'
       - 'docs/market-design/sk.md'
       - 'docs/market-design/hr.md'
+      - 'docs/market-design/bg.md'
       - 'docs/market-design/es.md'
       - 'scripts/verify-native-market-browser.cjs'
       - 'docs/market-design/it.md'
@@ -191,11 +192,11 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-hr-browser.cjs
-      - name: Verify the remaining market at all three viewport sizes
+      - name: Verify 36 Bulgarian pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
-        run: MRSEO_FINAL_LOCALE=bg node scripts/verify-final-markets-browser.cjs
+        run: node scripts/verify-bg-browser.cjs
       - name: Browser smoke test all 20 locales (isolated site, no public deployment)
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
