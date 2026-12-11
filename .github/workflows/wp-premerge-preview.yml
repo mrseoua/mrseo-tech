@@ -40,7 +40,8 @@ concurrency:
 jobs:
   wp-browser-preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # The core shard also covers the Ukrainian, Russian and UK regressions.
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
