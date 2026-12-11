@@ -41,8 +41,9 @@ function mrseo_contact_ui_copy() {
         'bg' => array('call'=>'Обаждане','message'=>'Съобщение','write'=>'Пишете ни','channels'=>'Свържете се с нас','choice'=>'Изберете начин за връзка','direct'=>'Свържете се директно с нас','instead'=>'Можете да се обадите или да изпратите съобщение.'),
         'hr' => array('call'=>'Nazovi','message'=>'Poruka','write'=>'Pošaljite nam poruku','channels'=>'Kontaktirajte nas','choice'=>'Odaberite način kontakta','direct'=>'Kontaktirajte nas izravno','instead'=>'Možete nazvati ili poslati poruku.'),
     );
-    $locale = match (mrseo_locale()) { 'md' => 'ro', 'md-ru' => 'ru', default => mrseo_locale() };
-    return $data[$locale] ?? $data['en'];
+    if (mrseo_locale() === 'md') return $data['ro'];
+    if (mrseo_locale() === 'md-ru') return $data['ru'];
+    return $data[mrseo_locale()] ?? $data['en'];
 }
 function mrseo_contact_ui_icon($name) {
     $paths = array(
