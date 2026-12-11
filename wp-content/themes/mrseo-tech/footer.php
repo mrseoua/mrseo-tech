@@ -12,6 +12,10 @@
 <?php $mrseo_eu_footer_labels=(function_exists("mrseo_eu_markets") && isset(mrseo_eu_markets()[mrseo_locale()])) ? mrseo_eu_service_labels(mrseo_locale()) : array(); ?>
 <div class="mrseo-footer-top">
 <div class="mrseo-footer-col"><h2><?php echo esc_html(mrseo_t('Напрями','Направления','Expertise'));?></h2>
+<?php if (mrseo_md_market()):
+ foreach (mrseo_md_groups() as [$md_slug, $md_label]):?>
+<a href="<?php echo esc_url(mrseo_url($md_slug));?>"><?php echo esc_html($md_label);?></a>
+<?php endforeach; else:?>
 <a href="<?php echo esc_url(mrseo_url('seo'));?>">SEO</a>
 <a href="<?php echo esc_url(mrseo_url('google-ads'));?>">Google Ads</a>
 <a href="<?php echo esc_url(mrseo_url('analytics'));?>"><?php echo esc_html($mrseo_eu_footer_labels['analytics'] ?? (mrseo_locale()==='pl'?'Analityka':(mrseo_locale()==='de'?'Webanalyse':(mrseo_locale()==='ru'?'Аналитика':'Analytics'))));?></a>
@@ -21,7 +25,7 @@
 <a href="<?php echo esc_url(mrseo_url('web-development'));?>"><?php echo esc_html(mrseo_t('Веброзробка','Веб-разработка','Web Development'));?></a>
 <?php if(mrseo_locale()!=='de'): // Poland has its own real website-creation route. ?>
 <a href="<?php echo esc_url(mrseo_url($mrseo_eu_footer_labels ? 'website-design' : 'service-websites'));?>"><?php echo esc_html($mrseo_eu_footer_labels['website-design'] ?? mrseo_t('Створення сайтів','Создание сайтов','Website Creation'));?></a>
-<?php endif;?>
+<?php endif; endif;?>
 </div>
 <div class="mrseo-footer-col"><h2><?php echo esc_html(mrseo_t('Компанія','Компания','Company'));?></h2>
 <a href="<?php echo esc_url(mrseo_url('about'));?>"><?php echo esc_html(mrseo_t('Про нас','О нас','About'));?></a>

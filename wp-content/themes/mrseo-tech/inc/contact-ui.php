@@ -5,6 +5,14 @@ if (!defined('ABSPATH')) exit;
 function mrseo_contact_form_status_message(string $locale, string $status): ?string {
     $indices = array('sent' => 12, 'invalid' => 13, 'error' => 14);
     if (!isset($indices[$status])) return null;
+    if ($locale === 'md') return mrseo_eu_market('ro')['ui'][$indices[$status]] ?? null;
+    if ($locale === 'md-ru') {
+        return [
+            'sent' => 'Заявка передана на отправку. Ответим на указанную почту.',
+            'invalid' => 'Проверьте обязательные поля формы.',
+            'error' => 'Не удалось отправить заявку. Попробуйте ещё раз.',
+        ][$status];
+    }
     if ($locale === 'de') return mrseo_int_ui($locale)['common'][$status] ?? null;
     return mrseo_eu_market($locale)['ui'][$indices[$status]] ?? null;
 }
@@ -33,7 +41,8 @@ function mrseo_contact_ui_copy() {
         'bg' => array('call'=>'Обаждане','message'=>'Съобщение','write'=>'Пишете ни','channels'=>'Свържете се с нас','choice'=>'Изберете начин за връзка','direct'=>'Свържете се директно с нас','instead'=>'Можете да се обадите или да изпратите съобщение.'),
         'hr' => array('call'=>'Nazovi','message'=>'Poruka','write'=>'Pošaljite nam poruku','channels'=>'Kontaktirajte nas','choice'=>'Odaberite način kontakta','direct'=>'Kontaktirajte nas izravno','instead'=>'Možete nazvati ili poslati poruku.'),
     );
-    return $data[mrseo_locale()] ?? $data['en'];
+    $locale = match (mrseo_locale()) { 'md' => 'ro', 'md-ru' => 'ru', default => mrseo_locale() };
+    return $data[$locale] ?? $data['en'];
 }
 function mrseo_contact_ui_icon($name) {
     $paths = array(

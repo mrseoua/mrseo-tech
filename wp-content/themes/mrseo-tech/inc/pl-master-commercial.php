@@ -184,7 +184,11 @@ function mrseo_pl_render_art($renderer,$id,$overrides=array()){
   return '<text'.$match[1].'>'.esc_html($labels[$match[2]]??html_entity_decode($match[2],ENT_QUOTES,'UTF-8')).'</text>';
  },$svg);
  // Bulgarian uses Cyrillic; reject foreign Ukrainian/Russian letters instead.
- $foreign_pattern=mrseo_locale()==='bg'?'~[іїєґІЇЄҐыэёЫЭЁ]~u':'~\p{Cyrillic}~u';
+ $foreign_pattern=match(mrseo_locale()){
+  'bg'=>'~[іїєґІЇЄҐыэёЫЭЁ]~u',
+  'md-ru'=>'~[іїєґІЇЄҐ]~u',
+  default=>'~\p{Cyrillic}~u',
+ };
  if(!$svg||preg_match($foreign_pattern,$svg)){error_log('PL native art translation incomplete: '.$id);return;}
  echo $svg;
 }

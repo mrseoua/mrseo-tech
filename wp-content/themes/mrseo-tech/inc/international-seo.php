@@ -13,7 +13,7 @@ require_once __DIR__.'/ua-commercial-expansion.php';
 require_once __DIR__.'/ua-semantic-map.php';
 
 function mrseo_i18n_locale_codes() {
-    return array('uk' => 'uk-UA', 'ru' => 'ru', 'en' => 'en-GB', 'pl' => 'pl-PL', 'de' => 'de-DE', 'fr' => 'fr-FR', 'it' => 'it-IT', 'es' => 'es-ES', 'nl' => 'nl-NL', 'ro' => 'ro-RO', 'cs' => 'cs-CZ', 'pt' => 'pt-PT', 'sv' => 'sv-SE', 'da' => 'da-DK', 'fi' => 'fi-FI', 'hu' => 'hu-HU', 'sk' => 'sk-SK', 'el' => 'el-GR', 'bg' => 'bg-BG', 'hr' => 'hr-HR');
+    return array('uk' => 'uk-UA', 'ru' => 'ru', 'en' => 'en-GB', 'pl' => 'pl-PL', 'de' => 'de-DE', 'fr' => 'fr-FR', 'it' => 'it-IT', 'es' => 'es-ES', 'nl' => 'nl-NL', 'ro' => 'ro-RO', 'cs' => 'cs-CZ', 'pt' => 'pt-PT', 'sv' => 'sv-SE', 'da' => 'da-DK', 'fi' => 'fi-FI', 'hu' => 'hu-HU', 'sk' => 'sk-SK', 'el' => 'el-GR', 'bg' => 'bg-BG', 'hr' => 'hr-HR','md'=>'ro-MD','md-ru'=>'ru-MD');
 }
 
 function mrseo_i18n_exact_url($language, $slug) {
@@ -265,6 +265,18 @@ function mrseo_i18n_page_groups() {
         $groups[]=array('group'=>'es-ES:'.$slug,'pages'=>$pages);
     }
     foreach(array('white-label-seo','websites-for-zzp') as $slug)$groups[]=array('group'=>'nl-NL:'.$slug,'pages'=>array('nl'=>$slug)+($slug==='white-label-seo'?array('sv'=>$slug,'da'=>$slug,'fi'=>$slug,'cs'=>$slug,'pt'=>$slug,'ro'=>$slug,'el'=>$slug,'hu'=>$slug):array()));
+    if (function_exists('mrseo_md_markets')) {
+        foreach ($groups as &$group) {
+            $ro = $group['pages']['ro'] ?? null;
+            if ($ro === null) continue;
+            foreach (mrseo_md_markets() as $market => $code) {
+                if (isset((mrseo_md_editorial($market) + mrseo_md_services($market))[$ro])) {
+                    $group['pages'][$market] = $ro;
+                }
+            }
+        }
+        unset($group);
+    }
     foreach($groups as $i=>$group){
         if(isset($group['pages']['uk'])&&isset(mrseo_ua_retired_services()[$group['pages']['uk']]))unset($groups[$i]['pages']['uk']);
         if(!$groups[$i]['pages'])unset($groups[$i]);

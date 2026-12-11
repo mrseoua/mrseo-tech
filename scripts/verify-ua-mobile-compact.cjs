@@ -199,6 +199,33 @@ const measure=page=>page.evaluate(()=>{
   assert.equal(bgContactResponse.status(),200);
   assert.ok(await b.locator('main a[href^="tel:"]:visible, .contact-layout a[href^="tel:"]:visible').count()>0,'Bulgarian contact page phone action missing');
 
+  for (const [market, language] of [['md', 'ro-MD'], ['md-ru', 'ru-MD']]) {
+   for (const width of [320, 360, 390]) {
+    await b.setViewportSize({width,height:844});
+    const page = await b.goto(origin+'/'+market+'/contact/', {waitUntil:'load'});
+    assert.equal(page.status(), 200, market);
+    assert.equal(await b.locator('html').getAttribute('lang'), language);
+    const bar = b.locator('.mrseo-mobile-contact-bar');
+    assert.equal(await bar.locator('.mrseo-mobile-call').isVisible(), false, market);
+    const write = bar.locator('.mrseo-mobile-write > summary');
+    const button = await write.boundingBox();
+    assert.ok(button && button.x>=8 && button.x+button.width<=width-8 && button.height>=44 && button.width<=160, market+' contact button');
+    await write.press('Enter');
+    const panel = bar.locator('.mrseo-contact-ui-panel');
+    const rect = await panel.boundingBox();
+    assert.ok(rect && rect.x>=-1 && rect.x+rect.width<=width+1 && rect.y>=0 && rect.y+rect.height<=844, market+' messenger panel');
+    assert.equal(await panel.locator('a:visible').count(),3);
+    assert.deepEqual(await panel.locator('a span:first-child').allTextContents(),['WhatsApp','Telegram','Viber']);
+    await write.press('Enter');
+    assert.equal(await panel.isVisible(),false);
+    assert.ok(await b.locator('main a[href^="tel:"]:visible').count()>0,market+' contact phone');
+    assert.ok(await b.locator('footer a[href^="tel:"]:visible').count()>0,market+' footer phone');
+    assert.equal(await b.locator('main input[name="mrseo_lang"]').getAttribute('value'),market);
+   }
+   await b.setViewportSize({width:1440,height:844});
+   assert.ok(await b.locator('.mrseo-header-phone').isVisible(),market+' desktop phone');
+  }
+
  }finally{await browser.close();}
  const failed=results.filter(r=>r.errors.length);
  fs.writeFileSync(path.join(shotDir,'report.json'),JSON.stringify({routes:results.length,failed:failed.length,results},null,2));

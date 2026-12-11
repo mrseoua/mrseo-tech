@@ -1,7 +1,7 @@
 name: Russian counterpart QA
 on:
   pull_request:
-    branches: [main]
+    branches: [main, chatgpt/bg-demand-native-20261207]
     paths:
       - 'wp-content/themes/mrseo-tech/**'
       - 'scripts/verify-ru-parity-browser.cjs'

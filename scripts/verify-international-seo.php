@@ -4,7 +4,7 @@
  * Load actual routing/data files and execute their registered wp_head callbacks.
  *
  * Assertions:
- * - all completed pages are represented exactly once (972 URLs)
+ * - all completed pages are represented exactly once (989 URLs)
  * - locale tags and self canonicals have no invented parent-page alternates
  * - reciprocal hreflang annotations are the same in sitemap and in HTML
  * - localized slugs with different spellings resolve in the language selector
@@ -73,6 +73,7 @@ require_once $root . '/inc/hu-service-routing.php';
 require_once $root . '/inc/sk-service-routing.php';
 require_once $root . '/inc/hr-service-routing.php';
 require_once $root . '/inc/bg-service-routing.php';
+require_once $root . '/inc/md-market.php';
 require_once $root . '/inc/fi-service-routing.php';
 require_once $root . '/inc/uk-market-routing.php';
 require_once $root . '/inc/eu-routing.php';
@@ -101,7 +102,7 @@ foreach ([
         'Incorrect direct Ukrainian language selector target for ' . $source);
 }
 $_SERVER['REQUEST_URI'] = '/';
-foreach (array_merge(['de'], array_keys(mrseo_eu_markets())) as $locale) {
+foreach (array_merge(['de'], array_keys(mrseo_eu_markets()), ['md','md-ru']) as $locale) {
     $messages = [];
     foreach (['sent', 'invalid', 'error'] as $status) {
         $message = mrseo_contact_form_status_message($locale, $status);
@@ -115,7 +116,7 @@ $inventory = mrseo_i18n_inventory();
 $groups = mrseo_i18n_page_groups();
 $codes = mrseo_i18n_locale_codes();
 assert_seo(count($groups) === 88, 'Expected 88 active editorial equivalence groups');
-assert_seo(count($inventory) === 972, 'Expected 972 completed country-language URLs, got ' . count($inventory));
+assert_seo(count($inventory) === 989, 'Expected 989 completed country-language URLs, got ' . count($inventory));
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='el'))===50, 'Expected 50 Greek canonicals');
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='hu'))===50, 'Expected 50 Hungarian canonicals');
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='sk'))===37, 'Expected 37 Slovak canonicals');
@@ -144,11 +145,26 @@ $expected = [
     'el' => array_unique(array_merge(mrseo_eu_slugs(),mrseo_el_service_slugs())),
     'bg' => array_unique(array_merge(mrseo_eu_slugs(),mrseo_bg_service_slugs())),
     'hr' => array_unique(array_merge(mrseo_eu_slugs(),mrseo_hr_service_slugs())),
+    'md' => ['', 'about', 'contact', 'portfolio', 'privacy', 'seo', 'google-ads', 'website-design', 'online-shop-development'],
+    'md-ru' => ['', 'about', 'contact', 'portfolio', 'privacy', 'seo', 'website-design', 'online-shop-development'],
 ];
 foreach ($expected as $lang => $slugs) {
     $expected[$lang] = array_values(array_unique($slugs));
     if($lang==='uk')$expected[$lang]=array_values(array_diff($expected[$lang],array_keys(mrseo_ua_retired_services())));
 }
+foreach (['md', 'md-ru'] as $locale) {
+    foreach ($expected[$locale] as $slug) {
+        $_SERVER['REQUEST_URI'] = '/' . $locale . '/' . ($slug === '' ? '' : $slug . '/');
+        assert_seo(mrseo_md_route(), 'Moldovan route unavailable: ' . $_SERVER['REQUEST_URI']);
+        $entry = mrseo_i18n_current_entry();
+        assert_seo(($entry['alternates']['ro-RO'] ?? null) === mrseo_i18n_exact_url('ro', $slug), 'Missing equivalent Romanian page: ' . $slug);
+    }
+}
+foreach (['/md/horoshop/', '/md-ru/google-ads/', '/md/seo/extra/', '/md-ru/website-design/extra/'] as $path) {
+    $_SERVER['REQUEST_URI'] = $path;
+    assert_seo(!mrseo_md_route() && mrseo_i18n_current_entry() === null, 'Unsupported Moldovan route accepted: ' . $path);
+}
+$_SERVER['REQUEST_URI'] = '/';
 $seen = [];
 $url_groups = [];
 $home_count = 0;
@@ -174,7 +190,7 @@ foreach ($inventory as $entry) {
         $home_count++;
     }
 }
-assert_seo(count($seen) === 972 && $home_count === 20, 'Unexpected sitemap coverage or fallback');
+assert_seo(count($seen) === 989 && $home_count === 22, 'Unexpected sitemap coverage or fallback');
 foreach ($expected as $lang => $slugs) {
     foreach ($slugs as $slug) {
         $expected_url = mrseo_i18n_exact_url($lang, $slug);
@@ -570,10 +586,10 @@ foreach(array('orbit-lab','orbit-light','premium-tech-preview') as $preview){
  $_SERVER['REQUEST_URI']='/'.$preview.'/';
  assert_seo(mrseo_ua_retired_preview()&&mrseo_i18n_current_entry()===null,'Public prototype '.$preview);
 }
-foreach(array('','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr') as $locale){
+foreach(array('','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru') as $locale){
  $_SERVER['REQUEST_URI']=$locale?'/'.$locale.'/':'/';
  assert_seo(!mrseo_ua_retired_preview()&&mrseo_i18n_current_entry()!==null,'Homepage blocked '.$locale);
 }
-echo "UA menu protection PASS: 36 service URLs, 6 editorial/legal pages, 34 retired services, 3 retired prototypes, all 20 homepages.\n";
+echo "UA menu protection PASS: 36 service URLs, 6 editorial/legal pages, 34 retired services, 3 retired prototypes, all 22 homepages.\n";
 echo "International SEO PASS: " . count($inventory) . " real canonical URLs, " .
     count($groups) . " equivalence groups, full reciprocal hreflang, matched menus and identical XML inventory.\n";

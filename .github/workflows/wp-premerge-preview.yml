@@ -2,7 +2,7 @@ name: Pre-merge WordPress browser preview
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, chatgpt/bg-demand-native-20261207]
     paths:
       - 'wp-content/themes/mrseo-tech/**'
       - 'scripts/verify-live-eu-responsive.cjs'
@@ -197,7 +197,14 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-bg-browser.cjs
-      - name: Browser smoke test all 20 locales (isolated site, no public deployment)
+      - name: Verify both Moldovan locales against Ukrainian WordPress references
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+          MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
+        run: |
+          MRSEO_NATIVE_MARKET=md node scripts/verify-native-market-browser.cjs
+          MRSEO_NATIVE_MARKET=md-ru node scripts/verify-native-market-browser.cjs
+      - name: Browser smoke test the original 20 locales (isolated site, no public deployment)
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_AUDIT_QUICK: '1'
@@ -241,6 +248,8 @@ jobs:
             shots/sk-*.jpg
             shots/hr-*.jpg
             shots/el-*.jpg
+            shots/md-*.jpg
+            shots/md*-diagnostics-*.json
             shots/bg-*.jpg
             shots/hr-*.jpg
             shots/pl-diagnostics-*.json
