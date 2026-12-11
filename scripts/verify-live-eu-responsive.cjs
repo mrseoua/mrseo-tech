@@ -39,7 +39,7 @@ async function assertUaInventory(){
  if(!response.ok)throw Error('UA inventory sitemap HTTP '+response.status);
  const xml=await response.text();
  const published=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1].replace(/&amp;/g,'&')).pathname.replace(/^\/+|\/+$/g,''));
- const foreign=new Set(['ru','en','pl','de',...allLocales]);
+ const foreign=new Set(['ru','en','pl','de','md','md-ru',...allLocales]);
  const ua=published.filter(path=>!foreign.has(path.split('/')[0]));
  const expected=new Set([...allUaPremiumSlugs,'pricing','horoshop/seo','horoshop/audit','horoshop/ads','horoshop/feeds','client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development']),actual=new Set(ua);
  const missing=[...actual].filter(path=>!expected.has(path)),extra=[...expected].filter(path=>!actual.has(path));

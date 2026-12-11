@@ -42,7 +42,7 @@ async function capture(page, route, name) {
     const foreignText = document.documentElement.lang==='bg-BG'
       ? localizedText.match(/[іїєґІЇЄҐыэёЫЭЁ]/gu)
       : document.documentElement.lang==='ru-MD'
-        ? localizedText.match(/[іїєґІЇЄҐ]/gu)
+        ? localizedText.match(/\p{L}*[іїєґІЇЄҐ]\p{L}*/gu)
         : localizedText.match(/\p{Script=Cyrillic}+/gu);
     const untranslatedNativeText = ['hu-HU','sk-SK','hr-HR','bg-BG','ro-MD','ru-MD'].includes(document.documentElement.lang)
       && localizedText.match(/Planen Sie einen Onlineshop|Beschreiben Sie Ihr Sortiment|Kundenportal mit Dokumenten|Unser Ansatz|Beschreiben Sie kurz|Ein anderes Anliegen|Projekt besprechen|Onlineshop besprechen/);
