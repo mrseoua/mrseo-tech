@@ -57,8 +57,15 @@ async function checkMenu(page) {
 }
 
 (async () => {
-  const browser = await chromium.launch({headless:true});
-  const page = await browser.newPage({viewport:{width:360,height:900},reducedMotion:'reduce'});
+  // Use the same desktop profile and software WebGL configuration as the existing EU production audit.
+  const browser = await chromium.launch({headless:true,args:['--disable-dev-shm-usage','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const page = await browser.newPage({
+    viewport:{width:360,height:900},
+    reducedMotion:'reduce',
+    locale:'bg-BG',
+    userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36',
+  });
+  let rateLimited = 0;
   try {
     for (const [url, expected] of Object.entries(inventory)) {
       try {
@@ -72,7 +79,8 @@ async function checkMenu(page) {
             response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:34000});
           }
         }
-        assert.equal(response?.status(), 200, 'production HTTP');
+        if (response?.status() === 429) rateLimited++;
+        assert.equal(response?.status(), 200, 'production HTTP '+response?.status());
         assert.equal(response.request().redirectedFrom(), null, 'unexpected redirect');
         assert.equal(page.url(), url);
         verifyRobots(response.headers()['x-robots-tag'], 'HTTP robots');
@@ -109,6 +117,7 @@ async function checkMenu(page) {
       } catch (e) {
         errors.push({url,error:e.message});
         console.error('FAIL '+url+' '+e.message);
+        if (rateLimited >= 3) break;
       }
     }
   } finally {

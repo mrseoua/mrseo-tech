@@ -13,6 +13,8 @@ jobs:
           node-version: '22'
       - name: Verify production sitemap and its reciprocal equivalents
         run: python3 scripts/verify-bg-production-sitemap.py
+      - name: Verify the 36 Bulgarian production HTML responses
+        run: python3 scripts/verify-bg-production-html.py
       - name: Install pinned Playwright
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
