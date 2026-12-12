@@ -1,20 +1,49 @@
 name: International SEO live pre-index audit
-
-on:
-  workflow_dispatch:
-  workflow_run:
-    workflows: ["Deploy WordPress theme"]
-    types: [completed]
-
+on: workflow_dispatch
 permissions:
   contents: read
-
 jobs:
-  verify-live-international-seo:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+  md-production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-      - name: Check live routes, canonical, hreflang and noindex (read only)
-        run: python3 scripts/verify-live-international-seo.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check production sitemap, published checksums and localized HTML
+        run: python3 scripts/verify-md-production-http.py
+      - name: Install repository Playwright version
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check all Moldova production pages with Playwright
+        run: node scripts/verify-md-production-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moldova-production-acceptance
+          path: md-production-*.json
+          retention-days: 14
+  ua-layout:
+    needs: md-production
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install repository Playwright version
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Audit all Ukrainian routes sequentially respecting Retry-After
+        run: node scripts/verify-ua-unified-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ukrainian-production-acceptance
+          path: shots/ua-unified/
+          retention-days: 14

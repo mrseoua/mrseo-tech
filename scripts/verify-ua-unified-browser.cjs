@@ -38,25 +38,38 @@ const local=['127.0.0.1','localhost'].includes(new URL(origin).hostname);
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let blocked=0;
 async function navigate(page,slug){
- for(let attempt=0;attempt<(local?1:2);attempt++){
+ const attempts=local?1:3;
+ for(let attempt=0;attempt<attempts;attempt++){
   if(!local)await pause(1800);
-  const response=await page.goto(urlFor(slug),{waitUntil:'domcontentloaded',timeout:25000});
+  const response=await page.goto(urlFor(slug),{waitUntil:'domcontentloaded',timeout:30000});
   const status=response?.status();
-  if(![429,503].includes(status)||local||attempt===1)return response;
-  const retry=response.headers()['retry-after'];
-  let wait=retry&&/^\d+$/.test(retry)?Number(retry)*1000:retry?Date.parse(retry)-Date.now():8000;
-  if(!Number.isFinite(wait)||wait<0)wait=8000;
-  if(wait>60000)return response;
-  await pause(Math.max(8000,wait));
+  if(local||![429,503].includes(status))return response;
+  const header=response.headers()['retry-after'];
+  const delay=header&&/^\d+$/.test(header)?Number(header)*1000:header?Date.parse(header)-Date.now():NaN;
+  const wait=Math.max(1000,Number.isFinite(delay)?delay:8000*2**attempt);
+  if(wait>60000){
+   console.log('HTTP '+status+' '+urlFor(slug)+' Retry-After='+header+' exceeds job retry budget; stopping requests');
+   blocked=3;
+   return response;
+  }
+  console.log('HTTP '+status+' '+urlFor(slug)+' Retry-After='+(header||'absent')+' cooldown='+wait+'ms');
+  await pause(wait);
+  if(attempt+1===attempts)return response;
  }
 }
+
 (async()=>{
  await fsp.mkdir(out,{recursive:true});
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const reports=[];
  try{
   const checkViewport=async viewport=>{
-   const ctx=await browser.newContext({viewport,reducedMotion:'reduce'});
+   const mobile=viewport.width<=390;
+   // Match the repository's regular EU production browser profiles.
+   const userAgent=mobile
+    ? 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36'
+    : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
+   const ctx=await browser.newContext({viewport,reducedMotion:'reduce',locale:'uk-UA',userAgent,deviceScaleFactor:mobile?2:1,isMobile:mobile,hasTouch:mobile});
    const page=await ctx.newPage();
    let runtime=[];page.on('pageerror',e=>runtime.push(String(e)));
    for(const slug of routes){
