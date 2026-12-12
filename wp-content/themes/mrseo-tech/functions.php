@@ -404,9 +404,14 @@ function mrseo_handle_contact($direct_ua = false) {
         exit;
     };
     $origin = get_http_origin();
+    $home = wp_parse_url(home_url());
+    $home_origin = $home['scheme'] . '://' . $home['host'];
+    if (isset($home['port']) && $home['port'] !== ($home['scheme'] === 'https' ? 443 : 80)) {
+        $home_origin .= ':' . $home['port'];
+    }
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
         || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site'
-        || ($origin && !is_allowed_http_origin($origin))
+        || ($origin && strcasecmp($origin, $home_origin) !== 0)
         || !wp_verify_nonce(mrseo_contact_input($_POST, 'mrseo_nonce', 64), 'mrseo_contact_submit')
         || !empty($_POST['contact_company_extra'])) return $finish('invalid');
 

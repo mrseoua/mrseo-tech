@@ -86,10 +86,11 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
         });
         assert.equal(new URL(foreign.headers().location).searchParams.get('message_status'), 'invalid');
       }
-      const activeChallenge = language === 'md' ? {'X-Mrseo-Ci-Turnstile': 'mock-all'} : {};
+      const browserHeaders = {Origin: origin, 'Sec-Fetch-Site': 'same-origin'};
+      if (language === 'md') browserHeaders['X-Mrseo-Ci-Turnstile'] = 'mock-all';
       const sent = await request.post(endpoint.href, {
         form: {...input, ...(language === 'md' ? {'cf-turnstile-response': 'ci-valid'} : {})},
-        headers: activeChallenge, maxRedirects: 0,
+        headers: browserHeaders, maxRedirects: 0,
       });
       let receipt = sent;
       if (sent.status() === 303) {
