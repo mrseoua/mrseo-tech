@@ -466,7 +466,8 @@ add_filter('redirect_canonical',static function($url){return isset($GLOBALS['mrs
 /** Permanent exclusion of previews, including query aliases. */
 function mrseo_private_concept_route() {
     return in_array(mrseo_slug(), array('orbit-lab', 'orbit-light'), true)
-        || mrseo_premium_tech_preview_request() || (bool) get_query_var('mrseo_design_preview');
+        || (function_exists('mrseo_premium_tech_preview_request') && mrseo_premium_tech_preview_request())
+        || (bool) get_query_var('mrseo_design_preview');
 }
 
 /** A separate WordPress approval must match the release and its exact locale set. */

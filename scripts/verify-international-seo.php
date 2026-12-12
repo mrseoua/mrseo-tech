@@ -104,7 +104,7 @@ foreach ([
 $_SERVER['REQUEST_URI'] = '/';
 foreach (array_merge(['de'], array_keys(mrseo_eu_markets()), ['md','md-ru']) as $locale) {
     $messages = [];
-    foreach (['sent', 'invalid', 'error'] as $status) {
+    foreach (['received', 'invalid', 'error'] as $status) {
         $message = mrseo_contact_form_status_message($locale, $status);
         assert_seo(is_string($message) && $message !== '', "Missing form status $locale/$status");
         $messages[] = $message;
