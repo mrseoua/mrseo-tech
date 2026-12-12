@@ -30,7 +30,7 @@ async function dns(provider,url,name) {
   const result=await r.json();
   const txt=(result.Answer||[]).filter(a=>a.type===16).map(a=>a.data.replace(/"\s+"/g,'').replace(/^"|"$/g,''));
   const spf=txt.filter(t=>/^v=spf1\b/i.test(t)).map(t=>t.split(/\s+/).slice(1).map(token=>{
-    let word = token.replace(/^[+~-?]/,'').split(/[:=/]/)[0];
+    let word = token.replace(/^[-+~?]/,'').split(/[:=/]/)[0];
     if(!/^(all|a|mx|ip4|ip6|exists|include|redirect|ptr|exp)$/i.test(word))word='other';
     return word.toLowerCase();
   }));
