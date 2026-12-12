@@ -1,11 +1,11 @@
-name: Production Launch public diagnostics
+name: Production Launch DNS and cache diagnostics
 on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  public-diagnostics:
+  public-cache-dns:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
@@ -13,8 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
-      - name: Inspect public HTTPS, browser telemetry and mail DNS
-        run: node scripts/launch-production-diagnostics.cjs
+      - name: Compare public HTML and asset cache headers and cross-check DNS
+        run: node scripts/launch-cache-dns-readonly.cjs
