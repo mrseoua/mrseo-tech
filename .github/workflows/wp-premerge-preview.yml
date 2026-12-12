@@ -101,6 +101,8 @@ jobs:
           php /tmp/wp-cli.phar post create --path="$GITHUB_WORKSPACE/preview-wp" --post_type=page --post_status=publish --post_name=about --post_title='about' --allow-root --quiet
           php /tmp/wp-cli.phar post create --path="$GITHUB_WORKSPACE/preview-wp" --post_type=page --post_status=publish --post_name=portfolio --post_title='portfolio' --allow-root --quiet
           php /tmp/wp-cli.phar post create --path="$GITHUB_WORKSPACE/preview-wp" --post_type=page --post_status=publish --post_name=contact --post_title='contact' --allow-root --quiet
+          mkdir -p "$GITHUB_WORKSPACE/preview-wp/wp-content/mu-plugins"
+          cp scripts/fixtures/ci-contact-mail.php "$GITHUB_WORKSPACE/preview-wp/wp-content/mu-plugins/"
           cat > "$GITHUB_WORKSPACE/preview-wp/router.php" <<'PHP'
           <?php
           $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -118,6 +120,12 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Verify controlled indexing and failed mail recovery across 22 locales
+        if: matrix.shard == 0
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+          MRSEO_QA_ADMIN_PASSWORD: preview_ci_only
+        run: node scripts/verify-production-launch.cjs
       - name: Verify 53 German pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080

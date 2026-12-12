@@ -35,19 +35,19 @@ get_header();
   </div>
   <div class="intl-form-panel">
    <?php
-   $mrseo_status=isset($_GET['message_status'])?sanitize_key(wp_unslash($_GET['message_status'])):'';
-   if(in_array($mrseo_status,array('sent','invalid','error'),true)) echo '<p class="intl-form-status" role="status">'.esc_html($mrseo_common[$mrseo_status]).'</p>';
+   $mrseo_status=mrseo_contact_form_status($mrseo_lang);
+   if($mrseo_status) echo '<p class="intl-form-status" role="status">'.esc_html(mrseo_contact_form_status_message($mrseo_lang,$mrseo_status)).'</p>';
    ?>
    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php'));?>">
     <input type="hidden" name="action" value="mrseo_contact">
-    <?php wp_nonce_field('mrseo_contact_submit','mrseo_nonce');?>
+    <?php wp_nonce_field('mrseo_contact_submit','mrseo_nonce'); mrseo_contact_context_fields();?>
     <input type="hidden" name="mrseo_lang" value="<?php echo esc_attr($mrseo_lang);?>">
     <div class="intl-field"><label for="intl-name"><?php echo esc_html($mrseo_common['formName']);?> *</label><input id="intl-name" name="contact_name" required maxlength="90" autocomplete="name"></div>
     <div class="intl-field"><label for="intl-email"><?php echo esc_html($mrseo_common['formEmail']);?> *</label><input id="intl-email" type="email" name="contact_email" required autocomplete="email"></div>
     <div class="intl-field"><label for="intl-site"><?php echo esc_html($mrseo_common['formSite']);?></label><input id="intl-site" type="url" name="contact_site" maxlength="300" inputmode="url" placeholder="https://"></div>
     <div class="intl-field"><label for="intl-message"><?php echo esc_html($mrseo_common['formMessage']);?> *</label><textarea id="intl-message" name="contact_message" required minlength="10" maxlength="3000" rows="5"></textarea></div>
     <div class="contact-trap"><label for="intl-extra" class="screen-reader-text">Extra</label><input id="intl-extra" name="contact_company_extra" tabindex="-1" autocomplete="off"></div>
-    <p class="intl-form-hint"><?php echo esc_html($mrseo_common['formPrivacy']);?></p><?php mrseo_privacy_form_notice();?>
+    <p class="intl-form-hint"><?php echo esc_html($mrseo_common['formPrivacy']);?></p><?php mrseo_privacy_form_notice(); mrseo_render_contact_turnstile();?>
     <button type="submit" class="intl-button"><?php echo esc_html($mrseo_common['formSubmit']);?></button>
    </form>
   </div>
