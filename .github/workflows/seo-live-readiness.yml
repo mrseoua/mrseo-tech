@@ -1,20 +1,20 @@
-name: International SEO live pre-index audit
-
-on:
-  workflow_dispatch:
-  workflow_run:
-    workflows: ["Deploy WordPress theme"]
-    types: [completed]
-
+name: Production Launch public diagnostics
+on: workflow_dispatch
 permissions:
   contents: read
-
 jobs:
-  verify-live-international-seo:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+  public-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Check live routes, canonical, hreflang and noindex (read only)
-        run: python3 scripts/verify-live-international-seo.py
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Inspect public HTTPS, browser telemetry and mail DNS
+        run: node scripts/launch-production-diagnostics.cjs
