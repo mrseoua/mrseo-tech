@@ -184,6 +184,7 @@ function mrseo_pl_home_subservice_groups($service){
 }
 
 function mrseo_pl_editorial_locale($uk,$ru,$en){
+ if (mrseo_locale() === 'md-ru') return mrseo_md_labels()[$uk] ?? $ru;
  if(mrseo_native_market())return mrseo_native_text($uk);
  return mrseo_locale()==='pl'?mrseo_pl_editorial_text($uk):mrseo_t($uk,$ru,$en);
 }

@@ -10,7 +10,7 @@ on:
       - 'scripts/verify-*.php'
       - 'scripts/verify-*.cjs'
   pull_request:
-    branches: [main]
+    branches: [main, chatgpt/bg-demand-native-20261207]
   workflow_dispatch:
 
 permissions:

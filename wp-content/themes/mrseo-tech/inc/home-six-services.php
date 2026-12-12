@@ -26,9 +26,13 @@ $services = [
 ];
 if($native){
  $groups=mrseo_native_groups();
+ if (mrseo_md_market()) {
+  $services = array_values(array_filter($services, static fn($service) => isset($groups[$service['key']])));
+ }
  foreach($services as &$service){
   [$service['slug'],$service['name']]=$groups[$service['key']];
   $service['kicker']=$service['name'];
+  if (mrseo_md_market()) $service['copy'] = mrseo_md_service_page($service['slug'])['description'];
  }
  unset($service);
 }

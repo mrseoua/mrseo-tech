@@ -3,26 +3,30 @@ if(!defined('ABSPATH'))exit;
 
 /** Locale adapters for markets sharing the native Ukrainian commercial templates. */
 function mrseo_native_market(){
- return in_array(mrseo_locale(),array('de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true);
+ return in_array(mrseo_locale(),array('de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg','md','md-ru'),true);
 }
 
 function mrseo_native_local($german,$french,$italian,$spanish,$dutch,$swedish,$danish,$finnish){
+ if (in_array(mrseo_locale(), ['md', 'md-ru'], true)) return mrseo_md_interface($german);
  return match(mrseo_locale()){'fr'=>$french,'it'=>$italian,'es'=>$spanish,'nl'=>$dutch,'sv'=>$swedish,'da'=>$danish,'fi'=>$finnish,'cs'=>mrseo_cs_native_interface($german),'pt'=>mrseo_pt_native_interface($german),'ro'=>mrseo_ro_native_interface($german),'el'=>mrseo_el_native_interface($german),'hu'=>mrseo_hu_native_interface($german),'sk'=>mrseo_sk_native_interface($german),'hr'=>mrseo_hr_native_interface($german),'bg'=>mrseo_bg_native_interface($german),default=>$german};
 }
 
 function mrseo_native_service_route(){
- return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route()||mrseo_nl_service_route()||mrseo_sv_service_route()||mrseo_da_service_route()||mrseo_fi_service_route()||mrseo_cs_service_route()||mrseo_pt_service_route()||mrseo_ro_service_route()||mrseo_el_service_route()||mrseo_hu_service_route()||mrseo_sk_service_route()||mrseo_hr_service_route()||mrseo_bg_service_route();
+ return mrseo_de_service_route()||mrseo_fr_service_route()||mrseo_it_service_route()||mrseo_es_service_route()||mrseo_nl_service_route()||mrseo_sv_service_route()||mrseo_da_service_route()||mrseo_fi_service_route()||mrseo_cs_service_route()||mrseo_pt_service_route()||mrseo_ro_service_route()||mrseo_el_service_route()||mrseo_hu_service_route()||mrseo_sk_service_route()||mrseo_hr_service_route()||mrseo_bg_service_route()||(function_exists('mrseo_md_service_route')&&mrseo_md_service_route());
 }
 
 function mrseo_native_service_page($slug=null){
+ if (in_array(mrseo_locale(), ['md', 'md-ru'], true)) return mrseo_md_service_page($slug);
  return match(mrseo_locale()){'fr'=>mrseo_fr_service_page($slug),'it'=>mrseo_it_service_page($slug),'es'=>mrseo_es_service_page($slug),'nl'=>mrseo_nl_service_page($slug),'sv'=>mrseo_sv_service_page($slug),'da'=>mrseo_da_service_page($slug),'fi'=>mrseo_fi_service_page($slug),'cs'=>mrseo_cs_service_page($slug),'pt'=>mrseo_pt_service_page($slug),'ro'=>mrseo_ro_service_page($slug),'el'=>mrseo_el_service_page($slug),'hu'=>mrseo_hu_service_page($slug),'sk'=>mrseo_sk_service_page($slug),'hr'=>mrseo_hr_service_page($slug),'bg'=>mrseo_bg_service_page($slug),default=>mrseo_de_service_page($slug)};
 }
 
 function mrseo_native_groups(){
+ if (in_array(mrseo_locale(), ['md', 'md-ru'], true)) return mrseo_md_groups();
  return match(mrseo_locale()){'fr'=>mrseo_fr_native_groups(),'it'=>mrseo_it_native_groups(),'es'=>mrseo_es_native_groups(),'nl'=>mrseo_nl_native_groups(),'sv'=>mrseo_sv_native_groups(),'da'=>mrseo_da_native_groups(),'fi'=>mrseo_fi_native_groups(),'cs'=>mrseo_cs_native_groups(),'pt'=>mrseo_pt_native_groups(),'ro'=>mrseo_ro_native_groups(),'el'=>mrseo_el_native_groups(),'hu'=>mrseo_hu_native_groups(),'sk'=>mrseo_sk_native_groups(),'hr'=>mrseo_hr_native_groups(),'bg'=>mrseo_bg_native_groups(),default=>mrseo_de_native_groups()};
 }
 
 function mrseo_native_labels(){
+ if (in_array(mrseo_locale(), ['md', 'md-ru'], true)) return mrseo_md_labels();
  return match(mrseo_locale()){'fr'=>mrseo_fr_native_labels(),'it'=>mrseo_it_native_labels(),'es'=>mrseo_es_native_labels(),'nl'=>mrseo_nl_native_labels(),'sv'=>mrseo_sv_native_labels(),'da'=>mrseo_da_native_labels(),'fi'=>mrseo_fi_native_labels(),'cs'=>mrseo_cs_native_labels(),'pt'=>mrseo_pt_native_labels(),'ro'=>mrseo_ro_native_labels(),'el'=>mrseo_el_native_labels(),'hu'=>mrseo_hu_native_labels(),'sk'=>mrseo_sk_native_labels(),'hr'=>mrseo_hr_native_labels(),'bg'=>mrseo_bg_native_labels(),default=>mrseo_de_labels()};
 }
 
@@ -34,6 +38,7 @@ function mrseo_native_text($source){
 }
 
 function mrseo_native_art_labels($slug){
+ if (in_array(mrseo_locale(), ['md', 'md-ru'], true)) return [];
  return match(mrseo_locale()){'fr'=>mrseo_fr_art_labels($slug),'it'=>mrseo_it_art_labels($slug),'es'=>mrseo_es_art_labels($slug),'nl'=>mrseo_nl_art_labels($slug),'sv'=>mrseo_sv_art_labels($slug),'da'=>mrseo_da_art_labels($slug),'fi'=>mrseo_fi_art_labels($slug),'cs'=>mrseo_cs_art_labels($slug),'pt'=>mrseo_pt_art_labels($slug),'ro'=>mrseo_ro_art_labels($slug),'el'=>mrseo_el_art_labels($slug),'hu'=>mrseo_hu_art_labels($slug),'sk'=>mrseo_sk_art_labels($slug),'hr'=>mrseo_hr_art_labels($slug),'bg'=>mrseo_bg_art_labels($slug),default=>mrseo_de_art_labels($slug)};
 }
 
@@ -78,6 +83,7 @@ function mrseo_native_category_items($key){
  $groups=mrseo_native_groups();
  $slugs=$key==='data'?array('ga4-conversions','business-dashboards'):array_merge(...array_values($groups[$key==='commerce'?'horoshop':$key][2]));
  if($key==='data'&&in_array(mrseo_locale(),array('sk','hr','bg'),true))$slugs=array('store-conversion','google-ads-audit');
+ if (in_array(mrseo_locale(), ['md', 'md-ru'], true)) $slugs = array_column(mrseo_md_service_page()['related'] ?? [], 0);
  $items=array();
  foreach($slugs as $slug)$items[$slug]=array(mrseo_native_service_label($slug),mrseo_i18n_exact_url(mrseo_locale(),$slug),mrseo_native_service_page($slug)['description']);
  return $items;
@@ -203,13 +209,16 @@ function mrseo_native_tile_art($slug){
   return;
  }
  ob_start();
- if($scene=mrseo_native_seo_scene($slug)){
+ $scene = mrseo_native_seo_scene($slug);
+ if (mrseo_md_market() && $slug === 'seo') $scene = 'seo-audit';
+ if($scene){
   require_once __DIR__.'/premium-seo-cluster-art.php';
   mrseo_pl_render_art('mrseo_psc_art',mrseo_psc_scene_ids($scene)['hero'],mrseo_native_art_labels($slug));
  }else{
   require_once __DIR__.'/premium-ua-commercial-routes.php';
   require_once __DIR__.'/premium-ua-commercial-art.php';
   $ref=mrseo_native_master_references()[$slug]??$slug;
+  if (mrseo_md_market() && $slug === 'google-ads') $ref = 'google-ads-audit';
   $art=mrseo_puc_route($ref);
   if($art)mrseo_pl_render_art('mrseo_puc_art',$art['hero'],mrseo_native_art_labels($slug));
  }
@@ -240,6 +249,7 @@ function mrseo_native_ads_position($slug){
 function mrseo_native_language_destination($slug,$lang){
  $match=mrseo_i18n_matching_slug(mrseo_locale(),$slug,$lang);
  if($match!==null)return mrseo_i18n_exact_url($lang,$match);
+ if (in_array($lang, ['md', 'md-ru'], true)) return mrseo_i18n_exact_url($lang, '');
  foreach(mrseo_native_groups() as $key=>[$parent,$label,$sections]){
   if($slug!==$parent&&!in_array($slug,array_merge(...array_values($sections)),true))continue;
   $translated_parent=mrseo_i18n_matching_slug(mrseo_locale(),$parent,$lang);

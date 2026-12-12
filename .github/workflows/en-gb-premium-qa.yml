@@ -1,7 +1,7 @@
 name: British premium homepage QA
 on:
   pull_request:
-    branches: [main]
+    branches: [main, chatgpt/bg-demand-native-20261207]
     paths:
       - 'wp-content/themes/mrseo-tech/**'
       - 'scripts/fixtures/ci-contact-mail.php'

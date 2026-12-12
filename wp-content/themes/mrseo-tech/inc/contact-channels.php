@@ -18,7 +18,7 @@ function mrseo_contact_details() {
 }
 
 function mrseo_render_contact_channels($placement = 'footer') {
-    $lang = mrseo_locale();
+    $lang = match (mrseo_locale()) { 'md' => 'ro', 'md-ru' => 'ru', default => mrseo_locale() };
     $labels = array(
         'uk' => array('title' => 'Зателефонуйте або напишіть', 'phone' => 'Робочий телефон', 'write' => 'Написати'),
         'ru' => array('title' => 'Позвоните или напишите', 'phone' => 'Рабочий телефон', 'write' => 'Написать'),

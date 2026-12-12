@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 972
+EXPECTED_PAGES = 989
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -590,6 +590,10 @@ def check_head(url):
     robots_header = headers_lower.get("x-robots-tag", "")
     if "noindex" not in robots_header and not any("noindex" in x.lower() for x in parser.robots):
         fail(f"Staging noindex missing on {url}")
+    if url.startswith((HOST + "/md/", HOST + "/md-ru/")):
+        for location, value in (("robots header", robots_header), ("robots meta", " ".join(parser.robots))):
+            if not re.search(r"\bnoindex\b", value, re.I) or not re.search(r"\bnofollow\b", value, re.I):
+                fail(f"Missing noindex or nofollow in {location}: {url}")
     return parser
 
 def check_head_request(url):
@@ -861,6 +865,18 @@ if __name__ == "__main__":
         url = HOST + "/hr/" + slug + "/"
         if url not in sitemap or sitemap[url].get("hr-HR") != url:
             fail(f"Missing Croatian canonical: {slug}")
+
+    md_core = {'', 'about', 'contact', 'portfolio', 'privacy', 'seo', 'website-design', 'online-shop-development'}
+    for market, code, slugs in (('md', 'ro-MD', md_core | {'google-ads'}), ('md-ru', 'ru-MD', md_core)):
+        expected = {f"{HOST}/{market}/" + (slug + "/" if slug else "") for slug in slugs}
+        if {loc for loc in sitemap if loc.startswith(f"{HOST}/{market}/")} != expected:
+            fail(f"Incorrect Moldovan {market} sitemap coverage")
+        for slug in slugs:
+            suffix = slug + "/" if slug else ""
+            route = f"{HOST}/{market}/{suffix}"
+            if sitemap[route].get(code) != route or sitemap[route].get('ro-RO') != f"{HOST}/ro/{suffix}":
+                fail(f"Moldovan counterpart mismatch: {route}")
+            SAMPLE.append(route[len(HOST):])
 
     # Completed Germany-specific service URLs must be real canonical pages.
     for slug in DE_ALL_NEW:

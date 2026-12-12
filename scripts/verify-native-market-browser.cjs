@@ -6,22 +6,23 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const market = process.env.MRSEO_NATIVE_MARKET;
-assert(['de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'].includes(market));
+assert(['de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg','md','md-ru'].includes(market));
+const moldova = ['md', 'md-ru'].includes(market);
 const prefix = '/'+market+'/';
 const href = (slug) => prefix+(slug ? slug+'/' : '');
 const shotPrefix = market+'-';
-const language = ({ sv: 'sv-SE', da: 'da-DK', cs: 'cs-CZ', el: 'el-GR' })[market] ?? market+'-'+market.toUpperCase();
+const language = ({ sv: 'sv-SE', da: 'da-DK', cs: 'cs-CZ', el: 'el-GR', md: 'ro-MD', 'md-ru': 'ru-MD' })[market] ?? market+'-'+market.toUpperCase();
 
 const origin = (process.env.MRSEO_TEST_ORIGIN || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const shard = Number(process.env.MRSEO_LOCALE_SHARD ?? 0);
 const shots = path.resolve(process.env.MRSEO_NATIVE_SHOT_DIR || process.env.MRSEO_DE_SHOT_DIR || 'shots');
-const referenceMap = fs.readFileSync(path.join(__dirname, '../docs/market-design', market+'.md'), 'utf8');
+const referenceMap = fs.readFileSync(path.join(__dirname, '../docs/market-design', (moldova?'md':market)+'.md'), 'utf8');
 const routes = [...referenceMap.matchAll(new RegExp('^\\| ('+prefix+'[^ ]*) \\| (/[^ ]*) \\|','gm'))].map((row) => row.slice(1));
 const commercial = routes.slice(0, -5).map(([route]) => route);
-const menuExample = ['sk','hr','bg'].includes(market) ? 'custom-software' : 'client-portals';
+const menuExample = moldova ? 'website-design' : ['sk','hr','bg'].includes(market) ? 'custom-software' : 'client-portals';
 const hubs = new Set(['seo','google-ads','website-design','online-shop-development','web-development'].map(href));
 const widths = [360, 390, 1440];
-assert.equal(routes.length, {de:53,fr:54,it:56,es:59,nl:55,sv:49,da:50,fi:50,cs:50,pt:50,ro:50,el:50,hu:50,sk:37,hr:35,bg:36}[market]);
+assert.equal(routes.length, {de:53,fr:54,it:56,es:59,nl:55,sv:49,da:50,fi:50,cs:50,pt:50,ro:50,el:50,hu:50,sk:37,hr:35,bg:36,md:9,'md-ru':8}[market]);
 assert.equal(new Set(routes.map(([route]) => route)).size, routes.length);
 assert.equal(commercial.length, routes.length-5);
 assert([0,1,2,3].includes(shard));
@@ -38,12 +39,16 @@ async function capture(page, route, name) {
     const values = [...main.querySelectorAll('svg text,[aria-label],[alt],[data-detail],[data-puc-caption]')].flatMap(el =>
       [el.matches('text') ? el.textContent : '', ...['aria-label','alt','data-detail','data-puc-caption'].map(k => el.getAttribute(k) || '')]);
     const localizedText = main.innerText + ' ' + values.join(' ');
-    const foreignText = document.documentElement.lang==='bg-BG' ? localizedText.match(/[іїєґІЇЄҐыэёЫЭЁ]/gu) : localizedText.match(/\p{Script=Cyrillic}+/gu);
-    const untranslatedNativeText = ['hu-HU','sk-SK','hr-HR','bg-BG'].includes(document.documentElement.lang)
-      && localizedText.match(/Planen Sie einen Onlineshop|Beschreiben Sie Ihr Sortiment|Kundenportal mit Dokumenten|Unser Ansatz/);
+    const foreignText = document.documentElement.lang==='bg-BG'
+      ? localizedText.match(/[іїєґІЇЄҐыэёЫЭЁ]/gu)
+      : document.documentElement.lang==='ru-MD'
+        ? localizedText.match(/\p{L}*[іїєґІЇЄҐ]\p{L}*/gu)
+        : localizedText.match(/\p{Script=Cyrillic}+/gu);
+    const untranslatedNativeText = ['hu-HU','sk-SK','hr-HR','bg-BG','ro-MD','ru-MD'].includes(document.documentElement.lang)
+      && localizedText.match(/Planen Sie einen Onlineshop|Beschreiben Sie Ihr Sortiment|Kundenportal mit Dokumenten|Unser Ansatz|Beschreiben Sie kurz|Ein anderes Anliegen|Projekt besprechen|Onlineshop besprechen/);
     const heading = main.querySelector('h1');
     const splitHeadingWords = [];
-    if (['hu-HU','sk-SK','hr-HR','bg-BG'].includes(document.documentElement.lang) && heading) {
+    if (['hu-HU','sk-SK','hr-HR','bg-BG','ro-MD','ru-MD'].includes(document.documentElement.lang) && heading) {
       const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
       const range = document.createRange();
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -140,6 +145,23 @@ async function testControls(page, route, width) {
     await tabs.nth(2).press('Enter');
     assert.equal(await tabs.nth(2).getAttribute('aria-pressed'),'true');
   }
+  if(moldova && route===href('contact') && width===390){
+    const form=page.locator('main form#contact-form');
+    assert.equal(await form.locator('input[name="mrseo_lang"]').getAttribute('value'),market);
+    assert.ok(await form.locator('input[name="mrseo_nonce"]').getAttribute('value'));
+    const messages=[];
+    for(const state of ['sent','invalid','error']){
+      await page.goto(origin+route+'?message_status='+state,{waitUntil:'domcontentloaded'});
+      const receipt=page.locator('main .contact-status-'+state);
+      assert.equal(await receipt.getAttribute('role'),state==='sent'?'status':'alert');
+      const text=(await receipt.innerText()).trim();
+      assert.ok(text,market+' '+state+' receipt text');
+      if(market==='md') assert.doesNotMatch(text,/\p{Script=Cyrillic}/u);
+      else assert.match(text,/[а-яА-ЯёЁ]/);
+      messages.push(text);
+    }
+    assert.equal(new Set(messages).size,3);
+  }
   if(route===prefix&&width!==360){
     if(width===390)await page.locator('header .menu-toggle').click();
     await page.locator('header .services-menu-toggle').click();
@@ -155,7 +177,7 @@ async function run() {
   const results=[], errors=[];
   try {
     for(const [route,reference] of routes.filter((_,i)=>i%4===shard)){
-      const name=route.slice(4,-1)||'home';
+      const name=route.slice(prefix.length,-1)||'home';
       for(const width of widths){
         const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
         const runtime=[];
@@ -163,14 +185,15 @@ async function run() {
         try {
           const ours=await capture(page,route,shotPrefix+name+'-'+width);
           const ua=await capture(page,reference,shotPrefix+'ua-'+name+'-'+width);
-          assert.match(ours.lang,new RegExp('^'+market+'(?:-|$)','i'));
+          if(moldova) assert.equal(ours.lang,language);
+          else assert.match(ours.lang,new RegExp('^'+market+'(?:-|$)','i'));
           assert(ours.title&&ours.heading&&ours.h1===1&&ours.descriptions.length===1&&ours.descriptions[0]);
           assert.deepEqual(ours.canonical,[origin+route]);
           assert.deepEqual(ours.alternates.filter(([lang])=>lang===language),[[language,origin+route]]);
           for(const text of [ours.robots,ours.robotsHeader]) assert(/noindex/i.test(text)&&/nofollow/i.test(text));
           assert(ours.native&&ours.overflow<=3,'Native page geometry');
           assert.equal(ours.foreignText,null,'Untranslated content: '+ours.foreignText?.join(' '));
-          if (['hu','sk','hr','bg'].includes(market)) assert.deepEqual(ours.splitHeadingWords,[],language+' heading breaks inside a word');
+          if (moldova || ['hu','sk','hr','bg'].includes(market)) assert.deepEqual(ours.splitHeadingWords,[],language+' heading breaks inside a word');
           assert.deepEqual([...new Set(ours.menu)].sort(),[...commercial].sort(),'Native localized catalogue');
           assert.equal(ours.menu.length,commercial.length);
           if(commercial.includes(route)){
@@ -178,9 +201,10 @@ async function run() {
             assert.equal(ours.emptyTiles,0);
           }
           if(hubs.has(route)) {
-            assert(ours.catalog.length>=4&&ours.texture===ua.texture);
+            assert(ours.catalog.length>=(moldova ? commercial.length-1 : 4)&&ours.texture===ua.texture);
             assert.deepEqual(ours.satellites,ours.catalog);
           }
+          if(moldova)assert(ours.alternates.some(([lang])=>lang==='ro-RO'));
           if(route===prefix)assert(ours.satellites.length===5&&ours.texture===ua.texture);
           await page.goto(origin+route,{waitUntil:'domcontentloaded'});
           const contrast=await checkContrast(page);

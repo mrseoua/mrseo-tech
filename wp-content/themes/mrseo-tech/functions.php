@@ -34,6 +34,7 @@ require_once get_template_directory() . '/inc/hu-service-routing.php';
 require_once get_template_directory() . '/inc/sk-service-routing.php';
 require_once get_template_directory() . '/inc/hr-service-routing.php';
 require_once get_template_directory() . '/inc/bg-service-routing.php';
+require_once get_template_directory() . '/inc/md-market.php';
 require_once get_template_directory() . '/inc/fi-service-routing.php';
 require_once get_template_directory() . '/inc/uk-market-routing.php';
 require_once get_template_directory() . '/inc/international-seo.php';
@@ -137,7 +138,7 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-ua-ads-pricing',get_template_directory_uri().'/assets/ua-google-ads-pricing.css',
    array('mrseo-ua-commercial-visuals'),'1.0.2');
  }
- if(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true)
+ if(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg','md','md-ru'),true)
     || (function_exists('mrseo_fr_service_route') && mrseo_fr_service_route())
     || (function_exists('mrseo_it_service_route') && mrseo_it_service_route())
     || (function_exists('mrseo_es_service_route') && mrseo_es_service_route())
@@ -174,7 +175,7 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-ua-four-service-visuals',
    get_template_directory_uri().'/assets/ua-four-service-visuals.css',array('mrseo-uk-rest'),'1.0.0');
  }
- if((in_array(mrseo_locale(),array('uk','ru','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true) && in_array(mrseo_slug(),array('about','portfolio','contact'),true))
+ if((in_array(mrseo_locale(),array('uk','ru','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg','md','md-ru'),true) && in_array(mrseo_slug(),array('about','portfolio','contact'),true))
     ||(in_array(mrseo_locale(),array('uk','ru','pl'),true) && mrseo_slug()==='web-development')){
   $ua_polish_deps=mrseo_slug()==='about'?array('mrseo-about'):(mrseo_slug()==='web-development'?array('mrseo-development'):array('mrseo-style'));
   wp_enqueue_style('mrseo-uk-polish',get_template_directory_uri().'/assets/uk-interior-polish.css',$ua_polish_deps,'1.0.0');
@@ -185,7 +186,7 @@ function mrseo_assets(){
   wp_enqueue_style('mrseo-ua-four-service-visuals',
    get_template_directory_uri().'/assets/ua-four-service-visuals.css',array($ua_final_base),'1.0.0');
  }
- if((mrseo_locale()==='uk' && in_array(mrseo_slug(),array('seo-audit','performance-max','about','portfolio','contact'),true))||(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true) && in_array(mrseo_slug(),array('about','portfolio','contact'),true))){
+ if((mrseo_locale()==='uk' && in_array(mrseo_slug(),array('seo-audit','performance-max','about','portfolio','contact'),true))||(in_array(mrseo_locale(),array('pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg','md','md-ru'),true) && in_array(mrseo_slug(),array('about','portfolio','contact'),true))){
   $ua_final_dep=in_array(mrseo_slug(),array('seo-audit','performance-max'),true)?
    'mrseo-ua-four-service-visuals':'mrseo-uk-polish';
   wp_enqueue_style('mrseo-ua-final-interiors',
@@ -243,7 +244,7 @@ function mrseo_assets(){
  // Shared compact language dropdown, loaded after both header variants' styles.
  wp_enqueue_style('mrseo-language-dropdown',get_template_directory_uri().'/assets/language-dropdown.css',array('mrseo-style'),'1.0.2');
  wp_enqueue_style('mrseo-services-menu-toggle',get_template_directory_uri().'/assets/services-menu-toggle.css',array('mrseo-style'),'2.6.0');
- if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'),true)){
+ if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg','md','md-ru'),true)){
   wp_enqueue_style('mrseo-ua-simple-menu',get_template_directory_uri().'/assets/ua-simple-menu.css',array('mrseo-services-menu-toggle'),'1.1.0');
   wp_enqueue_style('mrseo-ua-catalog-header',get_template_directory_uri().'/assets/ua-catalog-header.css',array('mrseo-ua-simple-menu'),'4.0.1');
  }
@@ -251,7 +252,7 @@ function mrseo_assets(){
  // After theme/intl footer styles: fix the old .footer .container flex layout and normalize full-width footer.
  wp_enqueue_style('mrseo-footer-layout-premium',get_template_directory_uri().'/assets/footer-layout-premium.css',array('mrseo-footer-contact-channels'),'1.0.0');
  wp_enqueue_script('mrseo-ui',get_template_directory_uri().'/assets/site.js',array(),'3.7.5',true);
- $contact_ui_versions=array('bg'=>'1.0.22','hr'=>'1.0.21','sk'=>'1.0.20','hu'=>'1.0.19','el'=>'1.0.18','ro'=>'1.0.17','pt'=>'1.0.16','cs'=>'1.0.15','fi'=>'1.0.14','da'=>'1.0.13','sv'=>'1.0.12','nl'=>'1.0.11','es'=>'1.0.10','it'=>'1.0.9','fr'=>'1.0.8','de'=>'1.0.7','pl'=>'1.0.6');
+ $contact_ui_versions=array('md'=>'1.0.23','md-ru'=>'1.0.23','bg'=>'1.0.22','hr'=>'1.0.21','sk'=>'1.0.20','hu'=>'1.0.19','el'=>'1.0.18','ro'=>'1.0.17','pt'=>'1.0.16','cs'=>'1.0.15','fi'=>'1.0.14','da'=>'1.0.13','sv'=>'1.0.12','nl'=>'1.0.11','es'=>'1.0.10','it'=>'1.0.9','fr'=>'1.0.8','de'=>'1.0.7','pl'=>'1.0.6');
  wp_enqueue_style('mrseo-contact-ui',get_template_directory_uri().'/assets/contact-ui.css',array('mrseo-footer-layout-premium'),$contact_ui_versions[mrseo_locale()]??'1.0.5');
  wp_enqueue_script('mrseo-contact-ui',get_template_directory_uri().'/assets/contact-ui.js',array(),'1.0.0',true);
 }
@@ -348,7 +349,7 @@ add_action('wp_head','mrseo_meta_description',1);
 /** Simple contact form handler; mail delivery depends on server configuration. */
 function mrseo_handle_contact($direct_ua=false) {
  $post_lang=sanitize_key(wp_unslash($_POST['mrseo_lang']??'uk'));
- $post_lang=in_array($post_lang,array('uk','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'),true)?$post_lang:'uk';
+ $post_lang=in_array($post_lang,array('uk','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru'),true)?$post_lang:'uk';
  if($direct_ua)$post_lang=mrseo_locale();
  $redirect=mrseo_url('contact',$post_lang);
  $finish=static function($status)use($redirect,$post_lang,$direct_ua){
@@ -377,7 +378,7 @@ function mrseo_handle_contact($direct_ua=false) {
  if(get_transient($rate_key)){return $finish('error');}
  if(!mrseo_turnstile_verify($post_lang))return $finish('challenge');
  set_transient($rate_key,1,90);
- $mail_locale=in_array($post_lang,array('uk','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'),true)?strtoupper($post_lang):'UK';
+ $mail_locale=in_array($post_lang,array('uk','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru'),true)?strtoupper($post_lang):'UK';
  $body="Язык заявки: $mail_locale\nСтраница: $redirect\nИмя: $name\nEmail: $email\nСайт: $site\n\n$message";
  $subject='Заявка MrSeo.tech ['.$mail_locale.']';
  // Save first for UA, RU and UK. A mail transport failure must not lose a real enquiry.

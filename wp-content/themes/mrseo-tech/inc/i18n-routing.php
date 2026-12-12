@@ -4,11 +4,20 @@ require_once __DIR__.'/languages.php';
 require_once __DIR__.'/international-content.php';
 require_once __DIR__.'/international-home-copy.php';
 require_once __DIR__.'/uk-market-home-copy.php';
-function mrseo_locale(){$s=trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/');$a=explode('/',$s);return in_array($a[0]??'',array('ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'),true)?$a[0]:'uk';}
-function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/'));if(in_array($a[0]??'',array('ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'),true))array_shift($a);return sanitize_title($a[0]??'');}
+function mrseo_locale(){$s=trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/');$a=explode('/',$s);return in_array($a[0]??'',array('ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru'),true)?$a[0]:'uk';}
+function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)??'/','/'));if(in_array($a[0]??'',array('ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru'),true))array_shift($a);return sanitize_title($a[0]??'');}
 require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
+ if (function_exists('mrseo_md_market') && mrseo_md_market($lang)) {
+  if ($lang !== mrseo_locale() && function_exists('mrseo_i18n_matching_slug')) {
+   $slug = mrseo_i18n_matching_slug(mrseo_locale(), $slug, $lang) ?? '';
+  } elseif ($slug === 'service-websites') {
+   $slug = 'website-design';
+  }
+  if (!isset((mrseo_md_editorial($lang) + mrseo_md_services($lang))[$slug])) $slug = '';
+  return mrseo_i18n_exact_url($lang, $slug);
+ }
  if($lang==='hu'&&function_exists('mrseo_hu_service_page')&&mrseo_hu_service_page($slug))return mrseo_i18n_exact_url('hu',$slug);
  if($lang==='sk'&&function_exists('mrseo_sk_service_page')&&mrseo_sk_service_page($slug))return mrseo_i18n_exact_url('sk',$slug);
  if($lang==='hr'&&function_exists('mrseo_hr_service_page')&&mrseo_hr_service_page($slug))return mrseo_i18n_exact_url('hr',$slug);
@@ -115,7 +124,7 @@ function mrseo_url($slug='',$lang=null){
   $slug=$parents[$group]??'';
  }
  // New market URLs may only point to actually completed pages.
- if(in_array($lang,array('fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'),true) && !in_array($slug,array('','seo','seo-audit','ecommerce-seo','google-ads','analytics','web-development','website-design','online-shop-development','about','portfolio','contact','privacy'),true)
+ if(in_array($lang,array('fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru'),true) && !in_array($slug,array('','seo','seo-audit','ecommerce-seo','google-ads','analytics','web-development','website-design','online-shop-development','about','portfolio','contact','privacy'),true)
     && !($lang==='fr' && function_exists('mrseo_fr_service_slugs') && in_array($slug,mrseo_fr_service_slugs(),true))
     && !($lang==='it' && function_exists('mrseo_it_service_slugs') && in_array($slug,mrseo_it_service_slugs(),true))
     && !($lang==='es' && function_exists('mrseo_es_service_slugs') && in_array($slug,mrseo_es_service_slugs(),true))
@@ -129,7 +138,7 @@ function mrseo_url($slug='',$lang=null){
   else $slug='';
  }
  // A fully translated European route must not be downgraded by UK-only fallback aliases.
- if(in_array($lang,array('fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'),true)
+ if(in_array($lang,array('fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru'),true)
     && (in_array($slug,mrseo_eu_slugs(),true)
       || ($lang==='fr' && function_exists('mrseo_fr_service_slugs') && in_array($slug,mrseo_fr_service_slugs(),true))
       || ($lang==='it' && function_exists('mrseo_it_service_slugs') && in_array($slug,mrseo_it_service_slugs(),true))
@@ -175,6 +184,8 @@ function mrseo_url($slug='',$lang=null){
 }
 function mrseo_t($uk,$ru,$en){
  $l=mrseo_locale();
+ if ($l === 'md-ru') return mrseo_md_labels()[$uk] ?? $ru;
+ if ($l === 'md') return mrseo_md_labels()[$uk] ?? mrseo_eu_orbit_copy_for_md($en);
  if($l==='pl'||$l==='de')return mrseo_int_home_copy($l,$en);
  // One shared visual template; localized texts are read from the existing
  // approved market content, never from a duplicate visual template.
