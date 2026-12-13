@@ -1,17 +1,15 @@
-name: Production Launch DNS and cache diagnostics
+name: Final launch diagnostic URL status
 on: workflow_dispatch
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  public-cache-dns:
+  diagnostic-url-status:
     runs-on: ubuntu-24.04
-    timeout-minutes: 7
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Compare public HTML and asset cache headers and cross-check DNS
-        run: node scripts/launch-cache-dns-readonly.cjs
+      - name: Check HEAD status only without following redirects
+        run: |
+          for path in /mysqlcheck.php /phpcheck.php /.well-known/mrseo-launch-not-found-20261213; do
+            status="$(curl --silent --head --output /dev/null --max-time 12 --write-out '%{http_code}' "https://mrseo.tech${path}")" || status=unreachable
+            printf 'HEAD %s %s\n' "$path" "$status"
+            sleep 1
+          done
