@@ -1,11 +1,11 @@
-name: Production Launch 1.0 acceptance
+name: Production Launch desktop retry for three rate-limited routes
 on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  public-forms:
+  ua-desktop:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,37 +16,5 @@ jobs:
       - run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Inspect localized production pages and forms with no POST requests
-        run: node scripts/verify-launch271-live.cjs
-  journal-access:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - name: Verify production journal registration and administrator capability without reading submissions
-        env:
-          DEPLOY_KEY_B64: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-        run: |
-          set -euo pipefail
-          umask 077
-          scratch="$(mktemp -d)"
-          trap 'rm -rf -- "$scratch"' EXIT
-          printf '%s' "$DEPLOY_KEY_B64" | base64 --decode > "$scratch/key"
-          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > "$scratch/known_hosts" 2>/dev/null
-          ssh -T -i "$scratch/key" -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$scratch/known_hosts" -- "$SSH_USER@$SSH_HOST" 'bash -s' <<'REMOTE'
-          set -euo pipefail
-          cd /home/fv630979/mrseo.tech/www
-          wp eval '
-            $type = get_post_type_object("mrseo_enquiry");
-            $admin = get_role("administrator");
-            $subscriber = get_role("subscriber");
-            if (!$type || !$type->show_ui || !$type->show_in_menu || $type->public || $type->publicly_queryable || $type->show_in_rest || !$type->exclude_from_search) exit(11);
-            if ($type->cap->edit_posts !== "manage_options" || !$admin || !$admin->has_cap($type->cap->edit_posts) || ($subscriber && $subscriber->has_cap($type->cap->edit_posts))) exit(12);
-            if ((string)get_option("blog_public") !== "0") exit(13);
-            $key = mrseo_indexing_release_key();
-            if ($key !== "" && hash_equals($key,(string)get_option("mrseo_indexing_approval",""))) exit(14);
-            echo "PASS production journal has administrator UI, administrator capability, no public/REST/search access, and indexing approval is closed.\n";
-          ' 2>/dev/null
-          REMOTE
+      - name: Verify the exact three desktop pages missed by the standard audit
+        run: node scripts/verify-launch271-ua-desktop.cjs
