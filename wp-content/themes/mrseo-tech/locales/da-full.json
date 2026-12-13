@@ -662,11 +662,11 @@
     "Formål",
     "Vi bruger oplysningerne til at besvare din henvendelse og eventuelt drøfte et samarbejde.",
     "Videresendelse",
-    "Din besked sendes til hello@mrseo.tech og videresendes til en arbejdsindbakke hos UKR.NET. Hosting- og e-mailudbydere behandler oplysningerne teknisk.",
+    "Henvendelser fra formularen gemmes i en privat WordPress-log, som administratoren har adgang til. E-mail bruges til beskeder om henvendelser og til svar.",
     "Opbevaring",
-    "Korrespondance opbevares så længe, det er nødvendigt for henvendelsen og eventuelle lovkrav. Den præcise periode fastlægges før offentlig lancering.",
+    "Poster i den private WordPress-log slettes efter 90 dage. E-mailkorrespondance og sikkerhedskopier har særskilte opbevaringsperioder.",
     "Rettigheder og kontakt",
-    "Du kan efter gældende regler bede om indsigt, rettelse eller sletning på hello@mrseo.tech. Den juridiske dataansvarlige offentliggøres, når identiteten er verificeret.",
+    "Den dataansvarlige for MrSeo.tech er Anton Volodchenko (Антон Володченко), en privatperson i Ukraine. Den officielle e-mailadresse til henvendelser om personoplysninger er mrseo.com.ua@gmail.com. Efter gældende lov kan du anmode om indsigt, berigtigelse, sletning, begrænsning eller dataportabilitet, gøre indsigelse mod behandlingen og klage til den kompetente tilsynsmyndighed.",
     "Når du sender formularen, giver du oplysninger for at modtage et svar. Detaljer:"
   ],
   "market": {

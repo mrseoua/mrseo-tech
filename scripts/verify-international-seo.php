@@ -112,6 +112,21 @@ foreach (array_merge(['de'], array_keys(mrseo_eu_markets()), ['md','md-ru']) as 
     assert_seo(count(array_unique($messages)) === 3, 'Distinct form outcomes required for ' . $locale);
     assert_seo(mrseo_contact_form_status_message($locale, 'unexpected') === null, 'Unexpected contact status shown');
 }
+// The controller notice must resolve through every locale, including special market overrides.
+foreach (mrseo_i18n_locale_codes() as $locale => $language) {
+    $notice = mrseo_privacy_copy($locale);
+    $body = implode(' ', array_column($notice['sections'], 1));
+    assert_seo(str_contains($body, 'Антон Володченко') && str_contains($body, 'mrseo.com.ua@gmail.com'),
+        "Verified controller or privacy address missing: $locale");
+    $journalRetention = array_filter(array_column($notice['sections'], 1),
+        static fn($section) => str_contains($section, 'WordPress') && preg_match('/\b90\b/u', $section));
+    assert_seo(count($journalRetention) === 1 && preg_match_all('/\b90\b/u', $body) === 1,
+        "Journal retention is missing or repeated outside WordPress: $locale");
+    assert_seo(!str_contains($body, 'hello@mrseo.tech') && stripos($body, 'UKR.NET') === false,
+        "Obsolete privacy contact or forwarding claim: $locale");
+}
+echo "Privacy PASS: 22 localized controller notices and WordPress journal retention.\n";
+
 $inventory = mrseo_i18n_inventory();
 $groups = mrseo_i18n_page_groups();
 $codes = mrseo_i18n_locale_codes();

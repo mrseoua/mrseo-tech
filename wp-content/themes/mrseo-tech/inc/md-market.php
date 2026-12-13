@@ -83,8 +83,8 @@ function mrseo_md_privacy(string $market): array {
             'lead' => 'Această pagină descrie ce date folosim atunci când iei legătura cu MrSeo.tech din Republica Moldova.',
             'sections' => [
                 ['Datele din cerere', 'Formularul cere numele, adresa de e-mail și descrierea proiectului. Linkul către site este opțional. Evită să trimiți parole, date bancare sau documente de identitate.'],
-                ['Cum folosim datele', 'Folosim datele pentru a răspunde, a discuta obiectivele și a pregăti o ofertă dacă o ceri. Sistemele care susțin site-ul și corespondența pot procesa datele necesare acestor operațiuni.'],
-                ['Cum ne contactezi', 'Pentru întrebări sau o solicitare privind datele tale, scrie la hello@mrseo.tech și explică la ce cerere te referi.'],
+                ['Cum folosim datele', 'Folosim datele pentru a răspunde, a discuta obiectivele și a pregăti o ofertă dacă o ceri. Solicitările din formular sunt păstrate într-un registru WordPress privat, accesibil administratorului. Folosim e-mailul pentru notificări și răspunsuri. Înregistrările din registrul WordPress privat sunt șterse după 90 de zile. Corespondența prin e-mail și copiile de rezervă au perioade de păstrare separate.'],
+                ['Cum ne contactezi', 'Operatorul de date pentru MrSeo.tech este Anton Volodchenko (Антон Володченко), persoană fizică din Ucraina. Adresa oficială pentru solicitările de confidențialitate este mrseo.com.ua@gmail.com. În condițiile legii aplicabile, poți solicita accesul, rectificarea, ștergerea, restricționarea prelucrării sau portabilitatea datelor, te poți opune prelucrării și poți depune o plângere la autoritatea de supraveghere competentă.'],
             ],
             'label' => 'Confidențialitate',
             'form' => 'Folosim datele trimise ca să răspundem cererii. Detalii în pagina de',
@@ -98,8 +98,8 @@ function mrseo_md_privacy(string $market): array {
         'lead' => 'На этой странице описано, какие данные используются при обращении в MrSeo.tech из Молдовы.',
         'sections' => [
             ['Данные из заявки', 'Форма запрашивает имя, электронную почту и описание проекта. Ссылка на сайт необязательна. Не отправляйте пароли, банковские реквизиты и документы.'],
-            ['Зачем нужны данные', 'Мы используем их, чтобы ответить, обсудить задачу и подготовить предложение по запросу. Системы сайта и электронной почты могут обрабатывать данные, необходимые для этих операций.'],
-            ['Вопросы о данных', 'Напишите на hello@mrseo.tech и укажите, к какому обращению относится ваш вопрос или запрос.'],
+            ['Зачем нужны данные', 'Мы используем их, чтобы ответить, обсудить задачу и подготовить предложение по запросу. Заявки из формы сохраняются в закрытом журнале WordPress с доступом для администратора. Электронная почта используется для уведомлений о заявках и ответов. Записи в закрытом журнале WordPress удаляются через 90 дней. Для электронной переписки и резервных копий действуют отдельные сроки хранения.'],
+            ['Вопросы о данных', 'Оператор персональных данных MrSeo.tech — Антон Володченко, физическое лицо, Украина. Официальный адрес для обращений: mrseo.com.ua@gmail.com. По применимому закону вы можете запросить доступ, исправление, удаление, ограничение обработки или перенос данных, возразить против обработки и подать жалобу в компетентный надзорный орган.'],
         ],
         'label' => 'Конфиденциальность',
         'form' => 'Мы используем данные, чтобы ответить на заявку. Подробнее:',

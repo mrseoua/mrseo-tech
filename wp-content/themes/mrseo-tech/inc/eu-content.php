@@ -299,11 +299,11 @@ function mrseo_eu_all(){
       "Utilisation",
       "Nous utilisons ces informations pour répondre et, si vous le souhaitez, discuter d’une collaboration.",
       "Acheminement",
-      "Votre demande est envoyée à hello@mrseo.tech puis transférée à une boîte professionnelle UKR.NET. Les prestataires d’hébergement et de messagerie interviennent techniquement.",
+      "Les demandes envoyées via le formulaire sont enregistrées dans un registre WordPress privé, accessible à l’administrateur. Le courrier électronique sert à signaler les demandes et à y répondre.",
       "Conservation",
-      "La correspondance est conservée pendant la durée nécessaire au traitement de la demande et aux obligations légales éventuelles; la période précise reste à définir avant ouverture publique.",
+      "Les entrées du registre WordPress privé sont supprimées après 90 jours. Les échanges par e-mail et les sauvegardes relèvent de durées de conservation distinctes.",
       "Droits et contact",
-      "Vous pouvez demander l’accès, la correction ou la suppression des données selon le droit applicable. Écrivez à hello@mrseo.tech. L’identité juridique du responsable sera publiée après vérification.",
+      "Le responsable du traitement pour MrSeo.tech est Anton Volodchenko (Антон Володченко), une personne physique en Ukraine. Pour toute demande relative à vos données, l’adresse officielle est mrseo.com.ua@gmail.com. Selon le droit applicable, vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation du traitement ou leur portabilité, vous opposer au traitement et saisir l’autorité de contrôle compétente.",
       "En envoyant ce formulaire, vous transmettez des données pour recevoir une réponse. Détails :"
     ],
     "market": {
@@ -604,11 +604,11 @@ function mrseo_eu_all(){
       "Finalità",
       "Usiamo i dati per rispondere e valutare una possibile collaborazione su richiesta.",
       "Trasmissione",
-      "La richiesta arriva a hello@mrseo.tech ed è inoltrata a una casella di lavoro UKR.NET. Hosting e fornitori email gestiscono tecnicamente la consegna.",
+      "Le richieste inviate tramite il modulo sono salvate in un registro WordPress riservato, accessibile all’amministratore. L’e-mail serve a notificare le richieste e a rispondere.",
       "Conservazione",
-      "Conserviamo la corrispondenza per il tempo necessario alla richiesta e agli eventuali obblighi legali; il periodo preciso sarà definito prima del lancio pubblico.",
+      "Le registrazioni nel registro WordPress riservato vengono eliminate dopo 90 giorni. La corrispondenza e-mail e le copie di sicurezza seguono periodi di conservazione separati.",
       "Diritti e contatto",
-      "In base alla legge applicabile puoi chiedere accesso, rettifica o cancellazione scrivendo a hello@mrseo.tech. L’identità giuridica del titolare sarà pubblicata dopo la verifica.",
+      "Il titolare del trattamento per MrSeo.tech è Anton Volodchenko (Антон Володченко), persona fisica in Ucraina. L’indirizzo ufficiale per le richieste in materia di privacy è mrseo.com.ua@gmail.com. Nei limiti previsti dalla normativa applicabile, puoi chiedere accesso, rettifica, cancellazione, limitazione del trattamento o portabilità, opporti al trattamento e presentare un reclamo all’autorità di controllo competente.",
       "Inviando il modulo, fornisci i dati per ricevere risposta. Dettagli:"
     ],
     "market": {
@@ -909,11 +909,11 @@ function mrseo_eu_all(){
       "Finalidad",
       "Usamos la información para responder y, si lo solicitas, valorar una colaboración.",
       "Entrega",
-      "La consulta llega a hello@mrseo.tech y se reenvía a un buzón profesional de UKR.NET. Los proveedores de alojamiento y correo intervienen técnicamente.",
+      "Las solicitudes enviadas por el formulario se guardan en un registro privado de WordPress al que accede el administrador. El correo electrónico se usa para avisar de las solicitudes y responderlas.",
       "Conservación",
-      "Guardamos la correspondencia el tiempo necesario para atender la consulta y obligaciones legales aplicables; el plazo exacto se concretará antes del lanzamiento público.",
+      "Las entradas del registro privado de WordPress se eliminan a los 90 días. La correspondencia por correo electrónico y las copias de seguridad tienen plazos de conservación distintos.",
       "Derechos y contacto",
-      "Puedes solicitar acceso, rectificación o supresión, según la ley aplicable, en hello@mrseo.tech. Publicaremos la identidad legal del responsable tras su verificación.",
+      "El responsable del tratamiento de MrSeo.tech es Anton Volodchenko (Антон Володченко), persona física en Ucrania. La dirección oficial para consultas de privacidad es mrseo.com.ua@gmail.com. Cuando corresponda según la legislación aplicable, puedes solicitar el acceso, la rectificación, la supresión, la limitación del tratamiento o la portabilidad de los datos, oponerte al tratamiento y presentar una reclamación ante la autoridad de control competente.",
       "Al enviar el formulario, facilitas datos para recibir respuesta. Detalles:"
     ],
     "market": {
@@ -1214,11 +1214,11 @@ function mrseo_eu_all(){
       "Doel",
       "We gebruiken deze gegevens om je vraag te beantwoorden en eventueel samenwerking te bespreken.",
       "Verwerking",
-      "Berichten gaan naar hello@mrseo.tech en worden doorgestuurd naar een zakelijk UKR.NET-postvak. Hosting- en e-mailaanbieders verwerken gegevens technisch.",
+      "Aanvragen via het formulier worden opgeslagen in een afgeschermd WordPress-register waartoe de beheerder toegang heeft. E-mail wordt gebruikt voor meldingen en antwoorden.",
       "Bewaartermijn",
-      "We bewaren correspondentie zolang dat nodig is voor de aanvraag en eventuele wettelijke verplichtingen; een concrete termijn wordt vóór publieke lancering vastgelegd.",
+      "De vermeldingen in het afgeschermde WordPress-register worden na 90 dagen verwijderd. Voor e-mailcorrespondentie en back-ups gelden afzonderlijke bewaartermijnen.",
       "Rechten en contact",
-      "Je kunt waar toepasselijk inzage, correctie of verwijdering vragen via hello@mrseo.tech. De geverifieerde identiteit van de verantwoordelijke wordt vóór de publieke lancering vermeld.",
+      "De verwerkingsverantwoordelijke voor MrSeo.tech is Anton Volodchenko (Антон Володченко), een natuurlijk persoon in Oekraïne. Het officiële e-mailadres voor privacyverzoeken is mrseo.com.ua@gmail.com. Voor zover de toepasselijke wetgeving dat bepaalt, kun je inzage, rectificatie, verwijdering, beperking of overdracht van je gegevens vragen, bezwaar maken en een klacht indienen bij de bevoegde toezichthouder.",
       "Met dit formulier verstrek je gegevens zodat we kunnen antwoorden. Details:"
     ],
     "market": {
@@ -1519,11 +1519,11 @@ function mrseo_eu_all(){
       "Scop",
       "Folosim datele pentru a răspunde și pentru a discuta colaborarea, dacă soliciți.",
       "Transmitere",
-      "Mesajele ajung la hello@mrseo.tech și sunt redirecționate către o căsuță profesională UKR.NET. Furnizorii de găzduire și e-mail le procesează tehnic.",
+      "Solicitările din formular sunt păstrate într-un registru WordPress privat, accesibil administratorului. Folosim e-mailul pentru notificări și răspunsuri.",
       "Păstrare",
-      "Păstrăm corespondența cât este necesar soluționării cererii și obligațiilor legale; un termen exact va fi stabilit înainte de lansarea publică.",
+      "Înregistrările din registrul WordPress privat sunt șterse după 90 de zile. Corespondența prin e-mail și copiile de rezervă au perioade de păstrare separate.",
       "Drepturi și contact",
-      "Poți solicita acces, corectare sau ștergere, în limitele legii, la hello@mrseo.tech. Identitatea juridică verificată a operatorului va fi publicată înainte de lansare.",
+      "Operatorul de date pentru MrSeo.tech este Anton Volodchenko (Антон Володченко), persoană fizică din Ucraina. Adresa oficială pentru solicitările de confidențialitate este mrseo.com.ua@gmail.com. În condițiile legii aplicabile, poți solicita accesul, rectificarea, ștergerea, restricționarea prelucrării sau portabilitatea datelor, te poți opune prelucrării și poți depune o plângere la autoritatea de supraveghere competentă.",
       "Prin trimiterea formularului, oferi date pentru a primi un răspuns. Detalii:"
     ],
     "market": {
@@ -1824,11 +1824,11 @@ function mrseo_eu_all(){
       "Účel",
       "Údaje používáme k odpovědi na poptávku a případnému jednání o spolupráci.",
       "Předání",
-      "Zprávy chodí na hello@mrseo.tech a jsou přeposílány do pracovního e-mailu UKR.NET. Hosting a e-mailoví poskytovatelé údaje technicky zpracovávají.",
+      "Poptávky z formuláře ukládáme do neveřejného registru ve WordPressu, do kterého má přístup správce webu. E-mail slouží k oznámením o poptávkách a k odpovědím.",
       "Uchování",
-      "Korespondenci uchováváme po dobu nezbytnou k vyřízení žádosti a případným právním povinnostem; přesnou dobu stanovíme před veřejným spuštěním.",
+      "Záznamy v neveřejném registru WordPress mažeme po 90 dnech. Pro e-mailovou korespondenci a zálohy platí samostatné doby uchování.",
       "Práva a kontakt",
-      "Podle příslušných zákonů můžete požádat o přístup, opravu nebo výmaz na hello@mrseo.tech. Ověřená právní identita správce bude uvedena před spuštěním.",
+      "Správcem osobních údajů pro MrSeo.tech je Anton Volodchenko (Антон Володченко), fyzická osoba na Ukrajině. Oficiální e-mail pro žádosti týkající se osobních údajů je mrseo.com.ua@gmail.com. Za podmínek stanovených platným právem můžete požádat o přístup, opravu, výmaz, omezení zpracování nebo přenositelnost údajů, vznést námitku a podat stížnost u příslušného dozorového úřadu.",
       "Odesláním formuláře předáváte údaje za účelem odpovědi. Podrobnosti:"
     ],
     "market": {
