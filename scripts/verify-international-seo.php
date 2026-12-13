@@ -116,7 +116,8 @@ foreach (array_merge(['de'], array_keys(mrseo_eu_markets()), ['md','md-ru']) as 
 foreach (mrseo_i18n_locale_codes() as $locale => $language) {
     $notice = mrseo_privacy_copy($locale);
     $body = implode(' ', array_column($notice['sections'], 1));
-    assert_seo(str_contains($body, 'Антон Володченко') && str_contains($body, 'mrseo.com.ua@gmail.com'),
+    $controller = in_array($locale, ['uk', 'ru', 'bg', 'md-ru'], true) ? 'Антон Володченко' : 'Anton Volodchenko';
+    assert_seo(str_contains($body, $controller) && str_contains($body, 'mrseo.com.ua@gmail.com'),
         "Verified controller or privacy address missing: $locale");
     $journalRetention = array_filter(array_column($notice['sections'], 1),
         static fn($section) => str_contains($section, 'WordPress') && preg_match('/\b90\b/u', $section));

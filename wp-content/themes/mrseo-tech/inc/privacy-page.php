@@ -109,7 +109,7 @@ function mrseo_privacy_copy($locale=null) {
       ],
       [
         "Contact for privacy questions",
-        "The controller for MrSeo.tech is Anton Volodchenko (Антон Володченко), a private individual in Ukraine. The official email for privacy requests is mrseo.com.ua@gmail.com."
+        "The controller for MrSeo.tech is Anton Volodchenko, a private individual in Ukraine. The official email for privacy requests is mrseo.com.ua@gmail.com."
       ]
     ],
     "cta": "Get in touch",
@@ -143,7 +143,7 @@ function mrseo_privacy_copy($locale=null) {
       ],
       [
         "Kontakt w sprawie danych",
-        "Administratorem danych MrSeo.tech jest Anton Volodchenko (Антон Володченко), osoba fizyczna w Ukrainie. Oficjalny adres do spraw ochrony danych to mrseo.com.ua@gmail.com."
+        "Administratorem danych MrSeo.tech jest Anton Volodchenko, osoba fizyczna w Ukrainie. Oficjalny adres do spraw ochrony danych to mrseo.com.ua@gmail.com."
       ]
     ],
     "cta": "Skontaktuj się",
@@ -177,7 +177,7 @@ function mrseo_privacy_copy($locale=null) {
       ],
       [
         "Kontakt zum Datenschutz",
-        "Verantwortlich für die Datenverarbeitung bei MrSeo.tech ist Anton Volodchenko (Антон Володченко), eine Privatperson in der Ukraine. Die offizielle Kontaktadresse für Datenschutzanfragen lautet mrseo.com.ua@gmail.com."
+        "Verantwortlich für die Datenverarbeitung bei MrSeo.tech ist Anton Volodchenko, eine Privatperson in der Ukraine. Die offizielle Kontaktadresse für Datenschutzanfragen lautet mrseo.com.ua@gmail.com."
       ]
     ],
     "cta": "Kontakt aufnehmen",
