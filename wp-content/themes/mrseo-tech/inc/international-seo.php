@@ -6,7 +6,7 @@
  * Therefore these URLs are built directly from locale + existing route slug.
  * Never list an untranslated service as an alternate.
  *
- * Staging noindex and X-Robots-Tag controls live in functions.php and are untouched.
+ * The central robots policy in functions.php consumes this exact public inventory.
  */
 if (!defined('ABSPATH')) exit;
 require_once __DIR__.'/ua-commercial-expansion.php';

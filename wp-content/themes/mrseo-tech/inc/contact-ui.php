@@ -3,12 +3,29 @@ if (!defined('ABSPATH')) exit;
 
 /** Reuse the messages from the localized form bundles in the shared template. */
 function mrseo_contact_form_status_message(string $locale, string $status): ?string {
-    $indices = array('sent' => 12, 'invalid' => 13, 'error' => 14);
+    if ($status === 'received') {
+        $receipt = array(
+            'uk' => 'Дякуємо! Заявку отримано.', 'ru' => 'Спасибо! Заявка получена.',
+            'en' => 'Thank you! Your enquiry has been received.', 'pl' => 'Dziękujemy za zgłoszenie.',
+            'de' => 'Vielen Dank! Ihre Anfrage ist eingegangen.', 'fr' => 'Merci, nous avons bien reçu votre demande.',
+            'it' => 'Grazie, abbiamo ricevuto la tua richiesta.', 'es' => 'Gracias, hemos recibido tu solicitud.',
+            'nl' => 'Bedankt, we hebben je aanvraag ontvangen.', 'ro' => 'Îți mulțumim! Am primit solicitarea.',
+            'cs' => 'Děkujeme, vaši poptávku jsme přijali.', 'pt' => 'Obrigado, recebemos o seu pedido.',
+            'sv' => 'Tack! Vi har tagit emot din förfrågan.', 'da' => 'Tak! Vi har modtaget din henvendelse.',
+            'fi' => 'Kiitos! Olemme vastaanottaneet yhteydenottosi.', 'hu' => 'Köszönjük, megkaptuk a megkeresését.',
+            'sk' => 'Ďakujeme, vašu požiadavku sme prijali.', 'el' => 'Ευχαριστούμε! Λάβαμε το αίτημά σας.',
+            'bg' => 'Благодарим! Получихме запитването ви.', 'hr' => 'Hvala! Zaprimili smo vaš upit.',
+            'md' => 'Îți mulțumim! Am primit solicitarea.', 'md-ru' => 'Спасибо! Заявка получена.',
+        );
+        return $receipt[$locale] ?? null;
+    }
+    if ($status === 'challenge') $status = 'error';
+    if ($locale === 'pl') return array('invalid' => 'Sprawdź dane formularza.', 'error' => 'Nie udało się przyjąć zgłoszenia. Spróbuj ponownie.')[$status] ?? null;
+    $indices = array('invalid' => 13, 'error' => 14);
     if (!isset($indices[$status])) return null;
     if ($locale === 'md') return mrseo_eu_market('ro')['ui'][$indices[$status]] ?? null;
     if ($locale === 'md-ru') {
         return [
-            'sent' => 'Заявка передана на отправку. Ответим на указанную почту.',
             'invalid' => 'Проверьте обязательные поля формы.',
             'error' => 'Не удалось отправить заявку. Попробуйте ещё раз.',
         ][$status];

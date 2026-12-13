@@ -662,11 +662,11 @@
     "Käyttötarkoitus",
     "Käytämme tietoja yhteydenottoon vastaamiseen ja mahdollisen yhteistyön selvittämiseen pyydettäessä.",
     "Viestin toimitus",
-    "Viesti lähetetään osoitteeseen hello@mrseo.tech ja edelleen työpostilaatikkoon UKR.NET-palvelussa. Hosting- ja sähköpostipalvelut osallistuvat tekniseen käsittelyyn.",
+    "Lomakkeella lähetetyt yhteydenotot tallennetaan WordPressin yksityiseen lokiin, johon ylläpitäjällä on pääsy. Sähköpostia käytetään ilmoituksiin ja vastauksiin.",
     "Säilytys",
-    "Viestit säilytetään asian käsittelyn ja mahdollisten lakisääteisten velvoitteiden edellyttämän ajan. Tarkka säilytysaika määritellään ennen julkista julkaisua.",
+    "WordPressin yksityisen lokin merkinnät poistetaan 90 päivän kuluttua. Sähköpostikirjeenvaihdolla ja varmuuskopioilla on erilliset säilytysajat.",
     "Oikeudet ja yhteystiedot",
-    "Sovellettavan lain mukaan voit pyytää tietojesi tarkastamista, oikaisua tai poistamista osoitteesta hello@mrseo.tech. Vahvistetun rekisterinpitäjän tiedot julkaistaan ennen avaamista.",
+    "MrSeo.techin rekisterinpitäjä on Anton Volodchenko, Ukrainassa toimiva luonnollinen henkilö. Virallinen sähköpostiosoite tietosuoja-asioissa on mrseo.com.ua@gmail.com. Sovellettavan lain nojalla voit pyytää pääsyä tietoihisi, niiden oikaisua, poistamista, käsittelyn rajoittamista tai siirtämistä, vastustaa käsittelyä sekä tehdä valituksen toimivaltaiselle valvontaviranomaiselle.",
     "Lähettämällä lomakkeen annat tiedot vastaamista varten. Lisätietoja:"
   ],
   "market": {

@@ -62,7 +62,8 @@ const read=()=>fs.existsSync(capture)?JSON.parse(fs.readFileSync(capture,'utf8')
   assert.ok(mail.subject.includes('[RU]'));
   assert.ok(mail.message.includes(payload.contact_message));
   assert.ok([].concat(mail.headers).join('\n').includes('Reply-To: '+payload.contact_email));
-  assert.equal(await send(),'error','Rate limiting failed');
+  assert.equal(await send(),'received','Identical submission should reuse the receipt');
+  assert.equal(await send({contact_message:'Distinct submission inside the cooldown'}),'error','Rate limiting failed');
   assert.equal(read().length,1);
   const inspect=async(reset=false)=>{
    const response=await ctx.request.post(legacyEndpoint.href,{form:{action:'mrseo_ci_enquiry_inspect',...(reset?{reset_rate:'1'}:{})}});
@@ -70,7 +71,9 @@ const read=()=>fs.existsSync(capture)?JSON.parse(fs.readFileSync(capture,'utf8')
   };
   const saved=await inspect(true);
   assert.equal(saved.length,1);assert.equal(saved[0].status,'private');assert.equal(saved[0].mail,'accepted');assert.ok(saved[0].body.includes(payload.contact_message));
-  await page.goto(origin+'/ru/contact/?message_status=received#contact-status');
+  await page.goto(origin+'/ru/contact/?message_status=received');
+  assert.equal(await page.locator('#contact-status').count(),0,'Unsigned success must not be displayed');
+  await page.goto(legacyEndpoint.href+'?action=mrseo_ci_receipt&locale=ru&state=received');
   const receipt=page.locator('#contact-status');
   assert.ok(await receipt.isVisible());assert.match(await receipt.innerText(),/Заявка получена/);
   assert.equal(await page.locator('#contact-form').count(),0);
@@ -88,7 +91,7 @@ const read=()=>fs.existsSync(capture)?JSON.parse(fs.readFileSync(capture,'utf8')
   assert.ok(!(await publicPage.text()).includes('CI simulate mail failure'),'Private enquiry content exposed');
   const admin=await ctx.request.get(origin+'/wp-admin/edit.php?post_type=mrseo_enquiry',{maxRedirects:0});
   assert.ok([301,302,303,403].includes(admin.status()),'Anonymous inbox access');
-  await page.goto(origin+'/ru/contact/?message_status=error#contact-status');
+  await page.goto(legacyEndpoint.href+'?action=mrseo_ci_receipt&locale=ru&state=error');
   assert.ok(await page.locator('#contact-status[role="alert"]').isVisible());
   assert.ok(await page.locator('#contact-form').isVisible());
   // Default-off release remains covered above. Test opt-in with mocked Siteverify only.
@@ -99,7 +102,7 @@ const read=()=>fs.existsSync(capture)?JSON.parse(fs.readFileSync(capture,'utf8')
   assert.equal(await page.locator('.cf-turnstile[data-action="contact"]').count(),1);
   assert.equal(await page.locator('.cf-turnstile').getAttribute('data-sitekey'),'0x4AAAAAAGW4oUSM5z0gmwex');
   assert.ok(!(await page.content()).includes('ci-only-not-a-production-secret'));
-  const protectedPayload={...payload,mrseo_nonce:await page.locator('[name="mrseo_nonce"]').inputValue()};
+  const protectedPayload={...payload,contact_message:payload.contact_message+' New verification request.',mrseo_nonce:await page.locator('[name="mrseo_nonce"]').inputValue()};
   const before=read().length;
   for(const token of ['', 'ci-invalid','ci-wrong-host','ci-wrong-action','ci-outage']){
    const r=await ctx.request.post(endpoint.href,{headers:{'X-Mrseo-Ci-Turnstile':'mock'},form:{...protectedPayload,'cf-turnstile-response':token}});

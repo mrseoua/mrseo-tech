@@ -150,10 +150,10 @@ async function testControls(page, route, width) {
     assert.equal(await form.locator('input[name="mrseo_lang"]').getAttribute('value'),market);
     assert.ok(await form.locator('input[name="mrseo_nonce"]').getAttribute('value'));
     const messages=[];
-    for(const state of ['sent','invalid','error']){
-      await page.goto(origin+route+'?message_status='+state,{waitUntil:'domcontentloaded'});
+    for(const state of ['received','invalid','error']){
+      await page.goto(origin+'/wp-admin/admin-post.php?action=mrseo_ci_receipt&locale='+market+'&state='+state,{waitUntil:'domcontentloaded'});
       const receipt=page.locator('main .contact-status-'+state);
-      assert.equal(await receipt.getAttribute('role'),state==='sent'?'status':'alert');
+      assert.equal(await receipt.getAttribute('role'),state==='received'?'status':'alert');
       const text=(await receipt.innerText()).trim();
       assert.ok(text,market+' '+state+' receipt text');
       if(market==='md') assert.doesNotMatch(text,/\p{Script=Cyrillic}/u);

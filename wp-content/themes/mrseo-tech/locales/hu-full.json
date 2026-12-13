@@ -662,11 +662,11 @@
     "Felhasználás célja",
     "Az adatokat a megkeresés megválaszolására és kérés esetén az együttműködés egyeztetésére használjuk.",
     "Továbbítás",
-    "A megkeresés a hello@mrseo.tech címre érkezik, majd a UKR.NET munkahelyi postafiókjába továbbítódik. A tárhely- és e-mail-szolgáltatók technikailag részt vesznek a feldolgozásban.",
+    "Az űrlapon küldött megkereséseket a WordPress zárt nyilvántartásában tároljuk, amelyhez az adminisztrátor fér hozzá. Az e-mailt értesítésre és válaszadásra használjuk.",
     "Megőrzés",
-    "A levelezést a megkeresés kezeléséhez és az esetleges jogi kötelezettségekhez szükséges ideig tároljuk. A pontos időtartamot a nyilvános indulás előtt rögzítjük.",
+    "A WordPress zárt nyilvántartásának bejegyzéseit 90 nap után töröljük. Az e-mailes levelezésre és a biztonsági mentésekre külön megőrzési idők vonatkoznak.",
     "Jogok és kapcsolat",
-    "A vonatkozó jog szerint hozzáférést, helyesbítést vagy törlést kérhet a hello@mrseo.tech címen. Az adatkezelő ellenőrzött jogi adatait az indulás előtt közzétesszük.",
+    "A MrSeo.tech adatkezelője Anton Volodchenko, ukrajnai természetes személy. Az adatvédelmi kérelmek hivatalos e-mail-címe: mrseo.com.ua@gmail.com. Az alkalmazandó jog szerint kérhet hozzáférést, helyesbítést, törlést, az adatkezelés korlátozását vagy adathordozhatóságot, tiltakozhat az adatkezelés ellen és panaszt nyújthat be az illetékes felügyeleti hatósághoz.",
     "Az űrlap elküldésével adatokat ad meg a válaszadáshoz. Részletek:"
   ],
   "market": {

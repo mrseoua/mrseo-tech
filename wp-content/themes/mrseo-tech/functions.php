@@ -346,111 +346,196 @@ function mrseo_meta_description(){
 }
 add_action('wp_head','mrseo_meta_description',1);
 
-/** Simple contact form handler; mail delivery depends on server configuration. */
-function mrseo_handle_contact($direct_ua=false) {
- $post_lang=sanitize_key(wp_unslash($_POST['mrseo_lang']??'uk'));
- $post_lang=in_array($post_lang,array('uk','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru'),true)?$post_lang:'uk';
- if($direct_ua)$post_lang=mrseo_locale();
- $redirect=mrseo_url('contact',$post_lang);
- $finish=static function($status)use($redirect,$post_lang,$direct_ua){
-  if($direct_ua){
-   // Return the result in this POST response; no redirect/query-string dependency.
-   $GLOBALS['mrseo_ua_contact_result']=$status;
-   nocache_headers();
-   return;
-  }
-  $url=add_query_arg('message_status',$status,$redirect);
-  if($post_lang==='uk')$url.='#contact-status';
-  wp_safe_redirect($url,303);exit;
- };
- if ($_SERVER['REQUEST_METHOD']!=='POST' || !isset($_POST['mrseo_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['mrseo_nonce'])),'mrseo_contact_submit')) {return $finish('invalid');}
- if(!empty($_POST['contact_company_extra'])) {
-  if($direct_ua||in_array($post_lang,array('uk','ru','en'),true))return $finish('invalid');
-  wp_safe_redirect($redirect);exit;
- }
- $name=mb_substr(sanitize_text_field(wp_unslash($_POST['contact_name']??'')),0,90);
- $email=sanitize_email(wp_unslash($_POST['contact_email']??''));
- $site=esc_url_raw(wp_unslash($_POST['contact_site']??''));
- $message=mb_substr(sanitize_textarea_field(wp_unslash($_POST['contact_message']??'')),0,3000);
- if(!$name || !is_email($email) || mb_strlen($message)<10){return $finish('invalid');}
- $ip=isset($_SERVER['REMOTE_ADDR'])?sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])):'';
- $rate_key='mrseo_form_'.md5($ip);
- if(get_transient($rate_key)){return $finish('error');}
- if(!mrseo_turnstile_verify($post_lang))return $finish('challenge');
- set_transient($rate_key,1,90);
- $mail_locale=in_array($post_lang,array('uk','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr','md','md-ru'),true)?strtoupper($post_lang):'UK';
- $body="Язык заявки: $mail_locale\nСтраница: $redirect\nИмя: $name\nEmail: $email\nСайт: $site\n\n$message";
- $subject='Заявка MrSeo.tech ['.$mail_locale.']';
- // Save first for UA, RU and UK. A mail transport failure must not lose a real enquiry.
- $enquiry_id=in_array($post_lang,array('uk','ru','en'),true)?mrseo_store_ua_enquiry($body):0;
- if(in_array($post_lang,array('uk','ru','en'),true)&&!$enquiry_id){delete_transient($rate_key);return $finish('error');}
- if($enquiry_id)$subject.=' '.get_the_title($enquiry_id);
- $recipient=in_array($post_lang,array('uk','ru','en'),true)?array('mrseo.com.ua@gmail.com','chessnok@ukr.net'):'hello@mrseo.tech';
- try{$ok=wp_mail($recipient,$subject,$body,array('From: MrSeo.tech <hello@mrseo.tech>','Reply-To: '.$email));}
- catch(Throwable $e){$ok=false;}
- if($enquiry_id){
-  update_post_meta($enquiry_id,'_mrseo_mail_state',$ok?'accepted':'failed');
-  return $finish('received');
- }
- return $finish($ok?'sent':'error');
+/** Treat array input and oversized data as untrusted before calling scalar WP APIs. */
+function mrseo_contact_input($source, $key, $max) {
+    $value = $source[$key] ?? '';
+    return is_string($value) ? mb_strcut(wp_unslash($value), 0, $max, 'UTF-8') : '';
+}
+
+function mrseo_contact_status_url($redirect, $locale, $status) {
+    $expires = time() + 300;
+    $signature = hash_hmac('sha256', "$locale:$status:$expires", wp_salt('nonce'));
+    return add_query_arg(array('message_status' => $status, 'receipt' => "$expires.$signature"), $redirect);
+}
+
+function mrseo_contact_form_status($locale) {
+    $status = mrseo_contact_input($_GET, 'message_status', 16);
+    $receipt = explode('.', mrseo_contact_input($_GET, 'receipt', 80), 2);
+    if (!in_array($status, array('received', 'invalid', 'error', 'challenge'), true)
+        || count($receipt) !== 2 || !ctype_digit($receipt[0]) || (int) $receipt[0] < time()) return '';
+    $expected = hash_hmac('sha256', "$locale:$status:$receipt[0]", wp_salt('nonce'));
+    return hash_equals($expected, $receipt[1]) ? $status : '';
+}
+
+function mrseo_contact_utm($source) {
+    $utm = array();
+    foreach (array('utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id') as $key) {
+        $value = sanitize_text_field(mrseo_contact_input($source, $key, 200));
+        if ($value !== '') $utm[$key] = $value;
+    }
+    return $utm;
+}
+
+function mrseo_contact_context_fields() {
+    $entry = mrseo_i18n_current_entry();
+    if ($entry) {
+        echo '<input type="hidden" name="contact_source" value="' . esc_attr(wp_parse_url($entry['canonical'], PHP_URL_PATH)) . '">';
+    }
+    foreach (mrseo_contact_utm($_GET) as $key => $value) {
+        echo '<input type="hidden" name="' . esc_attr($key) . '" value="' . esc_attr($value) . '">';
+    }
+}
+
+function mrseo_handle_contact($direct_ua = false) {
+    $post_lang = sanitize_key(mrseo_contact_input($_POST, 'mrseo_lang', 16));
+    $locales = mrseo_i18n_locale_codes();
+    if (!isset($locales[$post_lang])) $post_lang = 'uk';
+    if ($direct_ua) $post_lang = mrseo_locale();
+    $redirect = mrseo_url('contact', $post_lang);
+    $finish = static function ($status) use ($redirect, $post_lang, $direct_ua) {
+        nocache_headers();
+        header('X-Robots-Tag: noindex, nofollow', true);
+        if ($direct_ua) {
+            $GLOBALS['mrseo_ua_contact_result'] = $status;
+            return;
+        }
+        $url = mrseo_contact_status_url($redirect, $post_lang, $status);
+        wp_safe_redirect($url . ($post_lang === 'uk' ? '#contact-status' : ''), 303);
+        exit;
+    };
+    $origin = get_http_origin();
+    $home = wp_parse_url(home_url());
+    $home_origin = $home['scheme'] . '://' . $home['host'];
+    if (isset($home['port']) && $home['port'] !== ($home['scheme'] === 'https' ? 443 : 80)) {
+        $home_origin .= ':' . $home['port'];
+    }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
+        || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site'
+        || ($origin && strcasecmp($origin, $home_origin) !== 0)
+        || !wp_verify_nonce(mrseo_contact_input($_POST, 'mrseo_nonce', 64), 'mrseo_contact_submit')
+        || !empty($_POST['contact_company_extra'])) return $finish('invalid');
+
+    $name = mb_substr(sanitize_text_field(mrseo_contact_input($_POST, 'contact_name', 360)), 0, 90);
+    $email = sanitize_email(mrseo_contact_input($_POST, 'contact_email', 254));
+    $site = esc_url_raw(mrseo_contact_input($_POST, 'contact_site', 300), array('http', 'https'));
+    $message = mb_substr(sanitize_textarea_field(mrseo_contact_input($_POST, 'contact_message', 12000)), 0, 3000);
+    if (!$name || !is_email($email) || mb_strlen($message) < 10) return $finish('invalid');
+
+    $source = $redirect;
+    $source_path = mrseo_contact_input($_POST, 'contact_source', 320);
+    if ($source_path !== '') {
+        foreach (mrseo_i18n_inventory() as $entry) {
+            if ($entry['language'] === $post_lang && wp_parse_url($entry['canonical'], PHP_URL_PATH) === $source_path) {
+                $source = $entry['canonical'];
+                break;
+            }
+        }
+    }
+    $details = array('Locale' => $post_lang, 'Hreflang' => $locales[$post_lang],
+        'Source' => $source, 'UTM' => mrseo_contact_utm($_POST));
+    $fingerprint = hash_hmac('sha256', wp_json_encode(array($post_lang, $name, strtolower($email), $site, $message)), wp_salt('nonce'));
+    $ip = filter_var($_SERVER['REMOTE_ADDR'] ?? '', FILTER_VALIDATE_IP) ?: 'unknown';
+    $rate_key = 'mrseo_form_' . hash_hmac('sha256', $ip, wp_salt('nonce'));
+    $mail_locale = strtoupper($post_lang);
+    $body = "Язык заявки: $mail_locale\nСтраница: $source\nИмя: $name\nEmail: $email\nСайт: $site\n\n$message";
+
+    $result = mrseo_with_enquiry_lock('submission', $fingerprint, static function () use ($fingerprint, $rate_key, $post_lang, $body, $details) {
+        if (mrseo_recent_enquiry($fingerprint)) return 'received';
+        return mrseo_with_enquiry_lock('rate', $rate_key, static function () use ($rate_key, $post_lang, $body, $details, $fingerprint) {
+            if (get_transient($rate_key)) return 'error';
+            if (!mrseo_turnstile_verify($post_lang)) return 'challenge';
+            $id = mrseo_store_enquiry($body, $details, $fingerprint);
+            if (!$id || is_wp_error($id)) return 'error';
+            set_transient($rate_key, 1, 90);
+            return (int) $id;
+        });
+    });
+    if (is_int($result)) {
+        mrseo_send_enquiry($result, $post_lang, $email, $body);
+        $result = 'received';
+    }
+    return $finish($result ?: 'error');
 }
 add_action('admin_post_nopriv_mrseo_contact','mrseo_handle_contact');
 add_action('admin_post_mrseo_contact','mrseo_handle_contact');
 // Direct frontend submission avoids hosting/security redirects of wp-admin/admin-post.php.
 add_action('template_redirect',static function(){
  if(!in_array(mrseo_locale(),array('uk','ru','en','pl'),true)||mrseo_slug()!=='contact'||($_SERVER['REQUEST_METHOD']??'')!=='POST')return;
- if(sanitize_key(wp_unslash($_POST['action']??''))!=='mrseo_contact')return;
+ if(sanitize_key(mrseo_contact_input($_POST, 'action', 40))!=='mrseo_contact')return;
  if(!defined('DONOTCACHEPAGE'))define('DONOTCACHEPAGE',true);
  nocache_headers();
  mrseo_handle_contact(true);
 },-100);
 add_filter('redirect_canonical',static function($url){return isset($GLOBALS['mrseo_ua_contact_result'])?false:$url;},130);
 
-/**
- * Permanent noindex for internal design concepts. This remains ACTIVE after
- * global staging noindex is removed during an approved public launch.
- * Never list these concept routes in the international XML sitemap.
- */
+/** Permanent exclusion of previews, including query aliases. */
 function mrseo_private_concept_route() {
-    return in_array(mrseo_slug(), array('orbit-lab', 'orbit-light'), true) || (function_exists('mrseo_premium_tech_preview_request') && mrseo_premium_tech_preview_request());
+    return in_array(mrseo_slug(), array('orbit-lab', 'orbit-light'), true)
+        || (function_exists('mrseo_premium_tech_preview_request') && mrseo_premium_tech_preview_request())
+        || (bool) get_query_var('mrseo_design_preview');
 }
-add_filter('wp_robots', function($robots) {
-    if (mrseo_private_concept_route()) {
+
+/** A separate WordPress approval must match the release and its exact locale set. */
+function mrseo_indexing_release_key() {
+    if (!defined('MRSEO_INDEXING_RELEASE') || !is_string(MRSEO_INDEXING_RELEASE)
+        || !preg_match('/^[a-zA-Z0-9_-]{8,80}$/D', MRSEO_INDEXING_RELEASE)
+        || !defined('MRSEO_INDEXING_LOCALES') || !is_array(MRSEO_INDEXING_LOCALES)
+        || !MRSEO_INDEXING_LOCALES) {
+        return '';
+    }
+    foreach (MRSEO_INDEXING_LOCALES as $locale) {
+        if (!is_string($locale) || !isset(mrseo_i18n_locale_codes()[$locale])) return '';
+    }
+    $locales = array_values(array_unique(MRSEO_INDEXING_LOCALES));
+    sort($locales, SORT_STRING);
+    return hash('sha256', MRSEO_INDEXING_RELEASE . ':' . implode(',', $locales));
+}
+
+function mrseo_indexing_allowed() {
+    if (is_admin() || is_404() || is_preview() || is_feed() || is_search()
+        || mrseo_private_concept_route()
+        || !in_array($_SERVER['REQUEST_METHOD'] ?? '', array('GET', 'HEAD'), true)) {
+        return false;
+    }
+    $release = mrseo_indexing_release_key();
+    if ($release === '' || (string) get_option('blog_public') !== '1'
+        || !hash_equals($release, (string) get_option('mrseo_indexing_approval', ''))) {
+        return false;
+    }
+    $entry = mrseo_i18n_current_entry();
+    return $entry && in_array($entry['language'], MRSEO_INDEXING_LOCALES, true)
+        && ($_SERVER['REQUEST_URI'] ?? '') === wp_parse_url($entry['canonical'], PHP_URL_PATH);
+}
+
+add_filter('wp_robots', static function ($robots) {
+    if (!mrseo_indexing_allowed()) {
         $robots['noindex'] = true;
         $robots['nofollow'] = true;
         unset($robots['index'], $robots['follow']);
     }
     return $robots;
-}, 90);
-add_action('send_headers', function() {
-    if (!is_admin() && mrseo_private_concept_route()) {
+}, PHP_INT_MAX);
+
+add_action('send_headers', static function () {
+    if (!mrseo_indexing_allowed()) {
         header('X-Robots-Tag: noindex, nofollow', true);
+        if (!empty($_SERVER['QUERY_STRING'])) nocache_headers();
     }
-}, 90);
+}, PHP_INT_MAX);
 
-/**
- * Staging protection. Remove only during an explicitly approved launch.
- * This applies regardless of the WordPress "discourage search engines" setting.
- */
-add_filter('wp_robots', function($robots) {
-    $robots['noindex'] = true;
-    $robots['nofollow'] = true;
-    unset($robots['index'], $robots['follow']);
-    return $robots;
-}, 99);
-add_action('send_headers', function() {
-    if (!is_admin()) header('X-Robots-Tag: noindex, nofollow', true);
-});
-
-/**
- * Let automated readers fetch public pages while indexing stays disabled.
- * WordPress only serves this virtual robots.txt when no physical robots.txt exists.
- * Keep the separate wp_robots and X-Robots-Tag noindex safeguards above.
- */
-function mrseo_public_robots_during_development($output, $public) {
-    return "User-agent: *\nAllow: /\n";
+function mrseo_indexing_cache_changed($option) {
+    if (!in_array($option, array('mrseo_indexing_approval', 'blog_public'), true)) return;
+    wp_cache_flush();
+    do_action('mrseo_indexing_cache_purge');
 }
-add_filter('robots_txt', 'mrseo_public_robots_during_development', 99, 2);
+add_action('added_option', 'mrseo_indexing_cache_changed');
+add_action('updated_option', 'mrseo_indexing_cache_changed');
+add_action('deleted_option', 'mrseo_indexing_cache_changed');
+
+/** Crawlers must be able to fetch pages to observe both robots directives. */
+add_filter('robots_txt', static function () {
+    return "User-agent: *\nAllow: /\nSitemap: " . home_url('/mrseo-locales-sitemap.xml') . "\n";
+}, 99);
 
 /**
  * Unlisted design-only preview. Do not add to service registries, menus,
