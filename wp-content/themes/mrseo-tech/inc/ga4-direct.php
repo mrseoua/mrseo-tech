@@ -102,6 +102,11 @@ MRSEO_GA4_LABELS
     return $copy[mrseo_locale()] ?? $copy['en'];
 }
 function mrseo_ga4_eligible() {
+    // Never send staging, CI, hosting aliases or our automated browser visits to GA4.
+    if (strtolower($_SERVER['HTTP_HOST'] ?? '') !== 'mrseo.tech'
+        || strtolower((string) wp_parse_url(home_url('/'), PHP_URL_HOST)) !== 'mrseo.tech'
+        || wp_get_environment_type() !== 'production'
+        || preg_match('/HeadlessChrome|Playwright|Puppeteer|MRSEO[-_ ](?:QA|CI|Test)/i', $_SERVER['HTTP_USER_AGENT'] ?? '')) return false;
     if (is_admin() || is_user_logged_in() || is_preview() || is_404() || is_feed() || is_search()
         || !in_array($_SERVER['REQUEST_METHOD'] ?? '', array('GET','HEAD'), true)
         || mrseo_private_concept_route() || isset($_GET['receipt']) || isset($_GET['message_status'])) return false;
@@ -111,8 +116,11 @@ add_action('wp_head', function () {
     if (!mrseo_ga4_eligible()) return;
     ?>
 <script id="mrseo-ga4-bootstrap">
+(function(){
+if (location.origin !== 'https://mrseo.tech' || navigator.webdriver === true) return;
 window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
+window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+var gtag=window.gtag;
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
@@ -122,7 +130,11 @@ gtag('config','G-BYZP3E7PME',{
   page_location:location.origin+location.pathname,
   page_referrer:(function(){try{return document.referrer?new URL(document.referrer).origin+'/':'';}catch(e){return '';}})()
 });
+var loader=document.createElement('script');
+loader.async=true;
+loader.src='https://www.googletagmanager.com/gtag/js?id=G-BYZP3E7PME';
+document.head.appendChild(loader);
+})();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BYZP3E7PME"></script>
     <?php
 }, 1);
