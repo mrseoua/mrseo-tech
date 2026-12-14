@@ -28,6 +28,8 @@ get_header();if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl'
    <?php foreach($privacy['sections'] as $section):?>
    <section><h2><?php echo esc_html($section[0]);?></h2><p><?php echo esc_html($section[1]);?></p></section>
    <?php endforeach;?>
+   <?php $analytics_copy=mrseo_ga4_copy(); ?>
+   <section><h2><?php echo esc_html($analytics_copy[0]);?></h2><p><?php echo esc_html($analytics_copy[1]);?></p><p><a href="https://policies.google.com/privacy"><?php echo esc_html('Google — '.$privacy['label']);?></a></p></section>
   </div>
   <a class="mrseo-privacy-contact" href="<?php echo esc_url(mrseo_url('contact'));?>"><?php echo esc_html($privacy['cta']);?> ↗</a>
  </div>
