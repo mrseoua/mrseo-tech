@@ -24,6 +24,8 @@ jobs:
         run: |
           find wp-content/themes/mrseo-tech -type f -name '*.php' -print0 \
             | xargs -0 -n1 php -l
+      - name: Verify GA4 production and automation exclusions
+        run: php scripts/verify-ga4-production.php
       - name: Smoke test UK PHP includes and route functions
         run: |
           php -d display_errors=1 <<'PHP'
