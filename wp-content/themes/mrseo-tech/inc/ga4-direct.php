@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
-/** GA4 direct Google tag. Direct tag without a consent banner; storage denied. */
+/** GA4 direct Google tag. Direct standard GA4 measurement; advertising storage and signals disabled. */
 function mrseo_ga4_copy() {
     static $copy = null;
     if ($copy === null) {
@@ -9,91 +9,91 @@ function mrseo_ga4_copy() {
 {
   "uk": [
     "Аналітика сайту",
-    "Google Analytics отримує технічні сигнали про відвідування без використання аналітичних cookies. Рекламне відстеження вимкнено."
+    "Google Analytics використовує аналітичні cookies та дані про відвідування для вимірювання аудиторії й покращення сайту. Рекламне відстеження вимкнено."
   ],
   "ru": [
     "Аналитика сайта",
-    "Google Analytics получает технические сигналы о посещениях без использования аналитических cookies. Рекламное отслеживание отключено."
+    "Google Analytics использует аналитические cookies и данные о посещениях для измерения аудитории и улучшения сайта. Рекламное отслеживание отключено."
   ],
   "en": [
     "Website analytics",
-    "Google Analytics receives technical visit signals without using analytics cookies. Advertising tracking is disabled."
+    "Google Analytics uses analytics cookies and visit data to measure website audiences and improve the site. Advertising tracking is disabled."
   ],
   "pl": [
     "Analityka witryny",
-    "Google Analytics otrzymuje techniczne sygnały dotyczące wizyt bez używania analitycznych plików cookie. Śledzenie reklamowe jest wyłączone."
+    "Google Analytics wykorzystuje analityczne pliki cookie i dane o wizytach do pomiaru odbiorców i ulepszania witryny. Śledzenie reklamowe jest wyłączone."
   ],
   "de": [
     "Website-Analyse",
-    "Google Analytics erhält technische Besuchssignale ohne Analyse-Cookies. Werbetracking ist deaktiviert."
+    "Google Analytics verwendet Analyse-Cookies und Besuchsdaten zur Reichweitenmessung und Verbesserung der Website. Werbetracking ist deaktiviert."
   ],
   "fr": [
     "Analyse du site",
-    "Google Analytics reçoit des signaux techniques de visite sans utiliser de cookies d’analyse. Le suivi publicitaire est désactivé."
+    "Google Analytics utilise des cookies d’analyse et des données de visite pour mesurer l’audience et améliorer le site. Le suivi publicitaire est désactivé."
   ],
   "it": [
     "Analisi del sito",
-    "Google Analytics riceve segnali tecnici sulle visite senza utilizzare cookie di analisi. Il tracciamento pubblicitario è disattivato."
+    "Google Analytics utilizza cookie di analisi e dati sulle visite per misurare il pubblico e migliorare il sito. Il tracciamento pubblicitario è disattivato."
   ],
   "es": [
     "Analítica web",
-    "Google Analytics recibe señales técnicas de visitas sin utilizar cookies de análisis. El seguimiento publicitario está desactivado."
+    "Google Analytics utiliza cookies de análisis y datos de visitas para medir la audiencia y mejorar el sitio. El seguimiento publicitario está desactivado."
   ],
   "nl": [
     "Websiteanalyse",
-    "Google Analytics ontvangt technische bezoeksignalen zonder analytische cookies te gebruiken. Advertentietracking is uitgeschakeld."
+    "Google Analytics gebruikt analytische cookies en bezoekgegevens om het bereik te meten en de website te verbeteren. Advertentietracking is uitgeschakeld."
   ],
   "ro": [
     "Analiza site-ului",
-    "Google Analytics primește semnale tehnice despre vizite fără a utiliza cookie-uri de analiză. Urmărirea publicitară este dezactivată."
+    "Google Analytics utilizează cookie-uri de analiză și date despre vizite pentru a măsura audiența și a îmbunătăți site-ul. Urmărirea publicitară este dezactivată."
   ],
   "cs": [
     "Analytika webu",
-    "Google Analytics přijímá technické signály o návštěvách bez použití analytických cookies. Reklamní sledování je vypnuté."
+    "Google Analytics používá analytické cookies a údaje o návštěvách k měření návštěvnosti a zlepšování webu. Sledování pro reklamu je vypnuté."
   ],
   "pt": [
     "Análise do site",
-    "O Google Analytics recebe sinais técnicos de visitas sem utilizar cookies de análise. O rastreio publicitário está desativado."
+    "O Google Analytics utiliza cookies de análise e dados de visitas para medir a audiência e melhorar o site. O rastreio publicitário está desativado."
   ],
   "sv": [
     "Webbplatsanalys",
-    "Google Analytics tar emot tekniska besökssignaler utan analyscookies. Annonsspårning är avstängd."
+    "Google Analytics använder analyscookies och besöksdata för att mäta publiken och förbättra webbplatsen. Annonsspårning är avstängd."
   ],
   "da": [
     "Webstedsanalyse",
-    "Google Analytics modtager tekniske besøgssignaler uden at bruge analysecookies. Annoncesporing er slået fra."
+    "Google Analytics bruger analysecookies og besøgsdata til at måle publikum og forbedre hjemmesiden. Annoncesporing er slået fra."
   ],
   "fi": [
     "Sivustoanalytiikka",
-    "Google Analytics vastaanottaa teknisiä käyntisignaaleja ilman analytiikkaevästeitä. Mainosseuranta on poistettu käytöstä."
+    "Google Analytics käyttää analytiikkaevästeitä ja käyntitietoja yleisön mittaamiseen ja sivuston parantamiseen. Mainosseuranta on poistettu käytöstä."
   ],
   "hu": [
     "Weboldal-analitika",
-    "A Google Analytics analitikai sütik használata nélkül kap technikai látogatási jeleket. A hirdetési követés ki van kapcsolva."
+    "A Google Analytics analitikai sütiket és látogatási adatokat használ a közönség mérésére és a weboldal fejlesztésére. A hirdetési követés ki van kapcsolva."
   ],
   "sk": [
     "Analytika webu",
-    "Google Analytics prijíma technické signály o návštevách bez analytických súborov cookie. Reklamné sledovanie je vypnuté."
+    "Google Analytics používa analytické súbory cookie a údaje o návštevách na meranie návštevnosti a zlepšovanie webu. Reklamné sledovanie je vypnuté."
   ],
   "el": [
     "Ανάλυση ιστοτόπου",
-    "Το Google Analytics λαμβάνει τεχνικά σήματα επισκέψεων χωρίς cookies ανάλυσης. Η διαφημιστική παρακολούθηση είναι απενεργοποιημένη."
+    "Το Google Analytics χρησιμοποιεί cookies ανάλυσης και δεδομένα επισκέψεων για τη μέτρηση του κοινού και τη βελτίωση του ιστοτόπου. Η διαφημιστική παρακολούθηση είναι απενεργοποιημένη."
   ],
   "bg": [
     "Анализ на сайта",
-    "Google Analytics получава технически сигнали за посещения без аналитични бисквитки. Рекламното проследяване е изключено."
+    "Google Analytics използва аналитични бисквитки и данни за посещенията за измерване на аудиторията и подобряване на сайта. Рекламното проследяване е изключено."
   ],
   "hr": [
     "Analitika web-stranice",
-    "Google Analytics prima tehničke signale o posjetima bez analitičkih kolačića. Praćenje oglasa je isključeno."
+    "Google Analytics koristi analitičke kolačiće i podatke o posjetima za mjerenje publike i poboljšanje web-stranice. Praćenje oglasa je isključeno."
   ],
   "md": [
     "Analiza site-ului",
-    "Google Analytics primește semnale tehnice despre vizite fără a utiliza cookie-uri de analiză. Urmărirea publicitară este dezactivată."
+    "Google Analytics utilizează cookie-uri de analiză și date despre vizite pentru a măsura audiența și a îmbunătăți site-ul. Urmărirea publicitară este dezactivată."
   ],
   "md-ru": [
     "Аналитика сайта",
-    "Google Analytics получает технические сигналы о посещениях без использования аналитических cookies. Рекламное отслеживание отключено."
+    "Google Analytics использует аналитические cookies и данные о посещениях для измерения аудитории и улучшения сайта. Рекламное отслеживание отключено."
   ]
 }
 MRSEO_GA4_LABELS
@@ -113,7 +113,7 @@ add_action('wp_head', function () {
 <script id="mrseo-ga4-bootstrap">
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
 gtag('config','G-BYZP3E7PME',{
