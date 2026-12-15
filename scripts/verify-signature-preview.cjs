@@ -1,0 +1,146 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+
+async function verifySignaturePreview(browser, origin, output = 'shots') {
+  const isolated = new URL(origin).hostname === '127.0.0.1';
+  const headers = isolated ? {'X-Mrseo-Ci-Indexing': 'production-approval'} : {};
+  const context = await browser.newContext({
+    extraHTTPHeaders: headers,
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36',
+  });
+  const preview = new URL('/seo-signature-preview/', origin);
+  const seo = new URL('/seo/', origin);
+  const directives = /\bnoindex\b.*\bnofollow\b|\bnofollow\b.*\bnoindex\b/i;
+  try {
+    await fs.mkdir(output, {recursive: true});
+    await context.route('**/*', route => {
+      const request = route.request();
+      return new URL(request.url()).origin === preview.origin && ['GET', 'HEAD'].includes(request.method())
+        ? route.continue() : route.abort();
+    });
+    const links = new Set();
+    for (const width of [360, 390, 768, 1440, 1920]) {
+      const page = await context.newPage();
+      try {
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        const broken = [];
+        page.on('response', response => {
+          if (response.status() >= 400 && new URL(response.url()).origin === preview.origin) {
+            broken.push(response.status() + ' ' + response.url());
+          }
+        });
+        await page.setViewportSize({width, height: 900});
+        await page.emulateMedia({reducedMotion: 'reduce'});
+        const response = await page.goto(preview.href, {waitUntil: 'load'});
+        assert.equal(response.status(), 200);
+        assert.equal(page.url(), preview.href);
+        assert.match(response.headers()['x-robots-tag'] || '', directives);
+        assert.match(response.headers()['cache-control'] || '', /\bno-store\b/i);
+        assert.match(await page.locator('meta[name=robots]').getAttribute('content'), directives);
+        assert.equal(await page.locator('link[rel=canonical], link[hreflang], #mrseo-ga4-bootstrap').count(), 0);
+        assert.equal(await page.locator('link[href*="/signature-pilot.css"]').count(), 1);
+        assert.equal(await page.locator('[data-signature-preview="seo"]').count(), 1);
+        assert.equal(await page.locator('h1').count(), 1);
+        assert.equal(await page.locator('.msp-service').count(), 4);
+        assert.equal(await page.locator('.msp-quality-list article').count(), 4);
+        assert.equal(await page.locator('.msp-faq details').count(), 5);
+        assert.equal(await page.locator('.msp-cta[href$="/contact/"]').count(), 2);
+        await page.evaluate(() => document.fonts.ready);
+        const layout = await page.locator('.msp').evaluate(root => {
+          const overlap = (a, b) =>
+            Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+            Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+          const panels = [...root.querySelectorAll('.msp-hero, .msp-service, .msp-quality-grid')];
+          const pairs = panels.map(panel => [...panel.children].map(item => item.getBoundingClientRect()));
+          return {
+            overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth,
+            overlap: pairs.some(([a, b]) => overlap(a, b)),
+            reverse: pairs.slice(1, 5).map(([copy, art]) => copy.left > art.left + 1),
+            left: pairs.every(pair => pair.every(box => box.left >= -1 && box.right <= innerWidth + 1)),
+            paragraphSizes: [...root.querySelectorAll('p')].map(p => parseFloat(getComputedStyle(p).fontSize)),
+            accent: getComputedStyle(root).getPropertyValue('--red').trim().toLowerCase(),
+          };
+        });
+        assert.ok(layout.overflow <= 2 && !layout.overlap && layout.left, JSON.stringify({width, ...layout}));
+        assert.deepEqual(layout.reverse, width > 850 ? [false, true, false, true] : [false, false, false, false]);
+        assert.ok(layout.paragraphSizes.every(size => size >= 18 && size <= 20), 'Body copy size at ' + width);
+        assert.equal(layout.accent, '#a84432');
+        const layers = page.locator('.msp-shield .msp-layer');
+        assert.equal(await layers.count(), 3);
+        const timelines = () => layers.evaluateAll(elements => elements.map(element => {
+          const animation = element.getAnimations().find(item => item.animationName === 'mspLayer');
+          return animation && {time: animation.currentTime, delay: animation.effect.getTiming().delay};
+        }));
+        await page.emulateMedia({reducedMotion: 'no-preference'});
+        const before = await timelines();
+        assert.deepEqual(before.map(item => item?.delay), [0, 200, 400]);
+        await page.waitForFunction(times => [...document.querySelectorAll('.msp-shield .msp-layer')].every((layer, index) =>
+          layer.getAnimations().some(item => item.animationName === 'mspLayer' && item.currentTime > times[index])),
+        before.map(item => item.time), {timeout: 2000});
+        await page.emulateMedia({reducedMotion: 'reduce'});
+        assert.deepEqual(await layers.evaluateAll(elements => elements.map(element => getComputedStyle(element).animationName)), Array(3).fill('none'));
+        for (const summary of await page.locator('.msp-faq summary').all()) {
+          await summary.press('Enter');
+          assert.ok(await summary.locator('..').getAttribute('open') !== null);
+          await summary.press('Enter');
+          assert.equal(await summary.locator('..').getAttribute('open'), null);
+        }
+        for (const href of await page.locator('.msp a[href]').evaluateAll(nodes => nodes.map(node => node.href))) {
+          assert.equal(new URL(href).origin, preview.origin);
+          links.add(href);
+        }
+        await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
+        await page.screenshot({path: path.join(output, 'ua-signature-seo-' + width + '.jpg'), type: 'jpeg', quality: 84, fullPage: true});
+        assert.deepEqual(errors, [], 'JavaScript errors at ' + width);
+        assert.deepEqual(broken, [], 'Failed responses at ' + width);
+        console.log('PASS Signature preview at ' + width + ' px');
+      } finally {
+        await page.close();
+      }
+    }
+
+    assert.ok(links.has(new URL('/contact/', origin).href));
+    for (const href of links) {
+      const response = await context.request.get(href, {maxRedirects: 0});
+      assert.equal(response.status(), 200, 'Signature destination ' + href);
+    }
+    const original = await context.newPage();
+    const response = await original.goto(seo.href, {waitUntil: 'domcontentloaded'});
+    assert.equal(response.status(), 200);
+    assert.equal(original.url(), seo.href);
+    assert.equal(await original.locator('h1').count(), 1);
+    assert.equal(await original.locator('link[rel=canonical]').getAttribute('href'), seo.href);
+    assert.ok(await original.locator('link[hreflang="uk-UA"]').count());
+    assert.doesNotMatch((response.headers()['x-robots-tag'] || '') + ' ' +
+      (await original.locator('meta[name=robots]').evaluateAll(nodes => nodes.map(node => node.content).join(' '))),
+    /\b(?:noindex|nofollow|none)\b/i);
+    assert.equal(await original.locator('[data-signature-preview], link[href*="/signature-pilot.css"]').count(), 0);
+
+    const sitemap = await context.request.get(new URL('/mrseo-locales-sitemap.xml', origin).href);
+    assert.equal(sitemap.status(), 200);
+    assert.ok(!(await sitemap.text()).includes(preview.pathname), 'Signature preview must stay out of the sitemap');
+    console.log('PASS Signature link destinations, open canonical SEO page, and preview isolation');
+  } finally {
+    await context.close();
+  }
+}
+
+module.exports = {verifySignaturePreview};
+
+if (require.main === module) {
+  (async () => {
+    const {chromium} = require('playwright');
+    const browser = await chromium.launch({
+      ...(process.env.MRSEO_CHROMIUM ? {executablePath: process.env.MRSEO_CHROMIUM} : {}),
+    });
+    try {
+      await verifySignaturePreview(browser, process.env.MRSEO_TEST_ORIGIN || 'https://mrseo.tech', process.env.MRSEO_SIGNATURE_SHOTS);
+    } finally {
+      await browser.close();
+    }
+  })().catch(error => { console.error(error); process.exitCode = 1; });
+}
