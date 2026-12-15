@@ -118,6 +118,18 @@ function mrseo_ua_header_six($mobile=false){
 
 /* Flat full-width Ukrainian service catalogue, preserving the existing native URLs. */
 function mrseo_ua_header_catalog(){
+ if(mrseo_locale()==='md'){
+  $labels=['seo'=>'Promovare SEO','ads'=>'Administrare Google Ads','horoshop'=>'Creare magazine online','sites'=>'Creare site-uri web'];
+  echo '<div class="mrseo-mega mrseo-mega--catalog" data-ua-mega="v4"><div class="mrseo-mega-grid mrseo-catalog-grid">';
+  foreach(mrseo_md_groups() as $key=>[$parent,$label]){
+   $service=mrseo_md_services('md')[$parent];
+   echo '<section class="mrseo-catalog-group mrseo-catalog-group--'.esc_attr($key).'" data-catalog-group="'.esc_attr($key).'">';
+   echo '<h3><a class="mrseo-catalog-parent" href="'.esc_url(mrseo_i18n_exact_url('md',$parent)).'"'.(mrseo_slug()===$parent?' aria-current="page"':'').'><span class="mrseo-catalog-title">'.esc_html($labels[$key]).'</span><span class="mrseo-catalog-arrow" aria-hidden="true">↗</span></a></h3>';
+   echo '<div class="mrseo-catalog-links"><p>'.esc_html($service['description']).'</p></div></section>';
+  }
+  echo '</div><div class="mrseo-catalog-footer"><div><strong>Ai un proiect în Republica Moldova?</strong><p>Spune-ne ce vrei să îmbunătățești.</p></div><a href="'.esc_url(mrseo_i18n_exact_url('md','contact')).'">Discutăm proiectul ↗</a></div></div>';
+  return;
+ }
  $pl=mrseo_locale()==='pl';
  $native=mrseo_native_market();
  $groups=$native?mrseo_native_header_groups():($pl?mrseo_pl_header_groups():mrseo_ua_menu_groups());$current=mrseo_slug();
