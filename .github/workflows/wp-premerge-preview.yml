@@ -27,6 +27,7 @@ on:
       - 'docs/market-design/bg.md'
       - 'docs/market-design/es.md'
       - 'scripts/verify-native-market-browser.cjs'
+      - 'scripts/verify-signature-preview.cjs'
       - 'docs/market-design/it.md'
       - '.github/workflows/wp-premerge-preview.yml'
 
@@ -126,6 +127,14 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_QA_ADMIN_PASSWORD: preview_ci_only
         run: node scripts/verify-production-launch.cjs
+      - name: Upload full-page Signature preview screenshots
+        if: always() && matrix.shard == 0
+        uses: actions/upload-artifact@v4
+        with:
+          name: ua-signature-preview
+          path: shots/ua-signature-seo-*.jpg
+          if-no-files-found: warn
+          retention-days: 14
       - name: Verify 53 German pages against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080

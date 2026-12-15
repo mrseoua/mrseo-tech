@@ -2,7 +2,7 @@
 /** Unlisted Ukrainian SEO design preview. No changes to the canonical service. */
 if (!defined('ABSPATH')) exit;
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mrseo-signature-pilot',get_template_directory_uri().'/assets/signature-pilot.css',array('mrseo-style'),'1.0.0');
+    wp_enqueue_style('mrseo-signature-pilot',get_template_directory_uri().'/assets/signature-pilot.css',array('mrseo-style'),'1.0.1');
 }, 1300);
 get_header();
 $sections=[
