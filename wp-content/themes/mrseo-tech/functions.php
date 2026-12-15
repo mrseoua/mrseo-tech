@@ -44,6 +44,7 @@ require_once get_template_directory() . '/inc/horoshop-premium-routes.php';
 require_once get_template_directory() . '/inc/category-orbit.php';
 require_once get_template_directory() . '/inc/privacy-page.php';
 require_once get_template_directory() . '/inc/ga4-direct.php';
+require_once get_template_directory() . '/inc/global-navigation.php';
 require_once get_template_directory() . '/inc/ua-pricing-route.php';
 require_once get_template_directory() . '/inc/eu-routing.php';
 require_once get_template_directory() . '/inc/customer-journeys.php';
@@ -248,6 +249,10 @@ function mrseo_assets(){
  if(in_array(mrseo_locale(),array('uk','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg','md','md-ru'),true)){
   wp_enqueue_style('mrseo-ua-simple-menu',get_template_directory_uri().'/assets/ua-simple-menu.css',array('mrseo-services-menu-toggle'),'1.1.0');
   wp_enqueue_style('mrseo-ua-catalog-header',get_template_directory_uri().'/assets/ua-catalog-header.css',array('mrseo-ua-simple-menu'),'4.0.1');
+ }
+ if(mrseo_global_nav_preview_enabled()){
+  wp_enqueue_style('mrseo-global-navigation',get_template_directory_uri().'/assets/global-navigation.css',array('mrseo-ua-catalog-header'),'1.0.0');
+  wp_enqueue_script('mrseo-global-navigation',get_template_directory_uri().'/assets/global-navigation.js',array('mrseo-ui'),'1.0.0',true);
  }
  wp_enqueue_style('mrseo-footer-contact-channels',get_template_directory_uri().'/assets/footer-contact-channels.css',array('mrseo-style'),'1.0.0');
  // After theme/intl footer styles: fix the old .footer .container flex layout and normalize full-width footer.
