@@ -11,6 +11,7 @@ const HOST=(process.env.MRSEO_TEST_ORIGIN||'https://mrseo.tech').replace(/\/$/,'
 const expectOpen=process.env.MRSEO_EXPECT_INDEXING==='open';
 const robotsMatchRelease=value=>expectOpen?!/\b(?:noindex|nofollow|none)\b/i.test(value):/\bnoindex\b/i.test(value);
 const allLocales=['fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'];
+const headerLanguages=['uk','ru','en','pl','de',...allLocales,'ro-MD'].sort();
 const shard=process.env.MRSEO_LOCALE_SHARD===undefined?-1:Number(process.env.MRSEO_LOCALE_SHARD);
 const coreShard=shard===3;
 const locales=coreShard?['uk','ru','en','pl','de']:allLocales.filter((_,index)=>shard<0||index%3===shard);
@@ -364,7 +365,8 @@ async function audit(browser,viewport,lang,slug){
         properOrder:!!journey&&!!priorities&&journey.compareDocumentPosition(priorities)&Node.DOCUMENT_POSITION_FOLLOWING};
     })(),
     nonce:!!document.querySelector('input[name=mrseo_nonce]'),
-    menuItems:links.length,
+    menuLanguages:links.map(link=>link.lang).sort(),
+    retiredMenuLink:links.some(link=>/^\/md-ru(?:\/|$)/.test(new URL(link.href).pathname)),
     serviceMenuItems:document.querySelectorAll('.mrseo-mega .mrseo-mega-item[href]').length,
     uaNewPages:(()=>{
       const root=document.querySelector('.uws-page');
@@ -464,7 +466,7 @@ async function audit(browser,viewport,lang,slug){
        !commercial.animations||JSON.stringify(commercial.families)!==JSON.stringify(premiumCommercialFamilies[slug])||commercial.tabs!==3||commercial.pause!==2||
        commercial.problems!==3||commercial.delivery!==3||commercial.faq!==(commercialTwoFaq.includes(slug)?2:3)||commercial.plan!==(hasPlan?3:0)||!commercial.result||!commercial.final||commercial.oldRelated!==0)
       item.errors.push('UA commercial premium content or visual regression: '+JSON.stringify(commercial));
-    if(c.serviceMenuItems!==31||c.menuItems!==22||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone)
+    if(c.serviceMenuItems!==31||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone)
       item.errors.push('UA commercial full navigation/contacts missing');
     if(['google-search-ads','performance-max','google-shopping','local-google-ads','google-remarketing'].includes(slug)){
       const adDesign=await page.evaluate(()=>{const p=document.querySelector('.puc-ads-campaign');const art=[...p?.querySelectorAll('svg.puc-motion')||[]];return {layout:p?.dataset.adsLayout,brief:p?.querySelectorAll('.ads-brief>div').length||0,fixes:p?.querySelectorAll('.ads-problem-fix p').length||0,work:!!p?.querySelector('.ads-work-board'),result:!!p?.querySelector('.ads-result'),root:!!p,css:!!document.querySelector('link[href*="premium-ads-campaign.css"]'),count:art.length,allNew:art.every(s=>s.dataset.mrseoAdsArt==='premium-v1'),overflow:document.documentElement.scrollWidth>innerWidth+4}});
@@ -499,7 +501,7 @@ async function audit(browser,viewport,lang,slug){
   if(editorialTarget&&!['portfolio','horoshop'].includes(slug)){
     if(ed.route!==slug||!ed.css||JSON.stringify(ed.families)!==JSON.stringify(premiumEditorialFamilies[slug])||!ed.geometry||!ed.animations||ed.pause!==(slug==='privacy'?0:1)||(slug==='privacy'&&!ed.privacy)||(slug==='contact'&&!ed.contactForm)||(slug==='horoshop'&&ed.partner!==2)||(slug==='about'&&ed.experience!=='10')||(slug==='portfolio'&&ed.portfolioCards<5))
       item.errors.push('UA editorial native content or motion missing: '+JSON.stringify(ed));
-    if(c.serviceMenuItems!==31||c.menuItems!==22||!c.uaPremiumHeaderPhone)item.errors.push('UA editorial menu/contacts missing');
+    if(c.serviceMenuItems!==31||!c.uaPremiumHeaderPhone)item.errors.push('UA editorial menu/contacts missing');
     if(slug!=='privacy'&&ed.pause===1&&ed.families.length){
       const svg=page.locator('svg.pue-motion').last(),pause=page.locator('.pue-pause');
       await svg.scrollIntoViewIfNeeded();
@@ -518,7 +520,7 @@ async function audit(browser,viewport,lang,slug){
       await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>window.scrollTo(0,0));
     }
   }else if(gbEditorialTarget){
-    if(!ed.css||JSON.stringify(ed.families)!==JSON.stringify(premiumEditorialFamilies[slug])||!ed.geometry||!ed.animations||ed.pause!==1||(slug==='contact'&&!ed.contactForm)||c.serviceMenuItems!==39||c.menuItems!==22||!c.uaPremiumHeaderPhone)item.errors.push('UK editorial artwork, navigation or contact regression '+JSON.stringify(ed));
+    if(!ed.css||JSON.stringify(ed.families)!==JSON.stringify(premiumEditorialFamilies[slug])||!ed.geometry||!ed.animations||ed.pause!==1||(slug==='contact'&&!ed.contactForm)||c.serviceMenuItems!==39||!c.uaPremiumHeaderPhone)item.errors.push('UK editorial artwork, navigation or contact regression '+JSON.stringify(ed));
   }else if(plEditorialTarget||nativeEditorialTarget){
     if(ed.route!==slug||!ed.css||(slug==='privacy'?!ed.privacy:!ed.geometry||!ed.animations||ed.pause!==1||
        JSON.stringify(ed.families)!==JSON.stringify(premiumEditorialFamilies[slug]))||(slug==='contact'&&!ed.contactForm))
@@ -538,7 +540,7 @@ async function audit(browser,viewport,lang,slug){
        !cluster.animations||JSON.stringify(cluster.families)!==JSON.stringify(families)||cluster.tabs!==3||cluster.pause!==1||
        cluster.problems!==3||cluster.delivery!==3||cluster.faq!==5||!cluster.result||!cluster.final||cluster.lab!==0||cluster.audit!==0||cluster.proof)
        item.errors.push('UA premium SEO cluster missing content or scene: '+JSON.stringify(cluster));
-    if(c.serviceMenuItems!==31||c.menuItems!==22||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone)
+    if(c.serviceMenuItems!==31||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone)
        item.errors.push('SEO cluster native menu/contacts incomplete');
     {
       const ref=await page.evaluate(()=>{const root=document.querySelector('.psc-page[data-service-reference="v1"]');if(!root)return null;return {h1:root.querySelectorAll('h1').length,answers:root.querySelectorAll('.local-ref-answer').length,staticArt:root.querySelectorAll('.local-ref-mini svg.local-reference-static').length,staticMotion:root.querySelectorAll('.local-ref-mini animate,.local-ref-mini animateMotion,.local-ref-mini animateTransform').length,work:root.querySelectorAll('.local-ref-work-card').length,terms:!!root.querySelector('.local-ref-terms'),cta:!!root.querySelector('.local-ref-final-action a[href$="/contact/"]'),font:parseFloat(getComputedStyle(root.querySelector('.local-ref-answer p')).fontSize),overflow:document.documentElement.scrollWidth>innerWidth+4}});
@@ -585,7 +587,7 @@ async function audit(browser,viewport,lang,slug){
   if(c.canonical.length!==1||c.canonical[0]!==exactPath)item.errors.push('Canonical '+JSON.stringify(c.canonical));
   if(!robotsMatchRelease(c.robots+' '+(response.headers()['x-robots-tag']||'')))item.errors.push('Robots directives do not match release');
   if(c.internalWidth>c.clientWidth+4)item.errors.push('Horizontal overflow '+c.internalWidth+' > '+c.clientWidth);
-  if(c.menuItems!==22)item.errors.push('Header language options '+c.menuItems);
+  if(c.retiredMenuLink||JSON.stringify(c.menuLanguages)!==JSON.stringify(headerLanguages))item.errors.push('Header language options '+c.menuLanguages.join(', '));
   if(lang!=='uk'&&/Написати|Зателефонувати/.test(c.contactBarText))item.errors.push('Ukrainian contact controls leaked into '+lang+' locale');
   if(c.serviceMenuItems<(lang==='uk'?31:(['ru','en'].includes(lang)?25:4)))
     item.errors.push('Shared mega menu has too few real working links: '+c.serviceMenuItems);
@@ -812,7 +814,7 @@ async function audit(browser,viewport,lang,slug){
   }
   if(lang==='uk'){
    const cat=await page.evaluate(()=>{const h=document.querySelector('.mrseo-ua-mega-header'),m=h?.querySelector('[data-ua-mega]');return {groups:[...m?.querySelectorAll('[data-catalog-group]')||[]].map(x=>x.dataset.catalogGroup),parents:m?.querySelectorAll('a.mrseo-catalog-parent[href]').length,links:m?.querySelectorAll('a.mrseo-catalog-link[href]').length,excluded:[...m?.querySelectorAll('a.mrseo-catalog-link[href]')||[]].map(a=>new URL(a.href).pathname).filter(p=>['/google-remarketing/','/horoshop/ga4/','/website-redesign/'].includes(p)),seo:[...m?.querySelectorAll('[data-catalog-group="seo"] .mrseo-catalog-link')||[]].map(a=>new URL(a.href).pathname),horoshop:[...m?.querySelectorAll('[data-catalog-group="horoshop"] .mrseo-catalog-link')||[]].map(a=>new URL(a.href).pathname),dev:m?.querySelectorAll('[data-catalog-group="dev"] .mrseo-catalog-link').length,mobile:[...m?.querySelectorAll('[data-catalog-group="dev"] .mrseo-catalog-link')||[]].map(a=>new URL(a.href).pathname).filter(p=>['/mobile-app-development/','/ecommerce-mobile-apps/','/corporate-mobile-apps/','/pwa-development/'].includes(p)),top:[...h?.querySelectorAll('.nav-links>a')||[]].map(a=>a.textContent.trim()),trigger:h?.querySelectorAll('.services-menu-toggle').length,phone:!!h?.querySelector('a[href^="tel:"]'),languages:h?.querySelectorAll('.mrseo-language-options a').length};});
-   if(JSON.stringify(cat.groups)!==JSON.stringify(['seo','ads','horoshop','sites','dev'])||cat.parents!==5||cat.links!==31||cat.excluded.length!==0||cat.dev!==14||JSON.stringify(cat.mobile)!==JSON.stringify(['/mobile-app-development/','/ecommerce-mobile-apps/','/corporate-mobile-apps/','/pwa-development/'])||JSON.stringify(cat.seo)!==JSON.stringify(['/local-seo/','/ecommerce-seo/','/service-business-seo/','/international-seo/','/seo-audit/'])||JSON.stringify(cat.horoshop)!==JSON.stringify(['/horoshop/seo/','/horoshop/audit/','/horoshop/ads/','/horoshop/feeds/'])||JSON.stringify(cat.top)!==JSON.stringify(['Вартість','Наш досвід','Про нас','Контакти'])||cat.trigger!==1||!cat.phone||cat.languages!==22)item.errors.push('UA catalogue inventory '+JSON.stringify(cat));
+   if(JSON.stringify(cat.groups)!==JSON.stringify(['seo','ads','horoshop','sites','dev'])||cat.parents!==5||cat.links!==31||cat.excluded.length!==0||cat.dev!==14||JSON.stringify(cat.mobile)!==JSON.stringify(['/mobile-app-development/','/ecommerce-mobile-apps/','/corporate-mobile-apps/','/pwa-development/'])||JSON.stringify(cat.seo)!==JSON.stringify(['/local-seo/','/ecommerce-seo/','/service-business-seo/','/international-seo/','/seo-audit/'])||JSON.stringify(cat.horoshop)!==JSON.stringify(['/horoshop/seo/','/horoshop/audit/','/horoshop/ads/','/horoshop/feeds/'])||JSON.stringify(cat.top)!==JSON.stringify(['Вартість','Наш досвід','Про нас','Контакти'])||cat.trigger!==1||!cat.phone||cat.languages!==headerLanguages.length)item.errors.push('UA catalogue inventory '+JSON.stringify(cat));
   }
   if(lang==='uk'&&slug===''&&viewport.name==='wide'){
    const trigger=page.locator('.mrseo-ua-mega-header .services-menu-toggle');
