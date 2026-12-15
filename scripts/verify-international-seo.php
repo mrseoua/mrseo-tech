@@ -621,14 +621,15 @@ foreach($globalNav as $group)foreach($group[3] as $section)foreach($section[1] a
  assert_seo(isset($seen[$url])&&!isset($globalLinks[$url]),'Unknown or duplicate preview URL '.$url);
  $globalLinks[$url]=true;
 }
-$expectedGlobalLinks=array_values(array_diff($actual,['','about','portfolio','contact','privacy','pricing']));
+$expectedGlobalLinks=[];foreach($blueprint as $group)foreach($group[3] as $section)foreach($section[1] as [$label,$slug])if(in_array($slug,$actual,true))$expectedGlobalLinks[]=$slug;
 $actualGlobalLinks=array_map(static fn($url)=>trim(parse_url($url,PHP_URL_PATH),'/'),array_keys($globalLinks));
 sort($expectedGlobalLinks);sort($actualGlobalLinks);
 assert_seo($expectedGlobalLinks===$actualGlobalLinks,'Global navigation preview lost existing service URLs');
-assert_seo($globalPending>0,'Missing new service planning status');
+assert_seo(count($globalLinks)===29&&$globalPending===54,'Exact approved navigation coverage');
 ob_start();mrseo_render_global_nav_preview();$previewNav=ob_get_clean();
 assert_seo(substr_count($previewNav,'data-mgn-tab=')===5&&substr_count($previewNav,'data-mgn-panel=')===5,'Five interactive panels required');
 assert_seo(substr_count($previewNav,'data-planned-service=')===$globalPending,'Pending service markup');
+assert_seo(strpos($previewNav,'ЧИННІ ПОСЛУГИ')===false,'Unapproved legacy service block');
 assert_seo(!preg_match('~href="[^"]*(?:md-ru|opencart-development)/~',$previewNav),'Noncanonical preview URL');
 echo "Global navigation preview PASS: ".count($globalLinks)." live service URLs, ".$globalPending." pending landing pages, five directions.\n";
 
