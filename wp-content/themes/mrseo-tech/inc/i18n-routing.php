@@ -9,6 +9,7 @@ function mrseo_slug(){$a=explode('/',trim(parse_url($_SERVER['REQUEST_URI']??'/'
 require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
+ if ($lang === 'md-ru') $lang = 'md';
  if (function_exists('mrseo_md_market') && mrseo_md_market($lang)) {
   if ($lang !== mrseo_locale() && function_exists('mrseo_i18n_matching_slug')) {
    $slug = mrseo_i18n_matching_slug(mrseo_locale(), $slug, $lang) ?? '';
