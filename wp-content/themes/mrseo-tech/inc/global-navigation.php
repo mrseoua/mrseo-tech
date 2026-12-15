@@ -496,43 +496,15 @@ function mrseo_global_nav_model(): array {
         if ($entry['language'] === 'uk') $inventory[$entry['slug']] = $entry['canonical'];
     }
     $groups = mrseo_global_nav_blueprint();
-    $used = [];
     foreach ($groups as &$group) {
         foreach ($group[3] as &$section) {
             foreach ($section[1] as &$item) {
                 $slug = $item[1];
                 $item[2] = $inventory[$slug] ?? null;
-                if ($item[2] !== null) $used[$slug] = true;
             }
             unset($item);
         }
         unset($section);
-    }
-    unset($group);
-    // Preserve all existing Ukrainian menu destinations, even where the
-    // proposed taxonomy does not yet contain the legacy label.
-    $remaining = [];
-    foreach (mrseo_ua_menu_groups() as $legacy) {
-        $key = $legacy['key'];
-        if (!in_array($key, ['seo','ads','horoshop','sites','dev'], true)) continue;
-        $parent = $legacy['parent'];
-        $rows = [[$parent, $legacy['title']]];
-        foreach (mrseo_ua_visible_menu_sections($key) as $section) {
-            foreach ($section['items'] as $item) {
-                $path = trim((string) parse_url($item['url'], PHP_URL_PATH), '/');
-                $rows[] = [$path, $item['label']];
-            }
-        }
-        foreach ($rows as [$slug,$label]) {
-            if (!isset($inventory[$slug]) || isset($used[$slug])) continue;
-            $dest = $key === 'horoshop'
-                ? (in_array($slug,['horoshop/ads','horoshop/feeds'],true) ? 'ads' : 'seo') : $key;
-            $remaining[$dest][] = [$label, $slug, $inventory[$slug]];
-            $used[$slug] = true;
-        }
-    }
-    foreach ($groups as &$group) {
-        if (!empty($remaining[$group[0]])) $group[3][] = ['ЧИННІ ПОСЛУГИ', $remaining[$group[0]]];
     }
     unset($group);
     return $groups;
