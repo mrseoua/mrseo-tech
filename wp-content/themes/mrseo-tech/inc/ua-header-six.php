@@ -118,8 +118,8 @@ function mrseo_ua_header_six($mobile=false){
 }
 
 /* Flat full-width Ukrainian service catalogue, preserving the existing native URLs. */
-function mrseo_ua_header_catalog(){
- if(mrseo_global_nav_preview_enabled()){mrseo_render_global_nav_preview();return;}
+function mrseo_ua_header_catalog($legacy=false){
+ if(!$legacy && mrseo_global_nav_preview_enabled()){mrseo_render_global_nav_preview();return;}
  if(mrseo_locale()==='md'){
   $labels=['seo'=>'Promovare SEO','ads'=>'Administrare Google Ads','horoshop'=>'Creare magazine online','sites'=>'Creare site-uri web'];
   echo '<div class="mrseo-mega mrseo-mega--catalog" data-ua-mega="v4"><div class="mrseo-mega-grid mrseo-catalog-grid">';
