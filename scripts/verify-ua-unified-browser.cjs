@@ -35,6 +35,7 @@ const selected=new Set(['local-seo','google-ads','google-ads-audit','merchant-ce
 const out=process.env.MRSEO_UA_QA_DIR||'shots/ua-unified';
 const urlFor=slug=>origin+'/'+(slug?slug+'/':'');
 const local=['127.0.0.1','localhost'].includes(new URL(origin).hostname);
+const expectOpen=process.env.MRSEO_EXPECT_INDEXING==='open';
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let blocked=0;
 async function navigate(page,slug){
@@ -120,7 +121,10 @@ async function navigate(page,slug){
      if(data.h1!==1||!data.h1Text)errors.push('Expected one nonempty H1');
      if(!data.title||!data.description||data.titleCount!==1||data.descriptionCount!==1)errors.push('Missing or duplicate title/description elements');
      if(!data.canonical||new URL(data.canonical).pathname!==new URL(urlFor(slug)).pathname)errors.push('Canonical mismatch '+data.canonical);
-     if(!/noindex/i.test((response?.headers()['x-robots-tag']||'')+' '+data.robots))errors.push('Noindex absent');
+     const robots=(response?.headers()['x-robots-tag']||'')+' '+data.robots;
+     if(expectOpen?/\b(?:noindex|nofollow|none)\b/i.test(robots):!/\bnoindex\b/i.test(robots)){
+      errors.push('Robots directives do not match release');
+     }
      if(new URL(page.url()).pathname!==new URL(urlFor(slug)).pathname)errors.push('Unexpected redirect '+page.url());
      if(data.scrollWidth>data.width+3||data.bounds.length)errors.push('Horizontal overflow '+JSON.stringify(data.bounds));
      if(data.css!==!!slug)errors.push('UA stylesheet not isolated from homepage or missing');

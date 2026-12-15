@@ -32,6 +32,11 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       await checkRobots(request, '/', mode, true);
     }
     for (const route of ['/', '/md/', '/md/seo/']) await checkRobots(request, route, 'approved', false);
+    for (const language of languages) {
+      const home = language === 'uk' ? '/' : '/' + language + '/';
+      await checkRobots(request, home, 'production-approval', false);
+    }
+    await checkRobots(request, '/md/?utm_source=qa', 'production-approval', true);
     for (const route of ['/fr/', '/?mrseo_design_preview=1', '/md/?utm_source=qa', '/?s=qa']) {
       await checkRobots(request, route, 'approved', true);
     }
@@ -40,7 +45,9 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
     }
     for (const slug of ['', 'about', 'contact', 'portfolio', 'privacy', 'seo', 'website-design', 'online-shop-development']) {
       const suffix = slug ? slug + '/' : '';
-      const retired = await request.get(origin + '/md-ru/' + suffix, {maxRedirects: 0});
+      const retired = await request.get(origin + '/md-ru/' + suffix, {maxRedirects: 0,
+        headers: {'X-Mrseo-Ci-Indexing': 'production-approval'},
+      });
       assert.equal(retired.status(), 301, 'Retired ru-MD ' + suffix);
       assert.equal(new URL(retired.headers().location, origin).pathname, '/md/' + suffix);
     }

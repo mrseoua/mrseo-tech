@@ -8,6 +8,8 @@ const sourcePath=require('node:path').resolve(__dirname,'../wp-content/themes/mr
 const uaSemanticSource=JSON.parse(readSource(sourcePath,'utf8').split("<<<'MRSEO_UA_SEMANTIC_MAP'\n")[1].split('\nMRSEO_UA_SEMANTIC_MAP')[0]);
 const expansionSource=JSON.parse(readSource(require('node:path').join(require('node:path').dirname(sourcePath),'ua-commercial-expansion.php'),'utf8').split("<<<'MRSEO_UA_EXPANSION'\n")[1].split('\nMRSEO_UA_EXPANSION')[0]);
 const HOST=(process.env.MRSEO_TEST_ORIGIN||'https://mrseo.tech').replace(/\/$/,'');
+const expectOpen=process.env.MRSEO_EXPECT_INDEXING==='open';
+const robotsMatchRelease=value=>expectOpen?!/\b(?:noindex|nofollow|none)\b/i.test(value):/\bnoindex\b/i.test(value);
 const allLocales=['fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','el','bg','hr'];
 const shard=process.env.MRSEO_LOCALE_SHARD===undefined?-1:Number(process.env.MRSEO_LOCALE_SHARD);
 const coreShard=shard===3;
@@ -581,7 +583,7 @@ async function audit(browser,viewport,lang,slug){
   if(c.htmlLang.toLowerCase().split('-')[0]!==lang)item.errors.push('Wrong html lang '+c.htmlLang);
   if(c.h1!==1)item.errors.push('H1 count '+c.h1);
   if(c.canonical.length!==1||c.canonical[0]!==exactPath)item.errors.push('Canonical '+JSON.stringify(c.canonical));
-  if(!c.robots.toLowerCase().includes('noindex')&&!String(response.headers()['x-robots-tag']).includes('noindex'))item.errors.push('Staging noindex missing');
+  if(!robotsMatchRelease(c.robots+' '+(response.headers()['x-robots-tag']||'')))item.errors.push('Robots directives do not match release');
   if(c.internalWidth>c.clientWidth+4)item.errors.push('Horizontal overflow '+c.internalWidth+' > '+c.clientWidth);
   if(c.menuItems!==22)item.errors.push('Header language options '+c.menuItems);
   if(lang!=='uk'&&/Написати|Зателефонувати/.test(c.contactBarText))item.errors.push('Ukrainian contact controls leaked into '+lang+' locale');
@@ -956,7 +958,7 @@ async function audit(browser,viewport,lang,slug){
       });
       if(lower.count!==7||!lower.geometry)item.errors.push('Horoshop below-fold visual geometry '+JSON.stringify(lower));
       if(state.canon!==url)item.errors.push('Horoshop self-canonical '+state.canon);
-      if(!/noindex/i.test(state.robots))item.errors.push('Horoshop noindex missing');
+      if(!robotsMatchRelease(state.robots))item.errors.push('Horoshop robots directives do not match release');
       const ruAlt=await page.locator('link[rel="alternate"][hreflang="ru"]').getAttribute('href').catch(()=>null);
        if(!ruAlt||new URL(ruAlt).pathname!=='/ru/horoshop/'+key+'/')item.errors.push('Missing exact RU Horoshop counterpart '+key);
        if(/ru\/horoshop\/(setup|ga4|search-ads|shopping|pmax)\//.test(await page.content()))item.errors.push('Invented RU Horoshop subservice URL');
@@ -1016,7 +1018,7 @@ async function audit(browser,viewport,lang,slug){
         external:[...root?.querySelectorAll('a[href]')||[]].filter(a=>{try{const u=new URL(a.href,location.href);return /^https?:$/.test(u.protocol)&&u.origin!==location.origin;}catch{return false;}}).length,
         overflow:document.documentElement.scrollWidth>innerWidth+4};
       });
-      if(!state.page||state.h1!==1||!state.h1text||state.meta!==1||state.canonical!==url||!/noindex/i.test(state.robots)||state.scenes!==1||state.nodeCards!==3||state.lowerScenes!==2||state.lowerProblem!==1||state.lowerSolution!==1||state.lowerAnimated!==2||state.heroArtVariant!==state.sceneName||!state.heroImgUrl?.includes('ua-dev-premium-')||!state.premiumAssetStyle||!state.premiumShell||!state.premiumCSS||state.storySteps!==3||state.storyActive!==1||!state.motionButton||!state.motionScript||!state.sceneName||state.problems!==3||state.actions!==3||state.faq!==3||state.contactLinks<2||!state.newCss||state.external!==0||state.overflow)item.errors.push('Landing markup/SEO/mobile '+JSON.stringify(state));
+      if(!state.page||state.h1!==1||!state.h1text||state.meta!==1||state.canonical!==url||!robotsMatchRelease(state.robots)||state.scenes!==1||state.nodeCards!==3||state.lowerScenes!==2||state.lowerProblem!==1||state.lowerSolution!==1||state.lowerAnimated!==2||state.heroArtVariant!==state.sceneName||!state.heroImgUrl?.includes('ua-dev-premium-')||!state.premiumAssetStyle||!state.premiumShell||!state.premiumCSS||state.storySteps!==3||state.storyActive!==1||!state.motionButton||!state.motionScript||!state.sceneName||state.problems!==3||state.actions!==3||state.faq!==3||state.contactLinks<2||!state.newCss||state.external!==0||state.overflow)item.errors.push('Landing markup/SEO/mobile '+JSON.stringify(state));
       const imageLoaded=await page.locator('.udv-premium-hero-image').evaluate(async img=>{
        if(!img.complete)try{await img.decode();}catch(_){}
        return img.complete&&img.naturalWidth>=1000&&img.naturalHeight>=700;

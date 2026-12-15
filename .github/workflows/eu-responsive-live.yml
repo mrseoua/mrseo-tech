@@ -37,6 +37,7 @@ jobs:
       - name: Audit all six EU languages on desktop and mobile
         env:
           MRSEO_TEST_ORIGIN: https://mrseo.tech
+          MRSEO_EXPECT_INDEXING: open
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-live-eu-responsive.cjs
       - name: Upload screenshots and detailed diagnostics

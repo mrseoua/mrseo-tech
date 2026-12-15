@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Read-only production HTTP audit for the pre-indexing international site.
+"""Read-only production HTTP audit for the international site.
 
 Runs AFTER WordPress theme deployment on GitHub Actions. Does not modify pages,
 send forms, submit sitemaps, change robots or remove noindex.
 """
 import concurrent.futures
 import html
+import os
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.parse import urljoin, urlsplit
@@ -19,6 +20,7 @@ from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
 EXPECTED_PAGES = 981
+EXPECT_OPEN = os.environ.get("MRSEO_EXPECT_INDEXING") == "open"
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -586,20 +588,28 @@ def check_head(url):
     if alternates != sitemap[url]:
         fail(f"HTML vs sitemap hreflang mismatch on {url}: {alternates}, expected {sitemap[url]}")
     headers_lower = {k.lower():v.lower() for k,v in headers.items()}
-    # Staging must remain noindex until explicitly approved.
     robots_header = headers_lower.get("x-robots-tag", "")
-    if "noindex" not in robots_header and not any("noindex" in x.lower() for x in parser.robots):
-        fail(f"Staging noindex missing on {url}")
-    if url.startswith((HOST + "/md/", HOST + "/md-ru/")):
-        for location, value in (("robots header", robots_header), ("robots meta", " ".join(parser.robots))):
-            if not re.search(r"\bnoindex\b", value, re.I) or not re.search(r"\bnofollow\b", value, re.I):
-                fail(f"Missing noindex or nofollow in {location}: {url}")
+    robots_meta = " ".join(parser.robots)
+    if EXPECT_OPEN:
+        if re.search(r"\b(?:noindex|nofollow|none)\b", robots_header + " " + robots_meta, re.I):
+            fail(f"Blocking robots directive on canonical URL: {url}")
+    else:
+        if not re.search(r"\bnoindex\b", robots_header + " " + robots_meta, re.I):
+            fail(f"Staging noindex missing on {url}")
+        if url.startswith(HOST + "/md/"):
+            for location, value in (("robots header", robots_header), ("robots meta", robots_meta)):
+                if not re.search(r"\bnoindex\b", value, re.I) or not re.search(r"\bnofollow\b", value, re.I):
+                    fail(f"Missing noindex or nofollow in {location}: {url}")
     return parser
 
 def check_head_request(url):
     status, target, headers, _ = fetch(url, method="HEAD")
     if status != 200 or target != url:
         fail(f"HEAD response bad: {url}: {status} -> {target}")
+    if EXPECT_OPEN:
+        robots = ", ".join(value for name, value in headers.items() if name.lower() == "x-robots-tag")
+        if re.search(r"\b(?:noindex|nofollow|none)\b", robots, re.I):
+            fail(f"Blocking X-Robots-Tag on canonical URL: {url}")
     return url
 
 if __name__ == "__main__":
@@ -918,7 +928,7 @@ if __name__ == "__main__":
             if sitemap[href] != alts:
                 fail(f"Non-reciprocal hreflang: {loc} -> {href}")
 
-    # HEAD checks provide full routing coverage without downloading 351 full HTML pages.
+    # HEAD checks cover the complete inventory without downloading every HTML page.
     problems = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(check_head_request, url):url for url in sitemap}
@@ -993,4 +1003,5 @@ if __name__ == "__main__":
         fail('UA live metadata/link audit:\n'+'\n'.join(ua_errors))
     print(f'UA live metadata PASS: {len(ua_urls)} pages; unique titles/descriptions; {len(ua_extra_links)} extra internal destinations checked.')
     print(f"Live international SEO PASS: {len(sitemap)} actual HTTP 200 pages, "
-          f"{len(SAMPLE)} HTML/canonical/hreflang checks, reciprocal XML sitemap, and staging noindex.")
+          f"{len(SAMPLE)} HTML/canonical/hreflang checks, reciprocal XML sitemap, "
+          f"and {'open canonical indexing' if EXPECT_OPEN else 'staging noindex'}.")
