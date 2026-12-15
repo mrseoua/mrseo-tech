@@ -86,12 +86,13 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       }
       const endpoint = new URL(await form.getAttribute('action'), origin);
       assert.equal(endpoint.origin, origin);
-      if (language === 'en') {
-        const foreign = await request.post(endpoint.href, {
+      if (language === 'md') {
+        const foreign = await request.post(origin + contactAdmin, {
           form: input, headers: {Origin: 'https://example.invalid', 'Sec-Fetch-Site': 'cross-site'},
           maxRedirects: 0,
         });
-        assert.equal(new URL(foreign.headers().location).searchParams.get('message_status'), 'invalid');
+        assert.equal(foreign.status(), 303, 'Cross-site submission must be rejected');
+        assert.equal(new URL(foreign.headers().location, origin).searchParams.get('message_status'), 'invalid');
       }
       const browserHeaders = {Origin: origin, 'Sec-Fetch-Site': 'same-origin'};
       if (language === 'md') browserHeaders['X-Mrseo-Ci-Turnstile'] = 'mock-all';
