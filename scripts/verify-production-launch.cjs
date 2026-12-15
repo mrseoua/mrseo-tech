@@ -185,9 +185,11 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       assert.equal(await tabs.last().getAttribute('aria-selected'),'true');
       assert.equal(await root.locator('[data-mgn-panel="dev"] [data-planned-service="mobile-app-development"]').count(),0);
       assert.equal(await root.locator('a[href$="/mobile-app-development/"]').count(),1);
-      assert.equal(await root.locator('a.mgn-canonical').count(),29);
+      assert.equal(await root.locator('a.mgn-canonical').count(),30);
       assert.equal(await root.locator('a[data-planned-service]').count(),54);
-      assert.equal(await root.locator('a.mgn-service').count(),83);
+      assert.equal(await root.locator('a.mgn-service').count(),84);
+      assert.equal(await root.locator('[data-mgn-panel="commerce"] a[href$="/horoshop/"]').count(),1);
+      assert.equal(await root.locator('[data-mgn-panel="seo"] a[href$="/horoshop/seo/"]').count(),1);
       assert.equal(await root.getByText('ЧИННІ ПОСЛУГИ',{exact:true}).count(),0);
       assert.ok(await root.locator('a[data-planned-service]').evaluateAll(links=>links.every(a=>new URL(a.href).pathname==='/contact/')));
       await tabs.first().click();
@@ -196,7 +198,7 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       assert.ok(!await root.isVisible(),'Escape closes global navigation');
     }
     await navPage.close();
-    console.log('PASS public global navigation, five tabs, 29 canonical links, keyboard and 360/390/1440 geometry');
+    console.log('PASS public global navigation, five tabs, 30 canonical links, keyboard and 360/390/1440 geometry');
     const edit = await editor.newPage();
     await edit.goto(origin + '/wp-admin/post.php?action=edit&post=' + first.id, {waitUntil:'domcontentloaded'});
     const retry = await edit.locator('button[formaction*="mrseo_retry_enquiry"]').getAttribute('formaction');
