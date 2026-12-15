@@ -39,7 +39,8 @@ function mrseo_render_language_dropdown($slug = null, $current = null, $placemen
         'it' => array('short' => 'IT', 'name' => 'Italiano'),
         'es' => array('short' => 'ES', 'name' => 'Español'),
         'nl' => array('short' => 'NL', 'name' => 'Nederlands'),
-        'ro' => array('short' => 'RO', 'name' => 'Română'),
+        'ro' => array('short' => 'RO', 'name' => 'Română (România)'),
+        'md' => array('short' => 'MD', 'name' => 'Română (Republica Moldova)'),
         'cs' => array('short' => 'CS', 'name' => 'Čeština'),
         'pt' => array('short' => 'PT', 'name' => 'Português'),
         'sv' => array('short' => 'SV', 'name' => 'Svenska'),
@@ -50,7 +51,6 @@ function mrseo_render_language_dropdown($slug = null, $current = null, $placemen
         'el' => array('short' => 'EL', 'name' => 'Ελληνικά'),
         'bg' => array('short' => 'BG', 'name' => 'Български'),
         'hr' => array('short' => 'HR', 'name' => 'Hrvatski'),
-        'md' => array('short' => 'MD', 'name' => 'Română (Moldova)'),
     );
     if (!isset($languages[$current])) $current = 'uk';
 
