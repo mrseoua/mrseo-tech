@@ -86,9 +86,9 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       }
       const endpoint = new URL(await form.getAttribute('action'), origin);
       assert.equal(endpoint.origin, origin);
-      if (language === 'md') {
+      if (language === 'en') {
         const foreign = await request.post(endpoint.href, {
-          form: input, headers: {Origin: 'https://example.invalid', 'Sec-Fetch-Site': 'cross-site', 'X-Mrseo-Ci-Turnstile': 'mock-all'},
+          form: input, headers: {Origin: 'https://example.invalid', 'Sec-Fetch-Site': 'cross-site'},
           maxRedirects: 0,
         });
         assert.equal(new URL(foreign.headers().location).searchParams.get('message_status'), 'invalid');
