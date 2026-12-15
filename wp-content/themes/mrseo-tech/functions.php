@@ -566,16 +566,19 @@ add_action('init', static function () {
 }, 12);
 add_filter('query_vars',static function($vars){$vars[]='mrseo_design_preview';return $vars;},20);
 // Independent review URL: no reliance on query-string cache handling.
+require_once get_template_directory() . '/inc/signature/system.php';
 function mrseo_signature_preview_request(){
- return trim((string)parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH),'/')==='seo-signature-preview';
+ return mrseo_signature_preview_variant() !== null;
 }
 add_action('init',static function(){
- add_rewrite_rule('^seo-signature-preview/?$', 'index.php?mrseo_design_preview=signature', 'top');
+ foreach (array_keys(mrseo_signature_preview_routes()) as $path) {
+  add_rewrite_rule('^' . preg_quote($path, '#') . '/?$', 'index.php?mrseo_design_preview=signature', 'top');
+ }
 },13);
 add_action('init',static function(){
- if(get_option('mrseo_signature_preview_rewrite_v1')!=='ready'){
+ if(get_option('mrseo_signature_preview_rewrite_v2')!=='ready'){
   flush_rewrite_rules(false);
-  update_option('mrseo_signature_preview_rewrite_v1','ready',false);
+  update_option('mrseo_signature_preview_rewrite_v2','ready',false);
  }
 },99);
 add_filter('pre_handle_404',static function($pre){
@@ -599,7 +602,8 @@ add_filter('template_include',static function($template){
  return mrseo_signature_preview_request()?get_template_directory().'/inc/signature-seo-preview.php':$template;
 },PHP_INT_MAX);
 add_filter('pre_get_document_title',static function($title){
- return mrseo_signature_preview_request()?'Комплексне SEO — Signature Preview | MrSeo.tech':$title;
+ $variant = mrseo_signature_preview_variant();
+ return $variant === null ? $title : mrseo_signature_content('uk')['pages'][$variant]['title'] . ' — Signature Preview | MrSeo.tech';
 },PHP_INT_MAX);
 add_filter('pre_handle_404',static function($pre){return mrseo_premium_tech_preview_request()?true:$pre;},120);
 add_filter('redirect_canonical',static function($url){return mrseo_premium_tech_preview_request()?false:$url;},120);
