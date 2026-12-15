@@ -1,12 +1,9 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
-/** Owner-approved visual prototype. Only an authenticated site administrator
- * may enable this preview. The public catalogue remains unchanged. */
+/** Ukrainian rollout; other locales retain their current navigation. */
 function mrseo_global_nav_preview_enabled(): bool {
-    return mrseo_locale() === 'uk' && isset($_GET['mrseo_navigation_preview'])
-        && $_GET['mrseo_navigation_preview'] === '1'
-        && is_user_logged_in() && current_user_can('manage_options');
+    return mrseo_locale() === 'uk';
 }
 
 function mrseo_global_nav_blueprint(): array {
@@ -491,7 +488,7 @@ MRSEO_GLOBAL_NAV
     return $groups;
 }
 
-/** Candidate slugs are planning identifiers, never links until present in the
+/** Candidate slugs are planning identifiers, never service URLs until present in the
  * canonical registry. Keep retired routes and foreign market fallbacks out. */
 function mrseo_global_nav_model(): array {
     $inventory = [];
@@ -565,14 +562,14 @@ function mrseo_render_global_nav_preview(): void {
     }
     echo '</div><div class="mgn-panels">';
     foreach ($groups as [$key,$title,$description,$sections]) {
-        echo '<section class="mgn-panel" id="mgn-panel-'.esc_attr($key).'" data-mgn-panel="'.esc_attr($key).'" aria-labelledby="mgn-tab-'.esc_attr($key).'">';
+        echo '<section class="mgn-panel" id="mgn-panel-'.esc_attr($key).'" data-catalog-group="'.esc_attr($key).'" data-mgn-panel="'.esc_attr($key).'" aria-labelledby="mgn-tab-'.esc_attr($key).'">';
         echo '<div class="mgn-heading">'.mrseo_global_nav_icon($key).'<h2>'.esc_html($title).'</h2></div><p class="mgn-description">'.esc_html($description).'</p><div class="mgn-grid">';
         foreach ($sections as [$heading,$items]) {
             echo '<section class="mgn-card"><h3>'.esc_html($heading).'</h3><ul>';
             foreach ($items as [$label,$slug,$url]) {
                 echo '<li>';
-                if ($url !== null) echo '<a class="mgn-service" href="'.esc_url($url).'"><span>'.esc_html($label).'</span><span aria-hidden="true">↗</span></a>';
-                else echo '<span class="mgn-service mgn-planned" data-planned-service="'.esc_attr($slug).'"><span>'.esc_html($label).'</span><span aria-hidden="true">↗</span></span>';
+                if ($url !== null) echo '<a class="mgn-service mgn-canonical" href="'.esc_url($url).'"><span>'.esc_html($label).'</span><span aria-hidden="true">↗</span></a>';
+                else echo '<a class="mgn-service mgn-planned" data-planned-service="'.esc_attr($slug).'" href="'.esc_url(mrseo_i18n_exact_url('uk','contact')).'" aria-label="'.esc_attr($label.' — обговорити проєкт').'"><span>'.esc_html($label).'</span><span aria-hidden="true">↗</span></a>';
                 echo '</li>';
             }
             echo '</ul></section>';
@@ -580,5 +577,5 @@ function mrseo_render_global_nav_preview(): void {
         echo '</div></section>';
     }
     echo '</div></div><div class="mgn-footer"><div><strong>Маєте нестандартне завдання?</strong><p>Розкажіть нам про свій проєкт.</p></div><a href="'.esc_url(mrseo_i18n_exact_url('uk','contact')).'">Обговорити проєкт ↗</a></div>';
-    echo '<p class="mgn-preview-note">Передперегляд адміністратора. '.esc_html((string)$pending).' послуг ще не мають активних посадкових сторінок; їхні назви показані без посилань.</p></div>';
+    echo '<p class="mgn-preview-note">Для послуг без окремої сторінки відкриється форма обговорення проєкту.</p></div>';
 }
