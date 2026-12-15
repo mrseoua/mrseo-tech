@@ -59,6 +59,13 @@ if (in_array($indexing, array('approved', 'wrong-key', 'wp-closed'), true)) {
     define('MRSEO_INDEXING_LOCALES', array('uk', 'md'));
     add_filter('pre_option_blog_public', static fn () => $indexing === 'wp-closed' ? '0' : '1');
     add_filter('pre_option_mrseo_indexing_approval', static fn () => $indexing === 'wrong-key' ? 'wrong' : mrseo_indexing_release_key());
+} elseif ($indexing === 'production-approval') {
+    $approved = explode(' ', 'bg cs da de el en es fi fr hr hu it md md-ru nl pl pt ro ru sk sv uk');
+    define('MRSEO_INDEXING_RELEASE', 'indexing-release-1-0');
+    define('MRSEO_INDEXING_LOCALES', $approved);
+    add_filter('pre_option_blog_public', static fn () => '1');
+    add_filter('pre_option_mrseo_indexing_approval',
+        static fn () => hash('sha256', 'indexing-release-1-0:' . implode(',', $approved)));
 } elseif ($indexing === 'wp-alone') {
     add_filter('pre_option_blog_public', static fn () => '1');
 }

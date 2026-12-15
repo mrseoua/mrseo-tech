@@ -5,7 +5,7 @@ require_once __DIR__ . '/md-service-content.php';
 require_once __DIR__ . '/md-native-labels.php';
 
 function mrseo_md_markets(): array {
-    return ['md' => 'ro-MD', 'md-ru' => 'ru-MD'];
+    return ['md' => 'ro-MD'];
 }
 
 function mrseo_md_market(?string $locale = null): bool {
@@ -35,6 +35,30 @@ function mrseo_md_editorial(string $market): array {
 function mrseo_md_service_page(?string $slug = null): ?array {
     return mrseo_md_services(mrseo_locale())[$slug ?? mrseo_slug()] ?? null;
 }
+
+/** Retired Russian Moldova URLs retain their exact Romanian Moldova equivalents. */
+function mrseo_md_retired_target(string $path): ?string {
+    $path = trim($path, '/');
+    if ($path === 'md-ru') return 'md';
+    if (!str_starts_with($path, 'md-ru/')) return null;
+    $slug = substr($path, strlen('md-ru/'));
+    $old = mrseo_md_editorial('md-ru') + mrseo_md_services('md-ru');
+    $current = mrseo_md_editorial('md') + mrseo_md_services('md');
+    return isset($old[$slug], $current[$slug]) ? 'md/' . $slug : null;
+}
+
+add_action('template_redirect', static function () {
+    $path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
+    if ($path !== 'md-ru' && !str_starts_with($path, 'md-ru/')) return;
+    $target = mrseo_md_retired_target($path);
+    if ($target !== null && in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) {
+        wp_safe_redirect(home_url('/' . $target . '/'), 301, 'MrSeo retired Moldova locale');
+        exit;
+    }
+    nocache_headers();
+    header('X-Robots-Tag: noindex, nofollow', true);
+    wp_die('Pagina nu mai este disponibilă.', 'Pagina retrasă', ['response' => 410]);
+}, -100);
 
 function mrseo_md_route(): bool {
     $market = mrseo_locale();
@@ -117,9 +141,9 @@ add_action('init', static function () {
 }, 12);
 
 add_action('init', static function () {
-    if (get_option('mrseo_md_service_rules_v1') !== 'ready') {
+    if (get_option('mrseo_md_service_rules_v2') !== 'ready') {
         flush_rewrite_rules(false);
-        update_option('mrseo_md_service_rules_v1', 'ready', false);
+        update_option('mrseo_md_service_rules_v2', 'ready', false);
     }
 }, 44);
 

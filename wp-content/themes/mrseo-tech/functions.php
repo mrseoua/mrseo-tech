@@ -485,7 +485,11 @@ function mrseo_indexing_release_key() {
         return '';
     }
     foreach (MRSEO_INDEXING_LOCALES as $locale) {
-        if (!is_string($locale) || !isset(mrseo_i18n_locale_codes()[$locale])) return '';
+        if (!is_string($locale)) return '';
+        // Keep the approved 2026-12-13 release hash valid after retiring only ru-MD.
+        // This does not grant indexing: the retired locale has no inventory entry.
+        if (!isset(mrseo_i18n_locale_codes()[$locale])
+            && !($locale === 'md-ru' && MRSEO_INDEXING_RELEASE === 'indexing-release-1-0')) return '';
     }
     $locales = array_values(array_unique(MRSEO_INDEXING_LOCALES));
     sort($locales, SORT_STRING);

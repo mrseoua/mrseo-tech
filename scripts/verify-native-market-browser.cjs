@@ -162,6 +162,15 @@ async function testControls(page, route, width) {
     }
     assert.equal(new Set(messages).size,3);
   }
+  if(market==='md' && route===prefix && width===360){
+    await page.locator('header .menu-toggle').click();
+    await page.locator('header .services-menu-toggle').click();
+    for(const service of ['seo','google-ads','website-design','online-shop-development']){
+      assert.ok(await page.locator('[data-ua-mega] a[href$="'+href(service)+'"]').isVisible(), 'Missing visible Moldova service '+service);
+    }
+    await page.locator('[data-ua-mega] a[href$="'+href(menuExample)+'"]').click();
+    await page.waitForURL(origin+href(menuExample));
+  }
   if(route===prefix&&width!==360){
     if(width===390)await page.locator('header .menu-toggle').click();
     await page.locator('header .services-menu-toggle').click();

@@ -157,7 +157,7 @@ add_action('admin_post_mrseo_retry_enquiry', static function () {
     $header = explode("\n\n", $body, 2)[0];
     if (preg_match('/^Язык заявки: ([a-z-]+)$/miu', $header, $locale)
         && preg_match('/^Email: ([^\r\n]+)$/m', $header, $reply)
-        && isset(mrseo_i18n_locale_codes()[strtolower($locale[1])]) && is_email($reply[1])) {
+        && (isset(mrseo_i18n_locale_codes()[strtolower($locale[1])]) || strtolower($locale[1]) === 'md-ru') && is_email($reply[1])) {
         mrseo_send_enquiry($id, strtolower($locale[1]), $reply[1], $body, true);
     }
     wp_safe_redirect(get_edit_post_link($id, 'raw'), 303);
