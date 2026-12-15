@@ -1,0 +1,156 @@
+/* Diagram components shared by the Signature commercial variants. */
+.msp .msp-diagram {
+    --diagram-surface: #f3e6d7;
+    --diagram-line: #c5a888;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 22px;
+    place-items: center stretch;
+    min-width: 0;
+    min-height: 340px;
+    margin: 0;
+    padding: clamp(20px, 4vw, 54px);
+    background:
+        linear-gradient(155deg, #fffdf9ea, transparent 60%),
+        radial-gradient(ellipse at 80% 85%, var(--diagram-surface), #e5d5bf);
+}
+
+.msp--ads .msp-diagram { --diagram-surface: #eed9cc; --diagram-line: #c49a84; }
+.msp--shop .msp-diagram { --diagram-surface: #ebd7be; --diagram-line: #b18d68; }
+.msp--sites .msp-diagram { --diagram-surface: #f5e6d4; --diagram-line: #c8a991; }
+.msp--development .msp-diagram { --diagram-surface: #e6d6c7; --diagram-line: #a8806a; }
+
+.msp .msp-diagram[data-signature-diagram="hero"] {
+    min-height: clamp(360px, 36vw, 560px);
+}
+
+.msp .msp-reverse .msp-diagram { order: 1; }
+
+.msp .msp-diagram figcaption {
+    position: static;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.msp .msp-diagram-steps {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.msp .msp-diagram-steps li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    padding: 16px;
+    min-width: 0;
+    border: 1px solid #cfb79b;
+    border-radius: 12px;
+    background: #fffdf7;
+    box-shadow: 0 12px 24px #75533916;
+    animation: msp-diagram-reveal 600ms ease-out both;
+}
+
+.msp .msp-diagram-steps li:nth-child(2) { animation-delay: 140ms; }
+.msp .msp-diagram-steps li:nth-child(3) { animation-delay: 280ms; }
+
+.msp .msp-diagram-index {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    aspect-ratio: 1;
+    border: 1px solid #ead2c3;
+    border-radius: 8px;
+    color: var(--red);
+    background: #f7e8dd;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.msp .msp-diagram strong,
+.msp .msp-diagram-steps small {
+    display: block;
+    overflow-wrap: break-word;
+}
+
+.msp .msp-diagram-steps small {
+    margin-bottom: 4px;
+    color: #705741;
+    font-size: 12px;
+}
+
+.msp .msp-diagram strong {
+    color: var(--ink);
+    font-size: clamp(14px, 1.35vw, 19px);
+    line-height: 1.25;
+}
+
+.msp .msp-diagram-note {
+    justify-self: end;
+    align-self: end;
+    color: #705741;
+    font-size: 10px;
+    letter-spacing: .06em;
+}
+
+.msp .msp-diagram--stack li:nth-child(1) { margin-inline-end: 10%; }
+.msp .msp-diagram--stack li:nth-child(2) { margin-inline: 5%; }
+.msp .msp-diagram--stack li:nth-child(3) { margin-inline-start: 10%; }
+.msp .msp-diagram--stack li { border-top: 3px solid var(--diagram-line); }
+
+.msp .msp-diagram--flow .msp-diagram-steps,
+.msp .msp-diagram--timeline .msp-diagram-steps {
+    position: relative;
+    gap: 20px;
+}
+
+.msp .msp-diagram--flow .msp-diagram-steps::before,
+.msp .msp-diagram--timeline .msp-diagram-steps::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 32px;
+    border-inline-start: 1px dashed var(--diagram-line);
+}
+
+.msp .msp-diagram--timeline .msp-diagram-steps::before { inset-inline-start: 10px; border-inline-start-style: solid; }
+.msp .msp-diagram--timeline li { margin-inline-start: 22px; }
+
+.msp .msp-diagram--timeline li::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 4px) auto auto -17px;
+    width: 8px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+.msp .msp-diagram--signals li { border-inline-start: 3px solid var(--red); }
+.msp .msp-diagram--signals .msp-diagram-index { color: #fffaf3; background: var(--red); border-color: var(--red); }
+
+@media (min-width: 1080px) {
+    .msp .msp-diagram--compare .msp-diagram-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .msp .msp-diagram--compare li { grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .msp .msp-diagram--compare li:nth-child(2) { margin-top: -16px; margin-bottom: 16px; }
+}
+
+@media (max-width: 850px) {
+    .msp .msp-reverse .msp-diagram { order: initial; }
+    .msp .msp-diagram { min-height: 280px; }
+    .msp .msp-diagram[data-signature-diagram="hero"] { min-height: 340px; }
+}
+
+@keyframes msp-diagram-reveal {
+    from { opacity: .45; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.msp [data-signature-motion="waiting"] .msp-layer,
+.msp [data-signature-motion="waiting"] .msp-diagram-steps li {
+    animation-name: none;
+}

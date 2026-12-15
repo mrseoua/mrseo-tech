@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const { verifySignaturePreview } = require('./verify-signature-preview.cjs');
+const { verifySignaturePreview, variants } = require('./verify-signature-preview.cjs');
 
 const origin = process.env.MRSEO_TEST_ORIGIN;
 const site = new URL(origin);
@@ -155,7 +155,7 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       maxRedirects: 0,
     });
     assert.equal(login.status(), 302, 'Isolated administrator login');
-    await verifySignaturePreview(browser, origin);
+    for (const variant of Object.keys(variants)) await verifySignaturePreview(browser, origin, 'shots', variant);
     // Verify the published Ukrainian layout in an anonymous local browser.
     const previewPath='/';
     const publicPreview=await request.get(origin+previewPath);

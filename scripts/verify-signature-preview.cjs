@@ -4,14 +4,22 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-async function verifySignaturePreview(browser, origin, output = 'shots') {
+const variants = {
+  seo: '/seo-signature-preview/',
+  ads: '/google-ads-signature-preview/',
+  shop: '/online-store-signature-preview/',
+  sites: '/website-design-signature-preview/',
+  development: '/web-development-signature-preview/',
+};
+
+async function verifySignaturePreview(browser, origin, output = 'shots', variant = 'seo') {
   const isolated = new URL(origin).hostname === '127.0.0.1';
   const headers = isolated ? {'X-Mrseo-Ci-Indexing': 'production-approval'} : {};
   const context = await browser.newContext({
     extraHTTPHeaders: headers,
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36',
   });
-  const preview = new URL('/seo-signature-preview/', origin);
+  const preview = new URL(variants[variant], origin);
   const seo = new URL('/seo/', origin);
   const directives = /\bnoindex\b.*\bnofollow\b|\bnofollow\b.*\bnoindex\b/i;
   try {
@@ -43,9 +51,16 @@ async function verifySignaturePreview(browser, origin, output = 'shots') {
         assert.match(await page.locator('meta[name=robots]').getAttribute('content'), directives);
         assert.equal(await page.locator('link[rel=canonical], link[hreflang], #mrseo-ga4-bootstrap').count(), 0);
         assert.equal(await page.locator('link[href*="/signature-pilot.css"]').count(), 1);
-        assert.equal(await page.locator('[data-signature-preview="seo"]').count(), 1);
+        assert.equal(await page.locator('[data-signature-preview="' + variant + '"]').count(), 1);
         assert.equal(await page.locator('h1').count(), 1);
         assert.equal(await page.locator('.msp-service').count(), 4);
+        if (variant !== 'seo') {
+          assert.equal(await page.locator('.msp [data-signature-diagram="hero"]').count(), 1);
+          const diagrams = page.locator('.msp-service .msp-diagram');
+          assert.equal(await diagrams.count(), 4);
+          assert.equal(new Set(await diagrams.evaluateAll(nodes =>
+            nodes.map(node => [...node.classList].find(name => name.startsWith('msp-diagram--'))))).size, 4);
+        }
         assert.equal(await page.locator('.msp-quality-list article').count(), 4);
         assert.equal(await page.locator('.msp-faq details').count(), 5);
         assert.equal(await page.locator('.msp-cta[href$="/contact/"]').count(), 2);
@@ -76,6 +91,9 @@ async function verifySignaturePreview(browser, origin, output = 'shots') {
           return animation && {time: animation.currentTime, delay: animation.effect.getTiming().delay};
         }));
         await page.emulateMedia({reducedMotion: 'no-preference'});
+        const shield = page.locator('.msp-shield');
+        await shield.scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => document.querySelector('.msp-shield')?.dataset.signatureMotion === 'visible');
         const before = await timelines();
         assert.deepEqual(before.map(item => item?.delay), [0, 200, 400]);
         await page.waitForFunction(times => [...document.querySelectorAll('.msp-shield .msp-layer')].every((layer, index) =>
@@ -94,10 +112,14 @@ async function verifySignaturePreview(browser, origin, output = 'shots') {
           links.add(href);
         }
         await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
-        await page.screenshot({path: path.join(output, 'ua-signature-seo-' + width + '.jpg'), type: 'jpeg', quality: 84, fullPage: true});
+        await page.screenshot({path: path.join(output, 'ua-signature-' + variant + '-' + width + '.jpg'), type: 'jpeg', quality: 84, fullPage: true});
+        if (width === 390) {
+          await page.locator('.msp-hero .msp-cta').click();
+          await page.waitForURL(new URL('/contact/', origin).href);
+        }
         assert.deepEqual(errors, [], 'JavaScript errors at ' + width);
         assert.deepEqual(broken, [], 'Failed responses at ' + width);
-        console.log('PASS Signature preview at ' + width + ' px');
+        console.log('PASS Signature ' + variant + ' at ' + width + ' px');
       } finally {
         await page.close();
       }
@@ -129,7 +151,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots') {
   }
 }
 
-module.exports = {verifySignaturePreview};
+module.exports = {verifySignaturePreview, variants};
 
 if (require.main === module) {
   (async () => {
@@ -138,7 +160,10 @@ if (require.main === module) {
       ...(process.env.MRSEO_CHROMIUM ? {executablePath: process.env.MRSEO_CHROMIUM} : {}),
     });
     try {
-      await verifySignaturePreview(browser, process.env.MRSEO_TEST_ORIGIN || 'https://mrseo.tech', process.env.MRSEO_SIGNATURE_SHOTS);
+      const selected = process.argv[2] === '--all' ? Object.keys(variants) : ['seo'];
+      for (const variant of selected) {
+        await verifySignaturePreview(browser, process.env.MRSEO_TEST_ORIGIN || 'https://mrseo.tech', process.env.MRSEO_SIGNATURE_SHOTS, variant);
+      }
     } finally {
       await browser.close();
     }

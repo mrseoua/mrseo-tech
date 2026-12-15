@@ -132,7 +132,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ua-signature-preview
-          path: shots/ua-signature-seo-*.jpg
+          path: shots/ua-signature-*.jpg
           if-no-files-found: warn
           retention-days: 14
       - name: Verify 53 German pages against Ukrainian WordPress references

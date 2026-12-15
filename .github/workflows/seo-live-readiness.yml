@@ -45,11 +45,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/verify-signature-preview.cjs
+      - run: node scripts/verify-signature-preview.cjs --all
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ua-signature-preview-production
-          path: shots/ua-signature-seo-*.jpg
+          path: shots/ua-signature-*.jpg
           if-no-files-found: warn
           retention-days: 14
