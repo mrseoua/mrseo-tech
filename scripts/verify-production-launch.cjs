@@ -154,6 +154,32 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       maxRedirects: 0,
     });
     assert.equal(login.status(), 302, 'Isolated administrator login');
+    // Signature pilot must stay isolated from the indexed SEO route.
+    const signaturePath='/seo/?mrseo_design_preview=signature';
+    const pilot=await context.newPage();
+    await pilot.emulateMedia({reducedMotion:'reduce'});
+    for(const width of [1440,390,360]){
+      await pilot.setViewportSize({width,height:900});
+      const res=await pilot.goto(origin+signaturePath,{waitUntil:'domcontentloaded'});
+      assert.equal(res.status(),200);
+      assert.equal(new URL(pilot.url()).search,'?mrseo_design_preview=signature');
+      assert.match(res.headers()['x-robots-tag']||'',/noindex.*nofollow/i);
+      assert.match(await pilot.locator('meta[name=robots]').getAttribute('content'),/noindex/i);
+      assert.equal(await pilot.locator('[data-signature-preview="seo"]').count(),1);
+      assert.equal(await pilot.locator('h1').count(),1);
+      assert.equal(await pilot.locator('.msp-service').count(),4);
+      assert.equal(await pilot.locator('.msp-quality-list article').count(),4);
+      assert.equal(await pilot.locator('.msp-faq details').count(),5);
+      assert.equal(await pilot.locator('.msp-cta[href$="/contact/"]').count(),2);
+      assert.ok(await pilot.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Signature overflow '+width);
+      await pilot.locator('.msp-faq summary').first().click();
+      assert.equal(await pilot.locator('.msp-faq details[open]').count(),1);
+      await pilot.screenshot({path:'shots/ua-signature-seo-'+width+'.jpg',type:'jpeg',quality:82,fullPage:true});
+    }
+    await pilot.close();
+    const unchanged=await request.get(origin+'/seo/');
+    assert.ok(!(await unchanged.text()).includes('data-signature-preview="seo"'));
+    console.log('PASS isolated SEO Signature preview, noindex, 360/390/1440, original SEO page preserved');
     // Verify the published Ukrainian layout in an anonymous local browser.
     const previewPath='/';
     const publicPreview=await request.get(origin+previewPath);

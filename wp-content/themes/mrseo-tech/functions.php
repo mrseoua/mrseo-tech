@@ -564,6 +564,10 @@ add_action('init', static function () {
  }
 }, 12);
 add_filter('query_vars',static function($vars){$vars[]='mrseo_design_preview';return $vars;},20);
+// Keep the exact unindexed SEO design review URL on its own query variant.
+add_filter('redirect_canonical',static function($url){
+ return ($_SERVER['REQUEST_URI']??'')==='/seo/?mrseo_design_preview=signature'?false:$url;
+},140);
 add_filter('pre_handle_404',static function($pre){return mrseo_premium_tech_preview_request()?true:$pre;},120);
 add_filter('redirect_canonical',static function($url){return mrseo_premium_tech_preview_request()?false:$url;},120);
 add_filter('template_include',static function($template){

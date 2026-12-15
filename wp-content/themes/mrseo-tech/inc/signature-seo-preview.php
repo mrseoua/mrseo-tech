@@ -1,0 +1,54 @@
+<?php
+/** Unlisted Ukrainian SEO design preview. No changes to the canonical service. */
+if (!defined('ABSPATH')) exit;
+add_action('wp_enqueue_scripts', static function () {
+    wp_enqueue_style('mrseo-signature-pilot',get_template_directory_uri().'/assets/signature-pilot.css',array('mrseo-style'),'1.0.0');
+}, 1300);
+get_header();
+$sections=[
+ ['01 / TECHNICAL SEO','Технічна оптимізація.','Виправляємо перешкоди для індексації: дублікати, canonical, редиректи, sitemap, швидкість і мобільну версію.','seo-audit','Технічний SEO-аудит','technical'],
+ ['02 / SEARCH DEMAND','Семантика та структура.','Досліджуємо попит і конкурентів. Групуємо запити та формуємо категорії й посадкові сторінки під товари або послуги.','ecommerce-seo','SEO інтернет-магазинів','structure'],
+ ['03 / ON-PAGE SEO','Контент та метатеги.','Оптимізуємо Title, Description, H1, тексти та внутрішні посилання. Пояснюємо пропозицію клієнту й пошуковим системам.','service-business-seo','SEO сайтів послуг','content'],
+ ['04 / SEARCH INTELLIGENCE','Аналітика та розвиток.','Контролюємо індексацію, покази, кліки, запити й конверсії через Search Console та GA4. Адаптуємо контент до пошуку й відповідей ШІ.','international-seo','Міжнародне SEO','analytics']
+];
+$quality=[
+ ['Прозорі домовленості','Погоджуємо пріоритети, обсяг SEO-робіт та вартість.'],
+ ['Контроль змін','Перед впровадженням зберігаємо попередні налаштування та контент.'],
+ ['Безпечне впровадження','Перевіряємо URL, метатеги, індексацію та наявний функціонал.'],
+ ['Перевірений результат','Звітуємо про виконані роботи та динаміку пошукових показників.']
+];
+$faq=[
+ ['Коли буде результат SEO?','Термін залежить від конкуренції, стану сайту та швидкості впровадження. Спочатку перевіряємо зміни, потім оцінюємо динаміку пошуку.'],
+ ['Чи гарантуєте ТОП-3 у Google?','Ні. Погоджуємо конкретні роботи та показники для оцінювання результату, а не гарантію позицій.'],
+ ['Чи потрібне щомісячне SEO?','Не завжди. Можна почати з аудиту або окремих доопрацювань.'],
+ ['Скільки коштує SEO-просування?','Вартість залежить від розміру сайту, конкуренції та обсягу погоджених робіт.'],
+ ['З якими CMS працюєте?','OpenCart, WordPress, WooCommerce, Shopify та Хорошоп — з урахуванням можливостей платформи.']
+];
+?>
+<main class="msp" id="main-content" data-signature-preview="seo">
+ <section class="msp-hero">
+  <div class="msp-copy"><span class="msp-kicker">SEO / ПОШУКОВЕ ПРОСУВАННЯ</span><h1>Комплексне SEO.<br><em>Просування сайтів.</em></h1><p>Оптимізуємо сайт, розвиваємо його структуру та контент, щоб залучати більше цільових клієнтів із Google.</p><a class="msp-cta" href="<?php echo esc_url(mrseo_url('contact'));?>">Обговорити SEO <span aria-hidden="true">↗</span></a></div>
+  <div class="msp-hero-art" aria-hidden="true"><span class="msp-art-label">SEARCH ENGINEERING / DEMO</span><div class="msp-search-window"><div class="msp-window-bar"><span>● ● ●</span><span>search / results</span><span>···</span></div><div class="msp-searchbox">⌕ &nbsp; інтернет-магазин жіночих сумок</div><div class="msp-result"><small>site.example / bags</small><strong>Жіночі сумки — каталог</strong><i></i><i></i></div><div class="msp-result"><small>site.example / collection</small><strong>Шкіряні сумки — колекція</strong><i></i><i></i></div></div><div class="msp-float"><small>SEO / PAGE SIGNALS</small><b>✓ &nbsp; Структура сторінки</b><b>✓ &nbsp; Title та Description</b><b>✓ &nbsp; Внутрішні посилання</b></div><span class="msp-demo">ІЛЮСТРАЦІЯ · НЕ ДАНІ КЛІЄНТА</span></div>
+ </section>
+ <section class="msp-intro"><span class="msp-kicker">Наші можливості</span><h2>Від технічного аудиту<br>до <em>розвитку сайту.</em></h2><p>Працюємо з усіма ключовими складовими органічного просування.</p></section>
+ <?php foreach($sections as $i=>[$tag,$title,$desc,$slug,$link,$scene]):?>
+ <section class="msp-service <?php echo $i%2?'msp-reverse':'';?>">
+  <div class="msp-copy"><span class="msp-kicker"><?php echo esc_html($tag);?></span><h3><?php echo esc_html($title);?></h3><p><?php echo esc_html($desc);?></p><a class="msp-textlink" href="<?php echo esc_url(mrseo_url($slug));?>"><?php echo esc_html($link);?> <span aria-hidden="true">↗</span></a><?php if($scene==='structure'):?><a class="msp-textlink" href="<?php echo esc_url(mrseo_url('local-seo'));?>">Локальне SEO ↗</a><?php endif;?></div>
+  <div class="msp-art" aria-hidden="true"><span class="msp-art-label"><?php echo esc_html(strtoupper($scene));?> / DEMO</span>
+   <?php if($scene==='technical'):?>
+   <svg viewBox="0 0 400 270"><rect x="30" y="35" width="340" height="195" rx="12" fill="#fffdf7" stroke="#c9b69a"/><path d="M30 65h340" stroke="#d4c3ac"/><g fill="#9b8264" font-size="11"><text x="47" y="54">SITE AUDIT / DEMO</text><text x="51" y="93">Canonical</text><text x="51" y="128">Indexability</text><text x="51" y="163">Redirects</text><text x="51" y="198">Core Web Vitals</text></g><g fill="#eadfce"><rect x="183" y="83" width="155" height="10" rx="5"/><rect x="183" y="118" width="155" height="10" rx="5"/><rect x="183" y="153" width="155" height="10" rx="5"/><rect x="183" y="188" width="155" height="10" rx="5"/></g><g fill="#b78a70"><rect x="183" y="83" width="120" height="10" rx="5"/><rect x="183" y="118" width="135" height="10" rx="5"/><rect x="183" y="153" width="94" height="10" rx="5"/><rect x="183" y="188" width="115" height="10" rx="5"/></g><path class="msp-scan" d="M40 73h320" stroke="#a84432" stroke-width="1.5"/></svg>
+   <?php elseif($scene==='structure'):?>
+   <svg viewBox="0 0 400 270"><g fill="none" stroke="#b99f80" stroke-width="1.5"><path d="M200 73v40H87v32M200 113v32M200 113h113v32M87 185v32M200 185v32M313 185v32"/></g><rect x="135" y="30" width="130" height="43" rx="9" fill="#a84432"/><text x="200" y="56" text-anchor="middle" font-size="13" fill="#fffaf2">Каталог</text><g fill="#fffaf1" stroke="#c6b195"><rect x="25" y="145" width="124" height="40" rx="7"/><rect x="138" y="145" width="124" height="40" rx="7"/><rect x="251" y="145" width="124" height="40" rx="7"/></g><g font-size="11" fill="#74604d" text-anchor="middle"><text x="87" y="169">Категорії</text><text x="200" y="169">Послуги</text><text x="313" y="169">Бренди</text></g><g fill="#d5c2a7"><rect x="45" y="217" width="84" height="22" rx="5"/><rect x="158" y="217" width="84" height="22" rx="5"/><rect x="271" y="217" width="84" height="22" rx="5"/></g></svg>
+   <?php elseif($scene==='content'):?>
+   <svg viewBox="0 0 400 270"><rect x="32" y="28" width="336" height="214" rx="12" fill="#fffdf7" stroke="#c8b599"/><g font-size="11" fill="#977d61"><text x="53" y="55">PAGE / ON-PAGE OPTIMIZATION</text><text x="53" y="92">TITLE</text><text x="53" y="130">DESCRIPTION</text><text x="53" y="177">H1 / CONTENT</text></g><rect x="53" y="100" width="290" height="9" rx="4" fill="#a84432" opacity=".8"/><rect x="53" y="139" width="280" height="6" rx="3" fill="#c4ad90"/><rect x="53" y="151" width="232" height="6" rx="3" fill="#d9c8b0"/><rect x="53" y="188" width="210" height="10" rx="4" fill="#b79a7d"/><rect x="53" y="208" width="290" height="6" rx="3" fill="#d9c8b0"/></svg>
+   <?php else:?>
+   <svg viewBox="0 0 400 270"><rect x="24" y="26" width="352" height="218" rx="11" fill="#fffdf7" stroke="#c8b599"/><text x="45" y="52" fill="#8c755b" font-size="11">SEARCH CONSOLE / ІЛЮСТРАЦІЯ</text><g stroke="#e2d5c4"><path d="M49 85h305M49 120h305M49 155h305M49 190h305"/></g><path d="M49 188L100 167 151 178 202 122 253 142 303 92 354 104" fill="none" stroke="#a84432" stroke-width="3" stroke-linecap="round"/><g fill="#a84432"><circle cx="202" cy="122" r="4"/><circle cx="354" cy="104" r="4"/></g><text x="49" y="224" font-size="10" fill="#8c755b">ПОКАЗИ · КЛІКИ · КОНВЕРСІЇ</text></svg>
+   <?php endif;?>
+  </div>
+ </section>
+ <?php endforeach;?>
+ <section class="msp-quality"><span class="msp-kicker">Наш стандарт роботи</span><h2>Точність у роботі.<br><em>Контроль результату.</em></h2><p>Перевіряємо кожну зміну — від першого аналізу до оцінювання SEO-результатів.</p><div class="msp-quality-grid"><div class="msp-art msp-shield" aria-hidden="true"><span class="msp-art-label">SEO / QUALITY ASSURANCE</span><svg viewBox="0 0 380 350"><defs><linearGradient id="msp-metal" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset=".45" stop-color="#d8cab5"/><stop offset="1" stop-color="#b7a084"/></linearGradient><linearGradient id="msp-glass" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ded1bc" stop-opacity=".4"/></linearGradient></defs><ellipse cx="190" cy="301" rx="145" ry="29" fill="#9b7e5b" opacity=".13"/><ellipse cx="190" cy="270" rx="157" ry="60" fill="none" stroke="#b9a185" stroke-dasharray="4 6"/><path d="M56 241L190 180 324 241 190 305Z" fill="url(#msp-metal)" stroke="#c2ad90"/><path d="M56 241v12l134 64v-12z" fill="#b7a085"/><path d="M190 305l134-64v12l-134 64z" fill="#a78f73"/><path d="M85 241L190 193 295 241 190 290Z" fill="#eee3d1" stroke="#c4af94"/><g class="msp-layer"><path d="M65 180L190 123 315 180 190 240Z" fill="url(#msp-glass)" stroke="#c5b093"/><path d="M95 178L190 135 285 178 190 224Z" fill="none" stroke="#b59b7c" stroke-dasharray="4 3"/><path d="M157 176L190 161 224 176 190 192Z" fill="#a84432" opacity=".8"/></g><g class="msp-layer msp-delay"><path d="M76 117L190 66 304 117 190 172Z" fill="url(#msp-glass)" stroke="#ccb79b"/><path d="M103 117L190 77 277 117 190 158Z" fill="none" stroke="#c7b194"/></g><g class="msp-layer msp-shield-float"><path d="M190 32L235 49V92C235 125 214 143 190 155C165 143 145 125 145 92V49Z" fill="url(#msp-metal)" stroke="#b7a083"/><path d="M190 43L224 56V92C224 117 210 132 190 143C170 132 156 117 156 92V56Z" fill="#faf4e9" stroke="#d6c6ad"/><path d="M171 91L185 105 210 77" fill="none" stroke="#a84432" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g font-size="9" fill="#8b725a" letter-spacing="1"><text x="18" y="80">BACKUP</text><text x="309" y="80">VERIFY</text><text x="10" y="224">OPTIMIZE</text><text x="316" y="224">TEST</text></g></svg></div><div class="msp-quality-list"><?php foreach($quality as $i=>[$title,$desc]):?><article><span>0<?php echo $i+1;?>.</span><div><h3><?php echo esc_html($title);?></h3><p><?php echo esc_html($desc);?></p></div></article><?php endforeach;?></div></div></section>
+ <section class="msp-faq"><span class="msp-kicker">Деталі співпраці</span><h2>Важливі <em>запитання.</em></h2><?php foreach($faq as [$q,$a]):?><details><summary><?php echo esc_html($q);?></summary><p><?php echo esc_html($a);?></p></details><?php endforeach;?></section>
+ <section class="msp-final"><div><span class="msp-kicker">Ваш проєкт</span><h2>Потрібно більше клієнтів<br><em>із Google?</em></h2><p>Надішліть адресу сайту — визначимо пріоритети.</p></div><a class="msp-cta" href="<?php echo esc_url(mrseo_url('contact'));?>">Обговорити проєкт ↗</a></section>
+</main>
+<?php get_footer();?>
