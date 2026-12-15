@@ -154,6 +154,47 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       maxRedirects: 0,
     });
     assert.equal(login.status(), 302, 'Isolated administrator login');
+    // Verify the published Ukrainian layout in an anonymous local browser.
+    const previewPath='/';
+    const publicPreview=await request.get(origin+previewPath);
+    assert.ok((await publicPreview.text()).includes('data-global-navigation'));
+    const navPage=await context.newPage();
+    for(const width of [1440,390,360]){
+      await navPage.setViewportSize({width,height:900});
+      await navPage.goto(origin+previewPath,{waitUntil:'domcontentloaded'});
+      const root=navPage.locator('[data-global-navigation]');
+      assert.equal(await root.count(),1,'Public Ukrainian navigation');
+      assert.match(await navPage.locator('meta[name=robots]').getAttribute('content'),/noindex/i);
+      if(width<951)await navPage.locator('header .menu-toggle').click();
+      await navPage.locator('header .services-menu-toggle').click();
+      const tabs=root.getByRole('tab');
+      assert.equal(await tabs.count(),5);
+      await tabs.first().waitFor({state:'visible'});
+      assert.equal(await tabs.first().getAttribute('aria-selected'),'true');
+      for(let i=0;i<5;i++){
+        await tabs.nth(i).click();
+        assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');
+        assert.equal(await root.locator('[data-mgn-panel]:visible').count(),1);
+        const panel=root.locator('[data-mgn-panel]:visible');
+        assert.ok(await panel.locator('.mgn-card').count()>=4);
+        assert.ok(await root.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'Navigation overflow '+width);
+      }
+      await tabs.last().press('Home');
+      assert.equal(await tabs.first().getAttribute('aria-selected'),'true');
+      await tabs.first().press('End');
+      assert.equal(await tabs.last().getAttribute('aria-selected'),'true');
+      assert.equal(await root.locator('[data-mgn-panel="dev"] [data-planned-service="mobile-app-development"]').count(),0);
+      assert.equal(await root.locator('a[href$="/mobile-app-development/"]').count(),1);
+      assert.equal(await root.locator('a.mgn-canonical').count(),36);
+      assert.ok(await root.locator('a[data-planned-service]').count()>0);
+      assert.ok(await root.locator('a[data-planned-service]').evaluateAll(links=>links.every(a=>new URL(a.href).pathname==='/contact/')));
+      await tabs.first().click();
+      await navPage.screenshot({path:'shots/ua-global-navigation-'+width+'.jpg',type:'jpeg',quality:82});
+      await navPage.keyboard.press('Escape');
+      assert.ok(!await root.isVisible(),'Escape closes global navigation');
+    }
+    await navPage.close();
+    console.log('PASS public global navigation, five tabs, 36 canonical links, keyboard and 360/390/1440 geometry');
     const edit = await editor.newPage();
     await edit.goto(origin + '/wp-admin/post.php?action=edit&post=' + first.id, {waitUntil:'domcontentloaded'});
     const retry = await edit.locator('button[formaction*="mrseo_retry_enquiry"]').getAttribute('formaction');

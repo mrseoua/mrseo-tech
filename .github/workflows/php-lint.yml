@@ -275,6 +275,8 @@ jobs:
 
       - name: Verify unified Ukrainian service catalogue
         run: python3 scripts/verify-ua-catalog-header.py
+      - name: Validate interactive global navigation script
+        run: node --check wp-content/themes/mrseo-tech/assets/global-navigation.js
       - name: Verify five Ukrainian Google Ads campaign designs
         run: python3 scripts/verify-ua-ads-campaign-premium.py
       - name: Verify Ukrainian expansion content, menu and original scene registry

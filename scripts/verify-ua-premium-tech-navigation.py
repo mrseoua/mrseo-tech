@@ -9,7 +9,7 @@ css=(theme/"assets/ua-catalog-header.css").read_text(encoding="utf-8")
 js=(theme/"assets/site.js").read_text(encoding="utf-8")
 functions=(theme/"functions.php").read_text(encoding="utf-8")
 taxonomy=(theme/"inc/mega-menu-trial.php").read_text(encoding="utf-8")
-nav=nav.split("function mrseo_ua_header_catalog()",1)[1]
+nav=nav.split("function mrseo_ua_header_catalog(",1)[1]
 assert "mrseo_ua_header_catalog()" in header and "mrseo-ua-mega-header" in header
 # The header and category catalogue now share a renderer. Test emitted URLs,
 # not the number of PHP statements in a refactored function.

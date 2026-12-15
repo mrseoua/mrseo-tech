@@ -5,7 +5,7 @@ h=(r/"header.php").read_text()
 ua=h.split('<header class="site-header mrseo-ua-mega-header">',1)[1].split('</header>',1)[0]
 assert ua.count('services-menu-toggle"')==1 and "mrseo_ua_header_catalog()" in ua
 assert "mrseo_ua_header_six(" not in ua and "mrseo_render_header_contact()" in ua and "mrseo_render_language_dropdown" in ua
-c=(r/"inc/ua-header-six.php").read_text().split("function mrseo_ua_header_catalog()",1)[1]
+c=(r/"inc/ua-header-six.php").read_text().split("function mrseo_ua_header_catalog(",1)[1]
 assert "mrseo_ua_menu_groups()" in c and "data-catalog-group" in c and "mrseo-catalog-parent" in c
 assert "<details" not in c and "mrseo_hs_url" in c
 css=(r/"assets/ua-catalog-header.css").read_text()
@@ -36,7 +36,7 @@ class Links(HTMLParser):
  def handle_endtag(self,tag):
   if tag=="a" and self.current:
    self.links.append(self.current);self.current=None
-code='$g="'+base64.b64encode(json.dumps(groups).encode()).decode()+'";'+php+'require '+json.dumps(str(r/"inc/ua-header-six.php"))+';require '+json.dumps(str(r/"inc/native-market-components.php"))+';ob_start();mrseo_ua_header_six(false);$a=ob_get_clean();ob_start();mrseo_ua_header_catalog();$b=ob_get_clean();echo json_encode([$a,$b]);'
+code='$g="'+base64.b64encode(json.dumps(groups).encode()).decode()+'";'+php+'require '+json.dumps(str(r/"inc/ua-header-six.php"))+';require '+json.dumps(str(r/"inc/native-market-components.php"))+';ob_start();mrseo_ua_header_six(false);$a=ob_get_clean();ob_start();mrseo_ua_header_catalog(true);$b=ob_get_clean();echo json_encode([$a,$b]);'
 old_html,new_html=json.loads(subprocess.check_output(["php","-r",code],text=True))
 a,b=Links(),Links();a.feed(old_html);b.feed(new_html)
 clean=lambda x:(x[0],x[1].replace("↗","").strip())

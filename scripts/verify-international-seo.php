@@ -611,6 +611,27 @@ $actual=array_column($ua_inventory,'slug');
 sort($protected);sort($actual);
 assert_seo(count($protected)===42&&$protected===$actual,'Active UA URLs differ from actual menu and protected editorial pages');
 assert_seo(!array_intersect($protected,array_keys(mrseo_ua_retired_services())),'A menu or protected page was retired');
+$blueprint=mrseo_global_nav_blueprint();
+assert_seo(array_column($blueprint,0)===['seo','ads','commerce','sites','dev'],'Global navigation order');
+assert_seo(array_sum(array_map(static fn($g)=>array_sum(array_map(static fn($s)=>count($s[1]),$g[3])),$blueprint))===83,'Global navigation blueprint coverage');
+$globalNav=mrseo_global_nav_model();$globalLinks=[];$globalPending=0;
+foreach($globalNav as $group)foreach($group[3] as $section)foreach($section[1] as [$label,$slug,$url]){
+ assert_seo($label!=='','Empty navigation label');
+ if($url===null){$globalPending++;continue;}
+ assert_seo(isset($seen[$url])&&!isset($globalLinks[$url]),'Unknown or duplicate preview URL '.$url);
+ $globalLinks[$url]=true;
+}
+$expectedGlobalLinks=array_values(array_diff($actual,['','about','portfolio','contact','privacy','pricing']));
+$actualGlobalLinks=array_map(static fn($url)=>trim(parse_url($url,PHP_URL_PATH),'/'),array_keys($globalLinks));
+sort($expectedGlobalLinks);sort($actualGlobalLinks);
+assert_seo($expectedGlobalLinks===$actualGlobalLinks,'Global navigation preview lost existing service URLs');
+assert_seo($globalPending>0,'Missing new service planning status');
+ob_start();mrseo_render_global_nav_preview();$previewNav=ob_get_clean();
+assert_seo(substr_count($previewNav,'data-mgn-tab=')===5&&substr_count($previewNav,'data-mgn-panel=')===5,'Five interactive panels required');
+assert_seo(substr_count($previewNav,'data-planned-service=')===$globalPending,'Pending service markup');
+assert_seo(!preg_match('~href="[^"]*(?:md-ru|opencart-development)/~',$previewNav),'Noncanonical preview URL');
+echo "Global navigation preview PASS: ".count($globalLinks)." live service URLs, ".$globalPending." pending landing pages, five directions.\n";
+
 foreach(array('orbit-lab','orbit-light','premium-tech-preview') as $preview){
  $_SERVER['REQUEST_URI']='/'.$preview.'/';
  assert_seo(mrseo_ua_retired_preview()&&mrseo_i18n_current_entry()===null,'Public prototype '.$preview);

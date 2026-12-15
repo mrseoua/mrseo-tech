@@ -31,11 +31,11 @@ const theme=path.resolve(__dirname,'../wp-content/themes/mrseo-tech');
      const rect=e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height,x:r.x,y:r.y}};
      const clean=a=>new URL(a.href).pathname.replace(/^\/ru\//,'/');
      const hero=root.querySelector('.pt-home'),style=getComputedStyle(hero);
-     return {lang:document.documentElement.lang,title:root.querySelector('h1').textContent,earthSrc:globe.dataset.earthSrc,texture:globe.dataset.map,fallback:image.getAttribute('src'),imageWidth:image.naturalWidth,canvas:!!globe.querySelector('canvas'),orb:rect(orbit),globe:rect(globe),hero:rect(hero),style:[style.gridTemplateColumns,style.backgroundImage,style.fontFamily],nodes:all('.pt-ua-home .pt-node').map(a=>({url:clean(a),icon:a.querySelector('.pt-node-icon').innerHTML,rect:rect(a)})),lines:all('.pt-ua-home .pt-orbit-lines path').length,services:all('.pt-ua-home .hsix-card').map(a=>a.className),subLinks:all('.pt-ua-home .hsix-subgroup a[href]').map(clean),header:all('.mrseo-catalog-link[href]').map(clean),rawLinks:all('.pt-ua-home a[href],header .mrseo-catalog-link[href]').map(a=>a.getAttribute('href')),controls:all('.pt-ua-home .pt-rotate').length,scroll:document.documentElement.scrollWidth,visibleText:root.innerText,robots:one('meta[name=robots]')?.content};
+     return {lang:document.documentElement.lang,title:root.querySelector('h1').textContent,earthSrc:globe.dataset.earthSrc,texture:globe.dataset.map,fallback:image.getAttribute('src'),imageWidth:image.naturalWidth,canvas:!!globe.querySelector('canvas'),orb:rect(orbit),globe:rect(globe),hero:rect(hero),style:[style.gridTemplateColumns,style.backgroundImage,style.fontFamily],nodes:all('.pt-ua-home .pt-node').map(a=>({url:clean(a),icon:a.querySelector('.pt-node-icon').innerHTML,rect:rect(a)})),lines:all('.pt-ua-home .pt-orbit-lines path').length,services:all('.pt-ua-home .hsix-card').map(a=>a.className),subLinks:all('.pt-ua-home .hsix-subgroup a[href]').map(clean),header:all('.mrseo-catalog-link[href],a.mgn-canonical[href]').map(clean),rawLinks:all('.pt-ua-home a[href],header .mrseo-catalog-link[href]').map(a=>a.getAttribute('href')),controls:all('.pt-ua-home .pt-rotate').length,scroll:document.documentElement.scrollWidth,visibleText:root.innerText,robots:one('meta[name=robots]')?.content};
     });
     assert.equal(result.lang,lang==='uk'?'uk-UA':'ru');
     assert.ok(result.imageWidth>0&&result.canvas&&result.lines===5&&result.nodes.length===5);
-    assert.equal(result.services.length,5);assert.equal(result.subLinks.length,31);assert.equal(result.header.length,31);assert.equal(result.controls,1);
+    assert.equal(result.services.length,5);assert.equal(result.subLinks.length,31);assert.equal(result.header.length,lang==='uk'?36:31);assert.equal(result.controls,1);
     assert.ok(result.scroll<=width+2);assert.ok(result.robots.includes('noindex'));assert.deepEqual(errors,[]);
     if(lang==='ru'){assert.ok(result.title.includes('А клиенты?'));assert.ok(!/[іїєґ]/i.test(result.visibleText),'Ukrainian text leaked into Russian homepage');assert.ok(result.rawLinks.filter(x=>x&&!x.startsWith('#')).every(x=>new URL(x,origin).pathname.startsWith('/ru/')),'RU links must stay on RU routes');}
     await page.screenshot({path:path.join(out,lang+'-'+width+'.png'),fullPage:true});
@@ -43,7 +43,8 @@ const theme=path.resolve(__dirname,'../wp-content/themes/mrseo-tech');
    }finally{await context.close()}
   }
   const {uk,ru}=versions;
-  for(const key of ['earthSrc','texture','fallback','style','services','subLinks','header'])assert.deepEqual(ru[key],uk[key],'Home parity mismatch: '+key+' at '+width);
+  for(const key of ['earthSrc','texture','fallback','style','services','subLinks'])assert.deepEqual(ru[key],uk[key],'Home parity mismatch: '+key+' at '+width);
+  assert.ok(ru.header.every(url=>uk.header.includes(url)),'Existing Russian service destinations must remain available in the Ukrainian navigation');
   assert.deepEqual(ru.nodes.map(n=>[n.url,n.icon]),uk.nodes.map(n=>[n.url,n.icon]));
   for(const key of ['w','h'])assert.ok(Math.abs(ru.globe[key]-uk.globe[key])<=3,'Globe geometry differs '+width+' '+key+' '+ru.globe[key]+' vs '+uk.globe[key]);
   assert.ok(Math.abs(ru.orb.w-uk.orb.w)<=3,'Orbit width differs '+width);
@@ -51,5 +52,5 @@ const theme=path.resolve(__dirname,'../wp-content/themes/mrseo-tech');
   report.push({width,ukGlobe:uk.globe,ruGlobe:ru.globe,ukOrbit:uk.orb,ruOrbit:ru.orb,nodes:5,links:31});
  }
  }finally{await browser.close();await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));}
- console.log('PASS: exact shared Earth engine, textures, five icon geometries, 31 menu destinations and matching responsive globe size',JSON.stringify(report));
+ console.log('PASS: exact shared Earth engine, textures, five icon geometries, preserved service destinations and matching responsive globe size',JSON.stringify(report));
 })().catch(e=>{console.error(e);process.exitCode=1});
