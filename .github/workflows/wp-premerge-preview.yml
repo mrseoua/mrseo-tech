@@ -120,7 +120,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Verify controlled indexing and failed mail recovery across 22 locales
+      - name: Verify controlled indexing and failed mail recovery across 21 locales
         if: matrix.shard == 0
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
@@ -206,13 +206,12 @@ jobs:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-bg-browser.cjs
-      - name: Verify both Moldovan locales against Ukrainian WordPress references
+      - name: Verify Romanian Moldova locale against Ukrainian WordPress references
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: |
           MRSEO_NATIVE_MARKET=md node scripts/verify-native-market-browser.cjs
-          MRSEO_NATIVE_MARKET=md-ru node scripts/verify-native-market-browser.cjs
       - name: Browser smoke test the original 20 locales (isolated site, no public deployment)
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
