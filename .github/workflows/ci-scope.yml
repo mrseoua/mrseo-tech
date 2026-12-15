@@ -1,0 +1,37 @@
+name: Select verification scope
+
+on:
+  workflow_call:
+    inputs:
+      benchmark:
+        type: string
+        default: ''
+    outputs:
+      level:
+        value: ${{ jobs.scope.outputs.level }}
+      routes:
+        value: ${{ jobs.scope.outputs.routes }}
+      matrix:
+        value: ${{ jobs.scope.outputs.matrix }}
+
+permissions:
+  contents: read
+
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      level: ${{ steps.scope.outputs.level }}
+      routes: ${{ steps.scope.outputs.routes }}
+      matrix: ${{ steps.scope.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node scripts/verify-ci-scope.cjs
+      - id: scope
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CI_BENCHMARK: ${{ github.event_name == 'workflow_dispatch' && inputs.benchmark || '' }}
+        run: node scripts/ci-scope.cjs
