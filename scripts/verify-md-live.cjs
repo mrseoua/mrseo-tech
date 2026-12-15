@@ -68,6 +68,9 @@ async function run() {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       for (const slug of paths) {
+        // Move away before navigation so consecutive pages each receive a new
+        // pointer-enter event, even when the trigger is in exactly the same place.
+        if (width >= 950) await page.mouse.move(0, 0);
         const url = origin + '/md/' + suffix(slug);
         const response = await withRateLimit(() => page.goto(url, {waitUntil:'domcontentloaded', timeout:30000}));
         assert.equal(response.status(), 200, url);
@@ -95,8 +98,12 @@ async function run() {
         }
         assert.match(await trigger.innerText(), /^Servicii\b/);
         if (width < 950) await trigger.tap();
-        else await trigger.hover();
-        assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+        else {
+          await page.evaluate(() => document.fonts.ready);
+          await trigger.hover();
+        }
+        await page.waitForFunction(() => document.querySelector('header .services-menu-toggle')
+          ?.getAttribute('aria-expanded') === 'true', undefined, {timeout: 2500});
         const cards = page.locator('#mrseo-services-menu [data-ua-mega="v4"] .mrseo-catalog-parent');
         assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.pathname)),
           services.map(service => '/md/' + suffix(service)));

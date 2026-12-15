@@ -11,3 +11,5 @@ Every pull request runs the existing static PHP, international SEO and release-s
 The scoped lanes apply only to modifications of files with known dependencies. A change to routing, shared templates, SEO, language or market data, analytics, contact handling, the test harness or a workflow takes the full lane. Unknown files, renames, additions, deletions, mixed demo/service changes and missing diff data also take the full lane.
 
 Browser jobs share the pinned Playwright setup and caches for npm tarballs and Chromium. WordPress, database state and test credentials are provisioned afresh for each job. The theme deployment keeps its pre-deploy syntax checks and post-transfer checksum. Live responsive and Signature checks start after a successful deployment. The manual browser benchmark compares lanes in isolated WordPress; PR scope still comes from Git.
+
+For a focused live recheck the SEO workflow accepts international, Moldova or Signature as a manual target. Automatic successful deployments still run all live checks.
