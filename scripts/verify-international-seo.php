@@ -613,7 +613,7 @@ assert_seo(count($protected)===42&&$protected===$actual,'Active UA URLs differ f
 assert_seo(!array_intersect($protected,array_keys(mrseo_ua_retired_services())),'A menu or protected page was retired');
 $blueprint=mrseo_global_nav_blueprint();
 assert_seo(array_column($blueprint,0)===['seo','ads','commerce','sites','dev'],'Global navigation order');
-assert_seo(array_sum(array_map(static fn($g)=>array_sum(array_map(static fn($s)=>count($s[1]),$g[3])),$blueprint))===83,'Global navigation blueprint coverage');
+assert_seo(array_sum(array_map(static fn($g)=>array_sum(array_map(static fn($s)=>count($s[1]),$g[3])),$blueprint))===84,'Global navigation blueprint coverage');
 $globalNav=mrseo_global_nav_model();$globalLinks=[];$globalPending=0;
 foreach($globalNav as $group)foreach($group[3] as $section)foreach($section[1] as [$label,$slug,$url]){
  assert_seo($label!=='','Empty navigation label');
@@ -625,7 +625,7 @@ $expectedGlobalLinks=[];foreach($blueprint as $group)foreach($group[3] as $secti
 $actualGlobalLinks=array_map(static fn($url)=>trim(parse_url($url,PHP_URL_PATH),'/'),array_keys($globalLinks));
 sort($expectedGlobalLinks);sort($actualGlobalLinks);
 assert_seo($expectedGlobalLinks===$actualGlobalLinks,'Global navigation preview lost existing service URLs');
-assert_seo(count($globalLinks)===29&&$globalPending===54,'Exact approved navigation coverage');
+assert_seo(count($globalLinks)===30&&$globalPending===54,'Exact approved navigation coverage');
 ob_start();mrseo_render_global_nav_preview();$previewNav=ob_get_clean();
 assert_seo(substr_count($previewNav,'data-mgn-tab=')===5&&substr_count($previewNav,'data-mgn-panel=')===5,'Five interactive panels required');
 assert_seo(substr_count($previewNav,'data-planned-service=')===$globalPending,'Pending service markup');
