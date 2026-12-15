@@ -9,7 +9,7 @@
 if (!defined('ABSPATH')) exit;
 
 function mrseo_language_dropdown_destination($slug, $lang) {
-    if (in_array($lang, ['md', 'md-ru'], true)) return mrseo_i18n_exact_url($lang, mrseo_i18n_matching_slug(mrseo_locale(), $slug, $lang) ?? '');
+    if (in_array($lang, ['md'], true)) return mrseo_i18n_exact_url($lang, mrseo_i18n_matching_slug(mrseo_locale(), $slug, $lang) ?? '');
     $url = mrseo_native_service_route()
         ? mrseo_native_language_destination($slug, $lang) : mrseo_url($slug, $lang);
     if ($lang !== 'uk') return $url;
@@ -51,7 +51,6 @@ function mrseo_render_language_dropdown($slug = null, $current = null, $placemen
         'bg' => array('short' => 'BG', 'name' => 'Български'),
         'hr' => array('short' => 'HR', 'name' => 'Hrvatski'),
         'md' => array('short' => 'MD', 'name' => 'Română (Moldova)'),
-        'md-ru' => array('short' => 'MD RU', 'name' => 'Русский (Молдова)'),
     );
     if (!isset($languages[$current])) $current = 'uk';
 
@@ -77,7 +76,6 @@ function mrseo_render_language_dropdown($slug = null, $current = null, $placemen
         'bg' => 'Смяна на езика',
         'hr' => 'Promijeni jezik',
         'md' => 'Schimbă limba',
-        'md-ru' => 'Сменить язык',
     );
     $switch_label = $switch_labels[$current];
     $placement_class = $placement === 'footer' ? ' mrseo-language-dropdown--footer' : '';
@@ -92,7 +90,7 @@ function mrseo_render_language_dropdown($slug = null, $current = null, $placemen
     foreach ($languages as $lang => $label) {
         $is_current = $lang === $current;
         $url = mrseo_language_dropdown_destination($slug, $lang);
-        echo '<a href="' . esc_url($url) . '"' . ($is_current ? ' aria-current="page"' : '') . ' lang="' . esc_attr(in_array($lang, ['md', 'md-ru'], true) ? mrseo_md_markets()[$lang] : $lang) . '">';
+        echo '<a href="' . esc_url($url) . '"' . ($is_current ? ' aria-current="page"' : '') . ' lang="' . esc_attr(in_array($lang, ['md'], true) ? mrseo_md_markets()[$lang] : $lang) . '">';
         echo '<span class="mrseo-language-option-code">' . esc_html($label['short']) . '</span>';
         echo '<span class="mrseo-language-option-name">' . esc_html($label['name']) . '</span>';
         if ($is_current) echo '<span class="mrseo-language-selected" aria-hidden="true">✓</span>';
