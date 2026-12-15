@@ -6,7 +6,7 @@ const origin = process.env.MRSEO_TEST_ORIGIN;
 const site = new URL(origin);
 assert.equal(site.hostname, '127.0.0.1', 'Use an isolated loopback WordPress');
 const contactAdmin = '/wp-admin/admin-post.php';
-const languages = 'uk ru en pl de fr it es nl ro cs pt sv da fi hu sk el bg hr md md-ru'.split(' ');
+const languages = 'uk ru en pl de fr it es nl ro cs pt sv da fi hu sk el bg hr md'.split(' ');
 
 async function checkRobots(request, route, mode, closed, checkMeta = true) {
   const response = await request.get(origin + route, {
@@ -32,12 +32,19 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       await checkRobots(request, '/', mode, true);
     }
     for (const route of ['/', '/md/', '/md/seo/']) await checkRobots(request, route, 'approved', false);
-    for (const route of ['/md-ru/', '/fr/', '/?mrseo_design_preview=1', '/md/?utm_source=qa', '/?s=qa']) {
+    for (const route of ['/fr/', '/?mrseo_design_preview=1', '/md/?utm_source=qa', '/?s=qa']) {
       await checkRobots(request, route, 'approved', true);
     }
     for (const route of ['/premium-tech-preview/', '/orbit-lab/', '/no-such-launch-page/']) {
       await checkRobots(request, route, 'approved', true, false);
     }
+    for (const slug of ['', 'about', 'contact', 'portfolio', 'privacy', 'seo', 'website-design', 'online-shop-development']) {
+      const suffix = slug ? slug + '/' : '';
+      const retired = await request.get(origin + '/md-ru/' + suffix, {maxRedirects: 0});
+      assert.equal(retired.status(), 301, 'Retired ru-MD ' + suffix);
+      assert.equal(new URL(retired.headers().location, origin).pathname, '/md/' + suffix);
+    }
+    assert.equal((await request.get(origin + '/md-ru/nonexistent/', {maxRedirects: 0})).status(), 410);
     const robots = await request.get(origin + '/robots.txt');
     assert.equal(robots.status(), 200);
     assert.match(await robots.text(), /Allow: \/\n/);
@@ -45,10 +52,10 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
     const sitemap = await request.get(origin + '/mrseo-locales-sitemap.xml');
     assert.equal(sitemap.status(), 200);
     const urls = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-    assert.equal(urls.length, 989);
-    assert.equal(new Set(urls).size, 989);
+    assert.equal(urls.length, 981);
+    assert.equal(new Set(urls).size, 981);
     assert.ok(!urls.some(url => /premium-tech-preview|orbit-lab|mrseo_enquiry/.test(url)));
-    console.log('PASS indexing default, WordPress approval gates, staged locales, protected routes and 989 sitemap URLs');
+    console.log('PASS indexing default, WordPress approval gates, staged locales, protected routes and 981 sitemap URLs');
 
     const inspect = async (reset = false) => {
       const response = await request.post(origin + contactAdmin, {form: {action: 'mrseo_ci_enquiry_inspect', ...(reset ? {reset_rate: '1'} : {})}});
@@ -79,9 +86,9 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       }
       const endpoint = new URL(await form.getAttribute('action'), origin);
       assert.equal(endpoint.origin, origin);
-      if (language === 'md-ru') {
+      if (language === 'md') {
         const foreign = await request.post(endpoint.href, {
-          form: input, headers: {Origin: 'https://example.invalid', 'Sec-Fetch-Site': 'cross-site'},
+          form: input, headers: {Origin: 'https://example.invalid', 'Sec-Fetch-Site': 'cross-site', 'X-Mrseo-Ci-Turnstile': 'mock-all'},
           maxRedirects: 0,
         });
         assert.equal(new URL(foreign.headers().location).searchParams.get('message_status'), 'invalid');
@@ -115,9 +122,9 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       assert.equal(matches[0].details.Source, origin + route);
     }
     const saved = (await inspect()).slice(prior);
-    assert.equal(saved.length, 22);
+    assert.equal(saved.length, 21);
     const deliveries = await request.post(origin + contactAdmin, {form: {action: 'mrseo_ci_enquiry_inspect', routes_only: '1'}});
-    const routes = (await deliveries.json()).slice(-22);
+    const routes = (await deliveries.json()).slice(-21);
     for (const [position, language] of languages.entries()) {
       assert.ok(routes[position].subject.includes('[' + language.toUpperCase() + ']'));
       assert.deepEqual([].concat(routes[position].to), ['uk','ru','en'].includes(language)
@@ -153,7 +160,7 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
     const recovered = (await inspect()).find(record => record.id === first.id);
     assert.equal(recovered.mail, 'accepted');
     assert.deepEqual(recovered.attempts.map(attempt => attempt.result), ['wp_mail_false', 'accepted']);
-    console.log('PASS 22 real local forms with intercepted mail failures, private backup, duplicate suppression and source/UTM');
+    console.log('PASS 21 real local forms with intercepted mail failures, private backup, duplicate suppression and source/UTM');
   } finally {
     await browser.close();
   }
