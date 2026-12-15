@@ -14,6 +14,11 @@ const allLocales=['fr','it','es','nl','ro','cs','pt','sv','da','fi','hu','sk','e
 const headerLanguages=['uk','ru','en','pl','de',...allLocales,'ro-MD'].sort();
 const shard=process.env.MRSEO_LOCALE_SHARD===undefined?-1:Number(process.env.MRSEO_LOCALE_SHARD);
 const coreShard=shard===3;
+const coreViewport=process.env.MRSEO_CORE_VIEWPORT;
+const affectedPaths=JSON.parse(process.env.MRSEO_AFFECTED_ROUTES||'[]');
+if ((coreViewport || affectedPaths.length) && !coreShard) throw Error('Scoped checks require the core shard');
+if (coreViewport && !['desktop','wide','mobile','narrow'].includes(coreViewport)) throw Error('Unknown core viewport');
+if (affectedPaths.some(route=>!(/^(uk|ru)\/[a-z0-9-]+$/).test(route))) throw Error('Invalid service target');
 const locales=coreShard?['uk','ru','en','pl','de']:allLocales.filter((_,index)=>shard<0||index%3===shard);
 if(!Number.isInteger(shard)||shard>3)throw Error('Invalid locale shard');
 const quick=process.env.MRSEO_AUDIT_QUICK==='1';
@@ -880,7 +885,7 @@ async function audit(browser,viewport,lang,slug){
 }
 (async()=>{
  await fs.mkdir('shots',{recursive:true});
- if(coreShard){
+ if(coreShard&&!affectedPaths.length&&(!coreViewport||coreViewport==='desktop')){
   await assertUaInventory();
   // Retired pages are verified as deliberate HTTP 301 redirects, not treated as live landings.
   for(const [slug,target] of Object.entries(retiredUA)){
@@ -896,7 +901,18 @@ async function audit(browser,viewport,lang,slug){
  // Reset Chromium (including its software WebGL state) between locales/viewport
  // profiles. A single long-lived browser can accumulate GPU load over 165 views
  // and produce sporadic interaction timeouts unrelated to the actual page.
- for(const viewport of sizes){
+ const auditSizes=sizes.filter(size=>!coreViewport||size.name===coreViewport);
+ for(const viewport of auditSizes){
+  if(affectedPaths.length){
+   const browser=await chromium.launch(launchOptions);
+   try{
+    for(const route of affectedPaths){
+     const [lang,slug]=route.split('/');
+     await audit(browser,viewport,lang,slug);
+    }
+   }finally{await browser.close()}
+   continue;
+  }
   for(const lang of locales){
    const browser=await chromium.launch(launchOptions);
    try{
@@ -912,8 +928,8 @@ async function audit(browser,viewport,lang,slug){
  }
  // Standalone Horoshop services are intentionally not duplicated in the international inventory.
  // Smoke-test each real Ukrainian URL on desktop and mobile in isolated WordPress.
- if(coreShard){
-  for(const viewport of [{name:'wide',width:1440,height:900},{name:'mobile',width:390,height:844}]){
+ if(coreShard&&!affectedPaths.length){
+  for(const viewport of [{name:'wide',width:1440,height:900},{name:'mobile',width:390,height:844}].filter(size=>!coreViewport||size.name===coreViewport)){
    const browser=await chromium.launch(launchOptions);
    try{
     const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height}});
@@ -982,9 +998,9 @@ async function audit(browser,viewport,lang,slug){
  }
  // Seven new Ukrainian-only WebDev service routes: real WordPress URL, canonical,
  // structured original copy, unique art, responsive viewport and global noindex.
- if(coreShard){
+ if(coreShard&&!affectedPaths.length){
   const newDevSlugs=['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'];
-  for(const vp of [{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844},{name:'narrow',width:360,height:780}]){
+  for(const vp of [{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844},{name:'narrow',width:360,height:780}].filter(size=>!coreViewport||size.name===coreViewport)){
    const browser=await chromium.launch(launchOptions);
    try{
     const context=await browser.newContext({viewport:{width:vp.width,height:vp.height}});

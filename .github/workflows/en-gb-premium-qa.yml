@@ -2,18 +2,18 @@ name: British premium homepage QA
 on:
   pull_request:
     branches: [main, chatgpt/bg-demand-native-20261207]
-    paths:
-      - 'wp-content/themes/mrseo-tech/**'
-      - 'scripts/fixtures/ci-contact-mail.php'
-      - 'scripts/verify-en-gb-premium-home.cjs'
-      - '.github/workflows/en-gb-premium-qa.yml'
+
 permissions:
   contents: read
 concurrency:
   group: mrseo-en-gb-premium-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-scope.yml
   en-gb-home:
+    needs: scope
+    if: needs.scope.outputs.level == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     services:
@@ -40,9 +40,6 @@ jobs:
           extensions: mysqli, pdo_mysql, mbstring, intl, zip
           tools: none
           coverage: none
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Install isolated WordPress and activate this PR's theme
         run: |
           set -euo pipefail
@@ -84,10 +81,7 @@ jobs:
           done
           test -s /tmp/preview-fr.html
           grep -q 'pt-ua-home' /tmp/preview-fr.html
-      - name: Install Chromium and Playwright
-        run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+      - uses: ./.github/actions/setup-browser-qa
       - name: Compare approved UA Earth and all advertised UK service destinations
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080

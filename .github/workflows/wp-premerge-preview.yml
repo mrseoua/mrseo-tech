@@ -3,50 +3,39 @@ name: Pre-merge WordPress browser preview
 on:
   pull_request:
     branches: [main, chatgpt/bg-demand-native-20261207]
-    paths:
-      - 'wp-content/themes/mrseo-tech/**'
-      - 'scripts/verify-live-eu-responsive.cjs'
-      - 'scripts/verify-pl-browser.cjs'
-      - 'scripts/verify-it-browser.cjs'
-      - 'scripts/verify-es-browser.cjs'
-      - 'scripts/verify-nl-browser.cjs'
-      - 'docs/market-design/nl.md'
-      - 'scripts/verify-sv-browser.cjs'
-      - 'docs/market-design/sv.md'
-      - 'scripts/verify-da-browser.cjs'
-      - 'docs/market-design/da.md'
-      - 'scripts/verify-fi-browser.cjs'
-      - 'docs/market-design/fi.md'
-      - 'docs/market-design/cs.md'
-      - 'docs/market-design/pt.md'
-      - 'docs/market-design/ro.md'
-      - 'docs/market-design/el.md'
-      - 'docs/market-design/hu.md'
-      - 'docs/market-design/sk.md'
-      - 'docs/market-design/hr.md'
-      - 'docs/market-design/bg.md'
-      - 'docs/market-design/es.md'
-      - 'scripts/verify-native-market-browser.cjs'
-      - 'scripts/verify-signature-preview.cjs'
-      - 'docs/market-design/it.md'
-      - '.github/workflows/wp-premerge-preview.yml'
+  workflow_dispatch:
+    inputs:
+      benchmark:
+        description: Run an isolated timing comparison without changing production
+        type: choice
+        options: [full, demo, service]
+        default: full
+  workflow_call:
+    inputs:
+      benchmark:
+        type: string
+        default: 'full'
 
 permissions:
   contents: read
 
 concurrency:
-  group: mrseo-wp-preview-${{ github.event.pull_request.number }}
+  group: mrseo-wp-preview-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-scope.yml
+    with:
+      benchmark: ${{ inputs.benchmark || 'full' }}
   wp-browser-preview:
+    needs: scope
     runs-on: ubuntu-24.04
     # The core shard also covers the Ukrainian, Russian and UK regressions.
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
+      matrix: ${{ fromJSON(needs.scope.outputs.matrix) }}
     services:
       mysql:
         image: mysql:8.0
@@ -71,9 +60,6 @@ jobs:
           extensions: mysqli, pdo_mysql, mbstring, intl, zip
           tools: none
           coverage: none
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Install isolated WordPress and activate this PR's theme
         run: |
           set -euo pipefail
@@ -117,18 +103,53 @@ jobs:
           done
           test -s /tmp/preview-fr.html
           grep -q 'pt-ua-home' /tmp/preview-fr.html
-      - name: Install Chromium and Playwright
+      - uses: ./.github/actions/setup-browser-qa
+      - name: Verify isolated previews and compare public routes with the base theme
+        if: needs.scope.outputs.level == 'demo'
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+          set -euo pipefail
+          qa_dir=$(mktemp -d)
+          active_theme="$GITHUB_WORKSPACE/preview-wp/wp-content/themes/mrseo-tech"
+          git fetch --no-tags --depth=1 origin "$CI_BASE_SHA"
+          git archive FETCH_HEAD wp-content/themes/mrseo-tech | tar -xf - -C "$qa_dir"
+          mv "$active_theme" "$qa_dir/candidate"
+          restore_candidate() {
+            if [[ -d "$active_theme" ]]; then mv "$active_theme" "$qa_dir/baseline"; fi
+            mv "$qa_dir/candidate" "$active_theme"
+          }
+          trap restore_candidate EXIT
+          mv "$qa_dir/wp-content/themes/mrseo-tech" "$active_theme"
+          node scripts/capture-ci-public-snapshot.cjs "$qa_dir/base.json"
+          restore_candidate
+          trap - EXIT
+          node scripts/verify-signature-preview.cjs --all
+          node scripts/capture-ci-public-snapshot.cjs "$qa_dir/candidate.json"
+          diff -u "$qa_dir/base.json" "$qa_dir/candidate.json"
+      - name: Verify affected services and catalogue dependencies
+        if: needs.scope.outputs.level == 'service'
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+          MRSEO_LOCALE_SHARD: '3'
+          MRSEO_AFFECTED_ROUTES: ${{ needs.scope.outputs.routes }}
+        run: node scripts/verify-live-eu-responsive.cjs
+      - name: Verify core locale browser coverage
+        if: matrix.viewport != ''
+        env:
+          MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
+          MRSEO_LOCALE_SHARD: '3'
+          MRSEO_CORE_VIEWPORT: ${{ matrix.viewport }}
+        run: node scripts/verify-live-eu-responsive.cjs
       - name: Verify controlled indexing and failed mail recovery across 21 locales
-        if: matrix.shard == 0
+        if: needs.scope.outputs.level == 'full' && matrix.name == 'markets-0'
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_QA_ADMIN_PASSWORD: preview_ci_only
         run: node scripts/verify-production-launch.cjs
       - name: Upload full-page Signature preview screenshots
-        if: always() && matrix.shard == 0
+        if: always() && (matrix.name == 'markets-0' || matrix.name == 'demo')
         uses: actions/upload-artifact@v4
         with:
           name: ua-signature-preview
@@ -136,98 +157,117 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Verify 53 German pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-de-browser.cjs
       - name: Verify 54 French pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-fr-browser.cjs
       - name: Verify 56 Italian pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-it-browser.cjs
       - name: Verify 59 Spanish pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-es-browser.cjs
       - name: Verify 55 Dutch pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-nl-browser.cjs
       - name: Verify 50 Romanian pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-ro-browser.cjs
       - name: Verify 50 Czech pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-cs-browser.cjs
       - name: Verify 50 Portuguese pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-pt-browser.cjs
       - name: Verify 49 Swedish pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-sv-browser.cjs
       - name: Verify 50 Danish pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-da-browser.cjs
       - name: Verify 50 Finnish pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-fi-browser.cjs
       - name: Verify 50 Greek pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-el-browser.cjs
       - name: Verify 50 Hungarian pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-hu-browser.cjs
       - name: Verify 37 Slovak pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-sk-browser.cjs
       - name: Verify 35 Croatian pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-hr-browser.cjs
       - name: Verify 36 Bulgarian pages against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-bg-browser.cjs
       - name: Verify Romanian Moldova locale against Ukrainian WordPress references
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: |
           MRSEO_NATIVE_MARKET=md node scripts/verify-native-market-browser.cjs
-      - name: Browser smoke test the original 20 locales (isolated site, no public deployment)
+      - name: Browser smoke test the other locales (isolated site)
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == '' && matrix.shard < 3
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_AUDIT_QUICK: '1'
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
         run: node scripts/verify-live-eu-responsive.cjs
       - name: Compare all Polish pages with Ukrainian references at 360/390/1440
+        if: needs.scope.outputs.level == 'full' && matrix.viewport == ''
         env:
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
           MRSEO_LOCALE_SHARD: ${{ matrix.shard }}
@@ -236,7 +276,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: premerge-wp-preview-${{ matrix.shard }}
+          name: premerge-wp-preview-${{ matrix.name }}
           path: |
             shots/eu-*.jpg
             shots/eu-diagnostics.json

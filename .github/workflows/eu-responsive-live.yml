@@ -2,11 +2,6 @@ name: EU staged pages responsive browser audit
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/eu-responsive-live.yml'
-      - 'scripts/verify-live-eu-responsive.cjs'
   workflow_run:
     workflows:
       - Deploy WordPress theme
@@ -27,13 +22,7 @@ jobs:
     timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install browser
-        run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+      - uses: ./.github/actions/setup-browser-qa
       - name: Audit all six EU languages on desktop and mobile
         env:
           MRSEO_TEST_ORIGIN: https://mrseo.tech
