@@ -4,7 +4,8 @@ const { chromium } = require('playwright');
 
 const origin = process.env.MRSEO_TEST_ORIGIN || 'https://mrseo.tech';
 const isolated = new URL(origin).hostname === '127.0.0.1';
-const userAgent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
+const userAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
+const mobileUserAgent = 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36';
 const services = ['seo', 'google-ads', 'online-shop-development', 'website-design'];
 const retired = ['', 'about', 'contact', 'portfolio', 'privacy', 'seo', 'website-design', 'online-shop-development'];
 const paths = [...retired, 'google-ads'];
@@ -59,7 +60,7 @@ async function run() {
       assert.doesNotMatch(await response.text(), /hreflang=["']ru-MD|href=["'][^"']*\/md-ru\//i, path);
     }
     for (const width of [360, 390, 1440]) {
-      const view = await browser.newContext({userAgent, viewport:{width, height:900},
+      const view = await browser.newContext({userAgent: width < 950 ? mobileUserAgent : userAgent, viewport:{width, height:900},
         hasTouch:width < 950, isMobile:width < 950, reducedMotion:'reduce'});
       // Read-only verification, including a form inspection with zero submissions.
       await view.route('**/*', route => ['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort());

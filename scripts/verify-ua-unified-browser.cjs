@@ -36,6 +36,9 @@ const out=process.env.MRSEO_UA_QA_DIR||'shots/ua-unified';
 const urlFor=slug=>origin+'/'+(slug?slug+'/':'');
 const local=['127.0.0.1','localhost'].includes(new URL(origin).hostname);
 const expectOpen=process.env.MRSEO_EXPECT_INDEXING==='open';
+const browserUA=width=>width<=390
+ ? 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36'
+ : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let blocked=0;
 async function navigate(page,slug){
@@ -57,7 +60,7 @@ async function navigate(page,slug){
  const reports=[];
  try{
   const checkViewport=async viewport=>{
-   const ctx=await browser.newContext({viewport,reducedMotion:'reduce'});
+   const ctx=await browser.newContext({viewport,reducedMotion:'reduce',...(local?{}:{userAgent:browserUA(viewport.width)})});
    const page=await ctx.newPage();
    let runtime=[];page.on('pageerror',e=>runtime.push(String(e)));
    for(const slug of routes){
