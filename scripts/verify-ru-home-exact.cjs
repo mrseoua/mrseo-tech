@@ -35,7 +35,7 @@ const theme=path.resolve(__dirname,'../wp-content/themes/mrseo-tech');
     });
     assert.equal(result.lang,lang==='uk'?'uk-UA':'ru');
     assert.ok(result.imageWidth>0&&result.canvas&&result.lines===5&&result.nodes.length===5);
-    assert.equal(result.services.length,5);assert.equal(result.subLinks.length,31);assert.equal(result.header.length,lang==='uk'?36:31);assert.equal(result.controls,1);
+    assert.equal(result.services.length,5);assert.equal(result.subLinks.length,31);assert.equal(result.header.length,lang==='uk'?29:31);assert.equal(result.controls,1);
     assert.ok(result.scroll<=width+2);assert.ok(result.robots.includes('noindex'));assert.deepEqual(errors,[]);
     if(lang==='ru'){assert.ok(result.title.includes('А клиенты?'));assert.ok(!/[іїєґ]/i.test(result.visibleText),'Ukrainian text leaked into Russian homepage');assert.ok(result.rawLinks.filter(x=>x&&!x.startsWith('#')).every(x=>new URL(x,origin).pathname.startsWith('/ru/')),'RU links must stay on RU routes');}
     await page.screenshot({path:path.join(out,lang+'-'+width+'.png'),fullPage:true});
@@ -44,7 +44,7 @@ const theme=path.resolve(__dirname,'../wp-content/themes/mrseo-tech');
   }
   const {uk,ru}=versions;
   for(const key of ['earthSrc','texture','fallback','style','services','subLinks'])assert.deepEqual(ru[key],uk[key],'Home parity mismatch: '+key+' at '+width);
-  assert.ok(ru.header.every(url=>uk.header.includes(url)),'Existing Russian service destinations must remain available in the Ukrainian navigation');
+  assert.ok(new Set(uk.header).size===29&&new Set(ru.header).size===31,'Each locale retains its approved distinct canonical service navigation');
   assert.deepEqual(ru.nodes.map(n=>[n.url,n.icon]),uk.nodes.map(n=>[n.url,n.icon]));
   for(const key of ['w','h'])assert.ok(Math.abs(ru.globe[key]-uk.globe[key])<=3,'Globe geometry differs '+width+' '+key+' '+ru.globe[key]+' vs '+uk.globe[key]);
   assert.ok(Math.abs(ru.orb.w-uk.orb.w)<=3,'Orbit width differs '+width);

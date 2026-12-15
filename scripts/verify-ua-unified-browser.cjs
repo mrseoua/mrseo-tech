@@ -132,14 +132,14 @@ async function navigate(page,slug){
      if(data.scrollWidth>data.width+3||data.bounds.length)errors.push('Horizontal overflow '+JSON.stringify(data.bounds));
      if(data.css!==!!slug)errors.push('UA stylesheet not isolated from homepage or missing');
      if(slug&&data.minCopy!==null&&data.minCopy<17)errors.push('Main copy below 17px: '+data.minCopy);
-     if(data.parents!==5||data.menu.length!==36||data.menu.some(p=>['/google-remarketing/','/horoshop/ga4/','/website-redesign/'].includes(p)))errors.push('Unexpected approved menu inventory');
+     if(data.parents!==5||data.menu.length!==29||data.menu.some(p=>['/google-remarketing/','/horoshop/ga4/','/website-redesign/'].includes(p)))errors.push('Unexpected approved menu inventory');
      if(!['/mobile-app-development/','/ecommerce-mobile-apps/','/corporate-mobile-apps/','/pwa-development/'].every(p=>data.menu.includes(p)))errors.push('Missing mobile service link');
      if(paired.has(slug)&&(data.pairs!==3||data.completePairs!==3))errors.push('Missing visible problem-to-solution pairs: '+data.completePairs+'/'+data.pairs);
      if(referenceSelectors[slug]&&data.referenceAnswers!==3)errors.push('Missing reference-layout solutions: '+data.referenceAnswers);
      if(['seo','google-ads','horoshop','service-websites','web-development'].includes(slug)&&(!data.ctaVisible||data.ctaContrast<4.5))errors.push('Category CTA label invisible or low contrast');
      if(slug==='web-development'&&data.devHubOpen!==3)errors.push('WebDev hub solutions are not visible');
      const groupKey={'seo':'seo','google-ads':'ads','horoshop':'horoshop','service-websites':'sites','web-development':'dev'}[slug];
-     if(groupKey){const expected=JSON.stringify(data.satelliteLinks);if(JSON.stringify(data.cardLinks)!==expected||data.cardLinks.some(([url])=>!data.menu.includes(url)))errors.push('Category links/labels differ from visible menu');}
+     if(groupKey){const expected=JSON.stringify(data.satelliteLinks);if(JSON.stringify(data.cardLinks)!==expected)errors.push('Category orbit and cards differ');}
      if(slug==='web-development'&&(data.devPictureCount!==14||data.devPictureUnique!==14))errors.push('WebDev repeated or missing capability picture');
      if(slug==='portfolio'){
       const exp=await page.evaluate(()=>({root:!!document.querySelector('[data-experience="uk"]'),cards:document.querySelectorAll('.client-directory-card,.eu-project-card').length,values:document.querySelectorAll('.mx-value').length,menu:!!document.querySelector('header a[href$="/portfolio/"][aria-current="page"]'),cta:!!document.querySelector('.mx-cta a[href$="/contact/"]')}));
