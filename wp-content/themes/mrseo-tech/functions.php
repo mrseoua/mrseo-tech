@@ -478,6 +478,7 @@ add_filter('redirect_canonical',static function($url){return isset($GLOBALS['mrs
 function mrseo_private_concept_route() {
     return in_array(mrseo_slug(), array('orbit-lab', 'orbit-light'), true)
         || (function_exists('mrseo_premium_tech_preview_request') && mrseo_premium_tech_preview_request())
+        || mrseo_signature_preview_request()
         || (bool) get_query_var('mrseo_design_preview');
 }
 
@@ -564,10 +565,77 @@ add_action('init', static function () {
  }
 }, 12);
 add_filter('query_vars',static function($vars){$vars[]='mrseo_design_preview';return $vars;},20);
-// Keep the exact unindexed SEO design review URL on its own query variant.
+// Independent review URL: no reliance on query-string cache handling.
+function mrseo_signature_preview_request(){
+ return trim((string)parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH),'/')==='seo-signature-preview';
+}
+add_action('init',static function(){
+ add_rewrite_rule('^seo-signature-preview/?
+add_filter('pre_handle_404',static function($pre){return mrseo_premium_tech_preview_request()?true:$pre;},120);
+add_filter('redirect_canonical',static function($url){return mrseo_premium_tech_preview_request()?false:$url;},120);
+add_filter('template_include',static function($template){
+ return mrseo_premium_tech_preview_request()
+  ?get_template_directory().'/premium-tech-preview.php':$template;
+},120);
+add_filter('pre_get_document_title',static function($title){
+ return mrseo_premium_tech_preview_request()
+  ?'Premium Tech — SEO Design Preview | MrSeo.tech':$title;
+},120);
+
+// Late, UA-only consistency layer. Never load on the homepage or private concept routes.
+function mrseo_ua_unified_style_enabled(){
+ return mrseo_locale()==='uk' && !in_array(mrseo_slug(),array('','orbit-lab','orbit-light'),true) && !is_404();
+}
+add_action('wp_enqueue_scripts',static function(){
+ if(!mrseo_ua_unified_style_enabled())return;
+ wp_enqueue_style('mrseo-ua-unified-style',get_template_directory_uri().'/assets/ua-unified-style.css',array('mrseo-style'),'2.1.0');
+},999);
+
+require_once get_template_directory().'/inc/ua-service-sequence-v2.php';
+
+/** UA phone-only readability layer. The approved /seo/ pilot remains its own stylesheet. */
+add_action('wp_enqueue_scripts',static function(){
+ if(mrseo_locale()!=='uk'||is_404())return;
+ $entry=mrseo_i18n_current_entry();
+ $slug=$entry['slug']??null;
+ if($slug===null||$slug==='seo'||isset(mrseo_ua_retired_services()[$slug]))return;
+ $hs_key=function_exists('mrseo_hs_key')?mrseo_hs_key():null;
+ $dev=function_exists('mrseo_ua_dev_new_page')?mrseo_ua_dev_new_page($slug):null;
+ if(!isset(mrseo_ua_semantic_map()[$slug])&&!$hs_key&&!$dev)return;
+ wp_enqueue_style('mrseo-ua-mobile-compact',get_template_directory_uri().'/assets/ua-mobile-compact.css',array('mrseo-style'),'1.0.4','(max-width: 680px)');
+ wp_enqueue_script('mrseo-ua-mobile-compact',get_template_directory_uri().'/assets/ua-mobile-compact.js',array(),'1.0.0',true);
+},1200);
+,'index.php?mrseo_design_preview=signature','top');
+},13);
+add_action('init',static function(){
+ if(get_option('mrseo_signature_preview_rewrite_v1')!=='ready'){
+  flush_rewrite_rules(false);
+  update_option('mrseo_signature_preview_rewrite_v1','ready',false);
+ }
+},99);
+add_filter('pre_handle_404',static function($pre){
+ if(!mrseo_signature_preview_request())return $pre;
+ global $wp_query;
+ if($wp_query)$wp_query->is_404=false;
+ status_header(200);
+ return true;
+},PHP_INT_MAX);
 add_filter('redirect_canonical',static function($url){
- return ($_SERVER['REQUEST_URI']??'')==='/seo/?mrseo_design_preview=signature'?false:$url;
-},140);
+ return mrseo_signature_preview_request()?false:$url;
+},PHP_INT_MAX);
+add_action('template_redirect',static function(){
+ if(!mrseo_signature_preview_request())return;
+ if(!defined('DONOTCACHEPAGE'))define('DONOTCACHEPAGE',true);
+ nocache_headers();
+ status_header(200);
+ header('X-Robots-Tag: noindex, nofollow',true);
+},-1000);
+add_filter('template_include',static function($template){
+ return mrseo_signature_preview_request()?get_template_directory().'/inc/signature-seo-preview.php':$template;
+},PHP_INT_MAX);
+add_filter('pre_get_document_title',static function($title){
+ return mrseo_signature_preview_request()?'Комплексне SEO — Signature Preview | MrSeo.tech':$title;
+},PHP_INT_MAX);
 add_filter('pre_handle_404',static function($pre){return mrseo_premium_tech_preview_request()?true:$pre;},120);
 add_filter('redirect_canonical',static function($url){return mrseo_premium_tech_preview_request()?false:$url;},120);
 add_filter('template_include',static function($template){
