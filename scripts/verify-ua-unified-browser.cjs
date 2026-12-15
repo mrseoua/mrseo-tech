@@ -132,7 +132,7 @@ async function navigate(page,slug){
      if(data.scrollWidth>data.width+3||data.bounds.length)errors.push('Horizontal overflow '+JSON.stringify(data.bounds));
      if(data.css!==!!slug)errors.push('UA stylesheet not isolated from homepage or missing');
      if(slug&&data.minCopy!==null&&data.minCopy<17)errors.push('Main copy below 17px: '+data.minCopy);
-     if(data.parents!==5||data.menu.length!==29||data.menu.some(p=>['/google-remarketing/','/horoshop/ga4/','/website-redesign/'].includes(p)))errors.push('Unexpected approved menu inventory');
+     if(data.parents!==5||data.menu.length!==30||data.menu.some(p=>['/google-remarketing/','/horoshop/ga4/','/website-redesign/'].includes(p)))errors.push('Unexpected approved menu inventory');
      if(!['/mobile-app-development/','/ecommerce-mobile-apps/','/corporate-mobile-apps/','/pwa-development/'].every(p=>data.menu.includes(p)))errors.push('Missing mobile service link');
      if(paired.has(slug)&&(data.pairs!==3||data.completePairs!==3))errors.push('Missing visible problem-to-solution pairs: '+data.completePairs+'/'+data.pairs);
      if(referenceSelectors[slug]&&data.referenceAnswers!==3)errors.push('Missing reference-layout solutions: '+data.referenceAnswers);

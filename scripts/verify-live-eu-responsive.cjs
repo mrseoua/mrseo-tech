@@ -466,7 +466,7 @@ async function audit(browser,viewport,lang,slug){
        !commercial.animations||JSON.stringify(commercial.families)!==JSON.stringify(premiumCommercialFamilies[slug])||commercial.tabs!==3||commercial.pause!==2||
        commercial.problems!==3||commercial.delivery!==3||commercial.faq!==(commercialTwoFaq.includes(slug)?2:3)||commercial.plan!==(hasPlan?3:0)||!commercial.result||!commercial.final||commercial.oldRelated!==0)
       item.errors.push('UA commercial premium content or visual regression: '+JSON.stringify(commercial));
-    if(c.serviceMenuItems!==(lang==='uk'?29:31)||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone)
+    if(c.serviceMenuItems!==(lang==='uk'?30:31)||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone)
       item.errors.push('UA commercial full navigation/contacts missing');
     if(['google-search-ads','performance-max','google-shopping','local-google-ads','google-remarketing'].includes(slug)){
       const adDesign=await page.evaluate(()=>{const p=document.querySelector('.puc-ads-campaign');const art=[...p?.querySelectorAll('svg.puc-motion')||[]];return {layout:p?.dataset.adsLayout,brief:p?.querySelectorAll('.ads-brief>div').length||0,fixes:p?.querySelectorAll('.ads-problem-fix p').length||0,work:!!p?.querySelector('.ads-work-board'),result:!!p?.querySelector('.ads-result'),root:!!p,css:!!document.querySelector('link[href*="premium-ads-campaign.css"]'),count:art.length,allNew:art.every(s=>s.dataset.mrseoAdsArt==='premium-v1'),overflow:document.documentElement.scrollWidth>innerWidth+4}});
@@ -501,7 +501,7 @@ async function audit(browser,viewport,lang,slug){
   if(editorialTarget&&!['portfolio','horoshop'].includes(slug)){
     if(ed.route!==slug||!ed.css||JSON.stringify(ed.families)!==JSON.stringify(premiumEditorialFamilies[slug])||!ed.geometry||!ed.animations||ed.pause!==(slug==='privacy'?0:1)||(slug==='privacy'&&!ed.privacy)||(slug==='contact'&&!ed.contactForm)||(slug==='horoshop'&&ed.partner!==2)||(slug==='about'&&ed.experience!=='10')||(slug==='portfolio'&&ed.portfolioCards<5))
       item.errors.push('UA editorial native content or motion missing: '+JSON.stringify(ed));
-    if(c.serviceMenuItems!==(lang==='uk'?29:31)||!c.uaPremiumHeaderPhone)item.errors.push('UA editorial menu/contacts missing');
+    if(c.serviceMenuItems!==(lang==='uk'?30:31)||!c.uaPremiumHeaderPhone)item.errors.push('UA editorial menu/contacts missing');
     if(slug!=='privacy'&&ed.pause===1&&ed.families.length){
       const svg=page.locator('svg.pue-motion').last(),pause=page.locator('.pue-pause');
       await svg.scrollIntoViewIfNeeded();
@@ -540,7 +540,7 @@ async function audit(browser,viewport,lang,slug){
        !cluster.animations||JSON.stringify(cluster.families)!==JSON.stringify(families)||cluster.tabs!==3||cluster.pause!==1||
        cluster.problems!==3||cluster.delivery!==3||cluster.faq!==5||!cluster.result||!cluster.final||cluster.lab!==0||cluster.audit!==0||cluster.proof)
        item.errors.push('UA premium SEO cluster missing content or scene: '+JSON.stringify(cluster));
-    if(c.serviceMenuItems!==(lang==='uk'?29:31)||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone)
+    if(c.serviceMenuItems!==(lang==='uk'?30:31)||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||!c.uaPremiumHeaderPhone)
        item.errors.push('SEO cluster native menu/contacts incomplete');
     {
       const ref=await page.evaluate(()=>{const root=document.querySelector('.psc-page[data-service-reference="v1"]');if(!root)return null;return {h1:root.querySelectorAll('h1').length,answers:root.querySelectorAll('.local-ref-answer').length,staticArt:root.querySelectorAll('.local-ref-mini svg.local-reference-static').length,staticMotion:root.querySelectorAll('.local-ref-mini animate,.local-ref-mini animateMotion,.local-ref-mini animateTransform').length,work:root.querySelectorAll('.local-ref-work-card').length,terms:!!root.querySelector('.local-ref-terms'),cta:!!root.querySelector('.local-ref-final-action a[href$="/contact/"]'),font:parseFloat(getComputedStyle(root.querySelector('.local-ref-answer p')).fontSize),overflow:document.documentElement.scrollWidth>innerWidth+4}});
@@ -590,7 +590,7 @@ async function audit(browser,viewport,lang,slug){
   if(c.internalWidth>c.clientWidth+4)item.errors.push('Horizontal overflow '+c.internalWidth+' > '+c.clientWidth);
   if(c.retiredMenuLink||JSON.stringify(c.menuLanguages)!==JSON.stringify(headerLanguages))item.errors.push('Header language options '+c.menuLanguages.join(', '));
   if(lang!=='uk'&&/Написати|Зателефонувати/.test(c.contactBarText))item.errors.push('Ukrainian contact controls leaked into '+lang+' locale');
-  if(c.serviceMenuItems<(lang==='uk'?29:(['ru','en'].includes(lang)?25:4)))
+  if(c.serviceMenuItems<(lang==='uk'?30:(['ru','en'].includes(lang)?25:4)))
     item.errors.push('Shared mega menu has too few real working links: '+c.serviceMenuItems);
   if(lang==='uk'&&uaNewSlugs.includes(slug)&&!clusterTarget&&!commercialTarget){
     const u=c.uaNewPages;
@@ -675,7 +675,7 @@ async function audit(browser,viewport,lang,slug){
   if(slug!==''&&!coreShard&&!['fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'].includes(lang)&&slug!=='privacy'&&!c.legacyEuStylesheet)item.errors.push('EU interior page styling missing');
   if(slug===''&&!['uk','ru','en','pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'].includes(lang)&&!c.clientBand)item.errors.push('Homepage public client band missing');
   if(['uk','ru','en'].includes(lang)&&slug===''){
-    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==(lang==='en'?39:31)||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==(lang==='en'?39:lang==='uk'?29:31)||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
+    if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicLinks!==(lang==='en'?39:31)||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||!c.uaCinematicButtons||!c.uaCinematicReference||c.uaPremiumMenuGroups!==5||c.uaPremiumMenuParents!==5||c.serviceMenuItems!==(lang==='en'?39:lang==='uk'?30:31)||!c.uaPremiumHeaderPhone||c.uaPremiumMenuFont<15||!c.orbitStaticTexture||!c.sharedHomepageVisual||!c.uaPremiumControls||!c.uaPremiumResolution)
       item.errors.push('Approved UA Premium home regression: '+JSON.stringify(c));
   }else if(['pl','de','fr','it','es','nl','sv','da','fi','cs','pt','ro','el','hu','sk','hr','bg'].includes(lang)&&slug===''){
     if(c.clientBand||!c.uaPremiumHome||!c.uaPremiumStyles||!c.uaCinematic||c.uaCinematicVisuals!==5||!c.uaCinematicScripts||c.serviceMenuItems!==(({de:43,fr:44,it:46,es:49,nl:45,sv:39,da:40,fi:40,cs:40,pt:40,ro:40,el:40,hu:40,sk:27,hr:25,bg:26,pl:29}[lang]))||
@@ -815,7 +815,7 @@ async function audit(browser,viewport,lang,slug){
      const planned=[...root?.querySelectorAll('a[data-planned-service]')||[]];
      return {groups:[...root?.querySelectorAll('[data-mgn-tab]')||[]].map(a=>a.dataset.mgnTab),canonical,planned:planned.length,validPlanned:planned.every(a=>new URL(a.href).origin===location.origin&&new URL(a.href).pathname==='/contact/'),sections:root?.querySelectorAll('[data-mgn-panel]').length,oldMenu:!!document.querySelector('.mrseo-simple-nav--direct')};
    });
-   if(JSON.stringify(nav.groups)!==JSON.stringify(['seo','ads','commerce','sites','dev'])||nav.canonical.length!==29||new Set(nav.canonical).size!==29||!nav.validPlanned||nav.planned!==54||nav.sections!==5||nav.oldMenu||!['/mobile-app-development/','/ecommerce-mobile-apps/','/corporate-mobile-apps/','/pwa-development/'].every(url=>nav.canonical.includes(url)))item.errors.push('UA global navigation '+JSON.stringify(nav));
+   if(JSON.stringify(nav.groups)!==JSON.stringify(['seo','ads','commerce','sites','dev'])||nav.canonical.length!==30||new Set(nav.canonical).size!==30||!nav.validPlanned||nav.planned!==54||nav.sections!==5||nav.oldMenu||!['/mobile-app-development/','/ecommerce-mobile-apps/','/corporate-mobile-apps/','/pwa-development/'].every(url=>nav.canonical.includes(url)))item.errors.push('UA global navigation '+JSON.stringify(nav));
   }
   if(lang==='uk'&&slug===''&&viewport.name==='wide'){
    const trigger=page.locator('.mrseo-ua-mega-header .services-menu-toggle');
@@ -847,7 +847,7 @@ async function audit(browser,viewport,lang,slug){
     const panel=page.locator('.mrseo-ua-mega-header .nav-submenu');
     if(!await panel.isVisible()||await services.getAttribute('aria-expanded')!=='true')item.errors.push('Native mobile catalogue cannot open');
     const box=await panel.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,vw:innerWidth,links:el.querySelectorAll('a.mrseo-catalog-link,a.mgn-canonical').length}});
-    if(box.left<-3||box.right>box.vw+3||box.width<200||box.links!==(({de:43,fr:44,it:46,es:49,nl:45,sv:39,da:40,fi:40,cs:40,pt:40,ro:40,el:40,hu:40,sk:27,hr:25,bg:26,pl:29,uk:29}[lang])))item.errors.push('Native mobile catalogue geometry '+JSON.stringify(box));
+    if(box.left<-3||box.right>box.vw+3||box.width<200||box.links!==(({de:43,fr:44,it:46,es:49,nl:45,sv:39,da:40,fi:40,cs:40,pt:40,ro:40,el:40,hu:40,sk:27,hr:25,bg:26,pl:29,uk:30}[lang])))item.errors.push('Native mobile catalogue geometry '+JSON.stringify(box));
    }else{
     const services=page.locator('header.site-header .services-menu-toggle');
     item.stage='open service menu';await services.click({timeout:4000});
