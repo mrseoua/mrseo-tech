@@ -629,8 +629,8 @@ assert_seo($globalPending>0,'Missing new service planning status');
 ob_start();mrseo_render_global_nav_preview();$previewNav=ob_get_clean();
 assert_seo(substr_count($previewNav,'data-mgn-tab=')===5&&substr_count($previewNav,'data-mgn-panel=')===5,'Five interactive panels required');
 assert_seo(substr_count($previewNav,'data-planned-service=')===$globalPending,'Pending service markup');
-assert_seo(!preg_match('/href="[^"]*(?:md-ru|opencart-development)\\//',$previewNav),'Noncanonical preview URL');
-echo "Global navigation preview PASS: ".count($globalLinks)." live service URLs, ".$globalPending." pending landing pages, five directions.\\n";
+assert_seo(!preg_match('~href="[^"]*(?:md-ru|opencart-development)/~',$previewNav),'Noncanonical preview URL');
+echo "Global navigation preview PASS: ".count($globalLinks)." live service URLs, ".$globalPending." pending landing pages, five directions.\n";
 
 foreach(array('orbit-lab','orbit-light','premium-tech-preview') as $preview){
  $_SERVER['REQUEST_URI']='/'.$preview.'/';
