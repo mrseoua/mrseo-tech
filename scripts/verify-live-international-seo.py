@@ -18,7 +18,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 989
+EXPECTED_PAGES = 981
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
       "x": "http://www.w3.org/1999/xhtml"}
@@ -867,7 +867,9 @@ if __name__ == "__main__":
             fail(f"Missing Croatian canonical: {slug}")
 
     md_core = {'', 'about', 'contact', 'portfolio', 'privacy', 'seo', 'website-design', 'online-shop-development'}
-    for market, code, slugs in (('md', 'ro-MD', md_core | {'google-ads'}), ('md-ru', 'ru-MD', md_core)):
+    if any('/md-ru/' in loc or 'ru-MD' in alternates for loc, alternates in sitemap.items()):
+        fail('Retired ru-MD remains in sitemap')
+    for market, code, slugs in (('md', 'ro-MD', md_core | {'google-ads'}),):
         expected = {f"{HOST}/{market}/" + (slug + "/" if slug else "") for slug in slugs}
         if {loc for loc in sitemap if loc.startswith(f"{HOST}/{market}/")} != expected:
             fail(f"Incorrect Moldovan {market} sitemap coverage")
