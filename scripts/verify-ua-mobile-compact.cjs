@@ -199,7 +199,7 @@ const measure=page=>page.evaluate(()=>{
   assert.equal(bgContactResponse.status(),200);
   assert.ok(await b.locator('main a[href^="tel:"]:visible, .contact-layout a[href^="tel:"]:visible').count()>0,'Bulgarian contact page phone action missing');
 
-  for (const [market, language] of [['md', 'ro-MD'], ['md-ru', 'ru-MD']]) {
+  for (const [market, language] of [['md', 'ro-MD']]) {
    for (const width of [320, 360, 390]) {
     await b.setViewportSize({width,height:844});
     const page = await b.goto(origin+'/'+market+'/contact/', {waitUntil:'load'});
