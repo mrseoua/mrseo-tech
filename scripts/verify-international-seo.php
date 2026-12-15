@@ -42,6 +42,7 @@ function sanitize_title($value) {
 function esc_attr($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
+function esc_html($value) { return esc_attr($value); }
 function esc_url($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
