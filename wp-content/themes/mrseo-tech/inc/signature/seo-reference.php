@@ -16,7 +16,9 @@ $steps = [
     ['Результат і розвиток', 'Відстежуємо трафік і звернення та коригуємо план робіт.'],
 ];
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mrseo-signature-seo-reference', get_template_directory_uri() . '/assets/signature-seo/reference.css', ['mrseo-style'], '1.0.0');
+    $assets = get_template_directory_uri() . '/assets/signature-seo/';
+    wp_enqueue_style('mrseo-signature-seo-reference', $assets . 'reference.css', ['mrseo-style'], '1.1.0');
+    wp_enqueue_script('mrseo-signature-seo-metrics', $assets . 'metrics.js', [], '1.0.0', true);
 }, 1300);
 
 get_header();
@@ -34,8 +36,7 @@ get_header();
         <?php require __DIR__ . '/seo-reference-screen.php'; ?>
     </section>
 
-    <div class="signature-seo-landscape">
-        <img class="signature-seo-mountains" src="<?php echo esc_url($assets . 'mountains.webp'); ?>" alt="" width="1536" height="276" decoding="async" loading="lazy">
+    <div class="signature-seo-content">
         <section class="signature-seo-approach signature-seo-wrap" aria-labelledby="signature-seo-approach">
             <div class="signature-seo-section-heading">
                 <p>Наш підхід</p>
@@ -43,7 +44,7 @@ get_header();
             </div>
             <?php foreach ($approach as [$icon, $title, $description]): ?>
                 <article class="signature-seo-card">
-                    <img src="<?php echo esc_url($assets . $icon . '.webp'); ?>" alt="" width="320" height="180" decoding="async" loading="lazy">
+                    <img src="<?php echo esc_url($assets . $icon . '-alpha.webp'); ?>" alt="" width="320" height="180" decoding="async" loading="lazy">
                     <h3><?php echo esc_html($title); ?></h3>
                     <p><?php echo esc_html($description); ?></p>
                 </article>
