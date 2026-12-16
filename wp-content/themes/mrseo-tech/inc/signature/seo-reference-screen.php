@@ -14,7 +14,7 @@ $trend = 'M 5 197 C 63 172 68 160 109 164 S 168 138 196 113 S 227 134 256 124 S 
             srcset="<?php echo esc_url($assets . 'laptop-768.webp'); ?> 768w, <?php echo esc_url($assets . 'laptop.webp'); ?> 1536w"
             sizes="(max-width: 950px) 100vw, (max-width: 1818px) 66vw, 1200px"
             alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
-        <svg class="signature-seo-projection" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <svg class="signature-seo-projection" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
             <foreignObject x="0" y="0" width="1536" height="1024">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="signature-seo-dashboard">
                     <div class="signature-seo-dashboard-header">

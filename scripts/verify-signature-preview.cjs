@@ -46,6 +46,21 @@ async function verifySeoReference(page, width) {
     const figure = document.querySelector('.signature-seo-figure').getBoundingClientRect();
     const dashboard = document.querySelector('.signature-seo-dashboard').getBoundingClientRect();
     const image = document.querySelector('.signature-seo-stage > img');
+    const photo = image.getBoundingClientRect();
+    const projection = document.querySelector('.signature-seo-projection');
+    const overlay = projection.getBoundingClientRect();
+    const matrix = projection.getScreenCTM();
+    // Screen corners measured in the unscaled photograph.
+    const corners = [[633, 173], [1444, 105], [1344, 756], [513, 751]]
+      .map(([x, y]) => new DOMPoint(x, y).matrixTransform(matrix));
+    const screenError = Math.max(
+      Math.abs(dashboard.left - Math.min(...corners.map(point => point.x))),
+      Math.abs(dashboard.top - Math.min(...corners.map(point => point.y))),
+      Math.abs(dashboard.right - Math.max(...corners.map(point => point.x))),
+      Math.abs(dashboard.bottom - Math.max(...corners.map(point => point.y))),
+    );
+    const cards = [...document.querySelectorAll('.signature-seo-card')];
+    const steps = [...document.querySelectorAll('.signature-seo-steps li')];
     const resource = performance.getEntriesByName(image.currentSrc).at(-1);
     return {
       ...window.signatureVitals,
@@ -53,12 +68,47 @@ async function verifySeoReference(page, width) {
       dashboardInside: dashboard.width > 120 && dashboard.height > 100 &&
         dashboard.top >= figure.top && dashboard.left >= figure.left &&
         dashboard.right <= figure.right && dashboard.bottom <= figure.bottom,
+      photoRatioError: Math.abs(photo.width - photo.height * 1.5),
+      overlayError: Math.max(...['left', 'top', 'right', 'bottom'].map(edge => Math.abs(photo[edge] - overlay[edge]))),
+      scaleError: Math.abs(matrix.a - matrix.d),
+      screenError,
+      columnError: Math.max(...cards.map((card, index) =>
+        Math.abs(card.getBoundingClientRect().left - steps[index].getBoundingClientRect().left))),
+      readableDesktopCopy: [...cards, ...steps].every(element => {
+        const style = getComputedStyle(element.querySelector('p'));
+        const size = parseFloat(style.fontSize);
+        const spacing = parseFloat(style.lineHeight) / size;
+        return size >= 16 && size <= 17 && spacing >= 1.45 && spacing <= 1.55;
+      }),
       heroBytes: resource?.encodedBodySize ?? 0,
     };
   });
   assert.ok(initial.overflow <= 2 && initial.dashboardInside, JSON.stringify({width, ...initial}));
   assert.ok(initial.cls <= .1 && initial.heroBytes > 0 && initial.heroBytes <= 120000, JSON.stringify({width, ...initial}));
+  assert.ok(initial.photoRatioError <= 1 && initial.overlayError <= 1 && initial.scaleError < 0.001 &&
+    initial.screenError <= 2, JSON.stringify({width, ...initial}));
+  if (width > 950) assert.ok(initial.columnError <= 1 && initial.readableDesktopCopy, JSON.stringify({width, ...initial}));
   console.log('Signature SEO browser metrics ' + width + 'px ' + JSON.stringify(initial));
+
+  if (width === 1440) {
+    const transparentIcons = await page.locator('.signature-seo-card img').evaluateAll(async icons =>
+      Promise.all(icons.map(async image => {
+        image.loading = 'eager';
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext('2d');
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        const alpha = [0, 0, 0];
+        for (let index = 3; index < pixels.length; index += 4) {
+          alpha[pixels[index] === 0 ? 0 : pixels[index] === 255 ? 2 : 1]++;
+        }
+        return pixels[3] === 0 && alpha.every(total => total > 0);
+      })));
+    assert.deepEqual(transparentIcons, [true, true, true, true]);
+  }
 
   const line = figure.locator('.signature-seo-chart-line');
   assert.equal(await line.evaluate(node => getComputedStyle(node).animationName), 'none');
@@ -84,6 +134,29 @@ async function verifySeoReference(page, width) {
   assert.equal(await icon.evaluate(node => getComputedStyle(node).transitionDuration), '0s');
 }
 
+async function verifySeoCountUp(context, url) {
+  const page = await context.newPage({viewport: {width: 1440, height: 900}});
+  try {
+    const start = new Date('2026-01-01T00:00:00Z');
+    await page.clock.install({time: start});
+    await page.clock.pauseAt(new Date(start.getTime() + 60_000));
+    await page.emulateMedia({reducedMotion: 'no-preference'});
+    await page.goto(url, {waitUntil: 'load'});
+    const counters = page.locator('.signature-seo-value');
+    const numbers = async () => (await counters.allTextContents()).map(Number.parseFloat);
+    const targets = [68, 42, 61, 47];
+    assert.deepEqual(await numbers(), [0, 0, 0, 0]);
+    await page.clock.runFor(600);
+    assert.ok((await numbers()).every((value, index) => value > 0 && value < targets[index]));
+    await page.clock.runFor(400);
+    assert.ok((await numbers()).every((value, index) => value < targets[index]));
+    await page.clock.runFor(350);
+    assert.deepEqual(await numbers(), targets);
+    console.log('PASS Signature SEO count-up timing and final values');
+  } finally {
+    await page.close();
+  }
+}
 
 async function verifySignaturePreview(browser, origin, output = 'shots', variant = 'seo') {
   const reference = variant === 'seo';
@@ -203,6 +276,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
       }
     }
 
+    if (reference) await verifySeoCountUp(context, preview.href);
     assert.ok(links.has(new URL('/contact/', origin).href));
     for (const href of links) {
       const response = await context.request.get(href, {maxRedirects: 0});

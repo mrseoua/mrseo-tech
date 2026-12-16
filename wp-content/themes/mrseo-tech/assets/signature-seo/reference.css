@@ -2,8 +2,9 @@
     --signature-red: #a84432;
     --signature-ink: #201d1d;
     --signature-copy: #363131;
-    --signature-paper: #fbf3ed;
-    --signature-rule: #bf9e8d;
+    --signature-paper: var(--bg, #f7f5f0);
+    --signature-rule: #c9c1b1;
+    --signature-grid-gap: clamp(14px, 1.2vw, 20px);
     color: var(--signature-ink);
     background: var(--signature-paper);
     text-align: start;
@@ -34,12 +35,12 @@
     position: relative;
     isolation: isolate;
     overflow: clip;
-    background: linear-gradient(126deg, #f3e6de 3%, #fbf3ee 36%, #eee0d5 100%);
+    background: linear-gradient(126deg, #eeebe3 3%, #faf8f2 40%, #ede8dc 100%);
 }
 .signature-seo-hero-inner {
     display: flex;
     align-items: center;
-    min-height: clamp(430px, 33.2vw, 520px);
+    min-height: clamp(468px, 38vw, 680px);
 }
 .signature-seo-copy {
     position: relative;
@@ -52,7 +53,7 @@
     align-items: center;
     gap: 15px;
     padding-inline-end: 15px;
-    background: linear-gradient(90deg, #f1d6c5, #f0ded2);
+    background: #ebe5d9;
     border-radius: 100px;
     color: #211d1d;
     font-weight: 760;
@@ -111,18 +112,23 @@
 }
 .signature-seo-stage {
     position: absolute;
-    inset: 0;
+    inset: 50% 0 auto;
+    aspect-ratio: 3 / 2;
+    transform: translateY(-47%);
     mask-image: linear-gradient(90deg, transparent, #000 15%);
 }
-.signature-seo-stage > img,
-.signature-seo-projection {
+.signature-seo-stage > img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    filter: saturate(.76);
 }
 .signature-seo-projection {
     position: absolute;
     inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 .signature-seo-figure figcaption {
     position: absolute;
@@ -132,36 +138,24 @@
     padding: 5px 9px;
     border: 1px solid #fff8ee;
     border-radius: 6px;
-    background: #fff5ebeb;
+    background: #fffdf4ef;
     color: #442b20;
     font-size: 11px;
     line-height: 1.25;
 }
 
-.signature-seo-landscape {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: linear-gradient(167deg, #fcf4ee, #f7eae0);
-}
-.signature-seo-mountains {
-    position: absolute;
-    width: min(100%, 1600px);
-    height: auto;
-    bottom: -36px;
-    right: 0;
-    z-index: -1;
-    mask-image: linear-gradient(to bottom, transparent, #000 86%);
+.signature-seo-content {
+    background: #f1eee6;
 }
 .signature-seo-approach,
 .signature-seo-process {
     display: grid;
+    grid-template-columns: minmax(0,1.08fr) repeat(4,minmax(0,1fr));
     align-items: start;
+    gap: var(--signature-grid-gap);
 }
 .signature-seo-approach {
-    grid-template-columns: minmax(0,.83fr) repeat(4, minmax(0,1fr));
-    gap: 13px;
-    padding-block: 38px 55px;
+    padding-block: 38px 49px;
 }
 .signature-seo-section-heading > p:first-child,
 .signature-seo .signature-seo-kicker {
@@ -173,10 +167,12 @@
 }
 .signature-seo-section-heading > h2 {
     margin-top: 10px;
-    font-size: clamp(28px, 2.25vw, 38px);
+    font-size: clamp(24px, 1.92vw, 32px);
     max-width: 620px;
+    text-wrap: balance;
 }
-.signature-seo-approach > .signature-seo-section-heading { padding: 4px 20px 0 0; }
+.signature-seo-approach > .signature-seo-section-heading,
+.signature-seo-process > .signature-seo-section-heading { padding: 4px 10px 0 0; }
 .signature-seo-approach > .signature-seo-section-heading::after,
 .signature-seo-process > .signature-seo-section-heading::after {
     display: block;
@@ -192,18 +188,16 @@
     flex-direction: column;
     min-width: 0;
     padding: 5px clamp(14px, 1.55vw, 22px) 23px;
-    border: 1px solid #fffaf8;
-    border-radius: 17px;
-    background: linear-gradient(144deg, #fff8f266, #f7e9dc80);
-    box-shadow: 0 13px 23px #76493215;
+    border: 1px solid #e9e4d8;
+    border-radius: 15px;
+    background: #faf8f2;
+    box-shadow: 0 6px 18px #3d34200c;
 }
 .signature-seo-card img {
     display: block;
     inline-size: 100%;
     block-size: 103px;
     object-fit: contain;
-    mix-blend-mode: multiply;
-    mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent);
     transition: transform 650ms cubic-bezier(.22,.61,.36,1);
 }
 @media (hover: hover) {
@@ -215,19 +209,17 @@
 }
 .signature-seo-card > p {
     margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.27;
+    font-size: clamp(16px, 1.15vw, 17px);
+    line-height: 1.5;
 }
 .signature-seo-process {
-    grid-template-columns: minmax(0,1.08fr) minmax(0,3.8fr);
-    gap: 28px;
-    padding-block: 0 88px;
+    padding-block: 0 65px;
 }
 .signature-seo-steps {
     display: grid;
+    grid-column: 2 / -1;
     grid-template-columns: repeat(4,minmax(0,1fr));
-    gap: 20px;
-    max-width: 940px;
+    gap: var(--signature-grid-gap);
     padding: 3px 0 0;
     list-style: none;
 }
@@ -248,20 +240,20 @@
     height: 47px;
     border: 1px solid #fff8f4;
     border-radius: 50%;
-    background: linear-gradient(143deg, #fbe9da, #f2d7c0);
+    background: #eae3d6;
     color: #9c351d;
     font-weight: 750;
     font-size: 19px;
 }
 .signature-seo-steps h3 { margin-top: 11px; font-size: 21px; }
-.signature-seo-steps p { margin-top: 8px; font-size: 14px; line-height: 1.3; }
+.signature-seo-steps p { margin-top: 8px; font-size: clamp(16px, 1.15vw, 17px); line-height: 1.5; }
 
 .signature-seo-details,
 .signature-seo-quality,
 .signature-seo-faq,
 .signature-seo-final {
     padding-block: clamp(35px, 5vw, 72px);
-    border-bottom: 1px solid #e3cfc2;
+    border-bottom: 1px solid #ded8cc;
 }
 .signature-seo-detail-grid {
     display: grid;
@@ -290,15 +282,15 @@
 }
 .signature-seo-quality .signature-seo-quality-intro { margin-top: 14px; }
 .signature-seo-quality ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 23px; padding: 0; list-style: none; }
-.signature-seo-quality li { border-top: 1px solid #e3cfc2; padding-top: 13px; }
+.signature-seo-quality li { border-top: 1px solid #ded8cc; padding-top: 13px; }
 .signature-seo-quality li strong { font-size: 19px; }
 .signature-seo-quality li p { margin-top: 6px; }
-.signature-seo-faq details { border-top: 1px solid #e4d0c3; }
-.signature-seo-faq details:last-child { border-bottom: 1px solid #e4d0c3; }
+.signature-seo-faq details { border-top: 1px solid #ded8cc; }
+.signature-seo-faq details:last-child { border-bottom: 1px solid #ded8cc; }
 .signature-seo-faq summary { padding: 14px 0; color: var(--signature-ink); font-weight: 670; cursor: pointer; }
 .signature-seo-faq details p { padding-bottom: 15px; }
 .signature-seo-final { display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 0; }
-.signature-seo-final h2 { font-size: clamp(28px, 3vw, 46px); }
+.signature-seo-final h2 { font-size: clamp(24px, 2.55vw, 39px); }
 .signature-seo-final p { margin-top: 10px; }
 .signature-seo-final .signature-seo-cta { margin-top: 0; flex-shrink: 0; }
 
@@ -306,11 +298,12 @@
     .signature-seo-hero-inner { min-height: 0; }
     .signature-seo-copy { width: 100%; padding: 32px 0 22px; }
     .signature-seo h1 { font-size: clamp(37px, 7.2vw, 61px); }
-    .signature-seo-figure { position: relative; inset: auto; width: 100%; aspect-ratio: 1.65; }
-    .signature-seo-stage { mask-image: linear-gradient(180deg, transparent, #000 12%); }
+    .signature-seo-figure { position: relative; inset: auto; width: 100%; aspect-ratio: 3 / 2; }
+    .signature-seo-stage { inset: 0; transform: none; mask-image: linear-gradient(180deg, transparent, #000 12%); }
     .signature-seo-approach { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; padding-block: 29px 36px; }
     .signature-seo-approach > .signature-seo-section-heading { grid-column: 1/-1; }
-    .signature-seo-process { grid-template-columns: minmax(0,1fr); padding-bottom: 70px; gap: 22px; }
+    .signature-seo-process { grid-template-columns: minmax(0,1fr); padding-bottom: 44px; gap: 22px; }
+    .signature-seo-steps { grid-column: 1 / -1; }
     .signature-seo-detail-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 570px) {
@@ -323,7 +316,7 @@
     .signature-seo-card { padding: 5px 12px 15px; }
     .signature-seo-card img { block-size: 77px; }
     .signature-seo-card h3 { font-size: 17px; }
-    .signature-seo-card p { font-size: 13px; }
+    .signature-seo-card p, .signature-seo-steps p { font-size: 15px; }
     .signature-seo-steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
     .signature-seo-steps li:nth-child(even)::after { content: none; }
     .signature-seo-steps h3 { font-size: 18px; }
@@ -354,7 +347,7 @@
     grid-template-rows: 53px minmax(0, 1fr) 152px;
     gap: 13px;
     color: #201b19;
-    background: linear-gradient(147deg,#fbf1ea9e,#e6d2c494);
+    background: linear-gradient(147deg,#faf6ea9e,#ddd5c294);
     border-radius: 10px;
 }
 .signature-seo-dashboard-header {
@@ -379,7 +372,7 @@
 .signature-seo-indicators > div {
     position: relative;
     border-radius: 15px;
-    background: linear-gradient(150deg, #fff8f2e8, #faeee6c9);
+    background: linear-gradient(150deg, #fffcf3e8, #f5efe2c9);
     border: 1px solid #fffaf2;
 }
 .signature-seo-traffic {
@@ -399,19 +392,13 @@
 .signature-seo-indicators svg { width: 34px; height: 34px; color: #9b3b21; }
 .signature-seo-indicators span { margin-top: 4px; font-size: 21px; font-weight: 630; }
 .signature-seo-indicators strong { margin-top: 4px; font-size: 42px; line-height: 1; letter-spacing: -.045em; }
-.signature-seo-value { animation: signature-seo-reveal 750ms cubic-bezier(.22,.61,.36,1) both; }
-.signature-seo-indicators > div:nth-child(2) .signature-seo-value { animation-delay: 110ms; }
-.signature-seo-indicators > div:nth-child(3) .signature-seo-value { animation-delay: 220ms; }
+.signature-seo-value { font-variant-numeric: tabular-nums; }
 .signature-seo-chart-line {
     stroke-dasharray: 1;
     animation: signature-seo-draw 1100ms cubic-bezier(.22,.61,.36,1) both;
 }
 .signature-seo-chart-area { animation: signature-seo-glaze 1050ms ease-out both; }
 .signature-seo-chart-dot { animation: signature-seo-glaze 450ms 680ms ease-out both; }
-@keyframes signature-seo-reveal {
-    from { opacity: 0; transform: translateY(7px); }
-    to { opacity: 1; transform: translateY(0); }
-}
 @keyframes signature-seo-draw {
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
