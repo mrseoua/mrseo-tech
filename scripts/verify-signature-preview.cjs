@@ -12,7 +12,82 @@ const variants = {
   development: '/web-development-signature-preview/',
 };
 
+function observeSeoVitals() {
+  window.signatureVitals = {lcp: 0, cls: 0};
+  new PerformanceObserver(list => {
+    const entries = list.getEntries();
+    window.signatureVitals.lcp = entries.at(-1).startTime;
+  }).observe({type: 'largest-contentful-paint', buffered: true});
+  new PerformanceObserver(list => {
+    for (const entry of list.getEntries()) {
+      if (!entry.hadRecentInput) window.signatureVitals.cls += entry.value;
+    }
+  }).observe({type: 'layout-shift', buffered: true});
+}
+
+async function verifySeoReference(page, width) {
+  assert.equal(await page.locator('[data-signature-reference]').count(), 1);
+  assert.equal(await page.locator('link[href*="/signature-seo/reference.css"]').count(), 1);
+  assert.equal(await page.locator('.signature-seo-approach article').count(), 4);
+  assert.equal(await page.locator('.signature-seo-steps li').count(), 4);
+  assert.equal(await page.locator('.signature-seo-detail-grid article').count(), 4);
+  assert.equal(await page.locator('.signature-seo-quality li').count(), 4);
+  assert.equal(await page.locator('.signature-seo-faq details').count(), 5);
+  assert.equal(await page.locator('.signature-seo-cta[href$="/contact/"]').count(), 2);
+  await page.evaluate(() => document.fonts.ready);
+  const figure = page.locator('.signature-seo-figure');
+  assert.match(await figure.locator('figcaption').innerText(), /Ілюстративні показники/);
+  assert.deepEqual(await figure.locator('.signature-seo-value').allTextContents(), ['+68%', '+42%', '+61%', '+47%']);
+  const photo = figure.locator('.signature-seo-stage > img');
+  await photo.evaluate(img => img.decode());
+  assert.equal(await photo.getAttribute('fetchpriority'), 'high');
+  await page.waitForFunction(() => window.signatureVitals.lcp > 0);
+  const initial = await page.evaluate(() => {
+    const figure = document.querySelector('.signature-seo-figure').getBoundingClientRect();
+    const dashboard = document.querySelector('.signature-seo-dashboard').getBoundingClientRect();
+    const image = document.querySelector('.signature-seo-stage > img');
+    const resource = performance.getEntriesByName(image.currentSrc).at(-1);
+    return {
+      ...window.signatureVitals,
+      overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth,
+      dashboardInside: dashboard.width > 120 && dashboard.height > 100 &&
+        dashboard.top >= figure.top && dashboard.left >= figure.left &&
+        dashboard.right <= figure.right && dashboard.bottom <= figure.bottom,
+      heroBytes: resource?.encodedBodySize ?? 0,
+    };
+  });
+  assert.ok(initial.overflow <= 2 && initial.dashboardInside, JSON.stringify({width, ...initial}));
+  assert.ok(initial.cls <= .1 && initial.heroBytes > 0 && initial.heroBytes <= 120000, JSON.stringify({width, ...initial}));
+  console.log('Signature SEO browser metrics ' + width + 'px ' + JSON.stringify(initial));
+
+  const line = figure.locator('.signature-seo-chart-line');
+  assert.equal(await line.evaluate(node => getComputedStyle(node).animationName), 'none');
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  const animation = await line.evaluate(node => {
+    const motion = node.getAnimations().find(item => item.animationName === 'signature-seo-draw');
+    return motion && {start: motion.currentTime || 0, duration: motion.effect.getTiming().duration};
+  });
+  assert.ok(animation && animation.duration >= 400 && animation.duration <= 1500);
+  await page.waitForFunction(start => document.querySelector('.signature-seo-chart-line')
+    .getAnimations().some(item => item.currentTime > start), animation.start);
+  const card = page.locator('.signature-seo-card').first();
+  const icon = card.locator('img');
+  await icon.evaluate(img => img.decode());
+  assert.equal(await icon.evaluate(img => getComputedStyle(img).transitionDuration), '0.65s');
+  if (width === 1440) {
+    await card.hover();
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.signature-seo-card img')).transform !== 'none');
+    await page.mouse.move(0, 0);
+  }
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  assert.equal(await line.evaluate(node => getComputedStyle(node).animationName), 'none');
+  assert.equal(await icon.evaluate(node => getComputedStyle(node).transitionDuration), '0s');
+}
+
+
 async function verifySignaturePreview(browser, origin, output = 'shots', variant = 'seo') {
+  const reference = variant === 'seo';
+  const previewRoot = reference ? '.signature-seo' : '.msp';
   const isolated = new URL(origin).hostname === '127.0.0.1';
   const headers = isolated ? {'X-Mrseo-Ci-Indexing': 'production-approval'} : {};
   const context = await browser.newContext({
@@ -41,6 +116,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
             broken.push(response.status() + ' ' + response.url());
           }
         });
+        if (reference) await page.addInitScript(observeSeoVitals);
         await page.setViewportSize({width, height: 900});
         await page.emulateMedia({reducedMotion: 'reduce'});
         const response = await page.goto(preview.href, {waitUntil: 'load'});
@@ -50,71 +126,73 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
         assert.match(response.headers()['cache-control'] || '', /\bno-store\b/i);
         assert.match(await page.locator('meta[name=robots]').getAttribute('content'), directives);
         assert.equal(await page.locator('link[rel=canonical], link[hreflang], #mrseo-ga4-bootstrap').count(), 0);
-        assert.equal(await page.locator('link[href*="/signature-pilot.css"]').count(), 1);
         assert.equal(await page.locator('[data-signature-preview="' + variant + '"]').count(), 1);
         assert.equal(await page.locator('h1').count(), 1);
-        assert.equal(await page.locator('.msp-service').count(), 4);
-        if (variant !== 'seo') {
+        if (reference) {
+          await verifySeoReference(page, width);
+        } else {
+          assert.equal(await page.locator('link[href*="/signature-pilot.css"]').count(), 1);
+          assert.equal(await page.locator('.msp-service').count(), 4);
           assert.equal(await page.locator('.msp [data-signature-diagram="hero"]').count(), 1);
           const diagrams = page.locator('.msp-service .msp-diagram');
           assert.equal(await diagrams.count(), 4);
           assert.equal(new Set(await diagrams.evaluateAll(nodes =>
             nodes.map(node => [...node.classList].find(name => name.startsWith('msp-diagram--'))))).size, 4);
+          assert.equal(await page.locator('.msp-quality-list article').count(), 4);
+          assert.equal(await page.locator('.msp-faq details').count(), 5);
+          assert.equal(await page.locator('.msp-cta[href$="/contact/"]').count(), 2);
+          await page.evaluate(() => document.fonts.ready);
+          const layout = await page.locator('.msp').evaluate(root => {
+            const overlap = (a, b) =>
+              Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+              Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+            const panels = [...root.querySelectorAll('.msp-hero, .msp-service, .msp-quality-grid')];
+            const pairs = panels.map(panel => [...panel.children].map(item => item.getBoundingClientRect()));
+            return {
+              overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth,
+              overlap: pairs.some(([a, b]) => overlap(a, b)),
+              reverse: pairs.slice(1, 5).map(([copy, art]) => copy.left > art.left + 1),
+              left: pairs.every(pair => pair.every(box => box.left >= -1 && box.right <= innerWidth + 1)),
+              paragraphSizes: [...root.querySelectorAll('p')].map(p => parseFloat(getComputedStyle(p).fontSize)),
+              accent: getComputedStyle(root).getPropertyValue('--red').trim().toLowerCase(),
+            };
+          });
+          assert.ok(layout.overflow <= 2 && !layout.overlap && layout.left, JSON.stringify({width, ...layout}));
+          assert.deepEqual(layout.reverse, width > 850 ? [false, true, false, true] : [false, false, false, false]);
+          assert.ok(layout.paragraphSizes.every(size => size >= 18 && size <= 20), 'Body copy size at ' + width);
+          assert.equal(layout.accent, '#a84432');
+          const layers = page.locator('.msp-shield .msp-layer');
+          assert.equal(await layers.count(), 3);
+          const timelines = () => layers.evaluateAll(elements => elements.map(element => {
+            const animation = element.getAnimations().find(item => item.animationName === 'mspLayer');
+            return animation && {time: animation.currentTime, delay: animation.effect.getTiming().delay};
+          }));
+          await page.emulateMedia({reducedMotion: 'no-preference'});
+          const shield = page.locator('.msp-shield');
+          await shield.scrollIntoViewIfNeeded();
+          await page.waitForFunction(() => document.querySelector('.msp-shield')?.dataset.signatureMotion === 'visible');
+          const before = await timelines();
+          assert.deepEqual(before.map(item => item?.delay), [0, 200, 400]);
+          await page.waitForFunction(times => [...document.querySelectorAll('.msp-shield .msp-layer')].every((layer, index) =>
+            layer.getAnimations().some(item => item.animationName === 'mspLayer' && item.currentTime > times[index])),
+          before.map(item => item.time), {timeout: 2000});
+          await page.emulateMedia({reducedMotion: 'reduce'});
+          assert.deepEqual(await layers.evaluateAll(elements => elements.map(element => getComputedStyle(element).animationName)), Array(3).fill('none'));
         }
-        assert.equal(await page.locator('.msp-quality-list article').count(), 4);
-        assert.equal(await page.locator('.msp-faq details').count(), 5);
-        assert.equal(await page.locator('.msp-cta[href$="/contact/"]').count(), 2);
-        await page.evaluate(() => document.fonts.ready);
-        const layout = await page.locator('.msp').evaluate(root => {
-          const overlap = (a, b) =>
-            Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
-            Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
-          const panels = [...root.querySelectorAll('.msp-hero, .msp-service, .msp-quality-grid')];
-          const pairs = panels.map(panel => [...panel.children].map(item => item.getBoundingClientRect()));
-          return {
-            overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth,
-            overlap: pairs.some(([a, b]) => overlap(a, b)),
-            reverse: pairs.slice(1, 5).map(([copy, art]) => copy.left > art.left + 1),
-            left: pairs.every(pair => pair.every(box => box.left >= -1 && box.right <= innerWidth + 1)),
-            paragraphSizes: [...root.querySelectorAll('p')].map(p => parseFloat(getComputedStyle(p).fontSize)),
-            accent: getComputedStyle(root).getPropertyValue('--red').trim().toLowerCase(),
-          };
-        });
-        assert.ok(layout.overflow <= 2 && !layout.overlap && layout.left, JSON.stringify({width, ...layout}));
-        assert.deepEqual(layout.reverse, width > 850 ? [false, true, false, true] : [false, false, false, false]);
-        assert.ok(layout.paragraphSizes.every(size => size >= 18 && size <= 20), 'Body copy size at ' + width);
-        assert.equal(layout.accent, '#a84432');
-        const layers = page.locator('.msp-shield .msp-layer');
-        assert.equal(await layers.count(), 3);
-        const timelines = () => layers.evaluateAll(elements => elements.map(element => {
-          const animation = element.getAnimations().find(item => item.animationName === 'mspLayer');
-          return animation && {time: animation.currentTime, delay: animation.effect.getTiming().delay};
-        }));
-        await page.emulateMedia({reducedMotion: 'no-preference'});
-        const shield = page.locator('.msp-shield');
-        await shield.scrollIntoViewIfNeeded();
-        await page.waitForFunction(() => document.querySelector('.msp-shield')?.dataset.signatureMotion === 'visible');
-        const before = await timelines();
-        assert.deepEqual(before.map(item => item?.delay), [0, 200, 400]);
-        await page.waitForFunction(times => [...document.querySelectorAll('.msp-shield .msp-layer')].every((layer, index) =>
-          layer.getAnimations().some(item => item.animationName === 'mspLayer' && item.currentTime > times[index])),
-        before.map(item => item.time), {timeout: 2000});
-        await page.emulateMedia({reducedMotion: 'reduce'});
-        assert.deepEqual(await layers.evaluateAll(elements => elements.map(element => getComputedStyle(element).animationName)), Array(3).fill('none'));
-        for (const summary of await page.locator('.msp-faq summary').all()) {
+        for (const summary of await page.locator(previewRoot + ' details summary').all()) {
           await summary.press('Enter');
           assert.ok(await summary.locator('..').getAttribute('open') !== null);
           await summary.press('Enter');
           assert.equal(await summary.locator('..').getAttribute('open'), null);
         }
-        for (const href of await page.locator('.msp a[href]').evaluateAll(nodes => nodes.map(node => node.href))) {
+        for (const href of await page.locator(previewRoot + ' a[href]').evaluateAll(nodes => nodes.map(node => node.href))) {
           assert.equal(new URL(href).origin, preview.origin);
           links.add(href);
         }
         await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
         await page.screenshot({path: path.join(output, 'ua-signature-' + variant + '-' + width + '.jpg'), type: 'jpeg', quality: 84, fullPage: true});
         if (width === 390) {
-          await page.locator('.msp-hero .msp-cta').click();
+          await page.locator(reference ? '.signature-seo-hero .signature-seo-cta' : '.msp-hero .msp-cta').click();
           await page.waitForURL(new URL('/contact/', origin).href);
         }
         assert.deepEqual(errors, [], 'JavaScript errors at ' + width);
@@ -140,7 +218,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
     assert.doesNotMatch((response.headers()['x-robots-tag'] || '') + ' ' +
       (await original.locator('meta[name=robots]').evaluateAll(nodes => nodes.map(node => node.content).join(' '))),
     /\b(?:noindex|nofollow|none)\b/i);
-    assert.equal(await original.locator('[data-signature-preview], link[href*="/signature-pilot.css"]').count(), 0);
+    assert.equal(await original.locator('[data-signature-preview], link[href*="/signature-pilot.css"], link[href*="/signature-seo/reference.css"]').count(), 0);
 
     const sitemap = await context.request.get(new URL('/mrseo-locales-sitemap.xml', origin).href);
     assert.equal(sitemap.status(), 200);
