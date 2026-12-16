@@ -17,6 +17,10 @@ $quality = $page['quality']['items'] ?? $content['quality'];
 $quality_intro = $page['quality']['intro'] ?? $interface['quality'][3];
 $quality_art = $page['quality']['art'] ?? $interface['quality_art'];
 $contact = mrseo_signature_service_link('contact', $locale);
+if ($variant === 'seo' && $locale === 'uk' && mrseo_signature_preview_variant() === 'seo') {
+    require __DIR__ . '/signature/seo-reference.php';
+    return;
+}
 $original_seo_art = $variant === 'seo' && $locale === 'uk';
 $diagram = static function (array $scene, bool $is_hero = false) use ($interface): void {
     [$diagram_title, $layout, $nodes] = $scene;
