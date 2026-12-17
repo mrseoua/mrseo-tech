@@ -30,14 +30,19 @@ async function verifySeoReference(page, width) {
   assert.equal(await page.locator('link[href*="/signature-seo/reference.css"]').count(), 1);
   assert.equal(await page.locator('.signature-seo-approach article').count(), 4);
   assert.equal(await page.locator('.signature-seo-steps li').count(), 4);
-  assert.equal(await page.locator('.signature-seo-detail-grid article').count(), 4);
-  assert.equal(await page.locator('.signature-seo-quality li').count(), 4);
+  assert.equal(await page.locator('.signature-seo-detail-grid article').count(), 8);
+  assert.equal(await page.locator('.signature-seo-principles li').count(), 3);
+  assert.match(await page.locator('#signature-seo-principles').innerText(), /Без гучних обіцянок\.\s*Без зайвих витрат\./);
+  for (const term of ['GEO', 'AEO', 'API']) assert.ok((await page.locator('.signature-seo-detail-grid').innerText()).includes(term));
+  const services = page.locator('.signature-seo-hero a[href="#signature-seo-services"]');
+  assert.equal(await services.count(), 1);
+  assert.equal(await page.locator('#signature-seo-services').count(), 1);
   assert.equal(await page.locator('.signature-seo-faq details').count(), 5);
   assert.equal(await page.locator('.signature-seo-cta[href$="/contact/"]').count(), 2);
   await page.evaluate(() => document.fonts.ready);
   const figure = page.locator('.signature-seo-figure');
-  assert.match(await figure.locator('figcaption').innerText(), /Ілюстративні показники/);
-  assert.deepEqual(await figure.locator('.signature-seo-value').allTextContents(), ['+68%', '+42%', '+61%', '+47%']);
+  assert.match(await figure.locator('figcaption').innerText(), /Ілюстративні дані/);
+  assert.deepEqual(await figure.locator('.signature-seo-value').allTextContents(), ['72', '128', '64', '53']);
   const photo = figure.locator('.signature-seo-stage > img');
   await photo.evaluate(img => img.decode());
   assert.equal(await photo.getAttribute('fetchpriority'), 'high');
@@ -59,7 +64,7 @@ async function verifySeoReference(page, width) {
       Math.abs(dashboard.right - Math.max(...corners.map(point => point.x))),
       Math.abs(dashboard.bottom - Math.max(...corners.map(point => point.y))),
     );
-    const cards = [...document.querySelectorAll('.signature-seo-card')];
+    const cards = [...document.querySelectorAll('.signature-seo-approach .signature-seo-card')];
     const steps = [...document.querySelectorAll('.signature-seo-steps li')];
     const resource = performance.getEntriesByName(image.currentSrc).at(-1);
     return {
@@ -107,19 +112,12 @@ async function verifySeoReference(page, width) {
         }
         return pixels[3] === 0 && alpha.every(total => total > 0);
       })));
-    assert.deepEqual(transparentIcons, [true, true, true, true]);
+    assert.deepEqual(transparentIcons, Array(7).fill(true));
   }
 
   const line = figure.locator('.signature-seo-chart-line');
   assert.equal(await line.evaluate(node => getComputedStyle(node).animationName), 'none');
   await page.emulateMedia({reducedMotion: 'no-preference'});
-  const animation = await line.evaluate(node => {
-    const motion = node.getAnimations().find(item => item.animationName === 'signature-seo-draw');
-    return motion && {start: motion.currentTime || 0, duration: motion.effect.getTiming().duration};
-  });
-  assert.ok(animation && animation.duration >= 400 && animation.duration <= 1500);
-  await page.waitForFunction(start => document.querySelector('.signature-seo-chart-line')
-    .getAnimations().some(item => item.currentTime > start), animation.start);
   const card = page.locator('.signature-seo-card').first();
   const icon = card.locator('img');
   await icon.evaluate(img => img.decode());
@@ -134,25 +132,49 @@ async function verifySeoReference(page, width) {
   assert.equal(await icon.evaluate(node => getComputedStyle(node).transitionDuration), '0s');
 }
 
-async function verifySeoCountUp(context, url) {
-  const page = await context.newPage({viewport: {width: 1440, height: 900}});
+async function verifySeoMotion(context, url) {
+  const page = await context.newPage();
   try {
+    await page.setViewportSize({width: 1440, height: 900});
     const start = new Date('2026-01-01T00:00:00Z');
     await page.clock.install({time: start});
     await page.clock.pauseAt(new Date(start.getTime() + 60_000));
     await page.emulateMedia({reducedMotion: 'no-preference'});
     await page.goto(url, {waitUntil: 'load'});
-    const counters = page.locator('.signature-seo-value');
-    const numbers = async () => (await counters.allTextContents()).map(Number.parseFloat);
-    const targets = [68, 42, 61, 47];
-    assert.deepEqual(await numbers(), [0, 0, 0, 0]);
-    await page.clock.runFor(600);
-    assert.ok((await numbers()).every((value, index) => value > 0 && value < targets[index]));
-    await page.clock.runFor(400);
-    assert.ok((await numbers()).every((value, index) => value < targets[index]));
-    await page.clock.runFor(350);
-    assert.deepEqual(await numbers(), targets);
-    console.log('PASS Signature SEO count-up timing and final values');
+    const figure = page.locator('.signature-seo-figure');
+    const bars = figure.locator('.signature-seo-subcharts rect').first();
+    const control = figure.locator('button');
+    const values = () => figure.locator('.signature-seo-value').allTextContents();
+    const initial = ['72', '128', '64', '53'];
+    assert.deepEqual(await values(), initial);
+    assert.equal(await figure.getAttribute('data-motion'), 'playing');
+    assert.equal(await bars.evaluate(bar => getComputedStyle(bar).animationIterationCount), 'infinite');
+    assert.equal(await bars.evaluate(bar => getComputedStyle(bar).animationPlayState), 'running');
+
+    await page.clock.runFor(1000);
+    const first = await values();
+    assert.notDeepEqual(first, initial);
+    await page.clock.runFor(9000);
+    assert.notDeepEqual(await values(), first);
+
+    await control.focus();
+    await control.press('Enter');
+    assert.equal(await figure.getAttribute('data-motion'), 'paused');
+    assert.equal(await bars.evaluate(bar => getComputedStyle(bar).animationPlayState), 'paused');
+    const paused = await values();
+    await page.clock.runFor(2000);
+    assert.deepEqual(await values(), paused);
+    await control.press('Enter');
+    await page.clock.runFor(1500);
+    assert.notDeepEqual(await values(), paused);
+
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.clock.resume();
+    await control.waitFor({state: 'hidden'});
+    await page.waitForFunction(() => document.querySelector('.signature-seo-figure').dataset.motion === 'paused');
+    assert.deepEqual(await values(), initial);
+    assert.equal(await bars.evaluate(bar => getComputedStyle(bar).animationName), 'none');
+    console.log('PASS Signature SEO continuous motion, keyboard pause and reduced motion');
   } finally {
     await page.close();
   }
@@ -260,12 +282,18 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
         }
         for (const href of await page.locator(previewRoot + ' a[href]').evaluateAll(nodes => nodes.map(node => node.href))) {
           assert.equal(new URL(href).origin, preview.origin);
-          links.add(href);
+          const destination = new URL(href);
+          destination.hash = '';
+          if (destination.href !== preview.href) links.add(href);
         }
         await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
         await page.screenshot({path: path.join(output, 'ua-signature-' + variant + '-' + width + '.jpg'), type: 'jpeg', quality: 84, fullPage: true});
         if (width === 390) {
-          await page.locator(reference ? '.signature-seo-hero .signature-seo-cta' : '.msp-hero .msp-cta').click();
+          if (reference) {
+            await page.locator('.signature-seo-cta--secondary').click();
+            await page.waitForURL(preview.href + '#signature-seo-services');
+          }
+          await page.locator(reference ? '.signature-seo-hero .signature-seo-cta[href$="/contact/"]' : '.msp-hero .msp-cta').click();
           await page.waitForURL(new URL('/contact/', origin).href);
         }
         assert.deepEqual(errors, [], 'JavaScript errors at ' + width);
@@ -276,7 +304,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
       }
     }
 
-    if (reference) await verifySeoCountUp(context, preview.href);
+    if (reference) await verifySeoMotion(context, preview.href);
     assert.ok(links.has(new URL('/contact/', origin).href));
     for (const href of links) {
       const response = await context.request.get(href, {maxRedirects: 0});

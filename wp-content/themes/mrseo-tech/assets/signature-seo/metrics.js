@@ -1,25 +1,48 @@
 (() => {
-    const values = Array.from(document.querySelectorAll('.signature-seo-value'), element => ({
+    const figure = document.querySelector('.signature-seo-figure');
+    if (!figure) return;
+
+    const control = figure.querySelector('.signature-seo-motion');
+    const figures = Array.from(figure.querySelectorAll('.signature-seo-value'), element => ({
         element,
-        target: Number.parseInt(element.textContent, 10),
+        base: Number(element.textContent),
+        amplitude: Number(element.dataset.amplitude),
     }));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!values.length || reducedMotion.matches) return;
+    let paused = false;
+    let frame = 0;
+    let elapsed = 0;
+    let previous;
 
-    const duration = 1200;
-    let start;
-    for (const {element} of values) element.textContent = '+0%';
-
-    function update(time) {
-        start ??= time;
-        const progress = reducedMotion.matches ? 1 : Math.min((time - start) / duration, 1);
-        const eased = 1 - (1 - progress) ** 3;
-        for (const {element, target} of values) {
-            const display = progress === 1 ? target : Math.min(target - 1, Math.floor(target * eased));
-            element.textContent = '+' + display + '%';
-        }
-        if (progress < 1) window.requestAnimationFrame(update);
+    function render(time) {
+        if (previous !== undefined) elapsed += time - previous;
+        previous = time;
+        const cycle = elapsed / 2200;
+        figures.forEach(({element, base, amplitude}, index) => {
+            const value = base + Math.round(Math.sin(cycle * (1 + index / 9)) * amplitude);
+            if (element.textContent !== String(value)) element.textContent = value;
+        });
+        frame = requestAnimationFrame(render);
     }
 
-    window.requestAnimationFrame(update);
+    function sync() {
+        cancelAnimationFrame(frame);
+        previous = undefined;
+        const playing = !paused && !reducedMotion.matches && !document.hidden;
+        figure.dataset.motion = playing ? 'playing' : 'paused';
+        control.hidden = reducedMotion.matches;
+        control.textContent = paused ? 'Відновити анімацію' : 'Призупинити анімацію';
+        if (reducedMotion.matches) {
+            figures.forEach(({element, base}) => { element.textContent = base; });
+        }
+        if (playing) frame = requestAnimationFrame(render);
+    }
+
+    control.addEventListener('click', () => {
+        paused = !paused;
+        sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    reducedMotion.addEventListener('change', sync);
+    sync();
 })();
