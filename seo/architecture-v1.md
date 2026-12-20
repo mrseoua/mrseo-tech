@@ -65,3 +65,86 @@ Service sites → /seo/ and /analytics/ for existing-service SEO and tracking; f
 - https://help.horoshop.ua/uk/articles/1703611-індексація-фільтрів — filter preset indexing capabilities.
 
 Note: exploratory query variants are hypotheses, NOT a full validated semantic core; no search-volume, competitor traffic, or keyword difficulty numbers claimed.
+
+## 2026-12-20 — Global Navigation UA/RU: Wave 1 (draft, no runtime changes)
+
+Baseline main: `2584d50f12ad2723329dbf48642601d4c8d100cb`. PR #280 established 84 UA menu items (30 canonical links, 54 contact destinations). The source of truth is `inc/global-navigation.php` + the canonical registry; do not duplicate that catalog. Cross-check with `inc/ua-retired-services.json` and the 42 active UA intent records.
+
+| Group | Already linked | New candidates | Previously consolidated |
+|---|---:|---:|---:|
+| SEO | 7 | 7 | 1 |
+| Google Ads | 4 | 4 | 3 |
+| Internet stores | 1 | 15 | 1 |
+| Websites | 4 | 11 | 3 |
+| Web development | 14 | 8 | 1 |
+| Total | 30 | 45 | 9 |
+
+The existing wide menu is Ukrainian-only; RU retains its existing navigation. The 54 destinations are **not** 54 proven missing RU URLs. Do not infer a 108-page deficit. Build paired UA/RU pages only for approved, differentiated intents. Preserve 21 active locales (Russian Moldova retired in #276), homepage, canonical routes, header/footer, forms, analytics and noindex. No restoration of retired pages by default. The nine retired menu identifiers have approved consolidation targets:
+
+- ai-search-optimization → seo
+- merchant-center → google-shopping; google-ads-audit and ga4-conversions → google-ads
+- catalog-automation → business-automation
+- website-redesign, website-speed-security, website-maintenance → service-websites
+- analytics → business-dashboards
+
+These should first receive appropriate coverage within their existing target or a deliberate split decision — not duplicate URLs or automatic navigation changes.
+
+### Wave 1: CMS SEO — micro-research (Serpstat Google Ukraine, 2026-12-20)
+
+18 exact UA/RU variants requested once. Six metric rows returned: «продвижение сайта opencart» 20/mo; «seo продвижение opencart» 10; «seo продвижение wordpress» 10; «продвижение сайта wordpress» 10; «seo woocommerce» 10; «seo shopify» 10. The other twelve variants had no returned metric; this is not evidence of zero demand. Volumes are estimates, not additive reach. Four top-10 snapshots inspected. OpenCart: independent dedicated service URLs from Idea Digital, Voll, i-pr; WordPress: eprofit dedicated service plus ecommerce service from Lemarbet amid informational results. Shopify: two specialized agency results amid predominantly documentation/guides; WooCommerce: mostly documentation/plugins and guides, including duplicate URL in positions 9/10. Do not treat bare platform terms as proof of transactional demand. No Keyword Planner access or full semantic expansion; UA volumes unconfirmed. Do not claim platform delivery experience not substantiated by the owner.
+
+**First proposed pair of intents:** OpenCart SEO and WordPress SEO, four localized pages. Start with these rather than all four platforms, using the existing Signature style and current section renderer rather than new global design. WooCommerce remains conditional (commercial intent needs evidence); Shopify remains conditional (confirm commercial scope and delivery capability). Distinguish WordPress SEO editorial/service sites from e-commerce SEO; WooCommerce work initially belongs in general ecommerce SEO rather than a competing WordPress store landing. OpenCart page targets platform-specific catalog technical issues; cross-platform ecommerce SEO remains at /ecommerce-seo/, and SEO diagnosis-only /seo-audit/. New routes shown below are proposed, not live. No changes to menu or registry until implementation and explicit approval.
+
+### Editorial draft — OpenCart SEO
+Proposed exact pair: `/opencart-seo/` and `/ru/opencart-seo/`. Existing crosslinks: /ecommerce-seo/, /seo-audit/, /contact/ and their RU counterparts. Visual direction: one compact OpenCart catalog tree with category, filter and product canonical paths; reuse available generic catalog art if compatible (no logo or simulated client metrics); no new layout.
+
+**UA**
+- Title: SEO-просування інтернет-магазину на OpenCart | MrSeo.tech
+- Description: SEO для OpenCart: перевіряємо категорії, фільтри й картки товарів, усуваємо технічні перешкоди індексації та впорядковуємо внутрішні посилання.
+- H1: SEO-просування інтернет-магазинів на OpenCart
+- Lead: Якщо асортимент великий, а Google знаходить не ті сторінки, проблема може бути в структурі каталогу. Перевіримо, які адреси мають потрапляти в пошук, чому утворюються дублікати та з яких змін варто почати.
+- Problems: одна категорія відкривається за кількома URL; фільтри створюють зайві адреси, а потрібні посадкові губляться; шаблонні метатеги не пояснюють, чим відрізняються товари.
+- Work: звіряємо фактичні маршрути, canonical, robots і sitemap; визначаємо, які категорії та фільтри відповідають окремому попиту; готуємо метадані й контекстні посилання, перевіряємо зміни на вибірці до масового впровадження.
+- Output: узгоджений план за пріоритетами та перелік перевірених змін у каталозі. Не чіпаємо облік, оплату чи імпорт без окремо погодженої потреби.
+- FAQ: «Чи потрібно замінювати OpenCart?» — Не обов'язково. Спочатку визначаємо, які недоліки можна усунути в поточній версії та модулях. «Чи варто індексувати всі фільтри?» — Ні. Окремі посадкові потрібні лише за наявності відповідного попиту, асортименту та унікальної користі. «Чи можна почати з аудиту?» — Так, за окремим обсягом діагностики; його результати визначать подальші роботи.
+- CTA: Обговорити SEO вашого магазину.
+
+**RU**
+- Title: SEO-продвижение интернет-магазинов на OpenCart | MrSeo.tech
+- Description: SEO для OpenCart: анализ категорий, фильтров и карточек товаров, устранение проблем индексации и настройка внутренней перелинковки.
+- H1: SEO-продвижение интернет-магазина на OpenCart
+- Lead: Когда каталог растёт, поисковик может находить дубли вместо нужных категорий. Разберёмся, какие страницы должны появляться в поиске, где теряются внутренние ссылки и какие исправления принесут пользу в первую очередь.
+- Problems: один раздел доступен по нескольким адресам; фильтры раздувают число URL, а нужные посадочные остаются без ссылок; одинаковые метатеги мешают различать товарные страницы.
+- Work: проверяем реальные маршруты, canonical, robots и sitemap; разделяем полезные посадочные и технические адреса без поискового спроса; подготавливаем метаданные и перелинковку, проверяем изменения на выборке перед массовым внедрением.
+- Output: согласованный перечень приоритетных исправлений и проверенных изменений каталога. Учётные системы, оплата и импорт не затрагиваются без отдельного согласования.
+- FAQ: «Придётся менять OpenCart?» — Не обязательно: сначала проверяем возможности установленной версии и модулей. «Нужно индексировать все фильтры?» — Нет, отдельные посадочные оправданы спросом, ассортиментом и самостоятельной пользой для покупателя. «Можно заказать только аудит?» — Да, диагностика оформляется как отдельный объём, а внедрение определяется по результатам.
+- CTA: Обсудить продвижение магазина.
+
+### Editorial draft — WordPress SEO
+Proposed exact pair: `/wordpress-seo/` and `/ru/wordpress-seo/`. Existing crosslinks: /service-business-seo/, /seo-audit/, /wordpress-development/, /contact/ and their RU counterparts. Visual direction: one schematic WordPress page/archives hierarchy showing an intended service page and accidental duplicate archives; reuse existing SEO audit visual primitives. Focus on already operating WordPress sites, not building sites or WooCommerce catalogs.
+
+**UA**
+- Title: SEO-просування сайтів на WordPress | MrSeo.tech
+- Description: SEO для WordPress: налаштування індексації, перевірка SEO-плагінів, структури сторінок, метаданих та внутрішніх посилань без необґрунтованого редизайну.
+- H1: SEO-просування сайтів на WordPress
+- Lead: Сайт може виглядати готовим, але пошукові системи бачать архіви, дублікати чи непотрібні сторінки замість послуг. Перевіримо, як тема, плагіни й структура впливають на індексацію та видимість.
+- Problems: архіви й теги дублюють основні сторінки; кілька плагінів формують суперечливі SEO-директиви; важливі послуги не мають окремих зрозумілих сторінок.
+- Work: звіряємо HTML і налаштування індексації; розподіляємо пошукові наміри між сторінками послуг; оптимізуємо метадані та внутрішні переходи, перевіряємо результат після погоджених правок.
+- Output: чіткий план змін і перевірка їхнього фактичного відображення у WordPress. Не замінюємо тему чи плагіни без обґрунтування.
+- FAQ: «Достатньо встановити SEO-плагін?» — Ні. Плагін допомагає керувати технічними параметрами, проте не замінює семантику, структуру та зміст. «Чи потрібен редизайн?» — Лише якщо перевірка виявить конкретну проблему, яку неможливо усунути точково. «Ви працюєте з наявним сайтом?» — Так, спочатку оцінюємо встановлену тему, плагіни та доступні способи внесення змін.
+- CTA: Обговорити SEO сайту на WordPress.
+
+**RU**
+- Title: SEO-продвижение сайтов на WordPress | MrSeo.tech
+- Description: SEO для WordPress: проверка индексации, SEO-плагинов, структуры, метатегов и внутренней перелинковки без ненужного редизайна.
+- H1: SEO-продвижение сайта на WordPress
+- Lead: Даже готовый сайт может плохо представлять услуги в поиске, если система видит архивы, дубли или противоречивые настройки. Проверим, как тема, плагины и структура влияют на доступность нужных страниц для Google.
+- Problems: архивы и метки конкурируют с основными страницами; плагины выводят конфликтующие SEO-директивы; услуги спрятаны в общих разделах без самостоятельных посадочных.
+- Work: проверяем итоговый HTML и настройки индексации; распределяем поисковые запросы по страницам услуг; дорабатываем метаданные и внутренние ссылки, проверяем результат после согласованных изменений.
+- Output: приоритетный план исправлений и проверка внесённых изменений в действующем WordPress. Тему и плагины меняем только при обоснованной необходимости.
+- FAQ: «Хватит установить SEO-плагин?» — Нет, он управляет настройками, но не решает задачи структуры, семантики и контента. «Нужно переделывать дизайн?» — Только при выявленной проблеме, если точечное исправление не подходит. «Можно работать с существующим сайтом?» — Да, сначала оцениваем текущую тему, плагины и способы внесения правок.
+- CTA: Обсудить SEO сайта на WordPress.
+
+### Implementation gate / economic verification
+The first wave is a proposal only. Use existing approved components; agree scope before introducing canonical URLs or new visual composition. Implement the four pages in one branch/PR, avoid separate language passes and global CSS. Validate exact UA/RU pairs, unique metadata, reciprocal hreflang and links, 200, robots, sitemap, layout and CTA. Existing route tests must reflect genuine new inventory; do not weaken branch protection. Current ci-scope.cjs only classifies specifically allowlisted demo/CSS files as scoped; new canonical routes or registry changes require the existing full CI automatically. No second manual full regression unless required by a failure. Do not merge/publish or enable indexing from this draft.
+
