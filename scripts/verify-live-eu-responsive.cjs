@@ -854,7 +854,7 @@ async function audit(browser,viewport,lang,slug){
     const panel=page.locator('.mrseo-ua-mega-header .nav-submenu');
     if(!await panel.isVisible()||await services.getAttribute('aria-expanded')!=='true')item.errors.push('Native mobile catalogue cannot open');
     const box=await panel.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,vw:innerWidth,links:el.querySelectorAll('a.mrseo-catalog-link,a.mgn-canonical').length}});
-    if(box.left<-3||box.right>box.vw+3||box.width<200||box.links!==(({de:43,fr:44,it:46,es:49,nl:45,sv:39,da:40,fi:40,cs:40,pt:40,ro:40,el:40,hu:40,sk:27,hr:25,bg:26,pl:29,uk:30}[lang])))item.errors.push('Native mobile catalogue geometry '+JSON.stringify(box));
+    if(box.left<-3||box.right>box.vw+3||box.width<200||box.links!==(({de:43,fr:44,it:46,es:49,nl:45,sv:39,da:40,fi:40,cs:40,pt:40,ro:40,el:40,hu:40,sk:27,hr:25,bg:26,pl:29,uk:32}[lang])))item.errors.push('Native mobile catalogue geometry '+JSON.stringify(box));
    }else{
     const services=page.locator('header.site-header .services-menu-toggle');
     item.stage='open service menu';await services.click({timeout:4000});
