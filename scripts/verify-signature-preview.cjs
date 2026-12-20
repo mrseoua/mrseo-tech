@@ -232,7 +232,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
           assert.equal(await page.locator('link[hreflang="ru"]').getAttribute('href'), new URL('/ru' + ua, origin).href);
           assert.doesNotMatch((response.headers()['x-robots-tag'] || '') + ' ' + (await page.locator('meta[name=robots]').evaluateAll(nodes => nodes.map(n => n.content).join(' '))), directives);
           assert.doesNotMatch(await page.title(), /Signature Preview/);
-          assert.equal(await page.locator('header a[href="' + preview.href + '"]').count(), 1, 'Canonical service appears once in its locale menu');
+          assert.equal(await page.locator('header a.' + (russian ? 'mrseo-catalog-link' : 'mgn-canonical') + '[href="' + preview.href + '"]').count(), 1, 'Canonical service appears once in its locale menu');
         } else {
           assert.match(response.headers()['x-robots-tag'] || '', directives);
           assert.match(response.headers()['cache-control'] || '', /\bno-store\b/i);
