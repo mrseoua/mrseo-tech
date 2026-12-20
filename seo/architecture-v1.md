@@ -148,3 +148,11 @@ Proposed exact pair: `/wordpress-seo/` and `/ru/wordpress-seo/`. Existing crossl
 ### Implementation gate / economic verification
 The first wave is a proposal only. Use existing approved components; agree scope before introducing canonical URLs or new visual composition. Implement the four pages in one branch/PR, avoid separate language passes and global CSS. Validate exact UA/RU pairs, unique metadata, reciprocal hreflang and links, 200, robots, sitemap, layout and CTA. Existing route tests must reflect genuine new inventory; do not weaken branch protection. Current ci-scope.cjs only classifies specifically allowlisted demo/CSS files as scoped; new canonical routes or registry changes require the existing full CI automatically. No second manual full regression unless required by a failure. Do not merge/publish or enable indexing from this draft.
 
+### Wave 1 implementation — isolated review only
+Four preview routes reuse the unchanged Signature renderer, shared diagram CSS, existing header/footer and contact destinations:
+- /opencart-seo-signature-preview/
+- /wordpress-seo-signature-preview/
+- /ru/opencart-seo-signature-preview/
+- /ru/wordpress-seo-signature-preview/
+
+Original localized content lives in `inc/signature/content/cms-services.php`. Four service-specific diagrams and three FAQs per page; no simulated customer numbers. Existing title/meta and canonical service inventory are unchanged. Preview metadata is localized; the previews remain noindex/nofollow, no-store, without canonical/hreflang, analytics or sitemap entries. The existing Signature Playwright test now includes four routes and can be run with `--cms` for a targeted local check. The branch still needs PHP/browser CI and visual review. No merge/deploy or public route creation in this phase. Once accepted, introduce actual canonical UA/RU routes, ensure reciprocal alternates and activate exactly the two approved menu destinations.

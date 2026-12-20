@@ -10,6 +10,10 @@ const variants = {
   shop: '/online-store-signature-preview/',
   sites: '/website-design-signature-preview/',
   development: '/web-development-signature-preview/',
+  opencart: '/opencart-seo-signature-preview/',
+  wordpress: '/wordpress-seo-signature-preview/',
+  'opencart-ru': '/ru/opencart-seo-signature-preview/',
+  'wordpress-ru': '/ru/wordpress-seo-signature-preview/',
 };
 
 function observeSeoVitals() {
@@ -182,6 +186,9 @@ async function verifySeoMotion(context, url) {
 
 async function verifySignaturePreview(browser, origin, output = 'shots', variant = 'seo') {
   const reference = variant === 'seo';
+  const cms = /^(?:opencart|wordpress)(?:-ru)?$/.test(variant);
+  const russian = variant.endsWith('-ru');
+  const contactPath = russian ? '/ru/contact/' : '/contact/';
   const previewRoot = reference ? '.signature-seo' : '.msp';
   const isolated = new URL(origin).hostname === '127.0.0.1';
   const headers = isolated ? {'X-Mrseo-Ci-Indexing': 'production-approval'} : {};
@@ -223,6 +230,13 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
         assert.equal(await page.locator('link[rel=canonical], link[hreflang], #mrseo-ga4-bootstrap').count(), 0);
         assert.equal(await page.locator('[data-signature-preview="' + variant + '"]').count(), 1);
         assert.equal(await page.locator('h1').count(), 1);
+        if (cms) {
+          assert.match(await page.locator('h1').innerText(), variant.startsWith('opencart') ? /OpenCart/ : /WordPress/);
+          assert.match(await page.locator('html').getAttribute('lang'), russian ? /^ru(?:-|$)/i : /^uk(?:-|$)/i);
+          assert.equal(await page.locator('meta[name=description]').count(), 1);
+          assert.ok((await page.locator('meta[name=description]').getAttribute('content')).length > 70);
+          assert.match(await page.title(), variant.startsWith('opencart') ? /OpenCart/ : /WordPress/);
+        }
         if (reference) {
           await verifySeoReference(page, width);
         } else {
@@ -234,8 +248,8 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
           assert.equal(new Set(await diagrams.evaluateAll(nodes =>
             nodes.map(node => [...node.classList].find(name => name.startsWith('msp-diagram--'))))).size, 4);
           assert.equal(await page.locator('.msp-quality-list article').count(), 4);
-          assert.equal(await page.locator('.msp-faq details').count(), 5);
-          assert.equal(await page.locator('.msp-cta[href$="/contact/"]').count(), 2);
+          assert.equal(await page.locator('.msp-faq details').count(), cms ? 3 : 5);
+          assert.equal(await page.locator('.msp-cta[href$="' + contactPath + '"]').count(), 2);
           await page.evaluate(() => document.fonts.ready);
           const layout = await page.locator('.msp').evaluate(root => {
             const overlap = (a, b) =>
@@ -294,7 +308,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
             await page.waitForURL(preview.href + '#signature-seo-services');
           }
           await page.locator(reference ? '.signature-seo-hero .signature-seo-cta[href$="/contact/"]' : '.msp-hero .msp-cta').click();
-          await page.waitForURL(new URL('/contact/', origin).href);
+          await page.waitForURL(new URL(contactPath, origin).href);
         }
         assert.deepEqual(errors, [], 'JavaScript errors at ' + width);
         assert.deepEqual(broken, [], 'Failed responses at ' + width);
@@ -305,7 +319,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
     }
 
     if (reference) await verifySeoMotion(context, preview.href);
-    assert.ok(links.has(new URL('/contact/', origin).href));
+    assert.ok(links.has(new URL(contactPath, origin).href));
     for (const href of links) {
       const response = await context.request.get(href, {maxRedirects: 0});
       assert.equal(response.status(), 200, 'Signature destination ' + href);
@@ -340,7 +354,8 @@ if (require.main === module) {
       ...(process.env.MRSEO_CHROMIUM ? {executablePath: process.env.MRSEO_CHROMIUM} : {}),
     });
     try {
-      const selected = process.argv[2] === '--all' ? Object.keys(variants) : ['seo'];
+      const selected = process.argv[2] === '--all' ? Object.keys(variants)
+        : process.argv[2] === '--cms' ? Object.keys(variants).filter(key => /^(?:opencart|wordpress)(?:-ru)?$/.test(key)) : ['seo'];
       for (const variant of selected) {
         await verifySignaturePreview(browser, process.env.MRSEO_TEST_ORIGIN || 'https://mrseo.tech', process.env.MRSEO_SIGNATURE_SHOTS, variant);
       }
