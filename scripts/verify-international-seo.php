@@ -142,8 +142,8 @@ assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']=
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='ro'))===50, 'Expected 50 Romanian canonicals');
 
 $expected = [
-    'uk' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy','pricing'],mrseo_new_service_slugs(),mrseo_ua_website_slugs(),mrseo_ua_expansion_slugs(),array_keys(mrseo_ua_dev_new_pages()),array_map(static fn($key)=>'horoshop/'.$key,array_keys(mrseo_hs_pages()))),
-    'ru' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy'],mrseo_new_service_slugs(),mrseo_ru_website_slugs(),mrseo_ru_parity_new_slugs()),
+    'uk' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy','pricing','opencart-seo','wordpress-seo'],mrseo_new_service_slugs(),mrseo_ua_website_slugs(),mrseo_ua_expansion_slugs(),array_keys(mrseo_ua_dev_new_pages()),array_map(static fn($key)=>'horoshop/'.$key,array_keys(mrseo_hs_pages()))),
+    'ru' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy','opencart-seo','wordpress-seo'],mrseo_new_service_slugs(),mrseo_ru_website_slugs(),mrseo_ru_parity_new_slugs()),
     'en' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','privacy','pricing'], mrseo_uk_market_new_slugs(),mrseo_en_gb_slugs()),
     'pl' => array_merge(mrseo_int_pages(), ['privacy'],mrseo_pl_service_slugs()),
     'de' => array_merge(mrseo_int_pages(),['privacy'],mrseo_de_service_slugs()),
