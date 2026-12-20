@@ -1,8 +1,8 @@
 <?php
-/** Shared Signature renderer. Only the unlisted review routes load this template. */
+/** Shared Signature renderer for isolated previews and approved CMS service routes. */
 if (!defined('ABSPATH')) exit;
 
-$variant = mrseo_signature_preview_variant() ?? 'seo';
+$variant = mrseo_signature_cms_variant() ?? mrseo_signature_preview_variant() ?? 'seo';
 $locale = mrseo_locale();
 $content = mrseo_signature_content($locale);
 $page = $content['pages'][$variant] ?? null;

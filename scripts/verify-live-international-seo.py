@@ -19,7 +19,7 @@ SITEMAP = HOST + "/mrseo-locales-sitemap.xml"
 from pathlib import Path
 import json
 RETIRED = json.loads((Path(__file__).resolve().parents[1]/'wp-content/themes/mrseo-tech/inc/ua-retired-services.json').read_text())
-EXPECTED_PAGES = 981
+EXPECTED_PAGES = 985
 EXPECT_OPEN = os.environ.get("MRSEO_EXPECT_INDEXING") == "open"
 UA_EXTRA = ['client-portals','data-parsing','payment-integration','mobile-app-development','ecommerce-mobile-apps','corporate-mobile-apps','pwa-development'] + ['horoshop/'+key for key in ('setup','seo','audit','ads','search-ads','shopping','pmax','feeds','ga4')]
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
@@ -657,7 +657,11 @@ if __name__ == "__main__":
         fail(f"Sitemap has {len(sitemap)} URLs; expected {EXPECTED_PAGES}")
 
     ua_urls = [url for url, alts in sitemap.items() if alts.get('uk-UA') == url]
-    assert len(ua_urls) == 42, ('UA sitemap count', len(ua_urls))
+    assert len(ua_urls) == 44, ('UA sitemap count', len(ua_urls))
+    for slug in ('opencart-seo','wordpress-seo'):
+        ua, ru = HOST+'/'+slug+'/', HOST+'/ru/'+slug+'/'
+        assert sitemap[ua]['ru'] == ru and sitemap[ru]['uk-UA'] == ua
+        SAMPLE.extend([ua[len(HOST):],ru[len(HOST):]])
     assert sitemap.get(HOST+'/pricing/') == {'uk-UA':HOST+'/pricing/', 'ru':HOST+'/ru/pricing/', 'en-GB':HOST+'/en/pricing/'}
     for slug in UA_EXTRA:
         if slug in RETIRED: continue

@@ -11,6 +11,7 @@
 if (!defined('ABSPATH')) exit;
 require_once __DIR__.'/ua-commercial-expansion.php';
 require_once __DIR__.'/ua-semantic-map.php';
+require_once __DIR__.'/signature/cms-routes.php';
 
 function mrseo_i18n_locale_codes() {
     return array('uk' => 'uk-UA', 'ru' => 'ru', 'en' => 'en-GB', 'pl' => 'pl-PL', 'de' => 'de-DE', 'fr' => 'fr-FR', 'it' => 'it-IT', 'es' => 'es-ES', 'nl' => 'nl-NL', 'ro' => 'ro-RO', 'cs' => 'cs-CZ', 'pt' => 'pt-PT', 'sv' => 'sv-SE', 'da' => 'da-DK', 'fi' => 'fi-FI', 'hu' => 'hu-HU', 'sk' => 'sk-SK', 'el' => 'el-GR', 'bg' => 'bg-BG', 'hr' => 'hr-HR','md'=>'ro-MD');
@@ -244,11 +245,12 @@ function mrseo_i18n_page_groups() {
         if($slug==='websites-for-trades'&&function_exists('mrseo_hr_service_slugs'))$pages['hr']=$slug;
         $groups[]=array('group'=>'de-DE:'.$slug,'pages'=>$pages);
     }
+    $groups[]=array('group'=>'ua-service:opencart-seo','pages'=>array('uk'=>'opencart-seo','ru'=>'opencart-seo'));
     foreach(array('wordpress-seo','websites-for-lawyers','websites-for-accountants','websites-for-restaurants','websites-for-real-estate') as $slug){
         $pages=array('fr'=>$slug,'it'=>$slug);
         if($slug!=='websites-for-accountants')$pages['es']=$slug;
         if(in_array($slug,array('wordpress-seo','websites-for-real-estate'),true))$pages['nl']=$slug;
-        if($slug==='wordpress-seo'){$pages['sv']=$slug;$pages['da']=$slug;$pages['fi']=$slug;$pages['cs']=$slug;$pages['pt']=$slug;$pages['ro']=$slug;$pages['el']=$slug;$pages['hu']=$slug;}
+        if($slug==='wordpress-seo'){$pages['uk']=$slug;$pages['ru']=$slug;$pages['sv']=$slug;$pages['da']=$slug;$pages['fi']=$slug;$pages['cs']=$slug;$pages['pt']=$slug;$pages['ro']=$slug;$pages['el']=$slug;$pages['hu']=$slug;}
         $groups[]=array('group'=>'fr-FR:'.$slug,'pages'=>$pages);
     }
     foreach(array('websites-for-hotels','custom-software') as $slug){
