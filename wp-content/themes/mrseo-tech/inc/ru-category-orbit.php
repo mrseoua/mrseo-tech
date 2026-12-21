@@ -64,6 +64,11 @@ function mrseo_ru_header_catalog(){
  echo '<div class="mrseo-mega mrseo-mega--catalog" data-ru-mega="v4"><div class="mrseo-mega-grid mrseo-catalog-grid">';
  foreach($names as $key=>$label){echo '<section class="mrseo-catalog-group mrseo-catalog-group--'.esc_attr($key).'" data-catalog-group="'.esc_attr($key).'"><h3><a class="mrseo-catalog-parent" href="'.esc_url(mrseo_url($parents[$key],'ru')).'"><svg class="mrseo-catalog-icon" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.$icons[$key].'</svg><span class="mrseo-catalog-title">'.esc_html($label).'</span><span class="mrseo-catalog-arrow" aria-hidden="true">↗</span></a></h3><div class="mrseo-catalog-links">';
  foreach(mrseo_ru_menu_sections($key) as $section){echo '<section class="mrseo-catalog-subgroup"><h3>'.esc_html($section['title']).'</h3>';foreach($section['items'] as $service)echo '<a class="mrseo-mega-item mrseo-catalog-link" href="'.esc_url($service['url']).'">'.esc_html($service['label']).'</a>';echo '</section>';}
+ if($key==='seo'){
+  echo '<section class="mrseo-catalog-subgroup"><h3>SEO для CMS</h3>';
+  foreach(['opencart-seo'=>'SEO OpenCart','wordpress-seo'=>'SEO WordPress'] as $slug=>$label)echo '<a class="mrseo-mega-item mrseo-catalog-link" href="'.esc_url(mrseo_i18n_exact_url('ru',$slug)).'">'.esc_html($label).'</a>';
+  echo '</section>';
+ }
  echo '</div></section>';}
  echo '</div><div class="mrseo-catalog-footer"><div><strong>Нестандартная задача?</strong><p>Расскажите о ней — предложим возможное решение.</p></div><a href="'.esc_url(mrseo_url('contact','ru')).'">Обсудить проект ↗</a></div></div>';
 }

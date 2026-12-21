@@ -4,7 +4,7 @@
  * Load actual routing/data files and execute their registered wp_head callbacks.
  *
  * Assertions:
- * - all completed pages are represented exactly once (981 URLs)
+ * - all completed pages are represented exactly once (985 URLs)
  * - locale tags and self canonicals have no invented parent-page alternates
  * - reciprocal hreflang annotations are the same in sitemap and in HTML
  * - localized slugs with different spellings resolve in the language selector
@@ -132,8 +132,8 @@ echo "Privacy PASS: 21 localized controller notices and WordPress journal retent
 $inventory = mrseo_i18n_inventory();
 $groups = mrseo_i18n_page_groups();
 $codes = mrseo_i18n_locale_codes();
-assert_seo(count($groups) === 88, 'Expected 88 active editorial equivalence groups');
-assert_seo(count($inventory) === 981, 'Expected 981 completed country-language URLs, got ' . count($inventory));
+assert_seo(count($groups) === 89, 'Expected 89 active editorial equivalence groups');
+assert_seo(count($inventory) === 985, 'Expected 985 completed country-language URLs, got ' . count($inventory));
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='el'))===50, 'Expected 50 Greek canonicals');
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='hu'))===50, 'Expected 50 Hungarian canonicals');
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='sk'))===37, 'Expected 37 Slovak canonicals');
@@ -142,8 +142,8 @@ assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']=
 assert_seo(count(array_filter($inventory, static fn($entry)=>$entry['language']==='ro'))===50, 'Expected 50 Romanian canonicals');
 
 $expected = [
-    'uk' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy','pricing'],mrseo_new_service_slugs(),mrseo_ua_website_slugs(),mrseo_ua_expansion_slugs(),array_keys(mrseo_ua_dev_new_pages()),array_map(static fn($key)=>'horoshop/'.$key,array_keys(mrseo_hs_pages()))),
-    'ru' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy'],mrseo_new_service_slugs(),mrseo_ru_website_slugs(),mrseo_ru_parity_new_slugs()),
+    'uk' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy','pricing','opencart-seo','wordpress-seo'],mrseo_new_service_slugs(),mrseo_ua_website_slugs(),mrseo_ua_expansion_slugs(),array_keys(mrseo_ua_dev_new_pages()),array_map(static fn($key)=>'horoshop/'.$key,array_keys(mrseo_hs_pages()))),
+    'ru' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','horoshop','privacy','opencart-seo','wordpress-seo'],mrseo_new_service_slugs(),mrseo_ru_website_slugs(),mrseo_ru_parity_new_slugs()),
     'en' => array_merge(mrseo_int_pages(), ['service-websites','performance-max','privacy','pricing'], mrseo_uk_market_new_slugs(),mrseo_en_gb_slugs()),
     'pl' => array_merge(mrseo_int_pages(), ['privacy'],mrseo_pl_service_slugs()),
     'de' => array_merge(mrseo_int_pages(),['privacy'],mrseo_de_service_slugs()),
@@ -219,7 +219,7 @@ foreach ($inventory as $entry) {
         $home_count++;
     }
 }
-assert_seo(count($seen) === 981 && $home_count === 21, 'Unexpected sitemap coverage or fallback');
+assert_seo(count($seen) === 985 && $home_count === 21, 'Unexpected sitemap coverage or fallback');
 foreach ($expected as $lang => $slugs) {
     foreach ($slugs as $slug) {
         $expected_url = mrseo_i18n_exact_url($lang, $slug);
@@ -542,10 +542,17 @@ $ua_map=mrseo_ua_semantic_map();
 $ua_inventory=array_values(array_filter($inventory,static function($e){return $e['language']==='uk';}));
 assert_seo(count(mrseo_ru_parity_new_slugs())===18,'Expected 18 new RU counterparts');
 foreach($ua_inventory as $e){assert_seo(isset($e['alternates']['ru']),'Missing genuine RU alternate '.$e['slug']);}
-assert_seo(count($ua_map)===60&&count($ua_inventory)===42,'UA semantic coverage');
+assert_seo(count($ua_map)===60&&count($ua_inventory)===44,'UA semantic coverage');
 foreach(array('primary','title','description') as $field)assert_seo(count(array_unique(array_column($ua_map,$field)))===60,'Duplicate UA semantic '.$field);
 foreach($ua_inventory as $entry){
  $slug=$entry['slug'];$_SERVER['REQUEST_URI']=parse_url($entry['loc'],PHP_URL_PATH);
+ if($page=mrseo_signature_cms_page()){
+  assert_seo(in_array($slug,['opencart-seo','wordpress-seo'],true),'Unexpected CMS slug');
+  ob_start();$actions=$GLOBALS['test_actions']['wp_head']??array();ksort($actions);foreach($actions as $callbacks)foreach($callbacks as $callback)call_user_func($callback);$head=ob_get_clean();
+  assert_seo(substr_count($head,'name="description"')===1&&strpos($head,'content="'.esc_attr($page['description']).'"')!==false,'Wrong CMS metadata '.$slug);
+  assert_seo(wp_get_document_title()===$page['title'].' | MrSeo.tech','Wrong CMS title '.$slug);
+  continue;
+ }
  if(!isset($ua_map[$slug])){
   $extra=mrseo_ua_dev_new_pages()[$slug]??null;$hs=mrseo_hs_key();
   assert_seo($extra||$hs,'Missing extra UA metadata '.$slug);
@@ -607,9 +614,10 @@ foreach(mrseo_ua_menu_groups() as $group){
   $protected[]=trim(parse_url($item['url'],PHP_URL_PATH),'/');
  }
 }
+$protected=array_merge($protected,['opencart-seo','wordpress-seo']); // new global navigation destinations
 $actual=array_column($ua_inventory,'slug');
 sort($protected);sort($actual);
-assert_seo(count($protected)===42&&$protected===$actual,'Active UA URLs differ from actual menu and protected editorial pages');
+assert_seo(count($protected)===44&&$protected===$actual,'Active UA URLs differ from actual menu and protected editorial pages');
 assert_seo(!array_intersect($protected,array_keys(mrseo_ua_retired_services())),'A menu or protected page was retired');
 $blueprint=mrseo_global_nav_blueprint();
 assert_seo(array_column($blueprint,0)===['seo','ads','commerce','sites','dev'],'Global navigation order');
@@ -625,7 +633,7 @@ $expectedGlobalLinks=[];foreach($blueprint as $group)foreach($group[3] as $secti
 $actualGlobalLinks=array_map(static fn($url)=>trim(parse_url($url,PHP_URL_PATH),'/'),array_keys($globalLinks));
 sort($expectedGlobalLinks);sort($actualGlobalLinks);
 assert_seo($expectedGlobalLinks===$actualGlobalLinks,'Global navigation preview lost existing service URLs');
-assert_seo(count($globalLinks)===30&&$globalPending===54,'Exact approved navigation coverage');
+assert_seo(count($globalLinks)===32&&$globalPending===52,'Exact approved navigation coverage');
 ob_start();mrseo_render_global_nav_preview();$previewNav=ob_get_clean();
 assert_seo(substr_count($previewNav,'data-mgn-tab=')===5&&substr_count($previewNav,'data-mgn-panel=')===5,'Five interactive panels required');
 assert_seo(substr_count($previewNav,'data-planned-service=')===$globalPending,'Pending service markup');
@@ -641,6 +649,6 @@ foreach(array('','ru','en','pl','de','fr','it','es','nl','ro','cs','pt','sv','da
  $_SERVER['REQUEST_URI']=$locale?'/'.$locale.'/':'/';
  assert_seo(!mrseo_ua_retired_preview()&&mrseo_i18n_current_entry()!==null,'Homepage blocked '.$locale);
 }
-echo "UA menu protection PASS: 36 service URLs, 6 editorial/legal pages, 34 retired services, 3 retired prototypes, all 21 homepages.\n";
+echo "UA menu protection PASS: 38 service URLs, 6 editorial/legal pages, 34 retired services, 3 retired prototypes, all 21 homepages.\n";
 echo "International SEO PASS: " . count($inventory) . " real canonical URLs, " .
     count($groups) . " equivalence groups, full reciprocal hreflang, matched menus and identical XML inventory.\n";

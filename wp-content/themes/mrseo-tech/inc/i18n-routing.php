@@ -10,6 +10,7 @@ require_once __DIR__.'/ua-retired-services.php';
 function mrseo_url($slug='',$lang=null){
  $lang=$lang?:mrseo_locale();$slug=trim($slug,'/');
  if ($lang === 'md-ru') $lang = 'md';
+ if (in_array($lang,['uk','ru'],true) && in_array($slug,['opencart-seo','wordpress-seo'],true)) return mrseo_i18n_exact_url($lang,$slug);
  if (function_exists('mrseo_md_market') && mrseo_md_market($lang)) {
   if ($lang !== mrseo_locale() && function_exists('mrseo_i18n_matching_slug')) {
    $slug = mrseo_i18n_matching_slug(mrseo_locale(), $slug, $lang) ?? '';

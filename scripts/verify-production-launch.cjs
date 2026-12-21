@@ -37,6 +37,11 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       const home = language === 'uk' ? '/' : '/' + language + '/';
       await checkRobots(request, home, 'production-approval', false);
     }
+    for (const route of ['/opencart-seo/', '/wordpress-seo/', '/ru/opencart-seo/', '/ru/wordpress-seo/']) {
+      await checkRobots(request, route, '', true);
+      await checkRobots(request, route, 'production-approval', false);
+      await checkRobots(request, route + '?utm_source=qa', 'production-approval', true);
+    }
     await checkRobots(request, '/md/?utm_source=qa', 'production-approval', true);
     for (const route of ['/fr/', '/?mrseo_design_preview=1', '/md/?utm_source=qa', '/?s=qa']) {
       await checkRobots(request, route, 'approved', true);
@@ -60,10 +65,10 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
     const sitemap = await request.get(origin + '/mrseo-locales-sitemap.xml');
     assert.equal(sitemap.status(), 200);
     const urls = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-    assert.equal(urls.length, 981);
-    assert.equal(new Set(urls).size, 981);
+    assert.equal(urls.length, 985);
+    assert.equal(new Set(urls).size, 985);
     assert.ok(!urls.some(url => /premium-tech-preview|orbit-lab|mrseo_enquiry/.test(url)));
-    console.log('PASS indexing default, WordPress approval gates, staged locales, protected routes and 981 sitemap URLs');
+    console.log('PASS indexing default, WordPress approval gates, staged locales, protected routes and 985 sitemap URLs');
 
     const inspect = async (reset = false) => {
       const response = await request.post(origin + contactAdmin, {form: {action: 'mrseo_ci_enquiry_inspect', ...(reset ? {reset_rate: '1'} : {})}});
@@ -156,6 +161,7 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
     });
     assert.equal(login.status(), 302, 'Isolated administrator login');
     for (const variant of Object.keys(variants)) await verifySignaturePreview(browser, origin, 'shots', variant);
+    for (const variant of ['opencart','wordpress','opencart-ru','wordpress-ru']) await verifySignaturePreview(browser, origin, 'shots', variant, true);
     // Verify the published Ukrainian layout in an anonymous local browser.
     const previewPath='/';
     const publicPreview=await request.get(origin+previewPath);
@@ -187,8 +193,9 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       assert.equal(await tabs.last().getAttribute('aria-selected'),'true');
       assert.equal(await root.locator('[data-mgn-panel="dev"] [data-planned-service="mobile-app-development"]').count(),0);
       assert.equal(await root.locator('a[href$="/mobile-app-development/"]').count(),1);
-      assert.equal(await root.locator('a.mgn-canonical').count(),30);
-      assert.equal(await root.locator('a[data-planned-service]').count(),54);
+      assert.equal(await root.locator('a.mgn-canonical').count(),32);
+      for (const slug of ['opencart-seo','wordpress-seo']) assert.equal(await root.locator('a.mgn-canonical[href$="/'+slug+'/"]').count(),1);
+      assert.equal(await root.locator('a[data-planned-service]').count(),52);
       assert.equal(await root.locator('a.mgn-service').count(),84);
       assert.equal(await root.locator('[data-mgn-panel="commerce"] a[href$="/horoshop/"]').count(),1);
       assert.equal(await root.locator('[data-mgn-panel="seo"] a[href$="/horoshop/seo/"]').count(),1);
@@ -200,7 +207,7 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
       assert.ok(!await root.isVisible(),'Escape closes global navigation');
     }
     await navPage.close();
-    console.log('PASS public global navigation, five tabs, 30 canonical links, keyboard and 360/390/1440 geometry');
+    console.log('PASS public global navigation, five tabs, 32 canonical links, keyboard and 360/390/1440 geometry');
     const edit = await editor.newPage();
     await edit.goto(origin + '/wp-admin/post.php?action=edit&post=' + first.id, {waitUntil:'domcontentloaded'});
     const retry = await edit.locator('button[formaction*="mrseo_retry_enquiry"]').getAttribute('formaction');

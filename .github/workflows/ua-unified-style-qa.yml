@@ -98,8 +98,9 @@ jobs:
           assert ET.fromstring(b'\n'+raw).tag==root.tag
           rows=root.findall('s:url',ns)
           locs=[row.findtext('s:loc',namespaces=ns) for row in rows]
-          assert len(rows)==981 and len(set(locs))==981
+          assert len(rows)==985 and len(set(locs))==985
           assert {'http://127.0.0.1:8080/pl/ga4-conversions/','http://127.0.0.1:8080/pl/crm-development/'} <= set(locs)
+          assert {'http://127.0.0.1:8080/'+prefix+slug+'/' for prefix in ('','ru/') for slug in ('opencart-seo','wordpress-seo')} <= set(locs)
           german=[loc for loc in locs if loc.startswith('http://127.0.0.1:8080/de/')]
           assert len(german)==53
           assert {'http://127.0.0.1:8080/de/performance-max/','http://127.0.0.1:8080/de/websites-for-dentists/'} <= set(german)
@@ -136,7 +137,7 @@ jobs:
           assert sum('/md/' in loc for loc in locs)==9
           assert sum('/md-ru/' in loc for loc in locs)==0
           assert all(loc and row.findall('x:link',ns) for loc,row in zip(locs,rows))
-          print('PASS: raw UTF-8 sitemap, 981 unique URLs, hreflang links and whitespace tolerance')
+          print('PASS: raw UTF-8 sitemap, 985 unique URLs, hreflang links and whitespace tolerance')
           PY
       - name: Verify button-free category orbit and reduced motion
         env:

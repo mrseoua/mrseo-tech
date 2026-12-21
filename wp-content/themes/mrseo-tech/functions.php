@@ -576,9 +576,9 @@ add_action('init',static function(){
  }
 },13);
 add_action('init',static function(){
- if(get_option('mrseo_signature_preview_rewrite_v2')!=='ready'){
+ if(get_option('mrseo_signature_preview_rewrite_v3')!=='ready'){
   flush_rewrite_rules(false);
-  update_option('mrseo_signature_preview_rewrite_v2','ready',false);
+  update_option('mrseo_signature_preview_rewrite_v3','ready',false);
  }
 },99);
 add_filter('pre_handle_404',static function($pre){
@@ -603,8 +603,15 @@ add_filter('template_include',static function($template){
 },PHP_INT_MAX);
 add_filter('pre_get_document_title',static function($title){
  $variant = mrseo_signature_preview_variant();
- return $variant === null ? $title : mrseo_signature_content('uk')['pages'][$variant]['title'] . ' — Signature Preview | MrSeo.tech';
+ $page = $variant === null ? null : (mrseo_signature_content(mrseo_locale())['pages'][$variant] ?? null);
+ return $page === null ? $title : $page['title'] . ' — Signature Preview | MrSeo.tech';
 },PHP_INT_MAX);
+add_action('wp_head', static function () {
+ $variant = mrseo_signature_preview_variant();
+ if ($variant === null) return;
+ $page = mrseo_signature_content(mrseo_locale())['pages'][$variant] ?? null;
+ if (!empty($page['description'])) echo '<meta name="description" content="' . esc_attr($page['description']) . '">' . "\n";
+}, 6);
 add_filter('pre_handle_404',static function($pre){return mrseo_premium_tech_preview_request()?true:$pre;},120);
 add_filter('redirect_canonical',static function($url){return mrseo_premium_tech_preview_request()?false:$url;},120);
 add_filter('template_include',static function($template){
