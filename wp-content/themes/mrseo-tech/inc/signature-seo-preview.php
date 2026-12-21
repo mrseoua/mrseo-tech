@@ -21,6 +21,15 @@ if ($variant === 'seo' && $locale === 'uk' && mrseo_signature_preview_variant() 
     require __DIR__ . '/signature/seo-reference.php';
     return;
 }
+// The approved redesign may only render on the isolated noindex OpenCart pair.
+if (in_array(mrseo_signature_preview_variant(), ['opencart', 'opencart-ru'], true)
+    && !mrseo_signature_cms_variant() && in_array($locale, ['uk', 'ru'], true)) {
+    $compact_service = 'opencart';
+    $compact = (require __DIR__ . '/signature/content/compact-opencart.php')[$locale];
+    $compact_art = __DIR__ . '/signature/compact-opencart-art.php';
+    require __DIR__ . '/signature/compact-service.php';
+    return;
+}
 $original_seo_art = $variant === 'seo' && $locale === 'uk';
 $diagram = static function (array $scene, bool $is_hero = false) use ($interface): void {
     [$diagram_title, $layout, $nodes] = $scene;

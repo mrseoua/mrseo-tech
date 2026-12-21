@@ -189,7 +189,8 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
   const cms = /^(?:opencart|wordpress)(?:-ru)?$/.test(variant);
   const russian = variant.endsWith('-ru');
   const contactPath = russian ? '/ru/contact/' : '/contact/';
-  const previewRoot = reference ? '.signature-seo' : '.msp';
+  const compact = !canonical && variant.startsWith('opencart');
+  const previewRoot = reference ? '.signature-seo' : compact ? '.oc-concept' : '.msp';
   const isolated = new URL(origin).hostname === '127.0.0.1';
   const headers = isolated ? {'X-Mrseo-Ci-Indexing': 'production-approval'} : {};
   const context = await browser.newContext({
@@ -218,7 +219,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
             broken.push(response.status() + ' ' + response.url());
           }
         });
-        if (reference) await page.addInitScript(observeSeoVitals);
+        if (reference || compact) await page.addInitScript(observeSeoVitals);
         await page.setViewportSize({width, height: 900});
         await page.emulateMedia({reducedMotion: 'reduce'});
         const response = await page.goto(preview.href, {waitUntil: 'load'});
@@ -250,6 +251,41 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
         }
         if (reference) {
           await verifySeoReference(page, width);
+        } else if (compact) {
+          assert.equal(await page.locator('[data-compact-service="opencart"]').count(), 1);
+          assert.equal(await page.locator('link[href*="/compact-service.css"]').count(), 1);
+          assert.equal(await page.locator('.oc-store-visual').count(), 1);
+          assert.match(await page.locator('.oc-store-visual').innerText(), /OpenCart/);
+          assert.equal(await page.locator('.oc-store-product').count(), 2);
+          assert.equal(await page.locator('.oc-method').count(), 4);
+          assert.equal(await page.locator('.oc-audit-list > div').count(), 6);
+          assert.equal(await page.locator('.oc-delivery li').count(), 4);
+          assert.equal(await page.locator('.oc-process li').count(), 4);
+          assert.equal(await page.locator('.oc-principle').count(), 1);
+          assert.equal(await page.locator('.oc-faq details').count(), 3);
+          assert.equal(await page.locator('.oc-concept a.oc-button[href$="' + contactPath + '"]').count(), 1);
+          assert.equal(await page.locator('.oc-final, .msp').count(), 0);
+          await page.evaluate(() => document.fonts.ready);
+          await page.waitForFunction(() => window.signatureVitals.lcp > 0);
+          const layout = await page.locator('.oc-concept').evaluate(root => {
+            const rect = node => node.getBoundingClientRect();
+            const pairs = [...root.querySelectorAll('.oc-hero, .oc-methods, .oc-audit-list, .oc-process ol')].flatMap(node => {
+              const children = [...node.children].map(rect);
+              return children.flatMap((a, i) => children.slice(i + 1).map(b => [a, b]));
+            });
+            return {
+              ...window.signatureVitals,
+              overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth,
+              panelsInside: [...root.querySelectorAll('.oc-store-visual,.oc-method,.oc-audit-list > div,.oc-principle')].every(node => rect(node).left >= -1 && rect(node).right <= innerWidth + 1),
+              overlap: pairs.some(([a,b]) => Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1),
+              readable: [...root.querySelectorAll('p, dd')].every(node => {
+                const s = getComputedStyle(node);
+                return parseFloat(s.fontSize) >= 18 && parseFloat(s.fontWeight) >= 500;
+              }),
+            };
+          });
+          assert.ok(layout.overflow <= 2 && !layout.overlap && layout.panelsInside && layout.readable && layout.cls <= .1, JSON.stringify({width, ...layout}));
+          console.log('Compact OpenCart browser metrics ' + width + 'px ' + JSON.stringify(layout));
         } else {
           assert.equal(await page.locator('link[href*="/signature-pilot.css"]').count(), 1);
           assert.equal(await page.locator('.msp-service').count(), 4);
@@ -318,7 +354,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
             await page.locator('.signature-seo-cta--secondary').click();
             await page.waitForURL(preview.href + '#signature-seo-services');
           }
-          await page.locator(reference ? '.signature-seo-hero .signature-seo-cta[href$="/contact/"]' : '.msp-hero .msp-cta').click();
+          await page.locator(reference ? '.signature-seo-hero .signature-seo-cta[href$="/contact/"]' : compact ? '.oc-hero .oc-button' : '.msp-hero .msp-cta').click();
           await page.waitForURL(new URL(contactPath, origin).href);
         }
         assert.deepEqual(errors, [], 'JavaScript errors at ' + width);
@@ -345,7 +381,7 @@ async function verifySignaturePreview(browser, origin, output = 'shots', variant
     assert.doesNotMatch((response.headers()['x-robots-tag'] || '') + ' ' +
       (await original.locator('meta[name=robots]').evaluateAll(nodes => nodes.map(node => node.content).join(' '))),
     /\b(?:noindex|nofollow|none)\b/i);
-    assert.equal(await original.locator('[data-signature-preview], link[href*="/signature-pilot.css"], link[href*="/signature-seo/reference.css"]').count(), 0);
+    assert.equal(await original.locator('[data-signature-preview], link[href*="/signature-pilot.css"], link[href*="/signature-seo/reference.css"], link[href*="/compact-service.css"]').count(), 0);
 
     const sitemap = await context.request.get(new URL('/mrseo-locales-sitemap.xml', origin).href);
     assert.equal(sitemap.status(), 200);
