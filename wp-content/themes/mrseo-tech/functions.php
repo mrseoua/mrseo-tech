@@ -474,11 +474,28 @@ add_action('template_redirect',static function(){
 },-100);
 add_filter('redirect_canonical',static function($url){return isset($GLOBALS['mrseo_ua_contact_result'])?false:$url;},130);
 
+/** Isolated menu concept: no registry entry, no shared layout or styling. */
+function mrseo_menu_preview_request(): bool {
+    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    return $path === '/menu-preview/' || $path === '/menu-preview';
+}
+add_action('template_redirect', static function () {
+    if (!mrseo_menu_preview_request() || !in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) return;
+    if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+    nocache_headers();
+    status_header(200);
+    header('Content-Type: text/html; charset=UTF-8', true);
+    header('X-Robots-Tag: noindex, nofollow', true);
+    if ($_SERVER['REQUEST_METHOD'] !== 'HEAD') require get_template_directory() . '/inc/menu-preview.php';
+    exit;
+}, -1001);
+
 /** Permanent exclusion of previews, including query aliases. */
 function mrseo_private_concept_route() {
     return in_array(mrseo_slug(), array('orbit-lab', 'orbit-light'), true)
         || (function_exists('mrseo_premium_tech_preview_request') && mrseo_premium_tech_preview_request())
         || mrseo_signature_preview_request()
+        || mrseo_menu_preview_request()
         || (bool) get_query_var('mrseo_design_preview');
 }
 
