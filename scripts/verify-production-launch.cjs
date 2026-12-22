@@ -23,12 +23,68 @@ async function checkRobots(request, route, mode, closed, checkMeta = true) {
   if (!closed) assert.equal(response.status(), 200);
 }
 
+async function verifyMenuPreview(context) {
+  const target = origin + '/menu-preview/';
+  for (const mode of ['', 'production-approval']) {
+    await checkRobots(context.request, '/menu-preview/', mode, true);
+    const response = await context.request.get(target, {headers: {'X-Mrseo-Ci-Indexing': mode}, maxRedirects: 0});
+    assert.equal(response.status(), 200);
+    assert.doesNotMatch(await response.text(), /<link[^>]+(?:rel=["']canonical["']|hreflang=)/i);
+  }
+  const sitemap = await context.request.get(origin + '/mrseo-locales-sitemap.xml');
+  assert.equal(sitemap.status(), 200);
+  assert.ok(!(await sitemap.text()).includes('/menu-preview/'));
+  require('node:fs').mkdirSync('shots', {recursive: true});
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    for (const width of [360, 390, 768, 1440, 1920]) {
+      await page.setViewportSize({width, height: 1000});
+      await page.emulateMedia({reducedMotion: 'reduce'});
+      const response = await page.goto(target, {waitUntil: 'domcontentloaded'});
+      assert.equal(response.status(), 200);
+      assert.equal(page.url(), target);
+      assert.equal(await page.locator('[data-mrseo-menu-preview]').count(), 1);
+      const tabs = page.getByRole('tab');
+      assert.equal(await tabs.count(), 5);
+      const expected = [15, 11, 17, 18, 23];
+      for (let i = 0; i < expected.length; i++) {
+        await tabs.nth(i).click();
+        assert.equal(await tabs.nth(i).getAttribute('aria-selected'), 'true');
+        assert.equal(await page.locator('.service').count(), expected[i]);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Preview overflow at ' + width + ', group ' + i);
+        await page.locator('.service').first().click();
+        assert.match(await page.locator('#notice').innerText(), /Обрано:/);
+      }
+      if (width === 1440) await page.screenshot({path:'shots/ua-menu-preview-development-1440.jpg',type:'jpeg',quality:85,fullPage:true});
+      await tabs.last().press('Home');
+      assert.equal(await tabs.first().getAttribute('aria-selected'), 'true');
+      await page.keyboard.press('Escape');
+      assert.ok(!await page.locator('#menu').isVisible());
+      await page.locator('#toggle').press('Enter');
+      assert.ok(await page.locator('#menu').isVisible());
+      await page.evaluate(() => { document.querySelector('.rail').scrollLeft = 0; window.scrollTo(0, 0); document.activeElement.blur(); });
+      await page.screenshot({path:'shots/ua-menu-preview-'+width+'.jpg',type:'jpeg',quality:85,fullPage:true});
+      console.log('PASS isolated menu preview ' + width + 'px');
+    }
+    assert.deepEqual(errors, []);
+    const original = await page.goto(origin + '/seo-signature-preview/', {waitUntil:'domcontentloaded'});
+    assert.equal(original.status(), 200);
+    assert.equal(await page.locator('[data-mrseo-menu-preview]').count(), 0);
+    assert.equal(await page.locator('[data-signature-reference]').count(), 1);
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({headless: true});
   try {
     const context = await browser.newContext();
     await context.route(url => url.origin !== site.origin, route => route.abort());
     const { request } = context;
+    await verifyMenuPreview(context);
     for (const mode of ['', 'wp-alone', 'wrong-key', 'wp-closed']) {
       await checkRobots(request, '/', mode, true);
     }
