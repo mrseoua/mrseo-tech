@@ -29,7 +29,18 @@ const services = new Map(Object.entries({
 
 const variants = ['desktop', 'wide', 'mobile', 'narrow'];
 
+function isStandalonePreview(file) {
+  return file === theme + 'assets/complex-seo-preview.html' ||
+    (file.startsWith(theme + 'assets/review-previews/') &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(file.slice((theme + 'assets/review-previews/').length)));
+}
+
 function plan(changes) {
+  if (changes.length && changes.every(({status, file}) =>
+    ['A', 'M'].includes(status) && isStandalonePreview(file))) {
+    return {level: 'standalone', routes: changes.map(({file}) => file).sort(),
+      matrix: [{name: 'standalone', shard: 0, viewport: ''}]};
+  }
   const scoped = changes.length > 0 && changes.every(({status}) => status === 'M');
   if (scoped && changes.every(({file}) => demos.has(file))) {
     return {level: 'demo', routes: [], matrix: [{name: 'demo', shard: 0, viewport: ''}]};
@@ -83,4 +94,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = {plan, readChanges};
+module.exports = {plan, readChanges, isStandalonePreview};

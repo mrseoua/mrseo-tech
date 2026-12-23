@@ -105,8 +105,10 @@ jobs:
           grep -q 'pt-ua-home' /tmp/preview-fr.html
       - uses: ./.github/actions/setup-browser-qa
       - name: Verify isolated previews and compare public routes with the base theme
-        if: needs.scope.outputs.level == 'demo'
+        if: needs.scope.outputs.level == 'demo' || needs.scope.outputs.level == 'standalone'
         env:
+          MRSEO_SCOPE: ${{ needs.scope.outputs.level }}
+          MRSEO_PREVIEW_FILES: ${{ needs.scope.outputs.routes }}
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
           MRSEO_TEST_ORIGIN: http://127.0.0.1:8080
         run: |
@@ -125,9 +127,21 @@ jobs:
           node scripts/capture-ci-public-snapshot.cjs "$qa_dir/base.json"
           restore_candidate
           trap - EXIT
-          node scripts/verify-signature-preview.cjs --all
+          if [[ "$MRSEO_SCOPE" == standalone ]]; then
+            node scripts/verify-standalone-preview.cjs
+          else
+            node scripts/verify-signature-preview.cjs --all
+          fi
           node scripts/capture-ci-public-snapshot.cjs "$qa_dir/candidate.json"
           diff -u "$qa_dir/base.json" "$qa_dir/candidate.json"
+      - name: Upload standalone preview screenshots
+        if: always() && needs.scope.outputs.level == 'standalone'
+        uses: actions/upload-artifact@v4
+        with:
+          name: standalone-review-preview
+          path: shots/standalone-*.jpg
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify affected services and catalogue dependencies
         if: needs.scope.outputs.level == 'service'
         env:
