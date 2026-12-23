@@ -46,6 +46,12 @@ async function verifyMenuPreview(context) {
       assert.equal(response.status(), 200);
       assert.equal(page.url(), target);
       assert.equal(await page.locator('[data-mrseo-menu-preview]').count(), 1);
+      const art = page.locator('.photo img');
+      await art.evaluate(img => img.decode());
+      assert.equal(await art.evaluate(img => img.naturalWidth), 1200);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Homepage overflow at ' + width);
+      await page.screenshot({path:'shots/ua-menu-concept-home-'+width+'.jpg',type:'jpeg',quality:85,fullPage:true});
+      await page.locator('#menuBtn').click();
       const tabs = page.getByRole('tab');
       assert.equal(await tabs.count(), 5);
       const expected = [15, 11, 17, 18, 23];
@@ -62,7 +68,7 @@ async function verifyMenuPreview(context) {
       assert.equal(await tabs.first().getAttribute('aria-selected'), 'true');
       await page.keyboard.press('Escape');
       assert.ok(!await page.locator('#menu').isVisible());
-      await page.locator('#toggle').press('Enter');
+      await page.locator('#menuBtn').press('Enter');
       assert.ok(await page.locator('#menu').isVisible());
       await page.evaluate(() => { document.querySelector('.rail').scrollLeft = 0; window.scrollTo(0, 0); document.activeElement.blur(); });
       await page.screenshot({path:'shots/ua-menu-preview-'+width+'.jpg',type:'jpeg',quality:85,fullPage:true});
