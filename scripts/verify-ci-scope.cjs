@@ -29,3 +29,21 @@ assert.deepEqual(plan([]).matrix.map(job => job.name), [
   'core-desktop', 'core-wide', 'core-mobile', 'core-narrow',
 ]);
 console.log('CI scope PASS: demo isolation, exact service dependencies, full fallback and shard coverage');
+
+const preview = 'assets/complex-seo-preview.html';
+const newPreview = 'assets/review-previews/new-concept.html';
+for (const status of ['A', 'M']) {
+  const result = plan([{status, file: theme + preview}]);
+  assert.equal(result.level, 'standalone');
+  assert.deepEqual(result.routes, [theme + preview]);
+  assert.equal(result.matrix.length, 1);
+}
+assert.equal(level(preview, newPreview), 'standalone');
+for (const file of ['functions.php', 'assets/review-previews/shared.js', 'assets/review-previews/a/b.html',
+  'assets/review-previews/../foo.html', 'assets/foo-preview.html', 'assets/signature-diagrams.css']) {
+  assert.equal(level(preview, file), 'full', file);
+}
+for (const status of ['D', 'R100', 'T']) {
+  assert.equal(plan([{status, file: theme + preview}]).level, 'full');
+}
+console.log('Standalone preview scope PASS');
